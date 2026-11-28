@@ -1,2 +1,2 @@
-# entrepreneurship.github.io
+# entrepreneurship
 دوره جامع کارآفرینی
