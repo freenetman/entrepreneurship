@@ -21,6 +21,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.waitForFunction((target) => document.activeElement === target, element);
   }
   async function assertNoOverflow(label) {
+    await page.evaluate(async () => { await document.fonts.ready; });
     const widths = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
     assert.ok(widths.document <= widths.viewport + 1, `${label} overflows horizontally: ${JSON.stringify(widths)}`);
   }
@@ -96,23 +97,41 @@ async function testReadingExperience(page, base, screenshotDir) {
     await menu.press('Enter');
     await mainNav.waitFor({ state: 'visible' });
     await assertFocused(mainNav.locator('a').first(), 'The first mobile navigation link');
-    for (const href of ['/course', '/workbook', '/library', '/my-learning', '/memorial/']) {
-      const link = mainNav.locator(`a[href="${href}"]`);
-      assert.ok(await link.isVisible(), `${href} must be available in the mobile menu`);
+    const destinations = [
+      { pathname: '/course', label: 'مسیر دوره' },
+      { pathname: '/workbook', label: 'دفتر تمرین' },
+      { pathname: '/library', label: 'کتابخانه' },
+      { pathname: '/my-learning', label: 'پیشرفت من' },
+      { pathname: '/memorial', label: 'یادبود' },
+    ];
+    for (const { pathname, label } of destinations) {
+      const link = mainNav.getByRole('link', { name: new RegExp(`^${label}`) });
+      assert.equal(await link.count(), 1, `${label} must identify one navigation link`);
+      assert.ok(await link.isVisible(), `${pathname} must be available in the mobile menu`);
+      const href = await link.getAttribute('href');
+      assert.ok(href, `${label} must have a destination`);
+      const destination = new URL(href, page.url());
+      // Next canonicalizes trailing slashes. Verify the actual local destination,
+      // rather than requiring a particular spelling of an equivalent href.
+      assert.equal(destination.origin, new URL(origin).origin, `${label} must stay on the course site`);
+      assert.equal(destination.pathname.replace(/\/+$/, '') || '/', pathname);
+      assert.equal(destination.search, '', `${label} must open the unfiltered destination`);
+      assert.equal(destination.hash, '', `${label} must open the destination page`);
       const bounds = await link.boundingBox();
-      assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, `${href} must have a usable touch target`);
+      assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, `${pathname} must have a usable touch target`);
     }
     await page.keyboard.press('Escape');
     await mainNav.waitFor({ state: 'hidden' });
     await assertFocused(menu, 'Mobile menu trigger after Escape');
     await menu.press('Enter');
-    await mainNav.locator('a[href="/course"]').click();
+    const courseLink = mainNav.getByRole('link', { name: /^مسیر دوره/ });
+    await courseLink.click();
     await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/course');
     await page.locator('.course-map-group').first().waitFor();
     await mainNav.waitFor({ state: 'hidden' });
     await menu.click();
     await mainNav.waitFor({ state: 'visible' });
-    assert.equal(await mainNav.locator('a[href="/course"]').getAttribute('aria-current'), 'page');
+    assert.equal(await courseLink.getAttribute('aria-current'), 'page');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.course-map-chapter').count(), 16, 'All chapters must remain discoverable');
     assert.equal(new Set(await page.locator('.course-map-chapter').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).size, 16);
