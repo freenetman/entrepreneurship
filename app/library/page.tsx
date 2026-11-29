@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getGlossary, getReferences, getAllChapterMetas, getBookGuide } from '@/lib/content';
+import { getGlossary, getReferences, getAllChapterMetas, getBookGuide, getManifest } from '@/lib/content';
 import { SourceGuide } from '@/components/course/source-guide';
 import { DownloadCard } from '@/components/library/download-card';
 import { LibraryPageClient } from './page-client';
@@ -15,6 +15,7 @@ function westernToPersian(num: number): string {
 }
 
 export default function LibraryPage() {
+  const version = getManifest().contentVersion.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
   const glossary = getGlossary();
   const references = getReferences();
   const chapterMetas = getAllChapterMetas();
@@ -28,7 +29,8 @@ export default function LibraryPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="mb-10 text-3xl font-bold text-foreground">کتابخانه</h1>
+      <h1 className="mb-3 text-3xl font-bold text-foreground">کتابخانه</h1>
+      <p className="mb-10 text-sm text-muted-foreground">نسخه {version}</p>
 
       {/* Downloads */}
       <section className="mb-12" aria-labelledby="downloads-heading">

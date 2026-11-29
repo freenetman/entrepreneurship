@@ -35,5 +35,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser regressions
         run: |
-          npm run start -- --port 3102 > /tmp/entrepreneurship-browser.log 2>&1 &
-          npm run test:browser
+          setsid npm run start -- --port 3102 > /tmp/entrepreneurship-browser.log 2>&1 &
+          TEST_SERVER_PID=$! npm run test:browser
