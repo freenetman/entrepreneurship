@@ -20,6 +20,7 @@ export function WorkbookFilters({ total, filtered }: Props) {
   const update = useCallback(
     (key: string, value: string) => {
       const params = new URLSearchParams(searchParams.toString());
+      params.delete('page');
       if (value) params.set(key, value);
       else params.delete(key);
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
@@ -50,8 +51,9 @@ export function WorkbookFilters({ total, filtered }: Props) {
         {categories.map((cat) => (
           <button
             key={cat.value}
+            aria-pressed={category === cat.value}
             onClick={() => update('category', cat.value === 'all' ? '' : cat.value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`min-h-11 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
               category === cat.value || (cat.value === 'all' && !searchParams.get('category'))
                 ? 'bg-primary text-primary-foreground'
                 : 'bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground'
@@ -67,7 +69,7 @@ export function WorkbookFilters({ total, filtered }: Props) {
         <select
           value={chapter}
           onChange={(e) => update('chapter', e.target.value)}
-          className="rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="min-h-11 rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           aria-label="فیلتر فصل"
         >
           <option value="">همه فصل‌ها</option>
@@ -84,7 +86,7 @@ export function WorkbookFilters({ total, filtered }: Props) {
           value={q}
           onChange={(e) => update('q', e.target.value)}
           placeholder="جستجو در برگه‌ها..."
-          className="flex-1 min-w-48 rounded-lg border border-border bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+          className="min-h-11 flex-1 min-w-48 rounded-lg border border-border bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           aria-label="جستجو"
         />
       </div>

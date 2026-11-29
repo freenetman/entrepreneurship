@@ -27,6 +27,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Validate content
         run: npm run test:content
+      - name: Validate web content and reading routes
+        run: npm run test:presentation
       - name: Type check
         run: npm run typecheck
       - name: Production build
@@ -37,3 +39,11 @@ jobs:
         run: |
           setsid npm run start -- --port 3102 > /tmp/entrepreneurship-browser.log 2>&1 &
           TEST_SERVER_PID=$! npm run test:browser
+      - name: Save visual review screenshots
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reading-experience-screenshots
+          path: test-results/reading-experience
+          if-no-files-found: ignore
+          retention-days: 5

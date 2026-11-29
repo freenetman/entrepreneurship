@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { loadSearchIndex, search } from '@/lib/search';
 import type { SearchDocument } from '@/lib/types';
+import { plainText } from '@/lib/content-presentation';
 
 type FuseResult = { item: SearchDocument; score?: number };
 
@@ -130,10 +131,10 @@ function SearchInterfaceInner() {
                     </span>
                   )}
                 </div>
-                <p className="font-medium text-foreground">{result.item.title}</p>
+                <p className="font-medium text-foreground">{plainText(result.item.title)}</p>
                 {result.item.body && (
                   <p className="text-sm leading-6 text-muted-foreground line-clamp-2">
-                    {result.item.body.substring(0, 150)}
+                    {plainText(result.item.body).substring(0, 150)}
                   </p>
                 )}
               </Link>

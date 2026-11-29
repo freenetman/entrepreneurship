@@ -39,7 +39,7 @@ export function WorksheetCard({ worksheet }: { worksheet: WorksheetMeta }) {
     >
       <div className="flex items-start justify-between gap-2">
         <span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${categoryClass(worksheet.category)}`}>
-          {worksheet.id}
+          تمرین {westernToPersian(Number(worksheet.id.split('-')[2]))}
         </span>
         {isComplete && (
           <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/40 dark:text-green-300">
@@ -48,7 +48,7 @@ export function WorksheetCard({ worksheet }: { worksheet: WorksheetMeta }) {
         )}
       </div>
 
-      <p className="flex-1 text-sm font-medium leading-6 text-foreground line-clamp-2 group-hover:text-primary">
+      <p className="flex-1 text-sm font-medium leading-7 text-foreground group-hover:text-primary">
         {worksheet.title}
       </p>
 

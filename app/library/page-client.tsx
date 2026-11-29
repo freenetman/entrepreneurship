@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import type { GlossaryTerm } from '@/lib/types';
 
 const GlossarySection = dynamic(
@@ -9,5 +10,5 @@ const GlossarySection = dynamic(
 );
 
 export function LibraryPageClient({ terms }: { terms: GlossaryTerm[] }) {
-  return <GlossarySection terms={terms} />;
+  return <Suspense fallback={<p className="text-sm text-muted-foreground">در حال بارگذاری واژه‌نامه…</p>}><GlossarySection terms={terms} /></Suspense>;
 }

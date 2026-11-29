@@ -1,118 +1,56 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
-import { Badge } from '@/components/ui';
+import { DiscoveryIcon } from '@/components/site';
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/course" },
+  alternates: { canonical: '/course' },
   title: 'سرفصل دوره',
   description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.',
-  openGraph: {
-    title: 'سرفصل دوره | دانش برای ساختن',
-    description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.',
-  },
+  openGraph: { title: 'سرفصل دوره | دانش برای ساختن', description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.' },
 };
 
-const PART_LABELS: Record<number, { label: string; color: string }> = {
-  1: { label: 'بخش اول', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' },
-  2: { label: 'بخش دوم', color: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300' },
-};
-
-function chapterPart(id: number): 1 | 2 {
-  return id <= 8 ? 1 : 2;
-}
-
-function westernToPersian(num: number): string {
-  return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
-}
+const groups = [
+  { id: 'discover', first: 1, last: 4, title: 'شناخت و طراحی', description: 'مسیر را بشناسید، فرصت را بسنجید و مدل کسب‌وکار را طراحی کنید.', icon: 'discover' as const, tone: 'blue' },
+  { id: 'market', first: 5, last: 8, title: 'بازار و تصمیم‌های مسئولانه', description: 'رقابت، قراردادها، اخلاق و فروش را کنار هم ببینید.', icon: 'market' as const, tone: 'teal' },
+  { id: 'resources', first: 9, last: 12, title: 'روابط، پول و نوآوری', description: 'روابط و منابع مالی را مدیریت کنید و ایده را به نتیجه برسانید.', icon: 'resources' as const, tone: 'amber' },
+  { id: 'grow', first: 13, last: 16, title: 'حفاظت، اداره و رشد', description: 'از دارایی‌ها محافظت کنید و برای اداره و رشد کسب‌وکار برنامه بسازید.', icon: 'grow' as const, tone: 'violet' },
+];
+const fa = (number: number) => String(number).replace(/[0-9]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+const chapterTitle = (title: string) => title.replace(/^فصل\s+\S+\s*[:：–—-]?\s*/, '');
 
 export default function CoursePage() {
   const chapters = getAllChapterMetas();
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      {/* Header */}
-      <div className="mb-10 max-w-2xl">
-        <Badge variant="secondary" className="mb-4">دوره جامع کارآفرینی</Badge>
-        <h1 className="mb-3 text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-          شانزده فصل، یک مسیر پیوسته
-        </h1>
-        <p className="text-lg leading-8 text-muted-foreground">
-          از شناخت ایده و فرصت تا تدوین برنامه کسب‌وکار کامل — هر فصل یک گام عملی در مسیر کارآفرینی واقعی.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-6 text-sm text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-            ۱۶ فصل آموزشی
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-            ۲۸۰ برگه تمرین
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-            ۱۶ پروژه فصل
-          </span>
-        </div>
-      </div>
+    <div className="discovery-page course-map-page">
+      <header className="course-map-header">
+        <div><p className="discovery-eyebrow">دوره جامع کارآفرینی · {fa(chapters.length)} فصل</p><h1>جای خودتان را در مسیر پیدا کنید.</h1><p className="discovery-intro">از ابتدا پیش بروید یا سراغ مسئله‌ای بروید که امروز با آن روبه‌رو هستید. هر فصل با مطالعه و تمرین همراه است.</p><div className="discovery-actions"><Link href="/course/chapter-01" className="discovery-button">شروع از فصل اول</Link><Link href="/my-learning" className="discovery-text-link">ادامه یادگیری من</Link></div></div>
+        <form action="/search" method="get" className="course-map-search" role="search" aria-label="جستجو در محتوای دوره">
+          <label htmlFor="course-search">موضوع مشخصی در ذهن دارید؟</label>
+          <div><input id="course-search" type="search" name="q" placeholder="مثلاً اعتبارسنجی یا جریان نقدی" required /><button type="submit" aria-label="جستجو در محتوای دوره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></button></div>
+          <p>در درس‌ها، تمرین‌ها و واژه‌نامه جستجو کنید.</p>
+        </form>
+      </header>
 
-      {/* Part 1 */}
-      {[1, 2].map((part) => {
-        const partChapters = chapters.filter((ch) => chapterPart(ch.id) === part);
-        return (
-          <section key={part} className="mb-12">
-            <div className="mb-6 flex items-center gap-3">
-              <h2 className="text-xl font-bold text-foreground">
-                {part === 1 ? 'فصل‌های ۱ تا ۸ — کشف و اعتبارسنجی' : 'فصل‌های ۹ تا ۱۶ — ساختن و رشد'}
-              </h2>
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${PART_LABELS[part].color}`}>
-                {PART_LABELS[part].label}
-              </span>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {partChapters.map((ch) => (
-                <Link
-                  key={ch.id}
-                  href={`/course/${ch.slug}`}
-                  className="group flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-sm"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
-                      {westernToPersian(ch.id)}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {ch.estimatedReadMinutes ? `~${westernToPersian(ch.estimatedReadMinutes)} دقیقه` : ''}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="mb-1 text-sm font-semibold leading-6 text-foreground line-clamp-2 group-hover:text-primary">
-                      {ch.title.replace(/^فصل\s+\S+:\s*/, '')}
-                    </h3>
-                    <p className="text-xs leading-5 text-muted-foreground line-clamp-2">{ch.description}</p>
-                  </div>
-                  <div className="mt-auto flex items-center justify-between pt-1">
-                    <span className="text-xs text-muted-foreground">{westernToPersian(ch.worksheetCount)} برگه</span>
-                    <span className="text-xs text-primary">مطالعه ←</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+      <nav className="course-map-jumps" aria-label="ایستگاه‌های مسیر یادگیری">
+        {groups.map((group) => <a key={group.id} href={`#${group.id}`} data-tone={group.tone}><span className="course-map-jump-icon"><DiscoveryIcon name={group.icon} /></span><span>{group.title}<small>فصل‌های {fa(group.first)} تا {fa(group.last)}</small></span></a>)}
+      </nav>
 
-      {/* CTA */}
-      <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-6 text-center">
-        <p className="mb-4 text-muted-foreground">برای شروع یادگیری، فصل اول را باز کنید یا دفتر تمرین را مرور کنید.</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/course/chapter-01" className="rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
-            شروع از فصل اول
-          </Link>
-          <Link href="/workbook" className="rounded-xl border border-border px-5 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary">
-            دفتر تمرین
-          </Link>
-        </div>
+      <div className="course-map-groups">
+        {groups.map((group) => <section key={group.id} id={group.id} className="course-map-group" data-tone={group.tone} aria-labelledby={`${group.id}-title`}>
+          <div className="course-map-group-header"><span className="course-map-group-icon"><DiscoveryIcon name={group.icon} /></span><div><p>فصل‌های {fa(group.first)} تا {fa(group.last)}</p><h2 id={`${group.id}-title`}>{group.title}</h2></div><p className="course-map-group-description">{group.description}</p></div>
+          <ol className="course-map-chapters" start={group.first}>
+            {chapters.filter((chapter) => chapter.id >= group.first && chapter.id <= group.last).map((chapter) => <li key={chapter.id}>
+              <Link href={`/course/${chapter.slug}`} className="course-map-chapter">
+                <span className="course-map-chapter-number" aria-label={`فصل ${fa(chapter.id)}`}>{fa(chapter.id)}</span>
+                <span className="course-map-chapter-copy"><h3>{chapterTitle(chapter.title)}</h3><span className="course-map-chapter-meta">{chapter.estimatedReadMinutes ? <span>حدود {fa(chapter.estimatedReadMinutes)} دقیقه مطالعه</span> : null}<span>{fa(chapter.worksheetCount)} برگه تمرین</span></span></span>
+                <span className="course-map-chapter-open">مطالعه</span>
+              </Link>
+            </li>)}
+          </ol>
+        </section>)}
       </div>
+      <aside className="course-map-practice"><span className="discovery-tool-icon"><DiscoveryIcon name="practice" /></span><div><h2>هر درس را روی مسئله خودتان امتحان کنید.</h2><p>تمرین‌های هر فصل را در دفتر تمرین پیدا کنید و تصمیم‌هایتان را ثبت کنید.</p></div><Link className="discovery-button discovery-button-secondary" href="/workbook">باز کردن دفتر تمرین</Link></aside>
     </div>
   );
 }

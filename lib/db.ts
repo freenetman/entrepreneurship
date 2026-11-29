@@ -35,6 +35,14 @@ export interface ReadingProgress {
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
 
+function clearReadingLocations(): void {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (/^learning-location:(?:[1-9]|1[0-6])$/.test(key)) localStorage.removeItem(key);
+    }
+  } catch { /* Local reading is available even when browser storage is restricted. */ }
+}
+
 function getDB(): Promise<IDBPDatabase> {
   if (!dbPromise) {
     dbPromise = openDB(DB_NAME, DB_VERSION, {
@@ -188,6 +196,10 @@ export async function importData(json: string): Promise<void> {
     ...data.progress.map((p) => tx.objectStore('reading-progress').put(p)),
   ]);
   await tx.done;
+  clearReadingLocations();
+  try {
+    for (const progress of data.progress) localStorage.setItem(`learning-location:${progress.chapterId}`, progress.lastSectionId);
+  } catch { /* The imported IndexedDB progress remains the fallback. */ }
 }
 
 export async function clearAllData(): Promise<void> {
@@ -200,4 +212,5 @@ export async function clearAllData(): Promise<void> {
     tx.objectStore('preferences').clear(),
   ]);
   await tx.done;
+  clearReadingLocations();
 }
