@@ -329,6 +329,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     const lightBackground = await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor);
     await page.getByRole('button', { name: 'تغییر به حالت تاریک', exact: true }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    await page.waitForFunction((previousColor) => getComputedStyle(document.body).backgroundColor !== previousColor, lightBackground);
     const darkBackground = await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor);
     assert.notEqual(darkBackground, lightBackground, 'Dark mode must change the reading surface');
     await page.reload();
