@@ -44,9 +44,41 @@ const fs = require('fs');
  await page.getByRole('button',{name:'واژه‌نامه',exact:true}).click();await page.locator('a[href="/library#glossary"]').first().waitFor();console.log('PASS glossary search and type filter');
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')+'/course/chapter-01');
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
- await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
+ // Wait for the controlled page to settle and the offline fallback to be cached.
+ await page.waitForLoadState('networkidle');
+ await page.waitForFunction(async () => Boolean(await caches.match('/~offline', { ignoreSearch: true })));
+ // CI supplies the PID of its own isolated server process group. Stopping it
+ // makes the origin unavailable even if browser offline emulation misses a worker.
+ if (process.env.TEST_SERVER_PID) {
+   const serverPid = Number(process.env.TEST_SERVER_PID);
+   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
+   process.kill(-serverPid, 'SIGTERM');
+   let originStopped = false;
+   for (let attempt = 0; attempt < 50; attempt++) {
+     try { await fetch(base, { signal: AbortSignal.timeout(1000) }); }
+     catch { originStopped = true; break; }
+     await new Promise(resolve => setTimeout(resolve, 100));
+   }
+   assert.ok(originStopped, 'The test origin must be stopped before offline navigation');
+ }
  await context.setOffline(true);
- await page.goto(base+'/unvisited-offline-test');await page.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor();console.log('PASS installed service worker and offline fallback');
+ const offlinePage = await context.newPage();
+ offlinePage.on('pageerror', error => errors.push(error.message));
+ const offlineResponse = await offlinePage.goto(base+'/unvisited-offline-test');
+ assert.ok(offlineResponse, 'Offline navigation must produce a document response');
+ assert.equal(offlineResponse.status(), 200);
+ console.log('Offline navigation diagnostics', JSON.stringify({
+   url: offlinePage.url(), status: offlineResponse?.status(),
+   responseIsFallback: offlineResponse ? (await offlineResponse.text()).includes('بدون اتصال اینترنت') : null,
+   headings: await offlinePage.locator('h1').allTextContents(),
+ }));
+ try { await offlinePage.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor(); }
+ catch (error) {
+   console.error('Offline document state', JSON.stringify({url:offlinePage.url(),title:await offlinePage.title(),body:(await offlinePage.locator('body').innerText()).slice(0,500),errors}));
+   throw error;
+ }
+ console.log('PASS installed service worker and offline fallback');
  assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

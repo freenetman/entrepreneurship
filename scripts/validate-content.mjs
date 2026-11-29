@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import mammoth from 'mammoth';
 import { readFileSync, readdirSync } from 'node:fs';
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const manifest = read('content/manifest.json');
+assert.equal(manifest.contentVersion, '2.1');
 assert.equal(manifest.chapters.length, 16);
 assert.deepEqual([manifest.stats.totalWorksheets, manifest.stats.coreWorksheets, manifest.stats.advancedWorksheets, manifest.stats.optionalWorksheets], [280, 226, 38, 16]);
 assert.equal(new Set(manifest.worksheets.map(w => w.id)).size, 280);
@@ -35,7 +37,15 @@ assert.equal(search.filter(d => d.type === 'worksheet').length, 280);
 assert.equal(search.filter(d => d.type === 'glossary').length, 107);
 const bookGuide = JSON.stringify(read('content/book-guide.json'));
 const workbookGuide = JSON.stringify(read('content/workbook-guide.json'));
-assert.ok(!/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test(bookGuide + workbookGuide), 'Unconfirmed numeric source version must not be published');
+for (const guide of [bookGuide, workbookGuide]) {
+  assert.ok(guide.includes('نسخه جامع ۲.۱'), 'Confirmed title-page version must be published');
+  assert.ok(!/نسخه جامع\s*(?:۲[.٫]۰|2\.0)/.test(guide), 'Outdated version title must not be published');
+}
+for (const file of ['book.docx', 'workbook.docx']) {
+  const { value } = await mammoth.extractRawText({ path: `public/downloads/${file}` });
+  assert.ok(value.includes('نسخه جامع ۲.۱'), `${file} must carry version 2.1`);
+  assert.ok(!/نسخه جامع\s*(?:۲[.٫]۰|2\.0)/.test(value), `${file} must not carry version 2.0`);
+}
 const guide = workbookGuide;
 assert.ok(guide.includes('I-09'));
 for (let i = 1; i <= 16; i++) assert.ok(guide.includes(`P${String(i).padStart(2, '0')}`));
