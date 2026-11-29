@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, MemorialBanner } from "@/components/ui";
+import { MemorialBanner } from "@/components/site";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
 const learningPaths = [
   { number: "۰۱–۰۸", title: "از شناخت تا طراحی", description: "از شناخت مسیر کارآفرینی و کشف فرصت تا اعتبارسنجی، مدل کسب‌وکار، بازار، حقوق، اخلاق، بازاریابی و فروش." },
