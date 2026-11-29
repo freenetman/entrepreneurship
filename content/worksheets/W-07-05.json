@@ -1,0 +1,70 @@
+{
+  "id": "W-07-05",
+  "chapterId": 7,
+  "sequenceInChapter": 79,
+  "title": "تشخیص وضعیت و تعارض منافع | مسیر: تکمیلی (Advanced)",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "موضوعمسئله/دوراهی/تعارض/تخلفتعهدهای در تنشمنفعت مؤثر بر قضاوتاقدام فوری",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مسئله/دوراهی/تعارض/تخلف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تعهدهای در تنش",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "منفعت مؤثر بر قضاوت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اقدام فوری",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "تعارض منافع"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "افشا به چه کسی؟"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "کناره‌گیری/تأیید مستقل/محدودیت"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "شاهد"
+        }
+      ]
+    }
+  ]
+}

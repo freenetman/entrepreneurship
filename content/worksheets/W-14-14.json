@@ -1,0 +1,37 @@
+{
+  "id": "W-14-14",
+  "chapterId": 14,
+  "sequenceInChapter": 216,
+  "title": "رهبری هزینه | مسیر: هسته (Core)",
+  "description": "ارزان‌فروشی را با ساختار هزینه کارآمد یکی نکنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "منبع مزیت هزینهشاهدخطر تقلید/کیفیتاقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع مزیت هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خطر تقلید/کیفیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

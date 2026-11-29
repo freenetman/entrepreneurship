@@ -1,0 +1,37 @@
+{
+  "id": "W-12-16",
+  "chapterId": 12,
+  "sequenceInChapter": 182,
+  "title": "راهبرد نوآوری | مسیر: هسته (Core)",
+  "description": "انتخاب کنید کجا نوآور باشید و کجا پیرو/بهینه‌ساز بمانید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "حوزهموضع انتخابیدلیلمنبع لازم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "موضع انتخابی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "منبع لازم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

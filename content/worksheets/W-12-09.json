@@ -1,0 +1,37 @@
+{
+  "id": "W-12-09",
+  "chapterId": 12,
+  "sequenceInChapter": 175,
+  "title": "زیرساخت نوآوری | مسیر: هسته (Core)",
+  "description": "توان سازمانی، بودجه، زمان، داده و دسترسی را بررسی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "منبع/قابلیتوضعیتشکافاقدامزمانبودجهدادهمهارتمالک تصمیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع/قابلیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شکاف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

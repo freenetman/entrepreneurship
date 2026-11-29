@@ -1,0 +1,37 @@
+{
+  "id": "W-12-07",
+  "chapterId": 12,
+  "sequenceInChapter": 173,
+  "title": "ثبت یادگیری | مسیر: هسته (Core)",
+  "description": "نتیجه آزمایش را با تغییر تصمیم ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "آزمایششاهد موافق/مخالفیادگیریتصمیم بعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمایش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد موافق/مخالف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "یادگیری",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تصمیم بعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

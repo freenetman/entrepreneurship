@@ -1,0 +1,37 @@
+{
+  "id": "W-12-13",
+  "chapterId": 12,
+  "sequenceInChapter": 179,
+  "title": "ظرفیت جذب | مسیر: تکمیلی (Advanced)",
+  "description": "دانش بیرونی را فقط وقتی وارد کنید که بتوانید بفهمید، تطبیق دهید و استفاده کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "دانش/فناوریتوان فهمتوان تطبیقاقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دانش/فناوری",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "توان فهم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "توان تطبیق",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

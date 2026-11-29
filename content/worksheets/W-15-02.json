@@ -1,0 +1,37 @@
+{
+  "id": "W-15-02",
+  "chapterId": 15,
+  "sequenceInChapter": 232,
+  "title": "خط مبنای رشد | مسیر: هسته (Core)",
+  "description": "پیش از انتخاب مسیر، وضعیت فعلی بازار، مالی، عملیات و تیم را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "حوزهشاخصخط مبنامنبعبازارمالیعملیاتتیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاخص",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خط مبنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "منبع",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

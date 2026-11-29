@@ -1,0 +1,32 @@
+{
+  "id": "W-13-17",
+  "chapterId": 13,
+  "sequenceInChapter": 201,
+  "title": "درخت تصمیم حفاظت | مسیر: هسته (Core)",
+  "description": "از ارزش، قابلیت حفاظت، افشا، بازار و هزینه به تصمیم برسید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "پرسشپاسخاثر بر تصمیمدارایی چه ارزشی دارد؟چه نوع حقی ممکن است؟آیا افشا شده؟کدام کشورها مهم‌اند؟بودجه و زمان چیست؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پرسش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر بر تصمیم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

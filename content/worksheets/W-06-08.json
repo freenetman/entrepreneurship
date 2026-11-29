@@ -1,0 +1,74 @@
+{
+  "id": "W-06-08",
+  "chapterId": 6,
+  "sequenceInChapter": 70,
+  "title": "مجوز، محصول و مصرف‌کننده | مسیر: هسته (Core)",
+  "description": "دروازه‌های توقف را زود پیدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «فعالیت/ادعا» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "فعالیت/ادعامجوز/استانداردمرجعشرط مشتریشاهد/کنترلمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فعالیت/ادعا",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مجوز/استاندارد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مرجع",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شرط مشتری",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "شاهد/کنترل",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «فعالیت/ادعا» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "فعالیت/ادعادروازهوضعیتمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فعالیت/ادعا",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دروازه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "وضعیت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

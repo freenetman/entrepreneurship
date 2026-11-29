@@ -1,3 +1,17 @@
 import type { NextConfig } from "next";
-const nextConfig: NextConfig = { output: "standalone", poweredByHeader: false, compress: true };
-export default nextConfig;
+import withSerwistInit from "@serwist/next";
+
+const withSerwist = withSerwistInit({
+  swSrc: "app/sw.ts",
+  swDest: "public/sw.js",
+  reloadOnOnline: true,
+  disable: process.env.NODE_ENV === "development",
+});
+
+const nextConfig: NextConfig = {
+  output: "standalone",
+  poweredByHeader: false,
+  compress: true,
+};
+
+export default withSerwist(nextConfig);

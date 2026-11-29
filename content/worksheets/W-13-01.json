@@ -1,0 +1,37 @@
+{
+  "id": "W-13-01",
+  "chapterId": 13,
+  "sequenceInChapter": 185,
+  "title": "فهرست دارایی‌های فکری | مسیر: هسته (Core)",
+  "description": "اول دارایی را ببینید، بعد ابزار ثبت را.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "داراییسازنده/مالکارزش/کارکردوضعیت حفاظت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سازنده/مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ارزش/کارکرد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "وضعیت حفاظت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

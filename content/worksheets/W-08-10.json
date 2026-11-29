@@ -1,0 +1,103 @@
+{
+  "id": "W-08-10",
+  "chapterId": 8,
+  "sequenceInChapter": 98,
+  "title": "نقشه سفر و اصطکاک | مسیر: هسته (Core)",
+  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مرحلهاقدام مشتریپرسش/احساسنقطه تماساصطکاکتشخیصبررسیتصمیمشروعاستفادهتداوم/معرفی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام مشتری",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پرسش/احساس",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نقطه تماس",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اصطکاک",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "مرحلهشاهد لازممعیار عبورتشخیصبررسیتصمیمشروعاستفادهتداوم/معرفی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار عبور",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "اصطکاک اولویت‌دار"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "علت فرضی"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "اثر بر چه کسی؟"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "آزمایش اصلاح"
+        },
+        {
+          "id": "col5",
+          "type": "text",
+          "label": "نگهبان"
+        }
+      ]
+    }
+  ]
+}

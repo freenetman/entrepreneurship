@@ -1,0 +1,38 @@
+{
+  "id": "W-11-14",
+  "chapterId": 11,
+  "sequenceInChapter": 159,
+  "title": "اعتبار تجاری و پیش‌پرداخت | مسیر: تکمیلی (Advanced)",
+  "description": "شرایط قرارداد با تأمین‌کننده و مشتری می‌تواند نیاز مالی را جابه‌جا کند.",
+  "category": "advanced",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "رابطه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "شرط فعلی"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "شرط پیشنهادی"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "اثر نقد"
+        }
+      ]
+    }
+  ]
+}

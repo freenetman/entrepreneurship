@@ -1,0 +1,37 @@
+{
+  "id": "W-10-09",
+  "chapterId": 10,
+  "sequenceInChapter": 136,
+  "title": "مدیریت موجودی | مسیر: اختیاری (Optional)",
+  "description": "موجودی را از منظر پول قفل‌شده و ریسک ببینید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "قلممقدار/ارزشسرعت گردشریسک/اقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "قلم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مقدار/ارزش",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سرعت گردش",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک/اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

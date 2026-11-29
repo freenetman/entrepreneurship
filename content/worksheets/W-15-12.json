@@ -1,0 +1,37 @@
+{
+  "id": "W-15-12",
+  "chapterId": 15,
+  "sequenceInChapter": 242,
+  "title": "تنوع‌سازی | مسیر: تکمیلی (Advanced)",
+  "description": "مرتبط و نامرتبط را از نظر قابلیت مشترک و ریسک مقایسه کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "گزینهمرتبط/نامرتبطقابلیت مشترکریسک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مرتبط/نامرتبط",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "قابلیت مشترک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

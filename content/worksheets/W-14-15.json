@@ -1,0 +1,37 @@
+{
+  "id": "W-14-15",
+  "chapterId": 14,
+  "sequenceInChapter": 217,
+  "title": "تمایز | مسیر: تکمیلی (Advanced)",
+  "description": "تفاوتی را ثبت کنید که مشتری برایش ارزش قائل است.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "تفاوتگروه مشتریشاهد ارزشهزینه حفظ",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تفاوت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "گروه مشتری",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد ارزش",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "هزینه حفظ",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "W-02-08",
+  "chapterId": 2,
+  "sequenceInChapter": 17,
+  "title": "نقشه تجربه و مشاهده | مسیر: تکمیلی (Advanced)",
+  "description": "یک رخداد را از آغاز تا نتیجه دنبال کنید. فقط آنچه دیده یا به‌طور مشخص گزارش شده است بنویسید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "مرحلهمحرک/هدفاقدامابزار/فرداصطکاک۱۲۳۴۵۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "محرک/هدف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اقدام",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ابزار/فرد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اصطکاک",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "مرحلهپیامدشاهد۱۲۳۴۵۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پیامد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "تفکیک"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "یادداشت"
+        }
+      ]
+    }
+  ]
+}

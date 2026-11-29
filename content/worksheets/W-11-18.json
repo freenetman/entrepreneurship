@@ -1,0 +1,37 @@
+{
+  "id": "W-11-18",
+  "chapterId": 11,
+  "sequenceInChapter": 163,
+  "title": "ماتریس انتخاب منبع | مسیر: هسته (Core)",
+  "description": "منابع را با معیار مشترک مقایسه کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "منبعهزینه/مالکیتسرعت/انعطافتناسب نهایی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هزینه/مالکیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سرعت/انعطاف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تناسب نهایی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "W-04-10",
+  "chapterId": 4,
+  "sequenceInChapter": 47,
+  "title": "محرک‌های هزینه و ظرفیت | مسیر: هسته (Core)",
+  "description": "هزینه را به عامل ایجادکننده و تصمیم مدل وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «محرک» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "محرکهزینه/زمانثابت/متغیر/پله‌ایواحدمقدار/بازههر مشتری جدیدهر واحد تحویلتنوع/سفارشی‌سازیکیفیت/خطاکانال/شریکپشتیبانیانطباق/امنیت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هزینه/زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ثابت/متغیر/پله‌ای",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "واحد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "مقدار/بازه",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «محرک» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "محرکمالکراه کنترلاثر بر ارزشهر مشتری جدیدهر واحد تحویلتنوع/سفارشی‌سازیکیفیت/خطاکانال/شریکپشتیبانیانطباق/امنیت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "راه کنترل",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اثر بر ارزش",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "محاسبه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

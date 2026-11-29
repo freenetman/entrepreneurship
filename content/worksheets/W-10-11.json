@@ -1,0 +1,38 @@
+{
+  "id": "W-10-11",
+  "chapterId": 10,
+  "sequenceInChapter": 138,
+  "title": "سه سناریوی مالی | مسیر: تکمیلی (Advanced)",
+  "description": "یک پیش‌بینی قطعی نسازید؛ پایه، فشار و بهتر از انتظار را مقایسه کنید.",
+  "category": "advanced",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "سناریو"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "فروش/حجم"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "هزینه/حاشیه"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "کمترین نقد"
+        }
+      ]
+    }
+  ]
+}

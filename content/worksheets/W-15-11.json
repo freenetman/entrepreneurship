@@ -1,0 +1,37 @@
+{
+  "id": "W-15-11",
+  "chapterId": 15,
+  "sequenceInChapter": 241,
+  "title": "یکپارچه‌سازی عمودی | مسیر: تکمیلی (Advanced)",
+  "description": "مالکیت بیشتر زنجیره ارزش را با سرمایه و پیچیدگی بسنجید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش زنجیرهدلیل ورودمزیتهزینه/ریسک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش زنجیره",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دلیل ورود",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مزیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "هزینه/ریسک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

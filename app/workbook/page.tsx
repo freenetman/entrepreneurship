@@ -1,0 +1,49 @@
+import type { Metadata } from 'next';
+import { getAllWorksheetMetas } from '@/lib/content';
+import { WorkbookPageClient } from './page-client';
+
+export const metadata: Metadata = {
+  title: 'دفتر تمرین',
+  description: '۲۸۲ برگه تمرین تعاملی برای تبدیل یادگیری به خروجی عملی. شامل برگه‌های ضروری، تکمیلی و اختیاری.',
+  openGraph: {
+    title: 'دفتر تمرین | دانش برای ساختن',
+    description: '۲۸۲ برگه تمرین تعاملی برای تبدیل یادگیری به خروجی عملی.',
+  },
+};
+
+function westernToPersian(num: number): string {
+  return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
+}
+
+export default function WorkbookPage() {
+  const worksheets = getAllWorksheetMetas();
+  const core = worksheets.filter((w) => w.category === 'core').length;
+  const advanced = worksheets.filter((w) => w.category === 'advanced').length;
+  const optional = worksheets.filter((w) => w.category === 'optional').length;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div className="mb-8">
+        <h1 className="mb-3 text-3xl font-bold text-foreground sm:text-4xl">دفتر تمرین</h1>
+        <p className="mb-5 text-lg leading-8 text-muted-foreground">
+          برگه‌های تمرین تعاملی برای تبدیل دانش به عمل. پاسخ‌ها روی مرورگر شما ذخیره می‌شوند.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <span className="rounded-full bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
+            {westernToPersian(core)} ضروری
+          </span>
+          <span className="rounded-full bg-blue-100 px-3 py-1.5 text-sm font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+            {westernToPersian(advanced)} تکمیلی
+          </span>
+          <span className="rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-muted-foreground">
+            {westernToPersian(optional)} اختیاری
+          </span>
+          <span className="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground">
+            جمع: {westernToPersian(worksheets.length)} برگه
+          </span>
+        </div>
+      </div>
+      <WorkbookPageClient worksheets={worksheets} />
+    </div>
+  );
+}

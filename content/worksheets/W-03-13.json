@@ -1,0 +1,98 @@
+{
+  "id": "W-03-13",
+  "chapterId": 3,
+  "sequenceInChapter": 34,
+  "title": "سناریو، حساسیت و ارزش مرزی | مسیر: تکمیلی (Advanced)",
+  "description": "بازه‌ها را از شاهد بسازید؛ اعداد مطلوب را فقط برای زیباترشدن جدول ننویسید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «متغیر» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "متغیرنامطلوبمبنامطلوبمنبعتقاضا/تبدیلقیمتهزینه متغیرزمان تحویلماندگاری/تکرارتأخیر وصولمتغیر خاص من",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "متغیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نامطلوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مبنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مطلوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "منبع",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «متغیر» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "متغیرتصمیم در هر سناریوتقاضا/تبدیلقیمتهزینه متغیرزمان تحویلماندگاری/تکرارتأخیر وصولمتغیر خاص من",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "متغیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تصمیم در هر سناریو",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "متغیر حساس"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "ارزش مرزی"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "تصمیم بعد از عبور"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "آزمون برای نزدیک‌شدن به مقدار واقعی"
+        }
+      ]
+    }
+  ]
+}

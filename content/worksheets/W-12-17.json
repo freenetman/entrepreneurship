@@ -1,0 +1,37 @@
+{
+  "id": "W-12-17",
+  "chapterId": 12,
+  "sequenceInChapter": 183,
+  "title": "داشبورد نوآوری | مسیر: هسته (Core)",
+  "description": "تعداد ایده را به‌تنهایی سنجه موفقیت نگیرید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "سنجهتعریفخط مبناآستانه/هدفسرعت یادگیرینسبت آزمایش به توسعه کاملارزش تحقق‌یافتهزمان تا تصمیمابتکار متوقف‌شده به‌موقع",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "سنجه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تعریف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خط مبنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آستانه/هدف",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

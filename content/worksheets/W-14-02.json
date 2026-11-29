@@ -1,0 +1,37 @@
+{
+  "id": "W-14-02",
+  "chapterId": 14,
+  "sequenceInChapter": 204,
+  "title": "چهار نشانه شکنندگی | مسیر: هسته (Core)",
+  "description": "نشانه‌های وابستگی را با شاهد واقعی بررسی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نشانهشاهدشدتاقدامتصمیم متمرکزدانش در ذهن افرادکار تکراری بدون فرایندگلوگاه تأیید/امضا",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نشانه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شدت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "W-08-13",
+  "chapterId": 8,
+  "sequenceInChapter": 101,
+  "title": "درخت معیار و اقتصاد | مسیر: هسته (Core)",
+  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «هدف/نتیجه» به هم متصل‌اند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "هدف/نتیجهمعیارتعریف دقیقخط مبناهدف/هشدارنتیجه مشتریفعال‌سازیتعهدفرصت واجدشرایطدسترسی/پاسخاقتصادنگهبان",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هدف/نتیجه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تعریف دقیق",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "خط مبنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "هدف/هشدار",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «هدف/نتیجه» به هم متصل‌اند."
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "هدف/نتیجهمنبعمالکتناوبنتیجه مشتریفعال‌سازیتعهدفرصت واجدشرایطدسترسی/پاسخاقتصادنگهبان",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هدف/نتیجه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تناوب",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "محاسبهمقدار/روشهزینه جذب واجدشرایطساعت فروش و راه‌اندازی به‌ازای مشتریحاشیه پس از هزینه خدمتزمان تا اولین ارزشانصراف/شکایت/عدم تناسب",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محاسبه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مقدار/روش",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

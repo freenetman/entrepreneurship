@@ -1,0 +1,74 @@
+{
+  "id": "W-05-08",
+  "chapterId": 5,
+  "sequenceInChapter": 58,
+  "title": "فرایند و رفتار خرید | مسیر: هسته (Core)",
+  "description": "یک خرید اخیر یا انتخاب جایگزین را قدم‌به‌قدم بازسازی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله/رخداد» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "مرحله/رخدادچه کسیمعیارکانالزمانمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله/رخداد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه کسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "زمان",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله/رخداد» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "مرحله/رخدادریسک/مانعشاهدمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله/رخداد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ریسک/مانع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

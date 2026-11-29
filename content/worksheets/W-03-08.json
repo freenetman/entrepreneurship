@@ -1,0 +1,106 @@
+{
+  "id": "W-03-08",
+  "chapterId": 3,
+  "sequenceInChapter": 29,
+  "title": "وابستگی و آزمون فنی | مسیر: هسته (Core)",
+  "description": "یک نمایش را با شرایط واقعی، نگهداری و امنیت اشتباه نگیرید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نیاز/وابستگی» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "نیاز/وابستگیمالک بیرونی؟واقعیت فعلیخطرآزمون کمینهدادهاتصال/APIکارایی/ظرفیتدقت/کیفیتامنیت/بازیابینگهداری/پشتیبانی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز/وابستگی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک بیرونی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "واقعیت فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "خطر",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "آزمون کمینه",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نیاز/وابستگی» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "نیاز/وابستگیمعیارگزینه جایگزیندادهاتصال/APIکارایی/ظرفیتدقت/کیفیتامنیت/بازیابینگهداری/پشتیبانی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز/وابستگی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "گزینه جایگزین",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "table-rows",
+      "label": "جزءساختخریدشریکدستی موقتزمانهزینه کلکنترل/دادهقفل‌شدن/خروجانتخاب موقت و دلیل",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ساخت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خرید",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شریک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "دستی موقت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

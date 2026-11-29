@@ -1,0 +1,98 @@
+{
+  "id": "W-04-12",
+  "chapterId": 4,
+  "sequenceInChapter": 49,
+  "title": "آزمون انسجام و تناقض | مسیر: هسته (Core)",
+  "description": "مانع بنیادی را با میانگین نمره پنهان نکنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «آزمون» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "آزمونشاهد موافقشاهد مخالفتناقضوضعیتمطلوبیتسبز/زرد/قرمزقابلیت تحویلدوام اقتصادیمسئولانه‌بودنتاب‌آوری",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد موافق",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد مخالف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تناقض",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "وضعیت",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «آزمون» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "آزموناقداممطلوبیتقابلیت تحویلدوام اقتصادیمسئولانه‌بودنتاب‌آوری",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "تناقض اولویت‌دار"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "اجزای درگیر"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "گزینه اصلاح"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "اثر جانبی"
+        }
+      ]
+    }
+  ]
+}

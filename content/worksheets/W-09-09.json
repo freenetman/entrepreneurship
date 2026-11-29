@@ -1,0 +1,37 @@
+{
+  "id": "W-09-09",
+  "chapterId": 9,
+  "sequenceInChapter": 120,
+  "title": "معرفی دو نفر | مسیر: هسته (Core)",
+  "description": "پیش از معرفی رضایت بگیرید و دلیل ارتباط را برای هر دو طرف روشن کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "طرف اولطرف دومدلیل ارتباطرضایت/پیام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "طرف اول",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "طرف دوم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل ارتباط",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "رضایت/پیام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

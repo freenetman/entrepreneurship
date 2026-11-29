@@ -1,0 +1,37 @@
+{
+  "id": "W-10-06",
+  "chapterId": 10,
+  "sequenceInChapter": 133,
+  "title": "سرمایه در گردش | مسیر: هسته (Core)",
+  "description": "پولی را که تا وصول فروش در چرخه می‌ماند برآورد کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءروز/دورهمبلغ درگیراهرم کاهشنقد عملیاتیمطالباتموجودیپرداختنی‌ها",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "روز/دوره",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مبلغ درگیر",
+          "inputType": "number"
+        },
+        {
+          "key": "col4",
+          "label": "اهرم کاهش",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

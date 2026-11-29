@@ -1,0 +1,37 @@
+{
+  "id": "W-09-13",
+  "chapterId": 9,
+  "sequenceInChapter": 124,
+  "title": "شبکه دیجیتال | مسیر: اختیاری (Optional)",
+  "description": "برای پیام سرد یا فعالیت آنلاین، زمینه مشترک و دلیل تماس را روشن کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "کانالمخاطب/گروهارزش/زمینه مشترکقدم بعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مخاطب/گروه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ارزش/زمینه مشترک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "قدم بعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-12-01",
+  "chapterId": 12,
+  "sequenceInChapter": 167,
+  "title": "تعریف مسئله نوآوری | مسیر: هسته (Core)",
+  "description": "نوآوری را به نتیجه قابل استفاده وصل کنید، نه صرف تازه‌بودن ایده.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مسئله/فرصتذی‌نفعنتیجه مطلوبشاهد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مسئله/فرصت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ذی‌نفع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نتیجه مطلوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

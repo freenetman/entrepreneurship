@@ -1,0 +1,74 @@
+{
+  "id": "W-05-06",
+  "chapterId": 5,
+  "sequenceInChapter": 56,
+  "title": "عرصه جایگزین و وضع موجود | مسیر: هسته (Core)",
+  "description": "همه راه‌های انجام کار یا حفظ منابع را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "radio",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «گزینه» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "گزینهنوعکار انجام‌شدهچرا انتخاب می‌شود؟هزینه تغییرمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹مورد ۱۰",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کار انجام‌شده",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "چرا انتخاب می‌شود؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "هزینه تغییر",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "radio",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «گزینه» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "گزینهضعفشاهدمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹مورد ۱۰",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ضعف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

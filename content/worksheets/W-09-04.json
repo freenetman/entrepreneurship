@@ -1,0 +1,38 @@
+{
+  "id": "W-09-04",
+  "chapterId": 9,
+  "sequenceInChapter": 115,
+  "title": "سه حلقه ذی‌نفعان | مسیر: هسته (Core)",
+  "description": "رابطه‌ها را در حلقه نزدیک، بازار/زنجیره ارزش و توانمندسازان دسته‌بندی کنید.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "حلقه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "فرد/سازمان"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "نقش احتمالی"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "نیاز/تصمیم مرتبط"
+        }
+      ]
+    }
+  ]
+}

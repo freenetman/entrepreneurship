@@ -1,0 +1,37 @@
+{
+  "id": "W-11-10",
+  "chapterId": 11,
+  "sequenceInChapter": 155,
+  "title": "شواهد برای متقاعدسازی | مسیر: هسته (Core)",
+  "description": "به‌جای داستان صرف، شواهد بازار، تیم، اقتصاد و اجرای واقعی را جمع کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "حوزهشاهد فعلیشکافاقدامبازارکشش/مشتریتیماقتصادبرنامه اجرا",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شکاف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "W-07-11",
+  "chapterId": 7,
+  "sequenceInChapter": 85,
+  "title": "مسیر گزارش نگرانی | مسیر: هسته (Core)",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءطراحیمالکزمان پاسخشاهدکانال اصلیمسیر عبور از مدیرحفاظت و منع تلافیغربال فوریترسیدگی بی‌طرفانهبازخورد و بستنحفظ محرمانگی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "طراحی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "زمان پاسخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "سناریوی آزمونانتظارموضوع گزارش مدیر مستقیم است.خطر فوری برای فرد وجود دارد.گزارش حسن‌نیت اثبات نمی‌شود.فرد از تلافی غیررسمی می‌ترسد.",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "سناریوی آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "انتظار",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-10-01",
+  "chapterId": 10,
+  "sequenceInChapter": 128,
+  "title": "خط مبنای کنترل مالی | مسیر: هسته (Core)",
+  "description": "تصویر فعلی را بدون قاطی‌کردن سود و نقد ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "شاخصمقدار/بازهمنبععدم‌قطعیتفروش ماهانهسود/زیان تقریبینقد موجودمطالباتبدهی کوتاه‌مدتموجودی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شاخص",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مقدار/بازه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "عدم‌قطعیت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

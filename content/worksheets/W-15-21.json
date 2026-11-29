@@ -1,0 +1,38 @@
+{
+  "id": "W-15-21",
+  "chapterId": 15,
+  "sequenceInChapter": 251,
+  "title": "یادداشت تصمیم رشد | مسیر: هسته (Core)",
+  "description": "مسیر منتخب، دلیل، ریسک و شرط بازنگری را ثبت کنید.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "مسیر منتخب"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "دلیل"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "ریسک اصلی"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "شرط/تاریخ بازبینی"
+        }
+      ]
+    }
+  ]
+}

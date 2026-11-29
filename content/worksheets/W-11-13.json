@@ -1,0 +1,37 @@
+{
+  "id": "W-11-13",
+  "chapterId": 11,
+  "sequenceInChapter": 158,
+  "title": "تأمین مالی مطالبات | مسیر: تکمیلی (Advanced)",
+  "description": "مطالبات وصول‌نشده را با هزینه و ریسک تبدیل نقد مقایسه کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مطالبهمبلغ/سررسیدگزینه تأمینهزینه/ریسک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مطالبه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ/سررسید",
+          "inputType": "number"
+        },
+        {
+          "key": "col3",
+          "label": "گزینه تأمین",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "هزینه/ریسک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

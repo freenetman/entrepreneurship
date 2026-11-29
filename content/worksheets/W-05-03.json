@@ -1,0 +1,74 @@
+{
+  "id": "W-05-03",
+  "chapterId": 5,
+  "sequenceInChapter": 53,
+  "title": "رصد انتخابی محیط | مسیر: اختیاری (Optional)",
+  "description": "برای هر تغییر، زنجیره اثر و نشانه پایش بسازید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نیرو» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "نیروسیگنال/تغییربازیگرفرض متأثرجهت/شدتاقتصادیاجتماعیفناورانهحقوقی/سیاسیزیست‌محیطیزیرساختی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیرو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سیگنال/تغییر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "بازیگر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "فرض متأثر",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "جهت/شدت",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نیرو» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "نیروزماننشانه/منبعاقتصادیاجتماعیفناورانهحقوقی/سیاسیزیست‌محیطیزیرساختی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیرو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نشانه/منبع",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-15-17",
+  "chapterId": 15,
+  "sequenceInChapter": 247,
+  "title": "فرانچایز | مسیر: تکمیلی (Advanced)",
+  "description": "تکثیر سیستم را پیش از تکثیر نام بررسی کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزء سیستماستانداردشدنی؟شاهدشکافبرندعملیاتآموزشکیفیتاقتصاد واحد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء سیستم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "استانداردشدنی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شکاف",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

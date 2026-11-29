@@ -1,0 +1,79 @@
+{
+  "id": "W-08-19",
+  "chapterId": 8,
+  "sequenceInChapter": 108,
+  "title": "کنترل پیشنهاد تجاری | مسیر: هسته (Core)",
+  "description": "یک پیشنهاد تجاری نسخه‌دار را پیش از ارسال کنترل کنید. نتیجه، دامنه، استثنا، زمان، معیار پذیرش و شرایط مالی باید با ظرفیت عملیات سازگار باشند. مسئول تأیید هر وعده و شاهد امکان تحویل را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «دامنه» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "دامنهخروجیاستثنازمانمعیار پذیرشمورد ۱مورد ۲مورد ۳مورد ۴",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دامنه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خروجی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "استثنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "معیار پذیرش",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «دامنه» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "دامنهقیمت/پرداختمالک کنترلشاهدمورد ۱مورد ۲مورد ۳مورد ۴",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دامنه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "قیمت/پرداخت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک کنترل",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

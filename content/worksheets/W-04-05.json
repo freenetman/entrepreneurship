@@ -1,0 +1,74 @@
+{
+  "id": "W-04-05",
+  "chapterId": 4,
+  "sequenceInChapter": 42,
+  "title": "سازوکار رابطه | مسیر: هسته (Core)",
+  "description": "رابطه را به اعتماد، یادگیری، ظرفیت و هزینه وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "مرحلهنوع رابطهکمک موردنیازاستاندارد/شخصیداده/بازخوردپیش از خریدشروعاستفادهمسئله/شکایتمرور نتیجهتمدید/خروج",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع رابطه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کمک موردنیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "استاندارد/شخصی",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "داده/بازخورد",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "مرحلههزینهمعیارپیش از خریدشروعاستفادهمسئله/شکایتمرور نتیجهتمدید/خروج",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

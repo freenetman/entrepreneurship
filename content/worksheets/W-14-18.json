@@ -1,0 +1,37 @@
+{
+  "id": "W-14-18",
+  "chapterId": 14,
+  "sequenceInChapter": 220,
+  "title": "برنامه واگذاری بنیان‌گذار | مسیر: هسته (Core)",
+  "description": "سه تصمیم/کار را برای خروج از وابستگی انتخاب کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "کار/تصمیممالک جدیددانش/اختیار لازمتاریخ انتقال",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کار/تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک جدید",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دانش/اختیار لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تاریخ انتقال",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

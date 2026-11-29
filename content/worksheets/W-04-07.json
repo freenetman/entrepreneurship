@@ -1,0 +1,79 @@
+{
+  "id": "W-04-07",
+  "chapterId": 4,
+  "sequenceInChapter": 44,
+  "title": "فعالیت‌های کلیدی | مسیر: هسته (Core)",
+  "description": "از وعده و کنترل حیاتی به فعالیت برسید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «وعده/خطر» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "وعده/خطرفعالیتورودیخروجیمالکمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "وعده/خطر",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "فعالیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ورودی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "خروجی",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "مالک",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «وعده/خطر» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "وعده/خطرزمان/ظرفیتمعیارآزمونمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "وعده/خطر",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان/ظرفیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آزمون",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

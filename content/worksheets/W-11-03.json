@@ -1,0 +1,37 @@
+{
+  "id": "W-11-03",
+  "chapterId": 11,
+  "sequenceInChapter": 148,
+  "title": "کاربرد وجوه | مسیر: هسته (Core)",
+  "description": "هر واحد پول را به خروجی و زمان وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "کاربردمبلغخروجی قابل مشاهدهموعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کاربرد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ",
+          "inputType": "number"
+        },
+        {
+          "key": "col3",
+          "label": "خروجی قابل مشاهده",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "موعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-11-12",
+  "chapterId": 11,
+  "sequenceInChapter": 157,
+  "title": "لیزینگ و اجاره | مسیر: تکمیلی (Advanced)",
+  "description": "اگر نیاز «استفاده» است، مالکیت فوری را پیش‌فرض نگیرید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "داراییخریداجاره/لیزینگاثر نقد/کنترل",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خرید",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اجاره/لیزینگ",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اثر نقد/کنترل",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

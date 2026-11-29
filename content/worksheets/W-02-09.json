@@ -1,0 +1,91 @@
+{
+  "id": "W-02-09",
+  "chapterId": 2,
+  "sequenceInChapter": 18,
+  "title": "ترکیب شواهد | مسیر: هسته (Core)",
+  "description": "پس از یک دور، یافته‌ها را خوشه‌بندی کنید. تکرار، شدت، موارد مخالف و سطح شاهد را کنار هم ببینید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «یافته/الگو» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "یافته/الگورخداد یا شاهدتکرارشدتسطح شاهدمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "یافته/الگو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "رخداد یا شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تکرار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شدت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "سطح شاهد",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «یافته/الگو» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "یافته/الگومورد مخالفاطمینانمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "یافته/الگو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مورد مخالف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اطمینان",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "table-rows",
+      "label": "جمع‌بندیپاسخچه چیزی را اکنون با اطمینان بیشتری می‌دانم؟کدام فرض ضعیف یا رد شد؟مرز گروه هدف چگونه تغییر کرد؟کدام سؤال برای دور بعد مهم‌تر است؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جمع‌بندی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

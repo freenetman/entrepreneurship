@@ -1,0 +1,88 @@
+{
+  "id": "W-08-03",
+  "chapterId": 8,
+  "sequenceInChapter": 90,
+  "title": "ساخت بخش‌های بازار | مسیر: هسته (Core)",
+  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «بخش» به هم متصل‌اند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخشمسئله/کارمحرکوضع موجودواحد تصمیممورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مسئله/کار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "وضع موجود",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "واحد تصمیم",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «بخش» به هم متصل‌اند."
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخشاقتصاد/ظرفیتراه دسترسیمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقتصاد/ظرفیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "راه دسترسی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "کنترل"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

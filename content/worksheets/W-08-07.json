@@ -1,0 +1,60 @@
+{
+  "id": "W-08-07",
+  "chapterId": 8,
+  "sequenceInChapter": 95,
+  "title": "معماری پیشنهاد | مسیر: هسته (Core)",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "لایهتصمیمدلیل/شاهدریسک/مجهولآزموننتیجه اصلیدامنه و استثنافرایند و زمان شروعبسته/واحد قیمتکاهش ریسکشاهد اعتمادپشتیبانی و خروج",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "لایه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل/شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک/مجهول",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "آزمون",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "نسخه پیشنهاد یک‌جمله‌ای"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

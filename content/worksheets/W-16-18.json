@@ -1,0 +1,37 @@
+{
+  "id": "W-16-18",
+  "chapterId": 16,
+  "sequenceInChapter": 276,
+  "title": "ثبت نسخه و تغییرات | مسیر: هسته (Core)",
+  "description": "برنامه را سند زنده نگه دارید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نسخه/تاریختغییر اصلیشاهد جدیدتصمیم تغییرکرده",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نسخه/تاریخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تغییر اصلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد جدید",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تصمیم تغییرکرده",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

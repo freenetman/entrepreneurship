@@ -1,0 +1,130 @@
+{
+  "id": "W-08-14",
+  "chapterId": 8,
+  "sequenceInChapter": 102,
+  "title": "برنامه ۹۰روزه و مرور هفتگی | مسیر: هسته (Core)",
+  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «چرخه» به هم متصل‌اند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «چرخه» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «هفته» به هم متصل‌اند."
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "هفتهداده/شاهدکیفیت اجرایادگیریتصمیم۱۲۳۴۵۶۷",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هفته",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "داده/شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کیفیت اجرا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "یادگیری",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "تصمیم",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «هفته» به هم متصل‌اند."
+    },
+    {
+      "id": "f5",
+      "type": "table-rows",
+      "label": "هفتهکار بعد/مالک۱۲۳۴۵۶۷",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هفته",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "کار بعد/مالک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "چرخه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "تصمیم هدف"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "آزمایش‌ها"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "مالک"
+        },
+        {
+          "id": "col5",
+          "type": "text",
+          "label": "سقف منبع"
+        }
+      ]
+    },
+    {
+      "id": "rg2",
+      "label": "ردیف 2",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "چرخه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "معیار/نگهبان"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "دروازه"
+        }
+      ]
+    }
+  ]
+}

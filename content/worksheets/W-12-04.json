@@ -1,0 +1,37 @@
+{
+  "id": "W-12-04",
+  "chapterId": 12,
+  "sequenceInChapter": 170,
+  "title": "سبد نوآوری | مسیر: هسته (Core)",
+  "description": "صف بلند ایده نسازید؛ ابتکارها را با ارزش، شواهد و هزینه مقایسه کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "ابتکارارزش محتملشاهد/عدم‌قطعیتاولویت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ابتکار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ارزش محتمل",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد/عدم‌قطعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اولویت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

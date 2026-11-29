@@ -1,0 +1,37 @@
+{
+  "id": "W-16-13",
+  "chapterId": 16,
+  "sequenceInChapter": 271,
+  "title": "ریسک و فرض حیاتی | مسیر: هسته (Core)",
+  "description": "ریسک را با نشانه زودهنگام، گزینه جایگزین و مالک همراه کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "ریسک/فرضاحتمال/اثرنشانه/آزمونگزینه جایگزین/مالک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ریسک/فرض",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "احتمال/اثر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نشانه/آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "گزینه جایگزین/مالک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

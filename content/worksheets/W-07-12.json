@@ -1,0 +1,103 @@
+{
+  "id": "W-07-12",
+  "chapterId": 7,
+  "sequenceInChapter": 86,
+  "title": "رخداد و جبران | مسیر: هسته (Core)",
+  "description": "یک رخداد محتمل را پیش از وقوع تمرین کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "مرحلهاقداممالکمهلتاطلاع به چه کسی؟مهارحفظ حقیقتارزیابی اثرارتباطجبراناصلاح علتتأیید نتیجه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مهلت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اطلاع به چه کسی؟",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "مرحلهشاهد پایانمهارحفظ حقیقتارزیابی اثرارتباطجبراناصلاح علتتأیید نتیجه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد پایان",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "فرد/گروه متأثر"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "نوع آسیب"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "ترجیح/نظر او"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "جبران پیشنهادی"
+        },
+        {
+          "id": "col5",
+          "type": "text",
+          "label": "چگونه اثر تأیید می‌شود؟"
+        }
+      ]
+    }
+  ]
+}

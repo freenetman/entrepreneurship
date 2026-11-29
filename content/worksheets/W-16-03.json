@@ -1,0 +1,37 @@
+{
+  "id": "W-16-03",
+  "chapterId": 16,
+  "sequenceInChapter": 261,
+  "title": "مسئله و فرصت | مسیر: هسته (Core)",
+  "description": "خلاصه فصل‌های کشف و امکان‌پذیری را تصمیم‌ساز کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءنسخه نهاییشاهد کلیدیمجهول بازمسئلهگروهفرصتچرا اکنون؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نسخه نهایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد کلیدی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مجهول باز",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

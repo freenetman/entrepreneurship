@@ -1,0 +1,37 @@
+{
+  "id": "W-16-10",
+  "chapterId": 16,
+  "sequenceInChapter": 268,
+  "title": "تیم و حاکمیت | مسیر: هسته (Core)",
+  "description": "نقش، قابلیت، اختیار و شکاف را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نقشنتیجه/قابلیتاختیارشکاف/اقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نتیجه/قابلیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اختیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شکاف/اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

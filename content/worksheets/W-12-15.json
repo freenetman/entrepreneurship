@@ -1,0 +1,37 @@
+{
+  "id": "W-12-15",
+  "chapterId": 12,
+  "sequenceInChapter": 181,
+  "title": "زمان‌بندی نوآوری | مسیر: هسته (Core)",
+  "description": "زود یا دیر بودن ورود را بخشی از تصمیم بدانید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "ابتکارپنجره فرصتریسک زود/دیرعلامت تصمیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ابتکار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پنجره فرصت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک زود/دیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "علامت تصمیم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

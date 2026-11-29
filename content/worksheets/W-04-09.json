@@ -1,0 +1,79 @@
+{
+  "id": "W-04-09",
+  "chapterId": 4,
+  "sequenceInChapter": 46,
+  "title": "شرکا و وابستگی‌ها | مسیر: هسته (Core)",
+  "description": "شریک را با کارکرد، کنترل و خروج تعریف کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «شریک/نوع» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "شریک/نوعآوردهانگیزهنتیجه/سطح خدمتداده/IPمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شریک/نوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "آورده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "انگیزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نتیجه/سطح خدمت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "داده/IP",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «شریک/نوع» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "شریک/نوعهزینهوابستگیخروج/جایگزینمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شریک/نوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "وابستگی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "خروج/جایگزین",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

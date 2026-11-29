@@ -1,0 +1,37 @@
+{
+  "id": "W-16-04",
+  "chapterId": 16,
+  "sequenceInChapter": 262,
+  "title": "مشتری و ارزش پیشنهادی | مسیر: هسته (Core)",
+  "description": "برای هر بخش، مسئله/کار و ارزش را روشن کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش مشتریمسئله/کارارزش پیشنهادیدلیل باور",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش مشتری",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مسئله/کار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ارزش پیشنهادی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "دلیل باور",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

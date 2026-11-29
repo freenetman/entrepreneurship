@@ -1,0 +1,37 @@
+{
+  "id": "W-10-13",
+  "chapterId": 10,
+  "sequenceInChapter": 140,
+  "title": "حاشیه مشارکت | مسیر: هسته (Core)",
+  "description": "برای یک واحد فروش، درآمد منهای هزینه متغیر مرتبط را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "محصول/خدمتقیمت واحدهزینه متغیر واحدحاشیه مشارکت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محصول/خدمت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "قیمت واحد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هزینه متغیر واحد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "حاشیه مشارکت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

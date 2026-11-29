@@ -1,0 +1,37 @@
+{
+  "id": "W-14-17",
+  "chapterId": 14,
+  "sequenceInChapter": 219,
+  "title": "هم‌راستایی سازمان | مسیر: هسته (Core)",
+  "description": "راهبرد باید در نقش، بودجه، سنجه و فرایند دیده شود.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزء سازمانآنچه راهبرد می‌طلبدوضعیت فعلیشکافساختارافرادبودجهسنجهتصمیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء سازمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "آنچه راهبرد می‌طلبد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "وضعیت فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شکاف",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

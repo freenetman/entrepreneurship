@@ -1,0 +1,113 @@
+{
+  "id": "W-03-10",
+  "chapterId": 3,
+  "sequenceInChapter": 31,
+  "title": "منابع، تیم و شکاف | مسیر: هسته (Core)",
+  "description": "نیاز مرحله بعد را بنویسید؛ نه ساختار نهایی شرکت را.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نیاز» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "نیازچرا حیاتی؟موجودشکافراه تأمینمهارت حوزهمهارت فنی/تولیدفروش/دسترسیعملیات/کیفیتمالی/اداریاعتماد/مجوز/دادهزمان و ظرفیت روانی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چرا حیاتی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "موجود",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شکاف",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "راه تأمین",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نیاز» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "نیاززمانهزینهمالکمهارت حوزهمهارت فنی/تولیدفروش/دسترسیعملیات/کیفیتمالی/اداریاعتماد/مجوز/دادهزمان و ظرفیت روانی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "شریک/نقش پیشنهادی"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "تعهد زمانی"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "مسئولیت نتیجه"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "اختیار"
+        },
+        {
+          "id": "col5",
+          "type": "text",
+          "label": "شرط ادامه/خروج"
+        }
+      ]
+    }
+  ]
+}

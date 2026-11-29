@@ -1,0 +1,38 @@
+{
+  "id": "W-15-09",
+  "chapterId": 15,
+  "sequenceInChapter": 239,
+  "title": "رشد درونی | مسیر: تکمیلی (Advanced)",
+  "description": "بیشتر از موتور موجود را با ظرفیت و بازار بسنجید.",
+  "category": "advanced",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "اهرم"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "شاهد"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "سرمایه لازم"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "ریسک"
+        }
+      ]
+    }
+  ]
+}

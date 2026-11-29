@@ -1,0 +1,113 @@
+{
+  "id": "W-08-09",
+  "chapterId": 8,
+  "sequenceInChapter": 97,
+  "title": "انتخاب کانال و نقش آن | مسیر: هسته (Core)",
+  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «کانال» به هم متصل‌اند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "کانالمرحله سفردسترسیاعتمادسرعت یادگیریمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مرحله سفر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دسترسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اعتماد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "سرعت یادگیری",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «کانال» به هم متصل‌اند."
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "کانالاقتصادظرفیتریسکتصمیممورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقتصاد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ظرفیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "تصمیم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "نقش"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "انتخاب"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "سقف منبع"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "فرضیه"
+        },
+        {
+          "id": "col5",
+          "type": "text",
+          "label": "معیار"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-14-09",
+  "chapterId": 14,
+  "sequenceInChapter": 211,
+  "title": "تحلیل نقش و استخدام | مسیر: هسته (Core)",
+  "description": "معیار انتخاب را به شواهد عملکردی وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نقشخروجی کلیدیقابلیت لازمشاهد ارزیابی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خروجی کلیدی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "قابلیت لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد ارزیابی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

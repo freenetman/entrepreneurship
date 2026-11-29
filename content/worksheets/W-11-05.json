@@ -1,0 +1,37 @@
+{
+  "id": "W-11-05",
+  "chapterId": 11,
+  "sequenceInChapter": 150,
+  "title": "هزینه واقعی بدهی | مسیر: هسته (Core)",
+  "description": "نرخ اسمی را تنها هزینه تلقی نکنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزء هزینهمبلغ/درصدزماناثربهره/کارمزدوثیقه/تعهدجریمه/شرطهزینه فرصت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ/درصد",
+          "inputType": "number"
+        },
+        {
+          "key": "col3",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اثر",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

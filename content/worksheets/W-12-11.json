@@ -1,0 +1,37 @@
+{
+  "id": "W-12-11",
+  "chapterId": 12,
+  "sequenceInChapter": 177,
+  "title": "منابع داخلی نوآوری | مسیر: اختیاری (Optional)",
+  "description": "مشاهده مشتری، داده عملیات و تجربه کارکنان را به فرصت تبدیل کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "منبع داخلیسیگنالفرض/فرصتمالک بررسی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع داخلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سیگنال",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "فرض/فرصت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک بررسی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

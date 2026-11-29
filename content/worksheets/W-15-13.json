@@ -1,0 +1,37 @@
+{
+  "id": "W-15-13",
+  "chapterId": 15,
+  "sequenceInChapter": 243,
+  "title": "برون‌سپاری | مسیر: تکمیلی (Advanced)",
+  "description": "رشد بدون مالکیت همه فعالیت‌ها را بررسی کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فعالیتچرا برون‌سپاری؟معیار شریکریسک کنترل",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فعالیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چرا برون‌سپاری؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار شریک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک کنترل",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

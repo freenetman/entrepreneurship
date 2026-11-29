@@ -1,0 +1,32 @@
+{
+  "id": "W-05-01",
+  "chapterId": 5,
+  "sequenceInChapter": 51,
+  "title": "پرسش تصمیم و مرز بازار | مسیر: هسته (Core)",
+  "description": "بازار را با کار مشتری و عرصه انتخاب تعریف کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فیلدپاسخدلیل/شاهدتصمیم موردنظرکار/نیازمرز محصولیمرز کاریمرز بودجه‌ایجغرافیا/نهادافقخارج دامنه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فیلد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل/شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

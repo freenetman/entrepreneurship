@@ -1,0 +1,37 @@
+{
+  "id": "W-15-15",
+  "chapterId": 15,
+  "sequenceInChapter": 245,
+  "title": "ادغام و تملک | مسیر: تکمیلی (Advanced)",
+  "description": "رشد سریع را با ریسک قیمت، فرهنگ و یکپارچه‌سازی مقایسه کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "هدف/شرکتمنطق معاملهریسک ادغامشرط توقف",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هدف/شرکت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "منطق معامله",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک ادغام",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شرط توقف",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

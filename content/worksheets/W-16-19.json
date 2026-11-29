@@ -1,0 +1,27 @@
+{
+  "id": "W-16-19",
+  "chapterId": 16,
+  "sequenceInChapter": 277,
+  "title": "خلاصه اجرایی | مسیر: هسته (Core)",
+  "description": "پس از تکمیل سند، در یک تا دو صفحه منطق و درخواست تصمیم را جمع کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءنسخه کوتاهمسئله/فرصتمشتری/ارزشمدل/شواهدتیم/وضعیتاعداد/نیازریسک/درخواست تصمیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نسخه کوتاه",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

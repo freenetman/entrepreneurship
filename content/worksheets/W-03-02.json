@@ -1,0 +1,93 @@
+{
+  "id": "W-03-02",
+  "chapterId": 3,
+  "sequenceInChapter": 23,
+  "title": "دفتر ادعا و شواهد | مسیر: هسته (Core)",
+  "description": "هر جمله مهم را برچسب بزنید. اگر منبع یا تاریخ ندارد، سطح اطمینان را بالا ننویسید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "number",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «ادعا/عدد» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "ادعا/عددنوعمنبع/روشتاریخاطمینانمورد ۱واقعیت/برآورد/فرض/مجهول/محدودیتمورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ادعا/عدد",
+          "inputType": "number"
+        },
+        {
+          "key": "col2",
+          "label": "نوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منبع/روش",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تاریخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اطمینان",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "number",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «ادعا/عدد» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "ادعا/عددچه چیزی آن را رد می‌کند؟مالکمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ادعا/عدد",
+          "inputType": "number"
+        },
+        {
+          "key": "col2",
+          "label": "چه چیزی آن را رد می‌کند؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "کنترل"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

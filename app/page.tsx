@@ -8,7 +8,7 @@ const learningPaths = [
 ];
 const resources = [
   { value: "۱۶", label: "فصل آموزشی" },
-  { value: "۲۸۰", label: "برگه تمرین" },
+  { value: "۲۸۲", label: "برگه تمرین" },
   { value: "۱۶", label: "پروژه فصلی" },
 ];
 
@@ -22,8 +22,8 @@ export default function HomePage() {
           <h1 className="max-w-3xl text-3xl font-bold leading-[1.55] tracking-tight sm:text-4xl lg:text-5xl">یاد بگیریم، <span className="text-primary">بسازیم</span> و امکان ساختن را گسترش دهیم.</h1>
           <p className="mt-5 max-w-2xl text-base leading-9 text-muted-foreground sm:text-lg">یک دوره جامع و کاربردی برای فارسی‌زبانان؛ از شناخت کارآفرینی و کشف فرصت تا طراحی، راه‌اندازی و اداره یک کسب‌وکار پایدار. بدون هزینه و بدون نیاز به ثبت‌نام.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link href="#course">آشنایی با مسیر یادگیری <span aria-hidden="true">←</span></Link></Button>
-            <Button asChild variant="outline" size="lg"><Link href="#resources">آشنایی با منابع دوره</Link></Button>
+            <Button asChild size="lg"><Link href="/course">شروع یادگیری <span aria-hidden="true">←</span></Link></Button>
+            <Button asChild variant="outline" size="lg"><Link href="/workbook">دفتر تمرین</Link></Button>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2"><span className="size-1.5 rounded-full bg-primary" /> دسترسی رایگان</span>
@@ -56,6 +56,9 @@ export default function HomePage() {
             <p className="text-sm font-semibold text-primary">مسیر یادگیری</p>
             <h2 className="mt-2 text-2xl font-bold leading-relaxed sm:text-3xl">شانزده فصل، یک مسیر پیوسته</h2>
             <p className="mt-3 text-sm leading-8 text-muted-foreground">قرار نیست فقط مفاهیم را بخوانید؛ در طول مسیر، مسئله‌ها را بررسی می‌کنید، فرض‌ها را می‌آزمایید و تصمیم‌های کسب‌وکار خود را می‌سازید.</p>
+          </div>
+          <div className="mt-5">
+            <Button asChild><Link href="/course">مشاهده تمام فصل‌ها ←</Link></Button>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {learningPaths.map((path) => (

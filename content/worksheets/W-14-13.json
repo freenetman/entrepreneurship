@@ -1,0 +1,38 @@
+{
+  "id": "W-14-13",
+  "chapterId": 14,
+  "sequenceInChapter": 215,
+  "title": "بیانیه راهبرد | مسیر: هسته (Core)",
+  "description": "راهبرد را انتخاب و بده‌بستان بدانید، نه فهرست آرزوها.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "انتخاب اصلی"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "چه چیزی را انجام می‌دهیم؟"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "چه چیزی را عمداً نه؟"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "دلیل"
+        }
+      ]
+    }
+  ]
+}

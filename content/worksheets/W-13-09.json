@@ -1,0 +1,37 @@
+{
+  "id": "W-13-09",
+  "chapterId": 13,
+  "sequenceInChapter": 193,
+  "title": "مالکیت در برابر سازندگی | مسیر: هسته (Core)",
+  "description": "خلق توسط بنیان‌گذار، کارمند یا پیمانکار را به سند مالکیت وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "داراییسازندهمالک مورد انتظارسند/شکاف",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سازنده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک مورد انتظار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "سند/شکاف",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

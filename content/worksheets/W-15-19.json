@@ -1,0 +1,38 @@
+{
+  "id": "W-15-19",
+  "chapterId": 15,
+  "sequenceInChapter": 249,
+  "title": "رشد مرحله‌ای | مسیر: هسته (Core)",
+  "description": "هر مرحله فرض، سرمایه محدود، شاخص و تاریخ بازبینی داشته باشد.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "مرحله"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "فرض اصلی"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "سرمایه/منبع"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "دروازه تصمیم"
+        }
+      ]
+    }
+  ]
+}

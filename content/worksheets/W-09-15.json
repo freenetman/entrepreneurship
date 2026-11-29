@@ -1,0 +1,37 @@
+{
+  "id": "W-09-15",
+  "chapterId": 9,
+  "sequenceInChapter": 126,
+  "title": "داشبورد شبکه | مسیر: هسته (Core)",
+  "description": "خروجی را بسنجید، نه تعداد مخاطبان را.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "سنجهخط مبناهدف/آستانهدوره مرورگفت‌وگوی باکیفیتمعرفی مرتبطوعده انجام‌شدهزمان رسیدن به فرد مناسبهمکاری واقعی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "سنجه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خط مبنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هدف/آستانه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "دوره مرور",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

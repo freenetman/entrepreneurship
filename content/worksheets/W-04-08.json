@@ -1,0 +1,79 @@
+{
+  "id": "W-04-08",
+  "chapterId": 4,
+  "sequenceInChapter": 45,
+  "title": "منابع و قابلیت‌های کلیدی | مسیر: هسته (Core)",
+  "description": "مالکیت، دسترسی، حق استفاده و جایگزینی را جدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «منبع/قابلیت» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "منبع/قابلیتوابستگی به وعدهموجودروش دسترسیحق استفادهانسانیدانش/فرایندداده/فکریفناوریمالیفیزیکیاعتماد/شبکه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع/قابلیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وابستگی به وعده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "موجود",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "روش دسترسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "حق استفاده",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «منبع/قابلیت» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "منبع/قابلیتظرفیتخطرجایگزینانسانیدانش/فرایندداده/فکریفناوریمالیفیزیکیاعتماد/شبکه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع/قابلیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ظرفیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خطر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "جایگزین",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

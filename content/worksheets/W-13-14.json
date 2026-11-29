@@ -1,0 +1,37 @@
+{
+  "id": "W-13-14",
+  "chapterId": 13,
+  "sequenceInChapter": 198,
+  "title": "سبد و بودجه حفاظت | مسیر: هسته (Core)",
+  "description": "ثبت بیشتر را مساوی راهبرد بهتر نگیرید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "داراییارزش راهبردیهزینه/زماناولویت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ارزش راهبردی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هزینه/زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اولویت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

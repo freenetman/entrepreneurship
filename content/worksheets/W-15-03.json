@@ -1,0 +1,38 @@
+{
+  "id": "W-15-03",
+  "chapterId": 15,
+  "sequenceInChapter": 233,
+  "title": "رشد یا عدم رشد | مسیر: هسته (Core)",
+  "description": "رشد نکردن هم گزینه است؛ بده‌بستان‌ها را ثبت کنید.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "گزینه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "مزیت"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "هزینه/ریسک"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "شرط انتخاب"
+        }
+      ]
+    }
+  ]
+}

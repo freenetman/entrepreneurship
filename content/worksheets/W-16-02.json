@@ -1,0 +1,37 @@
+{
+  "id": "W-16-02",
+  "chapterId": 16,
+  "sequenceInChapter": 260,
+  "title": "جدول مفروضات و شواهد | مسیر: هسته (Core)",
+  "description": "هر ادعای مهم را به منبع، فرض یا مجهول وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "ادعا/عددنوع: شاهد/فرض/مجهولمنبع/مالکتاریخ بازبینی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ادعا/عدد",
+          "inputType": "number"
+        },
+        {
+          "key": "col2",
+          "label": "نوع: شاهد/فرض/مجهول",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منبع/مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تاریخ بازبینی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

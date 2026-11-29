@@ -1,0 +1,38 @@
+{
+  "id": "W-11-19",
+  "chapterId": 11,
+  "sequenceInChapter": 164,
+  "title": "تأمین مالی مرحله‌ای | مسیر: هسته (Core)",
+  "description": "تعهد را به نقاط عطف و شواهد مرحله بعد وصل کنید.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "مرحله"
+        },
+        {
+          "id": "col2",
+          "type": "number",
+          "label": "مبلغ"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "نقطه عطف"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "معیار ادامه"
+        }
+      ]
+    }
+  ]
+}

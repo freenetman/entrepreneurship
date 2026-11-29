@@ -1,0 +1,37 @@
+{
+  "id": "W-14-03",
+  "chapterId": 14,
+  "sequenceInChapter": 205,
+  "title": "فهرست رسمیت‌بخشی | مسیر: هسته (Core)",
+  "description": "فقط جایی فرایند و سند اضافه کنید که تصمیم را بهتر می‌کند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "حوزهوضعیت فعلیحداقل استاندارد لازممالک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضعیت فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "حداقل استاندارد لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

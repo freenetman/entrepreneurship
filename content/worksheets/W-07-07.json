@@ -1,0 +1,58 @@
+{
+  "id": "W-07-07",
+  "chapterId": 7,
+  "sequenceInChapter": 81,
+  "title": "ماتریس هشت آزمون | مسیر: هسته (Core)",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "آزمونگزینه منتخب چه وضعی دارد؟شاهد موافقشاهد مخالف/مجهولاصلاح لازمحق و کرامتآسیب و منفعتانصافصداقترضایت و اختیارسازگاریآشکارپذیریپاسخ‌گویی و جبران",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "گزینه منتخب چه وضعی دارد؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد موافق",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد مخالف/مجهول",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اصلاح لازم",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بیانیه تصمیمپاسخگزینه و دلیلمخالف اصلی و پاسخشرط ادامهکنترل و مالکموعد و محرک بازبینی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بیانیه تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

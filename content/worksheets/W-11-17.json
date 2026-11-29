@@ -1,0 +1,37 @@
+{
+  "id": "W-11-17",
+  "chapterId": 11,
+  "sequenceInChapter": 162,
+  "title": "خانواده و دوستان | مسیر: اختیاری (Optional)",
+  "description": "رابطه شخصی را از قرارداد مالی جدا و شفاف کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "موضوعتوافق مکتوبریسک رابطهاقداممبلغ/نوع پولبازپرداخت/مالکیتگزارش‌دهیخروج/توقف",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "توافق مکتوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک رابطه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

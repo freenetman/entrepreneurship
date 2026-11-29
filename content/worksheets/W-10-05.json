@@ -1,0 +1,37 @@
+{
+  "id": "W-10-05",
+  "chapterId": 10,
+  "sequenceInChapter": 132,
+  "title": "سرمایه ثابت | مسیر: هسته (Core)",
+  "description": "دارایی‌های لازم برای شروع/ظرفیت را از سرمایه در گردش جدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "دارایی/نیازضروری؟مبلغگزینه جایگزین",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی/نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ضروری؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مبلغ",
+          "inputType": "number"
+        },
+        {
+          "key": "col4",
+          "label": "گزینه جایگزین",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

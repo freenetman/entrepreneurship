@@ -1,0 +1,37 @@
+{
+  "id": "W-15-06",
+  "chapterId": 15,
+  "sequenceInChapter": 236,
+  "title": "آمادگی عملیات و ظرفیت | مسیر: هسته (Core)",
+  "description": "گلوگاه‌های سیستم را قبل از افزایش تقاضا ببینید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فرایندظرفیت فعلیگلوگاهاقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرایند",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ظرفیت فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "گلوگاه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-11-01",
+  "chapterId": 11,
+  "sequenceInChapter": 146,
+  "title": "تعریف مسئله تأمین مالی | مسیر: هسته (Core)",
+  "description": "ابتدا مشخص کنید پول برای چه تصمیم و تا چه نقطه‌ای لازم است.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نیاز/تصمیممبلغزمان نیازنقطه‌ای که باید برسیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز/تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ",
+          "inputType": "number"
+        },
+        {
+          "key": "col3",
+          "label": "زمان نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نقطه‌ای که باید برسیم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

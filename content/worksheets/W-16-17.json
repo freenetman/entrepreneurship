@@ -1,0 +1,37 @@
+{
+  "id": "W-16-17",
+  "chapterId": 16,
+  "sequenceInChapter": 275,
+  "title": "کنترل سازگاری بین فصل‌ها | مسیر: هسته (Core)",
+  "description": "از انتها به ابتدا ناسازگاری میان بازار، عملیات، تیم و مالی را پیدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "آزمون سازگاریوضعیتتناقضاقدامفروش و ظرفیتقیمت و مالیرشد و نقدتیم و نقاط عطفحقوق/اخلاق و بازار",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمون سازگاری",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تناقض",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

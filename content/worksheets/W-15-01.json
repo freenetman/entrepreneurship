@@ -1,0 +1,27 @@
+{
+  "id": "W-15-01",
+  "chapterId": 15,
+  "sequenceInChapter": 231,
+  "title": "تعریف هدف رشد | مسیر: هسته (Core)",
+  "description": "رشد را دقیق تعریف کنید: چه چیزی، چرا، برای چه مدت و با چه محدودیتی.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءنسخه منچه چیزی رشد کند؟چرا؟افق زمانیمحدودیت/خط قرمز",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نسخه من",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

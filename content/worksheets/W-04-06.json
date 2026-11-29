@@ -1,0 +1,93 @@
+{
+  "id": "W-04-06",
+  "chapterId": 4,
+  "sequenceInChapter": 43,
+  "title": "جریان‌های درآمد | مسیر: هسته (Core)",
+  "description": "واحد و زمان را روشن کنید؛ نام الگو کافی نیست.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «جریان» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جریانواحدپرداخت‌کنندهمحرک ارزشسازوکار قیمت۱۲۳جایگزین",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جریان",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "واحد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پرداخت‌کننده",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "محرک ارزش",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "سازوکار قیمت",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «جریان» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "جریانصورتحساب/وصوللغو/ریسک۱۲۳جایگزین",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جریان",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "صورتحساب/وصول",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "لغو/ریسک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "کنترل"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

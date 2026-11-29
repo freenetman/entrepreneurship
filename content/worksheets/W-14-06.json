@@ -1,0 +1,37 @@
+{
+  "id": "W-14-06",
+  "chapterId": 14,
+  "sequenceInChapter": 208,
+  "title": "معماری تصمیم | مسیر: هسته (Core)",
+  "description": "مشخص کنید چه تصمیمی کجا و با چه آستانه‌ای گرفته می‌شود.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "تصمیمپیشنهاددهندهتصمیم‌گیرآستانه/ثبت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پیشنهاددهنده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تصمیم‌گیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آستانه/ثبت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

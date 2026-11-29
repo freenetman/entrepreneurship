@@ -1,0 +1,37 @@
+{
+  "id": "W-01-07",
+  "chapterId": 1,
+  "sequenceInChapter": 7,
+  "title": "نقشه عدم‌قطعیت | مسیر: هسته (Core)",
+  "description": "هدف فقط جداکردن دانسته، فرض و مجهول است. طراحی آزمون دقیق هر فرض در فصل دوم انجام می‌شود.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "حوزهدانستهفرضمجهولمسئلهمخاطبراه‌حلقیمترقبااجرامالیقانونیتیمآمادگی شخصی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دانسته",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "فرض",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مجهول",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

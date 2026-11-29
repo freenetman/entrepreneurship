@@ -1,0 +1,37 @@
+{
+  "id": "W-16-07",
+  "chapterId": 16,
+  "sequenceInChapter": 265,
+  "title": "محصول/خدمت و وضعیت واقعی | مسیر: هسته (Core)",
+  "description": "مرحله فعلی را از وعده‌های آینده جدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءاکنونبعدیمعیار تکمیلهسته محصول/خدمتقابلیت کلیدیمحدودیتبرنامه توسعه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اکنون",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "بعدی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "معیار تکمیل",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-09-14",
+  "chapterId": 9,
+  "sequenceInChapter": 125,
+  "title": "مرزهای اخلاقی شبکه | مسیر: تکمیلی (Advanced)",
+  "description": "اعتماد را با فشار، استفاده ابزاری، افشای اطلاعات یا معرفی بدون رضایت نسازید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "موقعیتخطر اعتماد/حریمقاعده رفتاریاقدام اصلاحی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موقعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خطر اعتماد/حریم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "قاعده رفتاری",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام اصلاحی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

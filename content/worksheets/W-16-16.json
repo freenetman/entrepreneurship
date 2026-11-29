@@ -1,0 +1,37 @@
+{
+  "id": "W-16-16",
+  "chapterId": 16,
+  "sequenceInChapter": 274,
+  "title": "نقشه پیوست‌ها | مسیر: هسته (Core)",
+  "description": "پیوست باید به یک ادعا یا تصمیم در متن خدمت کند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "پیوستکدام ادعا را پشتیبانی می‌کند؟نسخه/تاریخلازم؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پیوست",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "کدام ادعا را پشتیبانی می‌کند؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نسخه/تاریخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "لازم؟",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

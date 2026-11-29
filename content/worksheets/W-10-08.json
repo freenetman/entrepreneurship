@@ -1,0 +1,37 @@
+{
+  "id": "W-10-08",
+  "chapterId": 10,
+  "sequenceInChapter": 135,
+  "title": "مدیریت مطالبات | مسیر: هسته (Core)",
+  "description": "فروش انجام‌شده را تا وصول پیگیری کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مشتری/فاکتورمبلغسررسیدوضعیت/اقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مشتری/فاکتور",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ",
+          "inputType": "number"
+        },
+        {
+          "key": "col3",
+          "label": "سررسید",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "وضعیت/اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "W-09-06",
+  "chapterId": 9,
+  "sequenceInChapter": 117,
+  "title": "مسیر معرفی گرم | مسیر: هسته (Core)",
+  "description": "برای نیازهای مهم، مسیرهای معرفی از طریق افراد مورداعتماد را طراحی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فرد مقصدمعرف احتمالیدلیل ارتباطاجازه/قدم بعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرد مقصد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "معرف احتمالی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل ارتباط",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اجازه/قدم بعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

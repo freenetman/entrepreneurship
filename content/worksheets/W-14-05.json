@@ -1,0 +1,37 @@
+{
+  "id": "W-14-05",
+  "chapterId": 14,
+  "sequenceInChapter": 207,
+  "title": "مقایسه ساختار | مسیر: اختیاری (Optional)",
+  "description": "ساختار ساده، وظیفه‌ای، بخشی و ماتریسی را با نیاز واقعی مقایسه کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "گزینه ساختارمزیت برای ماریسک/هزینهشرط انتخابسادهوظیفه‌ایبخشیماتریسی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه ساختار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مزیت برای ما",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک/هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شرط انتخاب",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

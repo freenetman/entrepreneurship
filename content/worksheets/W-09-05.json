@@ -1,0 +1,37 @@
+{
+  "id": "W-09-05",
+  "chapterId": 9,
+  "sequenceInChapter": 116,
+  "title": "اولویت رابطه‌ها | مسیر: هسته (Core)",
+  "description": "هر رابطه را در زمینه یک هدف بسنجید، نه با عنوان یا شهرت فرد.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "رابطهدانش/دسترسیاعتماد/زنده‌بودنقدم بعدی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "رابطه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دانش/دسترسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اعتماد/زنده‌بودن",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "قدم بعدی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

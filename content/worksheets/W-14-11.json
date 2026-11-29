@@ -1,0 +1,37 @@
+{
+  "id": "W-14-11",
+  "chapterId": 14,
+  "sequenceInChapter": 213,
+  "title": "جبران خدمات | مسیر: هسته (Core)",
+  "description": "حقوق را در کنار بازار، عدالت داخلی، انگیزه و توان مالی ببینید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نقشمنطق جبرانجزء ثابت/متغیرریسک/بازبینی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "منطق جبران",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "جزء ثابت/متغیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک/بازبینی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

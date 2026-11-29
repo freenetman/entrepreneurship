@@ -1,0 +1,74 @@
+{
+  "id": "W-05-07",
+  "chapterId": 5,
+  "sequenceInChapter": 57,
+  "title": "معیار خرید و مقایسه رقبا | مسیر: هسته (Core)",
+  "description": "معیارها را از رفتار خرید استخراج کنید، نه از فهرست قابلیت خودتان.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «معیار» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "معیاراهمیتمارقیب ۱رقیب ۲مورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹مورد ۱۰",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اهمیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ما",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "رقیب ۱",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "رقیب ۲",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «معیار» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "معیاروضع موجودشاهد/عدم‌قطعیتمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹مورد ۱۰",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضع موجود",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد/عدم‌قطعیت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

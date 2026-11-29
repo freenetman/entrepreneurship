@@ -31,6 +31,43 @@
   --border: #dedbd3;
   --ring: #71877d;
 }
+/* Dark mode: data-theme attribute takes precedence over system preference */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1c1f20;
+  --foreground: #e8e4dc;
+  --card: #242829;
+  --card-foreground: #e8e4dc;
+  --primary: #7ea296;
+  --primary-foreground: #1c1f20;
+  --secondary: #2c3133;
+  --secondary-foreground: #c8c4bc;
+  --muted: #262b2d;
+  --muted-foreground: #9ca39e;
+  --border: #353d3f;
+  --ring: #7ea296;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #1c1f20;
+    --foreground: #e8e4dc;
+    --card: #242829;
+    --card-foreground: #e8e4dc;
+    --primary: #7ea296;
+    --primary-foreground: #1c1f20;
+    --secondary: #2c3133;
+    --secondary-foreground: #c8c4bc;
+    --muted: #262b2d;
+    --muted-foreground: #9ca39e;
+    --border: #353d3f;
+    --ring: #7ea296;
+  }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {

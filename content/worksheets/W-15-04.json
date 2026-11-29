@@ -1,0 +1,37 @@
+{
+  "id": "W-15-04",
+  "chapterId": 15,
+  "sequenceInChapter": 234,
+  "title": "آمادگی بازار | مسیر: هسته (Core)",
+  "description": "تقاضا، حفظ مشتری و کانال را بررسی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "سؤالشاهدوضعیتاقدامتقاضای تکرارشونده؟حفظ مشتری؟کانال مقیاس‌پذیر؟تمرکز مشتری؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "سؤال",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "وضعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

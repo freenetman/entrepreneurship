@@ -1,0 +1,88 @@
+{
+  "id": "W-02-05",
+  "chapterId": 2,
+  "sequenceInChapter": 14,
+  "title": "جذب مشارکت‌کنندگان | مسیر: اختیاری (Optional)",
+  "description": "دوستان و آشنایان می‌توانند شروع دسترسی باشند، اما نباید فقط افراد موافق یا شبیه خودتان را انتخاب کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «شناسه» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "شناسهبا معیار گروه منطبق است؟تجربه اخیرنقشکانال دسترسیM02-01M02-02M02-03M02-04M02-05M02-06M02-07M02-08",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شناسه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "با معیار گروه منطبق است؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تجربه اخیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "کانال دسترسی",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «شناسه» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "شناسهوضعیت/تاریخM02-01M02-02M02-03M02-04M02-05M02-06M02-07M02-08",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شناسه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضعیت/تاریخ",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "کنترل نمونه"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

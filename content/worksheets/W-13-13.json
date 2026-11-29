@@ -1,0 +1,37 @@
+{
+  "id": "W-13-13",
+  "chapterId": 13,
+  "sequenceInChapter": 197,
+  "title": "تقویم افشا و اقدام | مسیر: هسته (Core)",
+  "description": "انتشار می‌تواند گزینه حقوقی را تغییر دهد؛ رویدادها را زمان‌بندی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "رویداد/افشاتاریخاثر احتمالیاقدام پیش از آن",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "رویداد/افشا",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تاریخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر احتمالی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام پیش از آن",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

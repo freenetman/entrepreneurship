@@ -1,0 +1,37 @@
+{
+  "id": "W-14-16",
+  "chapterId": 14,
+  "sequenceInChapter": 218,
+  "title": "رویکرد تلفیقی و بده‌بستان | مسیر: تکمیلی (Advanced)",
+  "description": "«همه چیز برای همه» را به‌عنوان راهبرد نپذیرید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "انتخابسازگاری؟تعارضتصمیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "انتخاب",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سازگاری؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تعارض",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تصمیم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

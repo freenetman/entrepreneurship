@@ -4,18 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start --hostname 0.0.0.0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "extract": "tsx scripts/extract-content.ts",
+    "build:search": "tsx scripts/build-search-index.ts"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "5.3.0",
     "@radix-ui/react-slot": "1.2.4",
+    "@serwist/next": "^9.6.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "fuse.js": "^7.5.0",
+    "idb": "^8.0.4",
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "server-only": "^0.0.1",
+    "serwist": "^9.6.0",
     "tailwind-merge": "3.4.0"
   },
   "devDependencies": {
@@ -23,7 +30,10 @@
     "@types/node": "22.19.3",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "mammoth": "^1.13.0",
+    "node-html-parser": "^9.0.7",
     "tailwindcss": "4.1.18",
+    "tsx": "^4.23.15",
     "typescript": "5.9.3"
   }
 }

@@ -1,0 +1,38 @@
+{
+  "id": "W-09-10",
+  "chapterId": 9,
+  "sequenceInChapter": 121,
+  "title": "آمادگی رویداد | مسیر: اختیاری (Optional)",
+  "description": "پیش از رویداد هدف و فهرست کوتاه داشته باشید؛ هدف کیفیت گفت‌وگوست نه تعداد کارت.",
+  "category": "optional",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "رویداد/موقعیت"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "هدف"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "۳ نفر/گروه اولویت‌دار"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "۳ سؤال باز"
+        }
+      ]
+    }
+  ]
+}

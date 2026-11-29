@@ -1,0 +1,42 @@
+{
+  "id": "W-04-11",
+  "chapterId": 4,
+  "sequenceInChapter": 48,
+  "title": "سه جریان مدل | مسیر: تکمیلی (Advanced)",
+  "description": "گسست جریان را پیدا کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مرحلهجریان ارزشجریان کار/اطلاعاتجریان پول/ریسکگسست/مجهولکشف/آگاهیارزیابیتوافق/خریدآماده‌سازیتحویلاستفاده/پشتیبانیتمدید/خروج",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "جریان ارزش",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "جریان کار/اطلاعات",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "جریان پول/ریسک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "گسست/مجهول",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

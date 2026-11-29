@@ -1,0 +1,37 @@
+{
+  "id": "W-12-14",
+  "chapterId": 12,
+  "sequenceInChapter": 180,
+  "title": "انتقال و تطبیق | مسیر: اختیاری (Optional)",
+  "description": "کپی مستقیم را پیش‌فرض نگیرید؛ تفاوت زمینه را ثبت کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "راهکار مرجعچه چیزی قابل انتقال است؟چه چیزی باید تغییر کند؟شاهد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "راهکار مرجع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه چیزی قابل انتقال است؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "چه چیزی باید تغییر کند؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

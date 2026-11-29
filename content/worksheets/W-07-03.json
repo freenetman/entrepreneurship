@@ -1,0 +1,88 @@
+{
+  "id": "W-07-03",
+  "chapterId": 7,
+  "sequenceInChapter": 77,
+  "title": "نقشه ذی‌نفع و قدرت | مسیر: هسته (Core)",
+  "description": "افراد غایب و کم‌صدا را صریح ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «ذی‌نفع» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "ذی‌نفعحق/منفعت در معرض اثرقدرتآسیب‌پذیریصدا/نمایندهمورد ۱زیاد/متوسط/کممورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ذی‌نفع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "حق/منفعت در معرض اثر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "قدرت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آسیب‌پذیری",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "صدا/نماینده",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «ذی‌نفع» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "ذی‌نفعروش مشارکتمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ذی‌نفع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "روش مشارکت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "کنترل سوگیری"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "پاسخ"
+        }
+      ]
+    }
+  ]
+}

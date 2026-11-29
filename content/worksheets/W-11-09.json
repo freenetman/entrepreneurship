@@ -1,0 +1,37 @@
+{
+  "id": "W-11-09",
+  "chapterId": 11,
+  "sequenceInChapter": 154,
+  "title": "تناسب نوع سرمایه‌گذار | مسیر: هسته (Core)",
+  "description": "فرشته، VC و منابع دیگر را بر اساس مرحله و نیاز مقایسه کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نوع منبعمرحله مناسبارزش غیرمالیعدم‌تناسب",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نوع منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مرحله مناسب",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ارزش غیرمالی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "عدم‌تناسب",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

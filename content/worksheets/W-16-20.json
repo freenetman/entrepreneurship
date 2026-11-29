@@ -1,0 +1,37 @@
+{
+  "id": "W-16-20",
+  "chapterId": 16,
+  "sequenceInChapter": 278,
+  "title": "دفاع ۱۰دقیقه‌ای | مسیر: تکمیلی (Advanced)",
+  "description": "در تمرین دفاع ۱۰دقیقه‌ای، منطق تصمیم را فشرده و روشن ارائه کنید؛ جزئیات و شواهد را برای پرسش‌ها در پیوست نگه دارید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخشزمانپیام اصلیشاهدمسئله/فرصت۱ دقیقهمشتری/شواهد۲ دقیقهمدل/بازار۲ دقیقهاجرا/تیم۲ دقیقهمالی/ریسک/درخواست۳ دقیقه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پیام اصلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

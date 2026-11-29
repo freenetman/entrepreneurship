@@ -1,0 +1,37 @@
+{
+  "id": "W-09-11",
+  "chapterId": 9,
+  "sequenceInChapter": 122,
+  "title": "ثبت گفت‌وگوی شبکه | مسیر: هسته (Core)",
+  "description": "پس از هر گفت‌وگوی مهم، زمینه، نکته و وعده را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "تاریخ/فردنکته کلیدیوعده من/اوقدم بعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تاریخ/فرد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نکته کلیدی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "وعده من/او",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "قدم بعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

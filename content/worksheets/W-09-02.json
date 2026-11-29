@@ -1,0 +1,37 @@
+{
+  "id": "W-09-02",
+  "chapterId": 9,
+  "sequenceInChapter": 113,
+  "title": "نقشه نیازهای رابطه‌ای | مسیر: هسته (Core)",
+  "description": "برای هر تصمیم، نوع دانش، دسترسی یا همکاری لازم را مشخص کنید؛ هنوز اسم افراد را ننویسید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "نیازنوع رابطه لازمخروجی مورد انتظاراولویت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع رابطه لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خروجی مورد انتظار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اولویت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

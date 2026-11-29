@@ -1,0 +1,37 @@
+{
+  "id": "W-14-01",
+  "chapterId": 14,
+  "sequenceInChapter": 203,
+  "title": "نقشه وابستگی به بنیان‌گذار | مسیر: هسته (Core)",
+  "description": "تصمیم‌ها و کارهایی را که بدون یک فرد متوقف می‌شوند ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فرایند/تصمیمفرد کلیدیاگر غایب باشداقدام کاهش وابستگی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرایند/تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "فرد کلیدی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اگر غایب باشد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام کاهش وابستگی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

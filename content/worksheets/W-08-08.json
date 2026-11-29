@@ -1,0 +1,86 @@
+{
+  "id": "W-08-08",
+  "chapterId": 8,
+  "sequenceInChapter": 96,
+  "title": "دفتر ادعا و شاهد | مسیر: هسته (Core)",
+  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «ادعا» به هم متصل‌اند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "ادعامخاطب/کانالبرداشت محتملشاهددامنه/قیدمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ادعا",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مخاطب/کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "برداشت محتمل",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "دامنه/قید",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «ادعا» به هم متصل‌اند."
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "ادعامالکبازبینیمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ادعا",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "بازبینی",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "کنترل اخلاقیپاسخآیا ادعای ضمنی از متن صریح گسترده‌تر است؟آیا گروه کم‌قدرت یا آسیب‌پذیر هدف گرفته می‌شود؟آیا رضایت، لغو و خروج روشن و کم‌هزینه است؟آیا شاهد پیش از انتشار وجود دارد؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کنترل اخلاقی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

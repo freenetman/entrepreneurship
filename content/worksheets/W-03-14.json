@@ -1,0 +1,96 @@
+{
+  "id": "W-03-14",
+  "chapterId": 3,
+  "sequenceInChapter": 35,
+  "title": "ثبت ریسک و پیش‌مرگ | مسیر: هسته (Core)",
+  "description": "ریسک را به رویداد قابل‌مدیریت تبدیل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «علت-رویداد-پیامد» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "علت-رویداد-پیامدنشانهاحتمالشدتپاسخمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "علت-رویداد-پیامد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نشانه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "احتمال",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شدت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «علت-رویداد-پیامد» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "علت-رویداد-پیامدمالک/موعدریسک باقی‌ماندهمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "علت-رویداد-پیامد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک/موعد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک باقی‌مانده",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "table-rows",
+      "label": "پیش‌مرگ: یک سال بعد شکست خوردیم چون...نشانه‌ای که نادیده گرفتیمتبدیل به آزمون/کنترل",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پیش‌مرگ: یک سال بعد شکست خوردیم چون...",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نشانه‌ای که نادیده گرفتیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تبدیل به آزمون/کنترل",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

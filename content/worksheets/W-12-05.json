@@ -1,0 +1,37 @@
+{
+  "id": "W-12-05",
+  "chapterId": 12,
+  "sequenceInChapter": 171,
+  "title": "فرض‌های حیاتی | مسیر: هسته (Core)",
+  "description": "قبل از ساخت کامل، فرض‌هایی را پیدا کنید که شکستشان منطق ابتکار را می‌شکند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فرضاثر اگر غلط باشدعدم‌اطمیناناولویت آزمون",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرض",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اثر اگر غلط باشد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "عدم‌اطمینان",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اولویت آزمون",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

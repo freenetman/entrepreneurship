@@ -1,0 +1,37 @@
+{
+  "id": "W-13-12",
+  "chapterId": 13,
+  "sequenceInChapter": 196,
+  "title": "نقشه سرزمینی | مسیر: اختیاری (Optional)",
+  "description": "بازارها و کشورها را بر اساس اهمیت و زمان اولویت‌بندی کنید.",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "کشور/بازاردارایی مرتبطدلیل اولویتموعد/اقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کشور/بازار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دارایی مرتبط",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل اولویت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "موعد/اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "W-11-20",
+  "chapterId": 11,
+  "sequenceInChapter": 165,
+  "title": "آمادگی مذاکره | مسیر: هسته (Core)",
+  "description": "قبل از جلسه، درخواست، گزینه جایگزین و مرزهای غیرقابل‌قبول را بنویسید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزءنسخه مندرخواست دقیقکاربرد پولشواهد اصلیگزینه جایگزینمرز کنترل/مالکیتسؤال‌های طرف مقابل",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نسخه من",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

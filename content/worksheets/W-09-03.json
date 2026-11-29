@@ -1,0 +1,37 @@
+{
+  "id": "W-09-03",
+  "chapterId": 9,
+  "sequenceInChapter": 114,
+  "title": "موجودی شبکه فعلی | مسیر: هسته (Core)",
+  "description": "شبکه موجود را ببینید؛ رابطه را «دارایی» فرض نکنید و فقط زمینه واقعی دسترسی را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "فرد/سازمانزمینه آشناییدانش/دسترسی مرتبطوضعیت رابطه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرد/سازمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمینه آشنایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دانش/دسترسی مرتبط",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "وضعیت رابطه",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

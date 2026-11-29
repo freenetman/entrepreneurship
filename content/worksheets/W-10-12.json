@@ -1,0 +1,37 @@
+{
+  "id": "W-10-12",
+  "chapterId": 10,
+  "sequenceInChapter": 139,
+  "title": "هزینه ثابت و متغیر | مسیر: هسته (Core)",
+  "description": "هزینه را بر اساس رفتار آن در برابر حجم فعالیت طبقه‌بندی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "هزینهثابت/متغیر/پله‌ایمحرکبازه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ثابت/متغیر/پله‌ای",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "بازه",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

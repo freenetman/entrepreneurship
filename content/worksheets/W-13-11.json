@@ -1,0 +1,37 @@
+{
+  "id": "W-13-11",
+  "chapterId": 13,
+  "sequenceInChapter": 195,
+  "title": "مجوزدهی و انتقال | مسیر: هسته (Core)",
+  "description": "حفاظت را فقط جلوگیری از استفاده نبینید؛ درآمد و همکاری هم ممکن است.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "دارایینوع مجوز/انتقالدامنه/مدتبده‌بستان",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع مجوز/انتقال",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دامنه/مدت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "بده‌بستان",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

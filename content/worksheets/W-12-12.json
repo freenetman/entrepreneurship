@@ -1,0 +1,37 @@
+{
+  "id": "W-12-12",
+  "chapterId": 12,
+  "sequenceInChapter": 178,
+  "title": "منابع خارجی نوآوری | مسیر: تکمیلی (Advanced)",
+  "description": "مشتری، بازار، تأمین‌کننده، شریک و اکوسیستم را ثبت کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "منبع خارجیچه چیزی می‌آموزیم؟روش دسترسیریسک/محرمانگی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع خارجی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه چیزی می‌آموزیم؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "روش دسترسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک/محرمانگی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

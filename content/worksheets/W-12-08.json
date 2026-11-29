@@ -1,0 +1,37 @@
+{
+  "id": "W-12-08",
+  "chapterId": 12,
+  "sequenceInChapter": 174,
+  "title": "جریان مرحله‌ای ابتکار | مسیر: هسته (Core)",
+  "description": "هر ابتکار را از کشف تا آزمایش، توسعه و استقرار با دروازه تصمیم ببینید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مرحلهخروجی لازمدروازه تصمیممالککشفآزمایشتوسعهاستقرار",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خروجی لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دروازه تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

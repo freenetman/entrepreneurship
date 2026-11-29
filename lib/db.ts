@@ -1,0 +1,188 @@
+'use client';
+
+import { openDB, type IDBPDatabase } from 'idb';
+
+const DB_NAME = 'entrepreneurship-v1';
+const DB_VERSION = 1;
+
+export interface WorksheetAnswer {
+  key: string;
+  worksheetId: string;
+  fieldId: string;
+  value: string | string[] | number | Record<string, string | number>[];
+  updatedAt: number;
+}
+
+export interface WorksheetStatus {
+  worksheetId: string;
+  isComplete: boolean;
+  percentFilled: number;
+  startedAt: number;
+  completedAt?: number;
+  lastUpdatedAt: number;
+}
+
+export interface ReadingProgress {
+  chapterId: number;
+  visitedSectionIds: string[];
+  totalSections: number;
+  percentComplete: number;
+  startedAt: number;
+  completedAt?: number;
+  lastVisitedAt: number;
+  lastSectionId: string;
+}
+
+let dbPromise: Promise<IDBPDatabase> | null = null;
+
+function getDB(): Promise<IDBPDatabase> {
+  if (!dbPromise) {
+    dbPromise = openDB(DB_NAME, DB_VERSION, {
+      upgrade(db) {
+        if (!db.objectStoreNames.contains('worksheet-answers')) {
+          const answerStore = db.createObjectStore('worksheet-answers', { keyPath: 'key' });
+          answerStore.createIndex('by-worksheet', 'worksheetId');
+        }
+        if (!db.objectStoreNames.contains('worksheet-status')) {
+          db.createObjectStore('worksheet-status', { keyPath: 'worksheetId' });
+        }
+        if (!db.objectStoreNames.contains('reading-progress')) {
+          db.createObjectStore('reading-progress', { keyPath: 'chapterId' });
+        }
+        if (!db.objectStoreNames.contains('preferences')) {
+          db.createObjectStore('preferences', { keyPath: 'key' });
+        }
+      },
+    });
+  }
+  return dbPromise;
+}
+
+export async function saveAnswer(
+  worksheetId: string,
+  fieldId: string,
+  value: WorksheetAnswer['value']
+): Promise<void> {
+  const db = await getDB();
+  const key = `${worksheetId}::${fieldId}`;
+  await db.put('worksheet-answers', { key, worksheetId, fieldId, value, updatedAt: Date.now() });
+}
+
+export async function getWorksheetAnswers(worksheetId: string): Promise<Map<string, WorksheetAnswer>> {
+  const db = await getDB();
+  const all = await db.getAllFromIndex('worksheet-answers', 'by-worksheet', worksheetId);
+  return new Map(all.map((a) => [a.fieldId, a]));
+}
+
+export async function markWorksheetComplete(worksheetId: string, percentFilled: number): Promise<void> {
+  const db = await getDB();
+  const existing = await db.get('worksheet-status', worksheetId) as WorksheetStatus | undefined;
+  await db.put('worksheet-status', {
+    worksheetId,
+    isComplete: true,
+    percentFilled,
+    startedAt: existing?.startedAt ?? Date.now(),
+    completedAt: Date.now(),
+    lastUpdatedAt: Date.now(),
+  });
+}
+
+export async function markWorksheetStarted(worksheetId: string): Promise<void> {
+  const db = await getDB();
+  const existing = await db.get('worksheet-status', worksheetId) as WorksheetStatus | undefined;
+  if (!existing) {
+    await db.put('worksheet-status', {
+      worksheetId,
+      isComplete: false,
+      percentFilled: 0,
+      startedAt: Date.now(),
+      lastUpdatedAt: Date.now(),
+    });
+  }
+}
+
+export async function getWorksheetStatus(worksheetId: string): Promise<WorksheetStatus | null> {
+  const db = await getDB();
+  return (await db.get('worksheet-status', worksheetId)) ?? null;
+}
+
+export async function getAllWorksheetStatuses(): Promise<WorksheetStatus[]> {
+  const db = await getDB();
+  return db.getAll('worksheet-status');
+}
+
+export async function clearWorksheetAnswers(worksheetId: string): Promise<void> {
+  const db = await getDB();
+  const all = await db.getAllFromIndex('worksheet-answers', 'by-worksheet', worksheetId);
+  const tx = db.transaction('worksheet-answers', 'readwrite');
+  await Promise.all(all.map((a) => tx.store.delete(a.key)));
+  await tx.done;
+  await db.delete('worksheet-status', worksheetId);
+}
+
+export async function updateReadingProgress(
+  chapterId: number,
+  sectionId: string,
+  totalSections: number
+): Promise<void> {
+  const db = await getDB();
+  const existing = (await db.get('reading-progress', chapterId)) as ReadingProgress | undefined;
+  const visited = new Set(existing?.visitedSectionIds ?? []);
+  visited.add(sectionId);
+  const pct = Math.round((visited.size / totalSections) * 100);
+  await db.put('reading-progress', {
+    chapterId,
+    visitedSectionIds: Array.from(visited),
+    totalSections,
+    percentComplete: pct,
+    startedAt: existing?.startedAt ?? Date.now(),
+    completedAt: pct >= 100 ? (existing?.completedAt ?? Date.now()) : undefined,
+    lastVisitedAt: Date.now(),
+    lastSectionId: sectionId,
+  });
+}
+
+export async function getAllReadingProgress(): Promise<ReadingProgress[]> {
+  const db = await getDB();
+  return db.getAll('reading-progress');
+}
+
+export async function exportAllData(): Promise<string> {
+  const db = await getDB();
+  const [answers, statuses, progress] = await Promise.all([
+    db.getAll('worksheet-answers'),
+    db.getAll('worksheet-status'),
+    db.getAll('reading-progress'),
+  ]);
+  return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), answers, statuses, progress }, null, 2);
+}
+
+export async function importData(json: string): Promise<void> {
+  const data = JSON.parse(json) as {
+    version: number;
+    answers: WorksheetAnswer[];
+    statuses: WorksheetStatus[];
+    progress: ReadingProgress[];
+  };
+  if (data.version !== 1) throw new Error('نسخه داده ناسازگار است');
+  const db = await getDB();
+  const tx = db.transaction(['worksheet-answers', 'worksheet-status', 'reading-progress'], 'readwrite');
+  await Promise.all([
+    ...data.answers.map((a) => tx.objectStore('worksheet-answers').put(a)),
+    ...data.statuses.map((s) => tx.objectStore('worksheet-status').put(s)),
+    ...data.progress.map((p) => tx.objectStore('reading-progress').put(p)),
+  ]);
+  await tx.done;
+}
+
+export async function clearAllData(): Promise<void> {
+  const db = await getDB();
+  const tx = db.transaction(['worksheet-answers', 'worksheet-status', 'reading-progress', 'preferences'], 'readwrite');
+  await Promise.all([
+    tx.objectStore('worksheet-answers').clear(),
+    tx.objectStore('worksheet-status').clear(),
+    tx.objectStore('reading-progress').clear(),
+    tx.objectStore('preferences').clear(),
+  ]);
+  await tx.done;
+}

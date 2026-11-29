@@ -1,0 +1,37 @@
+{
+  "id": "W-15-18",
+  "chapterId": 15,
+  "sequenceInChapter": 248,
+  "title": "ماتریس بده‌بستان مسیر رشد | مسیر: هسته (Core)",
+  "description": "مسیرها را با ارزش، سرمایه، سرعت، کنترل، قابلیت و برگشت‌ناپذیری مقایسه کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مسیرارزش/سرعتسرمایه/قابلیتکنترل/ریسک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مسیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ارزش/سرعت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سرمایه/قابلیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "کنترل/ریسک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

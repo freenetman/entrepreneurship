@@ -1,0 +1,38 @@
+{
+  "id": "W-16-15",
+  "chapterId": 16,
+  "sequenceInChapter": 273,
+  "title": "سناریو و نیاز تأمین مالی | مسیر: هسته (Core)",
+  "description": "پایه و فشار را کنار مبلغ، زمان و کاربرد وجوه بنویسید.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "سناریو"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "کمترین نقد"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "نیاز مالی"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "نقطه‌ای که سرمایه باید برساند"
+        }
+      ]
+    }
+  ]
+}

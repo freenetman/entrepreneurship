@@ -1,0 +1,37 @@
+{
+  "id": "W-16-06",
+  "chapterId": 16,
+  "sequenceInChapter": 264,
+  "title": "مدل کسب‌وکار و درآمد | مسیر: هسته (Core)",
+  "description": "خلق، تحویل و کسب ارزش را در یک منطق واحد ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جزء مدلنسخه نهاییشاهد/فرضناسازگاری بازمشتریکانالرابطهدرآمدهزینهفعالیت/منبع/شریک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء مدل",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نسخه نهایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد/فرض",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ناسازگاری باز",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

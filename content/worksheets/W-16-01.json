@@ -1,0 +1,38 @@
+{
+  "id": "W-16-01",
+  "chapterId": 16,
+  "sequenceInChapter": 259,
+  "title": "مخاطب و تصمیم برنامه | مسیر: هسته (Core)",
+  "description": "یک نسخه واحد برای همه مخاطبان مناسب نیست.",
+  "category": "core",
+  "fields": [],
+  "repeatableGroups": [
+    {
+      "id": "rg1",
+      "label": "ردیف 1",
+      "addLabel": "افزودن ردیف",
+      "fields": [
+        {
+          "id": "col1",
+          "type": "text",
+          "label": "مخاطب"
+        },
+        {
+          "id": "col2",
+          "type": "text",
+          "label": "تصمیم مورد انتظار"
+        },
+        {
+          "id": "col3",
+          "type": "text",
+          "label": "سؤال اصلی او"
+        },
+        {
+          "id": "col4",
+          "type": "text",
+          "label": "سطح جزئیات"
+        }
+      ]
+    }
+  ]
+}

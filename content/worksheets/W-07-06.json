@@ -1,0 +1,128 @@
+{
+  "id": "W-07-06",
+  "chapterId": 7,
+  "sequenceInChapter": 80,
+  "title": "ساخت گزینه‌ها و دروازه توقف | مسیر: هسته (Core)",
+  "description": "حداقل سه گزینه، از جمله بازطراحی یا توقف، بسازید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "radio",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «گزینه» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "گزینهچه چیزی تغییر می‌کند؟منفعتآسیب/هزینهمجهولABCD",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه چیزی تغییر می‌کند؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منفعت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آسیب/هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "مجهول",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "radio",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «گزینه» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "گزینهقابل‌برگشت؟ABCD",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "قابل‌برگشت؟",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «دروازه توقف» به هم متصل‌اند."
+    },
+    {
+      "id": "f6",
+      "type": "table-rows",
+      "label": "دروازه توقفABCDنقض حق پایه؟آسیب شدید/برگشت‌ناپذیر؟فریب یا اجبار؟جبران ناممکن؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دروازه توقف",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "A",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "B",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "C",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "D",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «دروازه توقف» به هم متصل‌اند."
+    },
+    {
+      "id": "f8",
+      "type": "table-rows",
+      "label": "دروازه توقفدلیل/شاهدنقض حق پایه؟آسیب شدید/برگشت‌ناپذیر؟فریب یا اجبار؟جبران ناممکن؟",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دروازه توقف",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دلیل/شاهد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

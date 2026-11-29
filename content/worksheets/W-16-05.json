@@ -1,0 +1,37 @@
+{
+  "id": "W-16-05",
+  "chapterId": 16,
+  "sequenceInChapter": 263,
+  "title": "بازار، صنعت و رقابت | مسیر: هسته (Core)",
+  "description": "فقط داده‌ای را بیاورید که نتیجه تصمیمی دارد.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "موضوعیافتهاثر بر تصمیممنبعاندازه/روندجایگزینرقیبمانع ورودمعیار خرید",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "یافته",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر بر تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "منبع",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

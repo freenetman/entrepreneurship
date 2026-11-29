@@ -1,0 +1,37 @@
+{
+  "id": "W-15-07",
+  "chapterId": 15,
+  "sequenceInChapter": 237,
+  "title": "آمادگی تیم و مدیریت | مسیر: هسته (Core)",
+  "description": "نقش‌ها، تصمیم و دانش را برای حجم بیشتر بررسی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "حوزهوضعیتریسک در رشداقدامرهبرینقش‌هااستخدامدانشکنترل",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک در رشد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

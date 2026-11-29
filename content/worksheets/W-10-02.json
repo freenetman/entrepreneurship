@@ -1,0 +1,37 @@
+{
+  "id": "W-10-02",
+  "chapterId": 10,
+  "sequenceInChapter": 129,
+  "title": "صورت وضعیت مالی ساده | مسیر: هسته (Core)",
+  "description": "آنچه دارید را از منبع تأمین آن جدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "داراییمبلغمنبع تأمین/بدهی یا سرمایهتاریخ",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ",
+          "inputType": "number"
+        },
+        {
+          "key": "col3",
+          "label": "منبع تأمین/بدهی یا سرمایه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تاریخ",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

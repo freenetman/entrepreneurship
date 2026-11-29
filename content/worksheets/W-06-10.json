@@ -1,0 +1,74 @@
+{
+  "id": "W-06-10",
+  "chapterId": 6,
+  "sequenceInChapter": 72,
+  "title": "فهرست دارایی فکری | مسیر: هسته (Core)",
+  "description": "مالکیت، اجازه و استفاده شخص ثالث را قابل‌ردیابی کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «دارایی» به هم متصل‌اند."
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "داراییسازندهمالکسند/مجوزشخص ثالثمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹مورد ۱۰",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سازنده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "سند/مجوز",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "شخص ثالث",
+          "inputType": "text"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «دارایی» به هم متصل‌اند."
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "داراییمحرمانگی/ثبتاقدام/موعدمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶مورد ۷مورد ۸مورد ۹مورد ۱۰",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "محرمانگی/ثبت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اقدام/موعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

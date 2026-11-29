@@ -1,0 +1,37 @@
+{
+  "id": "W-16-14",
+  "chapterId": 16,
+  "sequenceInChapter": 272,
+  "title": "ورودی برنامه مالی | مسیر: هسته (Core)",
+  "description": "اعداد مالی باید از مفروضات عملیاتی مشترک تغذیه شوند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مفروضهمقدارمنبع/منطقاثر مالیتعداد مشتریقیمتظرفیتاستخدامشرایط وصول",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مفروضه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مقدار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منبع/منطق",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اثر مالی",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

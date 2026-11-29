@@ -1,0 +1,37 @@
+{
+  "id": "W-15-08",
+  "chapterId": 15,
+  "sequenceInChapter": 238,
+  "title": "ریسک‌های تشدیدشونده | مسیر: هسته (Core)",
+  "description": "رشد مشکلات پنهان را نیز مقیاس می‌کند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مشکل فعلیاثر در رشدنشانه زودهنگاماقدام",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مشکل فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اثر در رشد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نشانه زودهنگام",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

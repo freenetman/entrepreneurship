@@ -1,0 +1,37 @@
+{
+  "id": "W-16-12",
+  "chapterId": 16,
+  "sequenceInChapter": 270,
+  "title": "KPI تصمیم‌ساز | مسیر: هسته (Core)",
+  "description": "سنجه‌ای را نگه دارید که تغییرش تصمیم را عوض می‌کند.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "KPIتعریف/فرمولمنبعآستانه تصمیم",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "KPI",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تعریف/فرمول",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آستانه تصمیم",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

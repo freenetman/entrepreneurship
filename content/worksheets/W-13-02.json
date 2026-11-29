@@ -1,0 +1,37 @@
+{
+  "id": "W-13-02",
+  "chapterId": 13,
+  "sequenceInChapter": 186,
+  "title": "نگاشت دارایی به ابزار حفاظت | مسیر: هسته (Core)",
+  "description": "برای هر دارایی، ابزارهای محتمل و محدودیت‌ها را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "داراییحق مؤلف/علامت/پتنت/طرح/رازکشور/بازارقدم بعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "حق مؤلف/علامت/پتنت/طرح/راز",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کشور/بازار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "قدم بعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

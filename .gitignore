@@ -7,3 +7,10 @@ coverage/
 !.env.example
 *.log
 .DS_Store
+tsconfig.tsbuildinfo
+
+# Source DOCX files (kept locally for extraction, not committed to public repo)
+# Knowledge base must never be committed
+*.docx
+# Allow public downloads
+!public/downloads/*.docx

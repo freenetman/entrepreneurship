@@ -1,0 +1,37 @@
+{
+  "id": "W-16-08",
+  "chapterId": 16,
+  "sequenceInChapter": 266,
+  "title": "برنامه بازاریابی و فروش | مسیر: هسته (Core)",
+  "description": "بازار هدف، جایگاه، کانال، تبدیل و فروش را به شاخص وصل کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "مرحلهاقدام/کانالشاخصفرض/منبعآگاهیجذب/سرنخارزیابیفروشنگهداشت/معرفی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام/کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاخص",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "فرض/منبع",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

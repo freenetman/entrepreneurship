@@ -1,0 +1,37 @@
+{
+  "id": "W-15-14",
+  "chapterId": 15,
+  "sequenceInChapter": 244,
+  "title": "اتحاد راهبردی | مسیر: تکمیلی (Advanced)",
+  "description": "همکاری را به هدف، سهم و سازوکار خروج وصل کنید.",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "شریکهدف مشترکسهم هر طرفخروج/ریسک",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شریک",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هدف مشترک",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سهم هر طرف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "خروج/ریسک",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

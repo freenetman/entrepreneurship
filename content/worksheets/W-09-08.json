@@ -1,0 +1,37 @@
+{
+  "id": "W-09-08",
+  "chapterId": 9,
+  "sequenceInChapter": 119,
+  "title": "درخواست مشخص | مسیر: هسته (Core)",
+  "description": "درخواست را کوتاه، محدود و قابل ردکردن نگه دارید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "زمینهدرخواست مشخصاندازه کمکراه رد محترمانه",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "زمینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "درخواست مشخص",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اندازه کمک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "راه رد محترمانه",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

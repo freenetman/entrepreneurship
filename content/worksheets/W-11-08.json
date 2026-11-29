@@ -1,0 +1,37 @@
+{
+  "id": "W-11-08",
+  "chapterId": 11,
+  "sequenceInChapter": 153,
+  "title": "کنترل و هم‌راستایی | مسیر: هسته (Core)",
+  "description": "سرمایه مالکانه را فقط پول نبینید؛ حقوق تصمیم و افق را روشن کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "موضوعانتظار شماانتظار سرمایه‌گذارنقطه تعارض/راهکارکنترل تصمیمافق خروجریسک‌پذیریگزارش‌دهی",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "انتظار شما",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "انتظار سرمایه‌گذار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نقطه تعارض/راهکار",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

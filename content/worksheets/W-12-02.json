@@ -1,0 +1,37 @@
+{
+  "id": "W-12-02",
+  "chapterId": 12,
+  "sequenceInChapter": 168,
+  "title": "تفکیک مفاهیم | مسیر: هسته (Core)",
+  "description": "ایده، خلاقیت، اختراع، بهبود و نوآوری را از هم جدا کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "موردنوعچراگام بعد",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مورد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "چرا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "گام بعد",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}

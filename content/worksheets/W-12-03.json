@@ -1,0 +1,37 @@
+{
+  "id": "W-12-03",
+  "chapterId": 12,
+  "sequenceInChapter": 169,
+  "title": "نوع و شدت نوآوری | مسیر: هسته (Core)",
+  "description": "محصول/خدمت یا فرایند و همچنین تدریجی/رادیکال را ثبت کنید.",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "ابتکارحوزهشدت تغییرریسک/فرصت",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ابتکار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "حوزه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شدت تغییر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک/فرصت",
+          "inputType": "text"
+        }
+      ]
+    }
+  ]
+}
