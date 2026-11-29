@@ -9,6 +9,8 @@ assert.equal(readdirSync('content/worksheets').filter(f => f.endsWith('.json')).
 for (const meta of manifest.chapters) {
   const chapter = read(`content/chapters/${meta.slug}.json`);
   assert.ok(chapter.sections.length > 0);
+  assert.equal(chapter.sections[0].title, 'آغاز فصل');
+  assert.ok(chapter.sections[0].content.some(b => b.text?.includes('همراه عملی این فصل')));
   assert.ok(chapter.learningObjectives.length > 1, `Real objectives missing: ${meta.slug}`);
   assert.equal(chapter.worksheets.length, meta.worksheetCount);
   assert.deepEqual(chapter.worksheets.map(w => w.id), manifest.worksheets.filter(w => w.chapterId === meta.id).map(w => w.id));

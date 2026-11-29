@@ -67,6 +67,11 @@ export function parseChapterHTML(html: string, chapterId: number): ParsedSection
     const tag = node.tagName?.toLowerCase() ?? '';
     const text = cleanText(node.structuredText);
 
+    // Chapter lead paragraphs precede the first H2 in the source DOCX.
+    // Keep them as a real section rather than silently dropping them.
+    if (!currentSection && tag !== 'h2' && (text || node.querySelector('img'))) {
+      currentSection = { id: sectionId(chapterId, sectionIdx++), title: 'آغاز فصل', content: [], subsections: [] };
+    }
     const images = tag === 'img' ? [node] : node.querySelectorAll('img');
     for (const image of images) {
       const block: ContentBlock = { type: 'image', src: image.getAttribute('src'), alt: image.getAttribute('alt') || 'نمودار آموزشی منبع' };
