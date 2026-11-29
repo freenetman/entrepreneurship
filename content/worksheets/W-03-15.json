@@ -1,0 +1,202 @@
+{
+  "id": "W-03-15",
+  "chapterId": 3,
+  "sequenceInChapter": 15,
+  "title": "نقشه آزمون‌های امکان‌پذیری",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرض/مجهول",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اثر اگر غلط باشد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آزمون کمینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "معیار پیشینی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرض/مجهول",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سقف زیان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ترتیب",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "موعد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "وابستگی ترتیب",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کدام آزمون باید پیش از همه اجرا شود و چرا؟",
+          "col2": ""
+        },
+        {
+          "col1": "کدام آزمون فقط در صورت موفقیت قبلی معنا دارد؟",
+          "col2": ""
+        },
+        {
+          "col1": "پس از هر آزمون چه تصمیمی گرفته می‌شود؟",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch03-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "آزمون‌ها را بر اساس اثر بر تصمیم و هزینه یادگیری مرتب کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «فرض/مجهول» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «فرض/مجهول» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

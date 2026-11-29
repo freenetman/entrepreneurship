@@ -1,0 +1,99 @@
+{
+  "id": "W-13-10",
+  "chapterId": 13,
+  "sequenceInChapter": 10,
+  "title": "استفاده از دارایی دیگران",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی شخص ثالث",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مجوز/شرایط",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "استفاده ما",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ریسک/اقدام",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch13-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "مجوز کد، محتوا، تصویر، داده و ابزار را بررسی کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

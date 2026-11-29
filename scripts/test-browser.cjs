@@ -1,0 +1,52 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+(async () => {
+ const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}),args:['--no-sandbox']});
+ const context=await browser.newContext();const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const base=process.env.TEST_BASE_URL || 'http://localhost:3102';
+ for (let attempt = 0; ; attempt++) {
+   try { const response = await fetch(base); if (!response.ok) throw new Error('Site not ready'); break; }
+   catch (error) { if (attempt >= 30) throw error; await new Promise(resolve => setTimeout(resolve, 1000)); }
+ }
+ await page.goto(base+'/my-learning');
+ await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
+ console.log('PASS empty dashboard exposes import/export');
+ await page.goto(base+'/workbook/W-03-10');
+ await page.locator('table input').first().waitFor();
+ const tables=page.locator('table');
+ // Edit separate fields rapidly: previously the shared timer dropped the first.
+ await tables.nth(0).locator('input').nth(1).fill('first-table-persisted');
+ await tables.nth(1).locator('input').nth(1).fill('second-table-persisted');
+ await page.getByText('ذخیره شد ✓',{exact:true}).waitFor();
+ await page.reload();await page.locator('table input').first().waitFor();
+ assert.equal(await page.locator('table').nth(0).locator('input').nth(1).inputValue(),'first-table-persisted');
+ assert.equal(await page.locator('table').nth(1).locator('input').nth(1).inputValue(),'second-table-persisted');
+ console.log('PASS rapid edits to multiple fields survive reload');
+ await page.locator('table').nth(0).locator('input').nth(1).fill('must-be-cleared');
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'پاک کردن پاسخ‌ها',exact:true}).click();
+ // A click dispatches the async action; wait for the committed clear before reloading.
+ await page.waitForFunction(() => document.querySelectorAll('table')[0].querySelectorAll('input')[1].value !== 'must-be-cleared');
+ await page.reload();await page.locator('table input').first().waitFor();
+ assert.notEqual(await page.locator('table').nth(0).locator('input').nth(1).inputValue(),'must-be-cleared');
+ console.log('PASS clear does not resurrect queued answers');
+ await page.goto(base+'/workbook/W-01-01');await page.locator('table input').first().waitFor();
+ await page.locator('table input').nth(1).fill('backup-answer');await page.getByText('ذخیره شد ✓',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'علامت‌گذاری به عنوان تکمیل‌شده',exact:true}).click();
+ await page.goto(base+'/my-learning');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'خروجی JSON',exact:true}).click();
+ const dl=await downloadEvent;const json=fs.readFileSync(await dl.path(),'utf8');assert.ok(json.includes('backup-answer'));
+ page.once('dialog',d=>d.accept());await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه داده‌ها',exact:true}).click()]);
+ await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
+ await Promise.all([page.waitForEvent('load'), page.locator('input[type=file]').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(json)})]);
+ await page.goto(base+'/workbook/W-01-01');await page.locator('table input').first().waitFor();
+ assert.equal(await page.locator('table input').nth(1).inputValue(),'backup-answer');console.log('PASS export/clear/import round trip');
+ await page.goto(base+'/search?q='+encodeURIComponent('خلق ارزش'));await page.locator('a[href="/library#glossary"]').first().waitFor();
+ await page.getByRole('button',{name:'واژه‌نامه',exact:true}).click();await page.locator('a[href="/library#glossary"]').first().waitFor();console.log('PASS glossary search and type filter');
+ await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')+'/course/chapter-01');
+ await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
+ await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await context.setOffline(true);
+ await page.goto(base+'/unvisited-offline-test');await page.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor();console.log('PASS installed service worker and offline fallback');
+ assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

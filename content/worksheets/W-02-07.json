@@ -1,0 +1,126 @@
+{
+  "id": "W-02-07",
+  "chapterId": 2,
+  "sequenceInChapter": 7,
+  "title": "یادداشت جلسه",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شناسه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تاریخ/کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "رضایت ثبت شد؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "ضبط مجاز؟",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "یادداشت و شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "موقعیت و رخداد اخیر",
+          "col2": ""
+        },
+        {
+          "col1": "گام‌های واقعی",
+          "col2": ""
+        },
+        {
+          "col1": "ابزار و راه‌حل فعلی",
+          "col2": ""
+        },
+        {
+          "col1": "پیامد: زمان، پول، خطر، فشار یا فرصت",
+          "col2": ""
+        },
+        {
+          "col1": "انگیزه و کارکرد موردنظر",
+          "col2": ""
+        },
+        {
+          "col1": "آنچه نشان داده شد: فایل، فرم، پیام یا فرایند",
+          "col2": ""
+        },
+        {
+          "col1": "نقل‌معنا یا عبارت کلیدی",
+          "col2": ""
+        },
+        {
+          "col1": "شواهد مخالف فرض من",
+          "col2": ""
+        },
+        {
+          "col1": "مشاهده من",
+          "col2": ""
+        },
+        {
+          "col1": "تفسیر موقت من",
+          "col2": ""
+        },
+        {
+          "col1": "پرسش باز بعدی",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch02-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای هر مشارکت‌کننده یک نسخه از این برگه بسازید. مشاهده، گفته و تفسیر را جدا نگه دارید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

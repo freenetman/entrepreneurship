@@ -1,0 +1,172 @@
+{
+  "id": "W-04-04",
+  "chapterId": 4,
+  "sequenceInChapter": 4,
+  "title": "مسیر کانال",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "کار مشتری",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "معیار",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "آگاهی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "ارزیابی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "خرید",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تحویل",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فعال‌سازی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پشتیبانی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تمدید/خروج",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هزینه/زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خطر",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "آگاهی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "ارزیابی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "خرید",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تحویل",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "فعال‌سازی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "پشتیبانی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تمدید/خروج",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch04-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای هر مرحله، کار مشتری و اقتصاد کانال را ببینید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

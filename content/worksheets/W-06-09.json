@@ -1,0 +1,184 @@
+{
+  "id": "W-06-09",
+  "chapterId": 6,
+  "sequenceInChapter": 9,
+  "title": "نقشه نیروی کار",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "واقعیت کنترل/وابستگی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "جبران/تکلیف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "دسترسی/ایمنی",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "مالکیت خروجی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پایان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "بررسی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch06-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "واقعیت رابطه را ثبت کنید و طبقه‌بندی را محلی بررسی کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -16,10 +17,23 @@ export function SiteHeader() {
             <span className="mt-1 text-[10px] text-muted-foreground sm:text-xs">دوره جامع کارآفرینی</span>
           </span>
         </Link>
-        <nav aria-label="ناوبری اصلی" className="flex items-center gap-3 text-sm sm:gap-6">
-          <Link href="/#course" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">مسیر یادگیری</Link>
-          <Link href="/memorial/" className="text-muted-foreground transition-colors hover:text-foreground">یادبود</Link>
-          <Link href="/#about" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">درباره</Link>
+
+        <nav aria-label="ناوبری اصلی" className="flex items-center gap-1 text-sm sm:gap-2">
+          <Link href="/course" className="hidden rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:inline">دوره</Link>
+          <Link href="/workbook" className="hidden rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:inline">دفتر تمرین</Link>
+          <Link href="/library" className="hidden rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:inline">کتابخانه</Link>
+          <Link href="/memorial/" className="hidden rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:inline">یادبود</Link>
+          <Link
+            href="/search"
+            aria-label="جستجو"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </Link>
+          <ThemeToggle />
+          <Link href="/my-learning" className="hidden rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground transition-colors hover:opacity-90 sm:inline">پیشرفت من</Link>
         </nav>
       </div>
     </header>
@@ -28,13 +42,38 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-[#f1efe9]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>دانش باید در دسترس همگان باشد.</p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/memorial/" className="hover:text-foreground">یادبود</Link>
-          <a href="https://github.com/freenetman/entrepreneurship" className="hover:text-foreground" rel="noreferrer">مخزن پروژه</a>
-          <span dir="ltr" className="text-xs">Free learning · Open access</span>
+    <footer className="mt-20 border-t border-border bg-secondary/40 dark:bg-secondary/20">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="mb-3 font-semibold text-foreground">دوره</p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/course" className="hover:text-foreground">سرفصل‌ها</Link></li>
+              <li><Link href="/workbook" className="hover:text-foreground">دفتر تمرین</Link></li>
+              <li><Link href="/my-learning" className="hover:text-foreground">پیشرفت من</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="mb-3 font-semibold text-foreground">منابع</p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/library" className="hover:text-foreground">کتابخانه</Link></li>
+              <li><Link href="/library#glossary" className="hover:text-foreground">واژه‌نامه</Link></li>
+              <li><Link href="/search" className="hover:text-foreground">جستجو</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="mb-3 font-semibold text-foreground">پروژه</p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/memorial/" className="hover:text-foreground">یادبود</Link></li>
+              <li><a href="https://github.com/freenetman/entrepreneurship" className="hover:text-foreground" rel="noreferrer">مخزن پروژه</a></li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground leading-relaxed">دانش باید در دسترس همگان باشد. این مجموعه آزاد، رایگان و بدون الزام به ثبت‌نام است.</p>
+          </div>
+        </div>
+        <div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+          <span>آموزش آزاد · بدون تبلیغ · حفظ حریم خصوصی</span>
         </div>
       </div>
     </footer>

@@ -1,0 +1,57 @@
+{
+  "id": "W-11-21",
+  "chapterId": 11,
+  "sequenceInChapter": 21,
+  "title": "یادداشت تصمیم تأمین مالی",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه منتخب",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چرا",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ریسک/بده‌بستان",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شرط/تاریخ بازبینی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch11-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "انتخاب را همراه با دلیل، ریسک و شرط بازبینی ثبت کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

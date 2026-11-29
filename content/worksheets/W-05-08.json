@@ -1,0 +1,196 @@
+{
+  "id": "W-05-08",
+  "chapterId": 5,
+  "sequenceInChapter": 8,
+  "title": "فرایند و رفتار خرید",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله/رخداد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه کسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "زمان",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۹",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله/رخداد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ریسک/مانع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۹",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch05-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "یک خرید اخیر یا انتخاب جایگزین را قدم‌به‌قدم بازسازی کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله/رخداد» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله/رخداد» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

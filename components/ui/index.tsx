@@ -57,4 +57,49 @@ function Badge({ className, variant = "default", ...props }: React.ComponentProp
   return <span data-slot="badge" className={cn("inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium", variants[variant], className)} {...props} />;
 }
 
-export { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge, buttonVariants };
+function Input({ className, ...props }: React.ComponentProps<"input">) {
+  return (
+    <input
+      data-slot="input"
+      className={cn(
+        "flex w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <textarea
+      data-slot="textarea"
+      className={cn(
+        "flex w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 resize-y leading-7",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+function Progress({ value = 0, className, ...props }: React.ComponentProps<"div"> & { value?: number }) {
+  return (
+    <div
+      data-slot="progress"
+      role="progressbar"
+      aria-valuenow={value}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      className={cn("h-2 w-full overflow-hidden rounded-full bg-secondary", className)}
+      {...props}
+    >
+      <div
+        className="h-full bg-primary transition-all duration-300"
+        style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+      />
+    </div>
+  );
+}
+
+export { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge, Input, Textarea, Progress, buttonVariants };

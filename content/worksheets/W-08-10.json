@@ -1,0 +1,211 @@
+{
+  "id": "W-08-10",
+  "chapterId": 8,
+  "sequenceInChapter": 10,
+  "title": "نقشه سفر و اصطکاک",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام مشتری",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پرسش/احساس",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نقطه تماس",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اصطکاک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "تشخیص",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "بررسی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تصمیم",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "شروع",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "استفاده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تداوم/معرفی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "معیار عبور",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "تشخیص",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "بررسی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تصمیم",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "شروع",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "استفاده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تداوم/معرفی",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "اصطکاک اولویت‌دار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "علت فرضی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر بر چه کسی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "آزمایش اصلاح",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "نگهبان",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

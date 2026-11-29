@@ -1,0 +1,183 @@
+{
+  "id": "W-04-02",
+  "chapterId": 4,
+  "sequenceInChapter": 2,
+  "title": "بخش مشتری و نقش‌ها",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "فرد/گروه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نتیجه مطلوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مانع",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اختیار/بودجه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کاربر",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "بهره‌مند",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تصمیم‌گیرنده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پرداخت‌کننده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "دروازه‌بان",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فرد متأثر",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مجهول",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کاربر",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "بهره‌مند",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تصمیم‌گیرنده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "پرداخت‌کننده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "دروازه‌بان",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "فرد متأثر",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تعریف بخش اصلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "چه کسانی، در چه موقعیتی، با چه رفتار/نیاز و چه مسیر دسترسی؟",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch04-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "گروه را با موقعیت، رفتار و منطق خرید محدود کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

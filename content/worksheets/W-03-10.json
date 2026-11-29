@@ -1,0 +1,239 @@
+{
+  "id": "W-03-10",
+  "chapterId": 3,
+  "sequenceInChapter": 10,
+  "title": "منابع، تیم و شکاف",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چرا حیاتی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "موجود",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شکاف",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "راه تأمین",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مهارت حوزه",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مهارت فنی/تولید",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فروش/دسترسی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "عملیات/کیفیت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مالی/اداری",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "اعتماد/مجوز/داده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "زمان و ظرفیت روانی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مهارت حوزه",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مهارت فنی/تولید",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "فروش/دسترسی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "عملیات/کیفیت",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مالی/اداری",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "اعتماد/مجوز/داده",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "زمان و ظرفیت روانی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "شریک/نقش پیشنهادی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تعهد زمانی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مسئولیت نتیجه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اختیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "شرط ادامه/خروج",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch03-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "نیاز مرحله بعد را بنویسید؛ نه ساختار نهایی شرکت را."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نیاز» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نیاز» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

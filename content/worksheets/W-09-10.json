@@ -1,0 +1,69 @@
+{
+  "id": "W-09-10",
+  "chapterId": 9,
+  "sequenceInChapter": 10,
+  "title": "آمادگی رویداد",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "رویداد/موقعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هدف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "۳ نفر/گروه اولویت‌دار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "۳ سؤال باز",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch09-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "پیش از رویداد هدف و فهرست کوتاه داشته باشید؛ هدف کیفیت گفت‌وگوست نه تعداد کارت."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

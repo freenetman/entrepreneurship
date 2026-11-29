@@ -1,0 +1,136 @@
+{
+  "id": "W-08-20",
+  "chapterId": 8,
+  "sequenceInChapter": 20,
+  "title": "ثبت اعتراض و بده‌بستان مذاکره",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "اعتراض",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "علت بررسی‌شده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پاسخ/شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "امتیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "بده‌بستان",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "اعتراض",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خط قرمز",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نتیجه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "اعتراض را ابتدا به یک ابهام قابل‌بررسی تبدیل کنید؛ پاسخ آماده جای فهم علت را نمی‌گیرد. اگر امتیازی می‌دهید، اثر آن بر قیمت، دامنه، زمان و ریسک را بنویسید و متقابلاً تعهد روشن بخواهید. فریب، فوریت ساختگی و فشار بر آسیب‌پذیری مشتری مجاز نیست."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «اعتراض» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «اعتراض» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

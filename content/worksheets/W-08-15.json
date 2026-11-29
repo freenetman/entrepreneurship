@@ -1,0 +1,136 @@
+{
+  "id": "W-08-15",
+  "chapterId": 8,
+  "sequenceInChapter": 15,
+  "title": "تعریف قیف و شرط عبور",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شرط ورود",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد خروج",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اقدام بعدی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تاریخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل توقف",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای یک نوع فروش مشخص، مرحله‌ها را از تماس اولیه تا تعهد و تحویل تعریف کنید. شرط عبور باید شاهد قابل‌مشاهده داشته باشد؛ صرف گذشت زمان یا خوش‌بینی فروشنده، فرصت را جلو نمی‌برد. حق رد، توقف و پیگیری با رضایت را حفظ کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

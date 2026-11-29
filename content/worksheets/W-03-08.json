@@ -1,0 +1,229 @@
+{
+  "id": "W-03-08",
+  "chapterId": 3,
+  "sequenceInChapter": 8,
+  "title": "وابستگی و آزمون فنی",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز/وابستگی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک بیرونی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "واقعیت فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "خطر",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "آزمون کمینه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "داده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "اتصال/API",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کارایی/ظرفیت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "دقت/کیفیت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "امنیت/بازیابی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "نگهداری/پشتیبانی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز/وابستگی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "گزینه جایگزین",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "داده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "اتصال/API",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "کارایی/ظرفیت",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "دقت/کیفیت",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "امنیت/بازیابی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "نگهداری/پشتیبانی",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ساخت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خرید",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شریک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "دستی موقت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "زمان",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "هزینه کل",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کنترل/داده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "قفل‌شدن/خروج",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "انتخاب موقت و دلیل",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch03-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "یک نمایش را با شرایط واقعی، نگهداری و امنیت اشتباه نگیرید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نیاز/وابستگی» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نیاز/وابستگی» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

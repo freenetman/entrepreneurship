@@ -1,0 +1,167 @@
+{
+  "id": "W-04-06",
+  "chapterId": 4,
+  "sequenceInChapter": 6,
+  "title": "جریان‌های درآمد",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جریان",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "واحد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پرداخت‌کننده",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "محرک ارزش",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "سازوکار قیمت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "جایگزین",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جریان",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "صورتحساب/وصول",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "لغو/ریسک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "جایگزین",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کنترل",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "چرا پرداخت‌کننده این سازوکار را می‌پذیرد؟",
+          "col2": ""
+        },
+        {
+          "col1": "کدام هزینه با رشد این جریان افزایش می‌یابد؟",
+          "col2": ""
+        },
+        {
+          "col1": "زمان ورود نقد با زمان خروج نقد چگونه مقایسه می‌شود؟",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch04-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "واحد و زمان را روشن کنید؛ نام الگو کافی نیست."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «جریان» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «جریان» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

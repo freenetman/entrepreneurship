@@ -1,0 +1,81 @@
+{
+  "id": "W-12-09",
+  "chapterId": 12,
+  "sequenceInChapter": 9,
+  "title": "زیرساخت نوآوری",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "منبع/قابلیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "وضعیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شکاف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "زمان",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "بودجه",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "داده",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مهارت",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مالک تصمیم",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch12-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "توان سازمانی، بودجه، زمان، داده و دسترسی را بررسی کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

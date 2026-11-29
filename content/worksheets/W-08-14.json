@@ -1,0 +1,447 @@
+{
+  "id": "W-08-14",
+  "chapterId": 8,
+  "sequenceInChapter": 14,
+  "title": "برنامه ۹۰روزه و مرور هفتگی",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "چرخه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تصمیم هدف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "آزمایش‌ها",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "سقف منبع",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "روز ۱–۳۰: بازار و پیام",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "روز ۳۱–۶۰: پیشنهاد و تبدیل",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "روز ۶۱–۹۰: کانال و تکرار",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "چرخه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "معیار/نگهبان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دروازه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "روز ۱–۳۰: بازار و پیام",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "روز ۳۱–۶۰: پیشنهاد و تبدیل",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "روز ۶۱–۹۰: کانال و تکرار",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هفته",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "داده/شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کیفیت اجرا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "یادگیری",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "تصمیم",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۷",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "جدول 4",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هفته",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "کار بعد/مالک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": ""
+        },
+        {
+          "col1": "۲",
+          "col2": ""
+        },
+        {
+          "col1": "۳",
+          "col2": ""
+        },
+        {
+          "col1": "۴",
+          "col2": ""
+        },
+        {
+          "col1": "۵",
+          "col2": ""
+        },
+        {
+          "col1": "۶",
+          "col2": ""
+        },
+        {
+          "col1": "۷",
+          "col2": ""
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "type": "table-rows",
+      "label": "جدول 5",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هفته",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "داده/شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کیفیت اجرا",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "یادگیری",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "تصمیم",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۸",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۹",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۱۰",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۱۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۱۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۱۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "type": "table-rows",
+      "label": "جدول 6",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "هفته",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "کار بعد/مالک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۸",
+          "col2": ""
+        },
+        {
+          "col1": "۹",
+          "col2": ""
+        },
+        {
+          "col1": "۱۰",
+          "col2": ""
+        },
+        {
+          "col1": "۱۱",
+          "col2": ""
+        },
+        {
+          "col1": "۱۲",
+          "col2": ""
+        },
+        {
+          "col1": "۱۳",
+          "col2": ""
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "type": "table-rows",
+      "label": "جدول 7",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دروازه چرخه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "ادامه/اصلاح/توقف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد اصلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مجهول باقی‌مانده",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "نسخه بعد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "پایان روز ۳۰",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پایان روز ۶۰",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پایان روز ۹۰",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «چرخه» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «چرخه» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «هفته» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «هفته» به هم متصل‌اند."
+        }
+      ],
+      "subsections": [
+        {
+          "id": "ch08-s1-1",
+          "title": "ادامه برگه ۱۴ — مرور هفته‌های ۸ تا ۱۳",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «هفته» به هم متصل‌اند."
+            },
+            {
+              "type": "paragraph",
+              "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «هفته» به هم متصل‌اند."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

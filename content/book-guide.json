@@ -1,0 +1,3552 @@
+[
+  {
+    "id": "ch00-s1",
+    "title": "راهنمای کتاب",
+    "content": [
+      {
+        "type": "callout",
+        "variant": "info",
+        "label": "کتاب جامع کارآفرینی فارسی",
+        "content": []
+      },
+      {
+        "type": "paragraph",
+        "text": "خودآموز عملی از آمادگی فردی تا برنامه کسب‌وکار قابل دفاع"
+      },
+      {
+        "type": "callout",
+        "variant": "info",
+        "label": "فصل‌های ۱ تا ۱۶",
+        "content": []
+      },
+      {
+        "type": "paragraph",
+        "text": "بازبینی نهایی ۶ آذر ۱۴۰۵"
+      },
+      {
+        "type": "paragraph",
+        "text": "متن آموزشی مستقل همراه با مثال، تمرین، پروژه و پاسخ‌های تشریحی"
+      },
+      {
+        "type": "paragraph",
+        "text": "این مجموعه برای مخاطب فارسی‌زبان تدوین شده و به نظام اداری یا برنامه حمایتی یک کشور وابسته نیست. سناریوهای آموزشی فرضی‌اند، مگر آنکه منبع و دامنه یک نمونه واقعی صریحاً معرفی شده باشد."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s2",
+    "title": "راهنمای استفاده",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "این کتاب مسیر شانزده‌فصلی دوره را در یک متن آموزشی پیوسته جمع می‌کند. مخاطب آن فرد یا تیمی است که می‌خواهد درباره آغاز، اصلاح، اداره یا رشد یک کسب‌وکار با شواهد و تعهد متناسب تصمیم بگیرد؛ شکل کسب‌وکار می‌تواند خدماتی، تولیدی، محلی یا دیجیتال باشد."
+      },
+      {
+        "type": "paragraph",
+        "text": "فصل‌ها را با یک موقعیت واقعیِ مجاز یا سناریوی فرضی ثابت پیش ببرید. وعده و اهداف هر فصل را بخوانید، مثال‌ها را با فرض‌های خود مقایسه کنید، سپس پروژه متناظر را در دفتر تمرین اجرا کنید. پاسخ‌نامه برای سنجش منطق پاسخ است؛ پاسخ متفاوت با فرض و شاهد معتبر می‌تواند قابل دفاع باشد."
+      },
+      {
+        "type": "paragraph",
+        "text": "در این نسخه، فروش در فصل هشتم، عملیات در فصل چهاردهم و پایداری و تاب‌آوری در فصل‌های پانزدهم و شانزدهم به اهداف، آموزش، ارزیابی و پروژه وصل شده‌اند. شماره و ترتیب شانزده فصل حفظ شده است."
+      },
+      {
+        "type": "paragraph",
+        "text": "ثبت «نمی‌دانیم» همراه با روش روشن‌شدن، از عدد یا ادعای بی‌پشتوانه مفیدتر است. هر عدد نمونه با واحد و دامنه خود خوانده شود؛ آستانه فرضی مثال، معیار عمومی موفقیت یا توصیه سرمایه‌گذاری نیست."
+      },
+      {
+        "type": "paragraph",
+        "text": "سه فایل هم‌نسخه نقش‌های مکمل دارند: کتاب برای یادگیری و توضیح؛ دفتر تمرین برای اجرا و پرونده تصمیم؛ هسته دانشی برای مراجعه، روابط مفهومی، منبع و نگهداری هماهنگی مجموعه."
+      },
+      {
+        "type": "paragraph",
+        "text": "برای اجرای هر فصل، از دفتر تمرین جامع هم‌نسخه استفاده کنید. شناسه‌های W به برگه‌ها، P به پروژه‌های فصل و I به مرورهای تلفیقی اشاره دارند. منابع شماره‌دار در پایان کتاب و واژه‌نامه مشترک برای مراجعه در دسترس‌اند."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s3",
+    "title": "فهرست فصل‌ها و بخش‌ها",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "عنوان‌ها پیوند داخلی دارند. شماره صفحه‌ها با همین نسخه کنترل شده‌اند؛ پس از ویرایش متن در Word، فیلدها را با انتخاب همه متن و فرمان به‌روزرسانی فیلد تازه کنید."
+      },
+      {
+        "type": "table",
+        "headers": [],
+        "rows": [
+          [
+            "فصل اول کارآفرینی واقعاً چیست و آیا برای من مناسب است؟",
+            "۴"
+          ],
+          [
+            "فصل دوم ایده‌ام واقعاً یک فرصت است؟",
+            "۱۶"
+          ],
+          [
+            "فصل سوم این فرصت واقعاً شدنی است؟",
+            "۳۰"
+          ],
+          [
+            "فصل چهارم کسب‌وکار چگونه واقعاً کار می‌کند؟",
+            "۴۶"
+          ],
+          [
+            "فصل پنجم در چه زمینی بازی می‌کنید؟",
+            "۵۷"
+          ],
+          [
+            "فصل ششم پیش از امضا و ثبت، چه چیزی باید روشن باشد؟",
+            "۶۶"
+          ],
+          [
+            "فصل هفتم وقتی کار درست هزینه دارد، چگونه تصمیم بگیریم؟",
+            "۷۷"
+          ],
+          [
+            "فصل هشتم بازاریابی و فروش آزمون‌پذیر: چگونه انتخاب بازار را به تعهد قابل‌تحویل تبدیل کنیم؟",
+            "۸۸"
+          ],
+          [
+            "فصل نهم شبکه‌سازی را چگونه به سرمایه رابطه‌ای تبدیل کنیم؟",
+            "۱۰۲"
+          ],
+          [
+            "فصل دهم پول کسب‌وکار را چگونه بفهمیم و مدیریت کنیم؟",
+            "۱۱۰"
+          ],
+          [
+            "فصل یازدهم پول را از کجا بیاوریم و کدام منبع مالی واقعاً به کسب‌وکار ما می‌خورد؟",
+            "۱۱۹"
+          ],
+          [
+            "فصل دوازدهم چطور نوآوری را از ایده به نتیجه قابل استفاده تبدیل کنیم؟",
+            "۱۲۹"
+          ],
+          [
+            "فصل سیزدهم چه چیزی از کسب‌وکار من باید محافظت شود و چگونه؟",
+            "۱۳۷"
+          ],
+          [
+            "فصل چهاردهم اداره تکرارپذیر کسب‌وکار: چگونه وابستگی خطرناک به افراد را کم کنیم؟",
+            "۱۴۵"
+          ],
+          [
+            "فصل پانزدهم رشد پایدار و تاب‌آور: چه چیزی، چرا و با چه ظرفیتی؟",
+            "۱۵۶"
+          ],
+          [
+            "فصل شانزدهم برنامه کسب‌وکار: چگونه همه تصمیم‌ها را در یک منطق واحد جمع کنیم؟",
+            "۱۶۶"
+          ],
+          [
+            "فهرست منابع مشترک",
+            "۱۷۵"
+          ],
+          [
+            "واژه‌نامه مشترک دوره",
+            "۱۹۳"
+          ],
+          [
+            "پیوست A — ماتریس ارزیابی و شواهد یادگیری",
+            "۲۰۱"
+          ],
+          [
+            "پیوست B — پرونده کسب‌وکار پیوسته CASE-01",
+            "۲۰۴"
+          ],
+          [
+            "پیوست C — نقشه‌ها و نمودارهای آموزشی",
+            "۲۱۱"
+          ]
+        ]
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s4",
+    "title": "فهرست منابع مشترک",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "این فهرست مشترک از منابع ثبت‌شده در نسخه‌های مبنا و منابع اولیه مکمل تشکیل شده است. وجود یک منبع در فهرست به معنی بازخوانی کامل آن در این ویرایش نیست؛ دامنه مطالعه و تاریخ راستی‌آزمایی در هسته دانشی ثبت شده‌اند. قواعد حقوقی، مالیاتی، حمایتی و داده‌های بازار برای اجرای واقعی باید متناسب با کشور، صنعت و تاریخ تصمیم بررسی شوند."
+      }
+    ],
+    "subsections": [
+      {
+        "id": "ch00-s4-1",
+        "title": "[S001] Girişimcilik El Kitabı",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "KOSGEB؛ ویراستار: B. Zafer Erdoğan (2020). Girişimcilik El Kitabı. KOSGEB"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Bagimsiz/GEK.pdf"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: منبع ساختاری تطبیق فصل‌های ۱ تا ۱۶؛ محتوای حقوقی و حمایتی کشور مبدأ به قواعد عمومی تبدیل نشده است."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-2",
+        "title": "[S002] EntreComp: The Entrepreneurship Competence Framework",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Bacigalupo, M.; Kampylis, P.; Punie, Y.; Van den Brande, L. (2016). EntreComp: The Entrepreneurship Competence Framework. European Commission, Joint Research Centre"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://publications.jrc.ec.europa.eu/repository/handle/JRC101581"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: قابلیت کارآفرینانه، خلق ارزش، اقدام و یادگیری؛ فصل‌های ۱ تا ۴."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-3",
+        "title": "[S003] Personality Traits of Entrepreneurs: A Review of Recent Literature. Working Paper 18-047",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Kerr, S. P.; Kerr, W. R.; Xu, T. (2017). Personality Traits of Entrepreneurs: A Review of Recent Literature. Working Paper 18-047. Harvard Business School"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.hbs.edu/ris/Publication%20Files/18-047_b0074a64-5428-479b-8c83-16f2a0e97eb6.pdf"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تفاوت فردی و محدودیت ادعاهای تیپ شخصیتی کارآفرین."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-4",
+        "title": "[S004] Let’s Put the Person Back into Entrepreneurship Research: A Meta-Analysis on the Relationship between Business Owners’ Personality Traits, Business Creation, and Success",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Rauch, A.; Frese, M. (2007). Let’s Put the Person Back into Entrepreneurship Research: A Meta-Analysis on the Relationship between Business Owners’ Personality Traits, Business Creation, and Success. European Journal of Work and Organizational Psychology, 16(4), 353–385"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.1080/13594320701595438"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1080/13594320701595438"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: رابطه ویژگی فردی و رفتار/نتیجه با احتیاط درباره علیت و زمینه."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-5",
+        "title": "[S005] Causation and Effectuation: Toward a Theoretical Shift from Economic Inevitability to Entrepreneurial Contingency",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Sarasvathy, S. D. (2001). Causation and Effectuation: Toward a Theoretical Shift from Economic Inevitability to Entrepreneurial Contingency. Academy of Management Review, 26(2), 243–263"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.5465/AMR.2001.4378020"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.5465/AMR.2001.4378020"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: اقدام و تعهد متناسب در عدم‌قطعیت؛ بدون تبدیل چارچوب به تضمین موفقیت."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-6",
+        "title": "[S006] Design Thinking Bootleg",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Stanford d.school (n.d.). Design Thinking Bootleg. Stanford University"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://dschool.stanford.edu/tools/design-thinking-bootleg"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: کشف مسئله، مشاهده، ایده و نمونه اولیه."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-7",
+        "title": "[S007] Know Your Customers’ Jobs to Be Done",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Christensen, C. M.; Hall, T.; Dillon, K.; Duncan, D. S. (2016). Know Your Customers’ Jobs to Be Done. Harvard Business Review"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: کار مشتری و زمینه انتخاب."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-8",
+        "title": "[S008] User research in discovery",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (n.d.). User research in discovery. GOV.UK Service Manual"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/service-manual/user-research/user-research-in-discovery"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: کشف نیاز و شناخت زمینه استفاده."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-9",
+        "title": "[S009] The Path of Warriors and Winners",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Blank, S. (2009). The Path of Warriors and Winners. Steve Blank"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://steveblank.com/2009/09/17/the-path-of-warriors-and-winners/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: کشف مشتری و یادگیری در توسعه کسب‌وکار؛ عنوان لینک جای عنوان توصیفی نادقیق نسخه پیشین ثبت شد."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-10",
+        "title": "[S010] Plan a round of user research",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (n.d.). Plan a round of user research. GOV.UK Service Manual"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/service-manual/user-research/plan-round-of-user-research"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: طراحی دور پژوهش و سؤال/نمونه/روش."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-11",
+        "title": "[S011] User Interviews 101",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Nielsen Norman Group (n.d.). User Interviews 101. Nielsen Norman Group"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.nngroup.com/articles/user-interviews/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مصاحبه کاربر؛ عنوان جداگانه Avoid Leading Questions که لینک مستقل نداشت به‌عنوان منبع مستقل ثبت نشد."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-12",
+        "title": "[S012] Getting users’ consent for research",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (n.d.). Getting users’ consent for research. GOV.UK Service Manual"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: رضایت آگاهانه و روش پژوهش؛ معادل حکم حقوقی فراکشوری نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-13",
+        "title": "[S013] How Strong Is Your Innovation Evidence?",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Strategyzer (n.d.). How Strong Is Your Innovation Evidence?. Strategyzer"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.strategyzer.com/library/how-strong-is-your-innovation-evidence"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: قدرت شاهد، رفتار و تعهد در ارزیابی فرضیه."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-14",
+        "title": "[S014] Analyse a research session",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (n.d.). Analyse a research session. GOV.UK Service Manual"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تفکیک مشاهده، تفسیر و تصمیم پژوهش."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-15",
+        "title": "[S015] Design Thinking",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "IDEO (n.d.). Design Thinking. IDEO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://designthinking.ideo.com/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: رویکرد انسان‌محور و تکرار یادگیری."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-16",
+        "title": "[S016] Guide to feasibility studies in programmes and projects",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: راهنمای دولت بریتانیا در ۱ آوریل ۲۰۲۶ منتشر شده و صفحه آن در وضعیت consultation است؛ منبعی راهنمایی برای پروژه‌های دولتی بریتانیاست، نه الزام حقوقی عمومی یا استاندارد نهایی."
+          },
+          {
+            "type": "paragraph",
+            "text": "Government Project Delivery (2026). Guide to feasibility studies in programmes and projects. UK Government"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://projectdelivery.gov.uk/library-products/guide-to-feasibility-studies-in-programmes-and-projects-html/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مقایسه گزینه، امکان‌پذیری و تصمیم؛ سال مطابق ارجاع ورودی است و در این مرحله بازتأیید نشده است."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-17",
+        "title": "[S017] Market research and competitive analysis",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: صفحه فعلی SBA درباره تحقیق بازار و تحلیل رقباست؛ داده‌ها و مقررات آن متعلق به ایالات متحده‌اند و نباید به کشور دیگر تعمیم داده شوند."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Small Business Administration (n.d.). Market research and competitive analysis. SBA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.sba.gov/counseling/plan-your-business/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: منطق عمومی تحقیق بازار و رقابت؛ برنامه‌ها و قوانین محلی آمریکا وارد درس نشده‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-18",
+        "title": "[S018] How the discovery phase works",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (n.d.). How the discovery phase works. GOV.UK Service Manual"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: شناخت مسئله پیش از ساخت راه‌حل."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-19",
+        "title": "[S019] How the alpha phase works",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (n.d.). How the alpha phase works. GOV.UK Service Manual"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: آزمون فرض‌های پرریسک با ساخت محدود."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-20",
+        "title": "[S020] The Green Book (2026)",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: The Green Book 2026 راهنمای HM Treasury برای ارزیابی پیشنهادهای بخش عمومی بریتانیاست؛ صفحه رسمی در ۲۸ اکتبر ۲۰۲۶ به‌روزرسانی شده. روش‌های تحلیل گزینه، حساسیت و ریسک قابل اقتباس‌اند، اما دامنه ارزش‌گذاری آن رفاه جامعه بریتانیاست."
+          },
+          {
+            "type": "paragraph",
+            "text": "HM Treasury & Government Finance Function؛ 2026؛ The Green Book 2026؛ آخرین به‌روزرسانی صفحه: ۲۸ اکتبر ۲۰۲۶"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مقایسه گزینه و حساسیت؛ معرفی و مشخصات نسخه۲۰۲۶ از صفحه رسمی تأیید شد. الزامات دولت بریتانیا به بنگاه تعمیم داده نشده‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-21",
+        "title": "[S021] Calculate your startup costs",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: صفحه SBA برای دسته‌بندی و برآورد هزینه‌های راه‌اندازی است؛ این منبع به‌تنهایی فرمول سربه‌سر را پشتیبانی نمی‌کند."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Small Business Administration (n.d.). Calculate your startup costs. SBA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تفکیک هزینه شروع، هزینه جاری و نیاز نقد."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-22",
+        "title": "[S022] ISO 31000:2018 Risk management — Guidelines",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Organization for Standardization (2018). ISO 31000:2018 Risk management — Guidelines. ISO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.iso.org/standard/65694.html"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: چارچوب عمومی ریسک؛ بدون ادعای مطالعه متن کامل استاندارد یا انطباق."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-23",
+        "title": "[S023] Business Models: The Toolkit to Design a Disruptive Company",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Strategyzer (n.d.). Business Models: The Toolkit to Design a Disruptive Company. Strategyzer"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.strategyzer.com/business-models-the-toolkit-to-design-a-disruptive-company"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: اجزای مدل کسب‌وکار و منطق سازگاری آنها."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-24",
+        "title": "[S024] Plan your business",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: راهنمای تدوین برنامه کسب‌وکار SBA یک نمونه ایالات متحده است؛ قالب آموزشی عمومی است و الزامات محلی را تعیین نمی‌کند."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Small Business Administration (n.d.). Plan your business. SBA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.sba.gov/counseling/plan-your-business/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: ساختار عمومی برنامه و مدل کسب‌وکار؛ کاربردهای محلی کنار گذاشته شده‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-25",
+        "title": "[S025] Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: رکورد Google Books عنوان، نویسندگان و نسخه ۲۰۱۰ را تأیید می‌کند؛ متن کامل کتاب در این ممیزی بازخوانی نشده و پیوند فقط برای رکورد کتاب‌شناختی است."
+          },
+          {
+            "type": "paragraph",
+            "text": "Osterwalder, A.; Pigneur, Y.؛ 2010؛ John Wiley & Sons؛ ISBN: 9780470901038"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مدل کسب‌وکار و بوم؛ کتاب در منابع نسخه ورودی آمده است و نسخه کامل آن در این نوبت مطالعه نشده است."
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://books.google.com/books?id=Bjj8G3ttLWUC"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-26",
+        "title": "[S026] Business Models, Business Strategy and Innovation",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Teece, D. J. (2010). Business Models, Business Strategy and Innovation. Long Range Planning, 43(2–3), 172–194"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.1016/j.lrp.2009.07.003"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1016/j.lrp.2009.07.003"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز مدل، راهبرد و نوآوری."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-27",
+        "title": "[S027] World Development Indicators",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: شاخص‌های کلان برای زمینه‌سازی‌اند و به‌تنهایی اندازه یا تقاضای بازار یک کسب‌وکار را اثبات نمی‌کنند."
+          },
+          {
+            "type": "paragraph",
+            "text": "World Bank (n.d.). World Development Indicators. World Bank Open Data"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://datatopics.worldbank.org/world-development-indicators/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مسیر دسترسی به داده زمینه؛ هیچ داده روز یا عدد کشوری از این منبع وارد هسته نشده است."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-28",
+        "title": "[S028] Enterprise Surveys",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: داده‌های پیمایش بنگاه‌ها نمونه و روش‌شناسی مشخص دارند؛ برای استنتاج محلی باید کشور، سال، پوشش نمونه و تعریف شاخص کنترل شود."
+          },
+          {
+            "type": "paragraph",
+            "text": "World Bank (n.d.). Enterprise Surveys. World Bank"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.enterprisesurveys.org/en/enterprisesurveys"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: داده محیط و محدودیت بنگاه؛ منبع پیشنهادی پژوهش، بدون ادعای استخراج جدید داده."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-29",
+        "title": "[S029] The Five Competitive Forces That Shape Strategy",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: چارچوب پنج نیرو ابزار تحلیل ساختار صنعت است؛ به‌تنهایی جایگزین مصاحبه مشتری یا داده رقبا نیست."
+          },
+          {
+            "type": "paragraph",
+            "text": "Porter, M. E. (2008). The Five Competitive Forces That Shape Strategy. Harvard Business Review"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: ساختار صنعت، نیروهای رقابتی و جایگزین‌ها."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-30",
+        "title": "[S030] Choose a business structure",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: این راهنمای ساختار حقوقی کسب‌وکار مختص ایالات متحده است؛ جدول LLC، partnership و corporation را نباید به شکل‌های حقوقی کشورهای دیگر تعمیم داد."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Small Business Administration (n.d.). Choose a business structure. SBA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.sba.gov/counseling/launch-your-business/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مثال مقایسه مسئولیت/کنترل/تکلیف؛ دسته‌های حقوقی آمریکا الگوی حقوقی فراکشوری نیستند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-31",
+        "title": "[S031] Model Contracts for Small Firms: Legal Guidance for Doing International Business",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Trade Centre (2010). Model Contracts for Small Firms: Legal Guidance for Doing International Business. ITC, Geneva"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.intracen.org/file/modelcontractspdf-0"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: نقشه موضوعات قرارداد؛ قالب باید در قلمرو و معامله واقعی بررسی شود."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-32",
+        "title": "[S032] Employment Relationship Recommendation, 2006 (No. 198)",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Labour Organization (2006). Employment Relationship Recommendation, 2006 (No. 198). ILO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AR198"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: اهمیت واقعیت رابطه کار در برابر برچسب قرارداد؛ تعیین تکلیف به قانون قلمرو وابسته است."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-33",
+        "title": "[S033] Intellectual Property for Business: Guides",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). Intellectual Property for Business: Guides. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/publications/en/series/index.jsp?id=181"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مسیر منابع مالکیت فکری بنگاه؛ منابع اختصاصی هر حق در فصل۱۳ تکمیل شده‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-34",
+        "title": "[S034] NIST Privacy Framework, Version 1.0",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: نسخه منتشرشده چارچوب حریم خصوصی NIST نسخه ۱.۰ است؛ نسخه ۱.۱ در وضعیت پیش‌نویس/توسعه است و نباید به‌عنوان نسخه نهایی معرفی شود."
+          },
+          {
+            "type": "paragraph",
+            "text": "National Institute of Standards and Technology (2020). NIST Privacy Framework, Version 1.0. NIST"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.nist.gov/privacy-framework"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: شناسایی و مدیریت ریسک حریم خصوصی؛ چارچوب داوطلبانه، معادل قانون محلی نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-35",
+        "title": "[S035] Electronic Commerce: Model Laws and Related Texts",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "United Nations Commission on International Trade Law (n.d.). Electronic Commerce: Model Laws and Related Texts. UNCITRAL"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://uncitral.un.org/en/texts/ecommerce"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: اصول تجارت و امضای الکترونیکی؛ قانون نمونه فقط پس از پذیرش و مطابق قانون محلی اثر حقوقی دارد."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-36",
+        "title": "[S036] OECD Guidelines for Multinational Enterprises on Responsible Business Conduct",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "OECD (2023). OECD Guidelines for Multinational Enterprises on Responsible Business Conduct. OECD Publishing"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.1787/81f92357-en"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1787/81f92357-en"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: اثرات کسب‌وکار، مسئولیت و پاسخ‌گویی؛ دامنه سند چندملیتی بدون ادعای الزام همگانی."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-37",
+        "title": "[S037] OECD Due Diligence Guidance for Responsible Business Conduct",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "OECD (2018). OECD Due Diligence Guidance for Responsible Business Conduct. OECD Publishing"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.1787/15f5f4b3-en"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1787/15f5f4b3-en"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: شناسایی، پیشگیری، کاهش و پیگیری اثر منفی بر انسان و محیط؛ فصل‌های۷ و۱۵."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-38",
+        "title": "[S038] Guiding Principles on Business and Human Rights",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Office of the United Nations High Commissioner for Human Rights (2011). Guiding Principles on Business and Human Rights. United Nations"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مسئولیت احترام به حقوق بشر و جبران."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-39",
+        "title": "[S039] Access to Remedy in Cases of Business-related Human Rights Abuse: A Practical Guide for Non-State-Based Grievance Mechanisms",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Office of the United Nations High Commissioner for Human Rights (2024). Access to Remedy in Cases of Business-related Human Rights Abuse: A Practical Guide for Non-State-Based Grievance Mechanisms. United Nations"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ohchr.org/en/publications/reference-publications/access-to-remedy-bhr-practical-guide-non-state-based"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: سازوکار شکایت و جبران متناسب."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-40",
+        "title": "[S040] ILO Declaration on Fundamental Principles and Rights at Work",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Labour Organization (1998؛ اصلاح‌شده در 2022). ILO Declaration on Fundamental Principles and Rights at Work. ILO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ilo.org/ilo-declaration-fundamental-principles-and-rights-work/about-declaration"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: اصول بنیادین کار؛ حقوق و تکالیف اجرایی به نظام مربوط وابسته‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-41",
+        "title": "[S041] The Ten Principles of the UN Global Compact",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "United Nations Global Compact (n.d.). The Ten Principles of the UN Global Compact. United Nations Global Compact"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://unglobalcompact.org/what-is-gc/mission/principles"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: حقوق بشر، کار، محیط و مقابله با فساد."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-42",
+        "title": "[S042] Definitions of Marketing",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "American Marketing Association (n.d.). Definitions of Marketing. AMA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تعریف بازاریابی و خلق/تحویل/مبادله ارزش."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-43",
+        "title": "[S043] Innovation Process: Formulating Strong Hypotheses",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: عنوان رسمی صفحه Innovation process: formulating strong hypotheses است؛ نویسنده Dr. Tendayi Viki و تاریخ انتشار ۳ دسامبر ۲۰۱۹. منبع درباره فرضیه‌های دقیق، آزمون‌پذیر و مجزا است."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dr. Tendayi Viki؛ ۳ دسامبر ۲۰۱۹؛ Strategyzer"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.strategyzer.com/library/mastering-business-testing-formulating-strong-hypotheses"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: فرضیه دقیق، آزمون‌پذیر و تصمیم‌پذیر."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-44",
+        "title": "[S044] ICC Advertising and Marketing Communications Code",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Chamber of Commerce (2024). ICC Advertising and Marketing Communications Code. ICC"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://iccwbo.org/business-solutions/the-icc-advertising-and-marketing-communications-code/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تبلیغ مسئولانه و صداقت ادعا؛ سند خودتنظیمی معادل قانون همه کشورها نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-45",
+        "title": "[S045] FTC Policy Statement Regarding Advertising Substantiation",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: بیانیه FTC مورخ ۲۳ نوامبر ۱۹۸۴ درباره مبنای معقول و substantiation پیش از انتشار ادعاست؛ سیاست و اجرای آن متعلق به ایالات متحده است، نه قاعده حقوقی جهانی."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Federal Trade Commission؛ ۲۳ نوامبر ۱۹۸۴؛ FTC Policy Statement Regarding Advertising Substantiation"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مثال آمریکایی مستندسازی ادعا؛ فقط منطق آموزشی پشتوانه ادعا استفاده می‌شود، نه حکم حقوقی عمومی."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-46",
+        "title": "[S046] Good Practice Guide on Online Advertising: Protecting Consumers in E-commerce",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "OECD؛ ۲۸ مارس ۲۰۱۹؛ OECD Digital Economy Papers, No. 279؛ DOI: 10.1787/9678e5b1-en"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.1787/9678e5b1-en"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.oecd.org/en/publications/good-practice-guide-on-online-advertising_9678e5b1-en.html"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "DOI:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1787/9678e5b1-en"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: شفافیت و حفاظت از مصرف‌کننده در تبلیغات آنلاین؛ سال و DOI مطابق شناسه منبع اصلی."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-47",
+        "title": "[S047] Using A/B Testing to Make Things Better",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Government Digital Service (2014). Using A/B Testing to Make Things Better. GDS Blog"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://gds.blog.gov.uk/2014/05/09/using-ab-testing-to-make-things-better/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: منطق آزمایش مقایسه‌ای و محدودیت نتیجه‌گیری."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-48",
+        "title": "[S048] Beginners’ Guide to Financial Statement",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: صفحه رسمی SEC تاریخ انتشار ۴ فوریه ۲۰۰۷ را ثبت می‌کند؛ عنوان رسمی مفرد Financial Statement است و منبع فقط راهنمای مقدماتی است، نه آموزش حسابداری حرفه‌ای."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Securities and Exchange Commission؛ ۴ فوریه ۲۰۰۷؛ Beginners’ Guide to Financial Statement"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز صورت سود و زیان، ترازنامه و جریان نقد؛ مفاهیم عمومی، بدون الزام گزارشگری کشورخاص."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-49",
+        "title": "[S049] IAS 7 Statement of Cash Flows",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "IFRS Foundation (n.d.). IAS 7 Statement of Cash Flows. IFRS Foundation"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز جریان نقد عملیاتی، سرمایه‌گذاری و تأمین مالی؛ آموزش مقدماتی ادعای انطباق حسابداری نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-50",
+        "title": "[S050] Break-even Point Calculator",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: ماشین‌حساب رسمی SBA فرمول هزینه ثابت تقسیم بر (قیمت واحد منهای هزینه متغیر واحد) را نشان می‌دهد؛ دوره محاسبه ثابت‌ها در ابزار ماهانه است و باید با تعریف واحد و ساختار هزینه واقعی تطبیق داده شود."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Small Business Administration (n.d.). Break-even Point Calculator. SBA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://bec.www.sba.gov/breakevenpointcalculator"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: فرمول ساده نقطه سربه‌سر و شرط قیمت/هزینه متغیر/هزینه ثابت."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-51",
+        "title": "[S051] Ratio Analysis",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Association of Chartered Certified Accountants (n.d.). Ratio Analysis. ACCA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f2/technical-articles/ratio-analysis.html"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: نسبت‌های نقدینگی و محدودیت مقایسه؛ تعریف صورت/مخرج و زمینه باید ثبت شود."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-52",
+        "title": "[S052] Fund your business",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: گزینه‌های تأمین مالی SBA مختص ایالات متحده‌اند؛ طبقه‌بندی بدهی/سرمایه و پرسش‌های تصمیم عمومی‌اند، نه معرفی برنامه‌های محلی."
+          },
+          {
+            "type": "paragraph",
+            "text": "U.S. Small Business Administration (n.d.). Fund your business. SBA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.sba.gov/counseling/plan-your-business/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز خودتأمینی، سرمایه مالکانه و وام و تناسب با نیاز؛ طرح‌ها، نرخ‌ها و حساب‌های ویژه آمریکا وارد متن نشده‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-53",
+        "title": "[S053] Oslo Manual 2018: Guidelines for Collecting, Reporting and Using Data on Innovation, 4th edition",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "OECD; Eurostat (2018). Oslo Manual 2018: Guidelines for Collecting, Reporting and Using Data on Innovation, 4th edition. OECD Publishing / Eurostat"
+          },
+          {
+            "type": "paragraph",
+            "text": "DOI: 10.1787/9789264304604-en"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1787/9789264304604-en"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تعریف نوآوری اجراشده و دو گروه اصلی محصول و فرایند کسب‌وکار؛ عبارت جدیدترین نسخه به کار نرفته است."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-54",
+        "title": "[S054] Why Copyright Matters to SMEs",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). Why Does Copyright Matter to SMEs?. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/en/web/business/copyright"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: بیان در برابر ایده، مجوز استفاده و بررسی مالکیت آثار سفارش‌داده‌شده."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-55",
+        "title": "[S055] How to Protect a Trademark?",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). How to Protect Trademarks?. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/en/web/trademarks/protection"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: علامت تجاری، جست‌وجو و قلمرو حمایت؛ روش و آثار ثبت به قانون مربوط وابسته‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-56",
+        "title": "[S056] Frequently Asked Questions: Patents",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). Frequently Asked Questions: Patents. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/en/web/patents/faq_patents"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: معیارهای عمومی پتنت، افشا و اصل سرزمینی با محدودیت قلمرو."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-57",
+        "title": "[S057] Frequently Asked Questions: Industrial Designs",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). Frequently Asked Questions: Industrial Designs. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/en/web/designs/faq-industrial-designs"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: ظاهر در برابر کارکرد، شرط تازگی و تفاوت حمایت ثبت‌شده/ثبت‌نشده در نظام‌ها."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-58",
+        "title": "[S058] Why Trade Secrets Matter to SMEs",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). Why Are Trade Secrets Relevant to SMEs?. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/en/web/business/trade-secrets"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: ارزش ناشی از محرمانگی و اقدامات معقول حفاظت؛ محدودیت در برابر توسعه مستقل."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-59",
+        "title": "[S059] Entering Foreign Markets",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (n.d.). Entering Foreign Markets. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/en/web/business/international-markets"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تفکیک درخواست بین‌المللی از حق جهانی و توجه به بازار هدف."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-60",
+        "title": "[S060] Quality Management Principles: The Foundation for Success",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Organization for Standardization (n.d.). Quality Management Principles: The Foundation for Success. ISO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.iso.org/quality-management/principles"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمرکز بر مشتری، فرایند، شاهد، رابطه و بهبود؛ ادعای گواهی یا آخرین الزامات مطرح نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-61",
+        "title": "[S061] The Process Approach in ISO 9001:2015",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Organization for Standardization (2015). The Process Approach in ISO 9001:2015. ISO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso9001-2015-process-appr.pdf"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مرجع آموزشی تاریخی رویکرد فرایندی؛ متن آرشیوی۲۰۱۵ معادل آخرین الزامات استاندارد نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-62",
+        "title": "[S062] Cost of Quality (COQ)",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "ASQ (n.d.). Cost of Quality (COQ). American Society for Quality"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://asq.org/quality-resources/cost-of-quality"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: هزینه پیشگیری، ارزیابی و شکست داخلی/خارجی؛ محاسبات مثال تولید تحریریه‌اند."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-63",
+        "title": "[S063] Standardized Work",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Lean Enterprise Institute (n.d.). Standardized Work. Lean Enterprise Institute"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.lean.org/lexicon-terms/standardized-work/"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مبنای قابل مشاهده اجرای کار و بهبود؛ روش ساده دوره اقتباس لفظی یا ادعای انطباق نیست."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-64",
+        "title": "[S064] ISO 22301 Security and resilience Business continuity management systems Requirements",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: نسخه پایه ISO 22301:2019 است؛ Amendment 1:2024 با عنوان Climate action changes در فوریه ۲۰۲۴ منتشر شده و به نسخه پایه اعمال می‌شود."
+          },
+          {
+            "type": "paragraph",
+            "text": "ISO (2019). ISO 22301 Security and resilience Business continuity management systems Requirements. ISO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.iso.org/standard/75106.html"
+          },
+          {
+            "type": "paragraph",
+            "text": "نشانی تکمیلی:"
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.iso.org/standard/88412.html"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: مدیریت نظام‌مند تداوم، آمادگی، بازبینی و بهبود؛ کاهش اثر اختلال و بازیابی خدمات"
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-65",
+        "title": "[S065] ISO 22316 Security and resilience Organizational resilience Principles and attributes",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: ISO 22316:2017 همچنان نسخه منتشرشده است؛ وضعیت ISO آن 90.92 (To be revised) است و صفحه رسمی می‌گوید انتظار می‌رود ISO/FDIS 22316 در ماه‌های آینده جایگزین شود."
+          },
+          {
+            "type": "paragraph",
+            "text": "ISO (2017). ISO 22316 Security and resilience Organizational resilience Principles and attributes. ISO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.iso.org/standard/50053.html"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تاب‌آوری متناسب با زمینه و نیاز سازمان طراحی می‌شود؛ یک نسخه واحد برای همه اندازه‌ها و صنایع تجویز نمی‌شود"
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-66",
+        "title": "[S066] Strengthening disaster resilience of SMEs through business continuity planning Guidance and templates",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "UNDRR Private Sector Alliance for Disaster Resilient Societies ARISE (2026). Strengthening disaster resilience of SMEs through business continuity planning Guidance and templates. UNDRR Private Sector Alliance for Disaster Resilient Societies ARISE"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.undrr.org/publication/documents-and-publications/strengthening-disaster-resilience-smes-through-business"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: برنامه تداوم متناسب با بلوغ، نیاز و ظرفیت منابع بنگاه کوچک؛ حفاظت از کارکنان و ذی‌نفعان، پاسخ و بازیابی در کنار تداوم"
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-67",
+        "title": "[S067] Business continuity planning Guidelines for small and medium sized enterprises",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "International Labour Organization (2009). Business continuity planning Guidelines for small and medium sized enterprises. International Labour Organization"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.ilo.org/publications/business-continuity-planning-guidelines-small-and-medium-sized-enterprises"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: برنامه تداوم علاوه بر مقابله با وقفه به بهبود عملیات و نگاه راهبردی کمک می‌کند"
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-68",
+        "title": "[S068] Cybersecurity Basics Small Business Cybersecurity Corner",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "National Institute of Standards and Technology (2026). Cybersecurity Basics Small Business Cybersecurity Corner. National Institute of Standards and Technology"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه مطالعه: صفحه رسمی NIST درباره پشتیبان‌گیری منظم، حفاظت از نسخه‌های پشتیبان و آزمودن آن‌ها بررسی شد؛ تاریخ کنترل: ۲۷ نوامبر ۲۰۲۶. یادداشت ممیزی: صفحه رسمی NIST توصیه می‌کند داده‌ها به‌طور منظم پشتیبان‌گیری شوند و نسخه‌های پشتیبان حفاظت و آزموده شوند؛ تاریخ کنترل این صفحه در این ممیزی ۲۷ نوامبر ۲۰۲۶ است و تاریخ به‌روزرسانی صفحه ادعا نمی‌شود."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-69",
+        "title": "[S069] Contingency Planning Guide for Federal Information Systems NIST SP 800-34 Rev 1",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "یادداشت دامنه: یادداشت ممیزی: NIST SP 800-34 Rev.1 راهنمای برنامه‌ریزی تداوم برای سامانه‌های اطلاعاتی فدرال ایالات متحده است؛ مفاهیم فنی آن قابل اقتباس‌اند، اما الزام مستقیم برای SMEها نیست."
+          },
+          {
+            "type": "paragraph",
+            "text": "NIST (2010). Contingency Planning Guide for Federal Information Systems NIST SP 800-34 Rev 1. NIST"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-34r1.pdf"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز حداکثر زمان وقفه، هدف زمان بازیابی و نقطه بازیابی داده؛ وابستگی اهداف بازیابی به نیاز و اثر اختلال بر فرایند"
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-70",
+        "title": "[S070] Working Capital Management",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Association of Chartered Certified Accountants (n.d.). Working Capital Management. ACCA"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f9/technical-articles/wcm.html"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز سرمایه در گردش خالص و جریان نقد عملیاتی."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-71",
+        "title": "[S071] Enterprising Ideas: A Guide to Intellectual Property for Startups",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "World Intellectual Property Organization (2021). Enterprising Ideas: A Guide to Intellectual Property for Startups. WIPO"
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "label": "نشانی چاپی:",
+            "content": []
+          },
+          {
+            "type": "paragraph",
+            "text": "https://www.wipo.int/edocs/pubdocs/en/wipo_pub_961.pdf"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه استفاده در این مجموعه: تمایز پتنت‌پذیری و آزادی بهره‌برداری؛ راهبرد مالکیت فکری متناسب با کسب‌وکار."
+          }
+        ]
+      },
+      {
+        "id": "ch00-s4-72",
+        "title": "[S072] Code Saturation Versus Meaning Saturation: How Many Interviews Are Enough?",
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Hennink, M., Kaiser, B. N., & Marconi, V. C. (2017). Qualitative Health Research, 27(4), 591–608. DOI: 10.1177/1049732316665344."
+          },
+          {
+            "type": "paragraph",
+            "text": "کاربرد: روش‌شناسی پژوهش کیفی؛ تمایز اشباع کد و اشباع معنا در مصاحبه‌ها."
+          },
+          {
+            "type": "paragraph",
+            "text": "وضعیت بررسی: بخش‌های مرتبط با روش و یافته‌ها بررسی شد؛ اعداد گزارش‌شده مختص همان مطالعه‌اند و حداقل عمومی نیستند."
+          },
+          {
+            "type": "paragraph",
+            "text": "دامنه مطالعه: پشتیبان روش‌شناختی برای فصل ۲؛ در کنار S009 که یک دیدگاه عملیاتی/تجربی است."
+          },
+          {
+            "type": "paragraph",
+            "text": "نشانی چاپی:"
+          },
+          {
+            "type": "paragraph",
+            "text": "https://doi.org/10.1177/1049732316665344"
+          },
+          {
+            "type": "paragraph",
+            "text": "تاریخ کنترل کتابشناختی و نشانی: ۲۷ نوامبر ۲۰۲۶"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch00-s5",
+    "title": "واژه‌نامه مشترک دوره",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "معادل‌ها برای یکدستی زبان سه محصول‌اند. شرح کامل، مرز مفهوم و کاربرد هر واژه را در فصل مربوط بخوانید."
+      },
+      {
+        "type": "paragraph",
+        "text": "فصل مالک نشان می‌دهد تعریف اصلی هر اصطلاح کجا نگهداری می‌شود؛ شرح، مثال و محدودیت در همان فصل و شناسه دانشی آمده است."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "فارسی / English",
+          "تعریف کوتاه",
+          "فصل / شناسه"
+        ],
+        "rows": [
+          [
+            "کارآفرینی Entrepreneurship",
+            "دیدن یا ساختن فرصت، خلق ارزش و بسیج منابع از راه اقدام در شرایط عدم‌قطعیت.",
+            "1 / K01-01"
+          ],
+          [
+            "خلق ارزش Value creation",
+            "ایجاد تغییر مطلوب برای فرد، سازمان، جامعه یا محیط با درنظرگرفتن هزینه و پیامدها.",
+            "1 / K01-04"
+          ],
+          [
+            "عدم‌قطعیت Uncertainty",
+            "وضعیتی که پیامدها، احتمال آنها یا اطلاعات لازم برای تصمیم کاملاً معلوم نیست.",
+            "1 / K01-05"
+          ],
+          [
+            "بده‌بستان Trade-off",
+            "رابطه‌ای که در آن انتخاب یک منفعت یا مسیر با صرف‌نظرکردن از منفعت یا مسیر دیگری همراه است.",
+            "1 / K01-09"
+          ],
+          [
+            "تصمیم برگشت‌پذیر Reversible decision",
+            "تصمیمی که با هزینه و تعهد نسبتاً محدود می‌توان آن را بازبینی یا لغو کرد.",
+            "1 / K01-16"
+          ],
+          [
+            "ایده Idea",
+            "تصور اولیه درباره یک راه‌حل، فعالیت یا امکان؛ وجود آن به‌تنهایی فرصت را اثبات نمی‌کند.",
+            "2 / K02-01"
+          ],
+          [
+            "نیاز Need",
+            "فاصله میان وضعیت موجود و وضعیت مطلوب یا ضروری برای یک فرد یا گروه.",
+            "2 / K02-02"
+          ],
+          [
+            "مسئله Problem",
+            "مانع یا وضعیت نامطلوب مشخص که برای گروهی در زمینه‌ای معین پیامد دارد.",
+            "2 / K02-03"
+          ],
+          [
+            "کار مشتری Job to be done",
+            "پیشرفت یا نتیجه‌ای که فرد در یک موقعیت معین می‌کوشد به آن برسد.",
+            "2 / K02-04"
+          ],
+          [
+            "فرصت Opportunity",
+            "امکان قابل بررسی خلق ارزش برای گروهی مشخص، متصل به مسئله، شرایط و مسیر اقدام.",
+            "2 / K02-05"
+          ],
+          [
+            "فرض حیاتی Critical assumption",
+            "فرضی که نادرستی آن می‌تواند منطق راه‌حل، مدل یا تصمیم را بی‌اعتبار کند.",
+            "2 / K02-16"
+          ],
+          [
+            "نمونه اولیه Prototype",
+            "بازنمایی محدود یک راه‌حل یا تجربه برای پاسخ‌دادن به سؤال و آزمودن فرض مشخص.",
+            "2 / K02-17"
+          ],
+          [
+            "شاهد Evidence",
+            "مشاهده یا داده‌ای با منشأ و محدودیت روشن که از ادعا حمایت می‌کند یا آن را به چالش می‌کشد.",
+            "2 / K02-11"
+          ],
+          [
+            "امکان‌پذیری Feasibility",
+            "ارزیابی شدنی‌بودن یک گزینه در ابعاد مرتبط، متناسب با اندازه و برگشت‌پذیری تصمیم.",
+            "3 / K03-01"
+          ],
+          [
+            "اقتصاد واحد Unit economics",
+            "درآمد و هزینه مرتبط با یک واحد تعریف‌شده مانند سفارش، مشتری یا دوره خدمت.",
+            "3 / K03-17"
+          ],
+          [
+            "تحلیل حساسیت Sensitivity analysis",
+            "بررسی اینکه تغییر یک یا چند فرض کلیدی چگونه نتیجه محاسبه یا تصمیم را تغییر می‌دهد.",
+            "3 / K03-19"
+          ],
+          [
+            "دروازه تصمیم Decision gate",
+            "نقطه بازبینی با معیار و شاهد مشخص برای ادامه، تغییر، مکث یا توقف تعهد.",
+            "3 / K03-07"
+          ],
+          [
+            "ثبت ریسک Risk register",
+            "ثبت منظم ریسک، اثر، نشانه هشدار، پاسخ و مالک پیگیری برای تصمیم و بازبینی.",
+            "3 / K03-21"
+          ],
+          [
+            "مدل کسب‌وکار Business model",
+            "منطق مرتبط خلق، تحویل و کسب ارزش از طریق مشتری، فعالیت، منابع، درآمد و هزینه.",
+            "4 / K04-01"
+          ],
+          [
+            "ارزش پیشنهادی Value proposition",
+            "توضیح ارزش مشخصی که برای گروه هدف و مسئله یا کار او عرضه می‌شود.",
+            "4 / K04-06"
+          ],
+          [
+            "بخش مشتری Customer segment",
+            "گروهی با تفاوت معنادار در نیاز، رفتار، زمینه یا معیار خرید که طراحی مدل را تغییر می‌دهد.",
+            "4 / K04-04"
+          ],
+          [
+            "جریان درآمد Revenue stream",
+            "مسیر و سازوکار دریافت درآمد از گروه مشتری یا استفاده‌کننده مشخص.",
+            "4 / K04-09"
+          ],
+          [
+            "محرک هزینه Cost driver",
+            "عاملی که مقدار یا تغییر هزینه را توضیح می‌دهد؛ مانند حجم، زمان خدمت یا پیچیدگی سفارش.",
+            "4 / K04-13"
+          ],
+          [
+            "منبع کلیدی Key resource",
+            "دارایی یا قابلیت ضروری برای اجرای منطق ارزش و فعالیت‌های مهم مدل.",
+            "4 / K04-11"
+          ],
+          [
+            "زنجیره ارزش Value chain",
+            "مجموعه فعالیت‌ها و بازیگرانی که از ورودی تا استفاده مشتری در ایجاد و تحویل ارزش نقش دارند.",
+            "5 / K05-05"
+          ],
+          [
+            "جایگزین Substitute",
+            "روش دیگری که مشتری با آن همان مسئله یا کار را، حتی در صنعتی متفاوت، پاسخ می‌دهد.",
+            "5 / K05-07"
+          ],
+          [
+            "برآورد پایین‌به‌بالا Bottom-up estimation",
+            "برآورد تقاضا یا درآمد از تعداد مشتری قابل دسترسی، رفتار خرید و مفروضات عملیاتی مشخص.",
+            "5 / K05-13"
+          ],
+          [
+            "مثلث‌بندی (مقایسه منابع مستقل) Triangulation",
+            "مقایسه شواهد حاصل از منابع یا روش‌های مستقل برای فهم همگرایی، تعارض و محدودیت برآورد.",
+            "5 / K05-16"
+          ],
+          [
+            "تقاضای قابل‌دسترسی Reachable demand",
+            "بخشی از تقاضا که با کانال، ظرفیت و محدودیت‌های فعلی در افق مشخص امکان دسترسی به آن وجود دارد.",
+            "5 / K05-12"
+          ],
+          [
+            "توافق بنیان‌گذاران Founders’ agreement",
+            "توافق درباره سهم، نقش، حقوق تصمیم، تعهد، مالکیت دارایی و خروج میان بنیان‌گذاران، تابع قانون مربوط.",
+            "6 / K06-05"
+          ],
+          [
+            "اختیار تصمیم Decision authority",
+            "حد مجاز تصمیم‌گرفتن یا ایجاد تعهد برای یک نقش، همراه با شرط ارجاع و پاسخ‌گویی.",
+            "6 / K06-06"
+          ],
+          [
+            "قرارداد عملیاتی Operational contract",
+            "ثبت روشن تعهدها، خروجی، زمان، پذیرش، پرداخت و مسیر برخورد با تغییر یا اختلاف.",
+            "6 / K06-07"
+          ],
+          [
+            "رابطه کار Employment relationship",
+            "رابطه انجام کار و پرداخت که ماهیت حقوقی آن به واقعیت اجرا و قانون مربوط وابسته است، نه فقط عنوان قرارداد.",
+            "6 / K06-10"
+          ],
+          [
+            "چرخه داده Data lifecycle",
+            "مراحل جمع‌آوری، استفاده، دسترسی، اشتراک، نگهداری و حذف داده و تصمیم‌های مسئولانه هر مرحله.",
+            "6 / K06-13"
+          ],
+          [
+            "ذی‌نفع Stakeholder",
+            "فرد یا گروهی که بر فعالیت اثر می‌گذارد یا از تصمیم و پیامد آن اثر می‌پذیرد.",
+            "7 / K07-05"
+          ],
+          [
+            "تعارض منافع Conflict of interest",
+            "وضعیتی که منفعت شخصی یا رابطه دیگر می‌تواند قضاوت مسئولانه درباره یک وظیفه را منحرف کند.",
+            "7 / K07-09"
+          ],
+          [
+            "رضایت آگاهانه Informed consent",
+            "انتخابی آزاد و قابل فهم بر پایه اطلاع کافی از موضوع، پیامد و امکان رد یا خروج.",
+            "7 / K07-13"
+          ],
+          [
+            "جبران Remedy",
+            "اقدام متناسب برای اصلاح یا کاهش اثر زیان‌بار و بازگرداندن حق یا وضعیت تا حد امکان.",
+            "7 / K07-22"
+          ],
+          [
+            "راستی‌آزمایی مسئولانه Responsible business due diligence",
+            "فرایند شناسایی، پیشگیری، کاهش و پیگیری اثرهای منفی واقعی یا بالقوه فعالیت و روابط تجاری.",
+            "7 / K07-23"
+          ],
+          [
+            "بازاریابی Marketing",
+            "نظام شناخت، خلق، ارتباط، تحویل و مبادله ارزش و یادگیری از بازار.",
+            "8 / K08-01"
+          ],
+          [
+            "جایگاه Positioning",
+            "انتخاب تصویری روشن از ارزش و تفاوت پیشنهاد برای گروه هدف در مقایسه با گزینه‌های او.",
+            "8 / K08-11"
+          ],
+          [
+            "بازار هدف آغازین Initial target market",
+            "بخش منتخب برای تمرکز منابع و یادگیری در بازه مشخص، با امکان بازبینی بر پایه شاهد.",
+            "8 / K08-07"
+          ],
+          [
+            "واحد تصمیم خرید Buying decision unit",
+            "نقش‌های کاربر، خریدار، تأییدکننده، اثرگذار و سایر افراد مؤثر در یک تصمیم خرید.",
+            "8 / K08-09"
+          ],
+          [
+            "کانال Channel",
+            "مسیر دسترسی، ارتباط، معامله یا تحویل ارزش میان کسب‌وکار و مشتری.",
+            "8 / K08-15"
+          ],
+          [
+            "قیف فروش Sales funnel",
+            "مراحل حرکت فرصت به تصمیم خرید، با شرط ورود و خروج، مسئول و اقدام بعدی روشن.",
+            "8 / K08-29"
+          ],
+          [
+            "صلاحیت فرصت فروش Sales qualification",
+            "سنجش مستند تناسب مسئله، نقش تصمیم، فوریت، توان پرداخت و محدودیت‌های یک فرصت.",
+            "8 / K08-30"
+          ],
+          [
+            "کشف فروش Sales discovery",
+            "گفت‌وگو برای فهم رفتار، پیامد مسئله، معیار موفقیت و فرایند تصمیم خرید بدون القای پاسخ.",
+            "8 / K08-31"
+          ],
+          [
+            "شاخص نگهبان Guardrail metric",
+            "سنجه‌ای برای کنترل پیامد نامطلوب هنگام بهبود هدف اصلی، مانند شکایت، فشار ظرفیت یا افت وصول.",
+            "8 / K08-23"
+          ],
+          [
+            "شبکه‌سازی Networking",
+            "ساخت و نگهداری مسئولانه روابطی که به یادگیری، دسترسی، همکاری و حل مسئله کمک می‌کنند.",
+            "9 / K09-01"
+          ],
+          [
+            "ارزش متقابل Reciprocal value",
+            "فایده دوطرفه‌ای که از توجه و همکاری واقعی در رابطه ایجاد می‌شود، بدون طلبکاری برای هر کمک.",
+            "9 / K09-07"
+          ],
+          [
+            "معرفی با رضایت Consent-based introduction",
+            "وصل‌کردن دو نفر پس از روشن‌کردن زمینه و کسب موافقت مناسب برای اشتراک تماس و گفت‌وگو.",
+            "9 / K09-10"
+          ],
+          [
+            "پیگیری رابطه Relationship follow-up",
+            "ادامه مشخص و متناسب یک آشنایی با یادآوری زمینه، انجام وعده و پیشنهاد گام بعدی.",
+            "9 / K09-13"
+          ],
+          [
+            "صورت وضعیت مالی Statement of financial position",
+            "نمایش دارایی، بدهی و حقوق مالکانه کسب‌وکار در یک تاریخ معین.",
+            "10 / K10-02"
+          ],
+          [
+            "صورت سود و زیان Income statement",
+            "گزارش درآمد، هزینه و سود یا زیان یک دوره، طبق مبنای گزارشگری مربوط.",
+            "10 / K10-03"
+          ],
+          [
+            "جریان نقد Cash flow",
+            "دریافت‌ها و پرداخت‌های نقدی در طول دوره، متمایز از شناسایی درآمد و هزینه.",
+            "10 / K10-04"
+          ],
+          [
+            "سرمایه در گردش خالص Net working capital",
+            "دارایی جاری منهای بدهی جاری؛ این مانده به‌تنهایی زمان و مقدار نیاز نقد عملیات را نشان نمی‌دهد.",
+            "10 / K10-05"
+          ],
+          [
+            "بودجه نقدی Cash budget",
+            "برنامه دریافت و پرداخت دوره‌به‌دوره برای برآورد مانده و تشخیص زمان و مقدار کسری یا مازاد.",
+            "10 / K10-10"
+          ],
+          [
+            "حاشیه مشارکت Contribution margin",
+            "درآمد فروش منهای هزینه متغیر مرتبط؛ سهم باقی‌مانده برای پوشش هزینه ثابت و سپس سود.",
+            "10 / K10-14"
+          ],
+          [
+            "نقطه سربه‌سر Break-even point",
+            "سطح فروش پوشاننده هزینه‌ها؛ در مدل ساده تک‌محصولی، هزینه ثابت تقسیم بر مشارکت مثبت واحد.",
+            "10 / K10-15"
+          ],
+          [
+            "حاشیه ایمنی Margin of safety",
+            "فاصله فروش واقعی یا مورد انتظار با فروش سربه‌سر، به مبلغ، واحد یا نسبت تعریف‌شده.",
+            "10 / K10-16"
+          ],
+          [
+            "نقدینگی Liquidity",
+            "توان دسترسی به نقد و دارایی سریع‌النقد برای پرداخت تعهدهای نزدیک در زمان لازم.",
+            "10 / K10-17"
+          ],
+          [
+            "بدهی Debt",
+            "تأمین مالی همراه با تعهد بازپرداخت اصل و هزینه‌های قراردادی در زمان تعیین‌شده.",
+            "11 / K11-04"
+          ],
+          [
+            "سرمایه مالکانه Equity financing",
+            "دریافت سرمایه در برابر سهم مالکیت و حقوق مربوط، با اثر بر منافع آتی و کنترل.",
+            "11 / K11-07"
+          ],
+          [
+            "رقیق‌شدن مالکیت Ownership dilution",
+            "کاهش درصد مالکیت قبلی در اثر افزایش کل سهام یا حقوق مالکانه، با فرض شرایط مشخص.",
+            "11 / K11-08"
+          ],
+          [
+            "سرمایه‌گذار فرشته Angel investor",
+            "فردی که معمولاً از دارایی شخصی در کسب‌وکار سرمایه‌گذاری می‌کند؛ مرحله و شروط آن متغیر است.",
+            "11 / K11-10"
+          ],
+          [
+            "سرمایه‌گذاری خطرپذیر Venture capital",
+            "سرمایه‌گذاری صندوق در کسب‌وکارهای متناسب با مأموریت رشد و بازده آن، معمولاً با افق خروج.",
+            "11 / K11-10"
+          ],
+          [
+            "تأمین مالی مرحله‌ای Staged financing",
+            "تأمین سرمایه در چند مرحله مرتبط با خروجی یا نقطه عطف، با ریسک فراهم‌نشدن مرحله بعد.",
+            "11 / K11-20"
+          ],
+          [
+            "نوآوری Innovation",
+            "محصول یا فرایند جدید یا به‌طور معنادار بهبودیافته نسبت به مرجع مشخص که عرضه یا به کار گرفته شده است.",
+            "12 / K12-01"
+          ],
+          [
+            "خلاقیت Creativity",
+            "توان تولید دیدگاه، ترکیب یا امکان تازه؛ به‌تنهایی اجرای نوآوری را اثبات نمی‌کند.",
+            "12 / K12-02"
+          ],
+          [
+            "نوآوری فرایند کسب‌وکار Business process innovation",
+            "فرایند جدید یا به‌طور معنادار بهبودیافته در یکی از کارکردهای کسب‌وکار که عملاً استفاده شده است.",
+            "12 / K12-04"
+          ],
+          [
+            "سبد نوآوری Innovation portfolio",
+            "مجموعه ابتکارهای اولویت‌بندی‌شده با توجه به ارزش، عدم‌قطعیت، هزینه، قابلیت و زمان اثر.",
+            "12 / K12-08"
+          ],
+          [
+            "ظرفیت جذب Absorptive capacity",
+            "توان تشخیص، فهم، ترکیب و استفاده عملی از دانش مرتبط بیرونی.",
+            "12 / K12-15"
+          ],
+          [
+            "مالکیت فکری Intellectual property",
+            "مجموعه حقوق و سازوکارهای مرتبط با آثار، نشانه‌ها، طراحی، اختراع و برخی اطلاعات ارزشمند.",
+            "13 / K13-01"
+          ],
+          [
+            "حق مؤلف Copyright",
+            "حمایت حقوقی از بیان و اثر واجد شرایط؛ ایده یا مفهوم انتزاعی به‌خودی‌خود همان حمایت را ندارد.",
+            "13 / K13-04"
+          ],
+          [
+            "علامت تجاری Trademark",
+            "نشانه‌ای که کالا یا خدمت یک منبع را از دیگران متمایز می‌کند، با دامنه حمایت وابسته به قلمرو.",
+            "13 / K13-05"
+          ],
+          [
+            "پتنت Patent",
+            "حق محدود زمانی و سرزمینی برای جلوگیری از بهره‌برداری غیرمجاز از اختراع واجد شرایط؛ مجوز خودکار بهره‌برداری نیست.",
+            "13 / K13-06"
+          ],
+          [
+            "طراحی صنعتی Industrial design",
+            "جنبه ظاهری یا زیبایی‌شناختی محصول، متمایز از راه‌حل کارکرد فنی آن.",
+            "13 / K13-07"
+          ],
+          [
+            "راز تجاری Trade secret",
+            "اطلاعاتی دارای ارزش ناشی از محرمانگی که برای حفظ محرمانگی آن اقدامات معقول انجام می‌شود.",
+            "13 / K13-08"
+          ],
+          [
+            "مجوز بهره‌برداری Licence",
+            "اجازه استفاده از حق یا دارایی در حدود، مدت، قلمرو و شروط مشخص، بدون لزوم انتقال مالکیت.",
+            "13 / K13-12"
+          ],
+          [
+            "فرایند Process",
+            "فعالیت‌های مرتبطی که ورودی را به خروجی مشخص و قابل پذیرش تبدیل می‌کنند.",
+            "14 / K14-21"
+          ],
+          [
+            "مالک فرایند Process owner",
+            "نقشی پاسخ‌گو برای نتیجه کل فرایند، حتی اگر اجرای گام‌ها میان چند نفر تقسیم شده باشد.",
+            "14 / K14-21"
+          ],
+          [
+            "روش اجرایی استاندارد Standard operating procedure — SOP",
+            "توصیف نسخه‌دار شیوه انجام کار تکراری، ورودی، ترتیب، معیار خروجی و برخورد با استثنا.",
+            "14 / K14-22"
+          ],
+          [
+            "گلوگاه Bottleneck",
+            "بخشی از جریان کار که در شرایط معین ظرفیت خروجی کل را محدود می‌کند.",
+            "14 / K14-23"
+          ],
+          [
+            "معیار پذیرش Acceptance criterion",
+            "شرط قابل مشاهده یا اندازه‌گیری برای پذیرفتن خروجی کار یا تعهد.",
+            "14 / K14-24"
+          ],
+          [
+            "دوباره‌کاری Rework",
+            "کار اضافی برای اصلاح خروجی نامنطبق و رساندن آن به معیار پذیرش.",
+            "14 / K14-25"
+          ],
+          [
+            "رخداد عملیاتی Operational incident",
+            "وضعیتی که اجرای عادی یا تعهد خدمت را مختل می‌کند و به تشخیص، پاسخ و بازیابی نیاز دارد.",
+            "14 / K14-27"
+          ],
+          [
+            "پایداری کسب‌وکار Business sustainability",
+            "توجه به امکان ادامه فعالیت در طول زمان و اثر آن بر انسان و محیط، در کنار دوام مالی.",
+            "15 / K15-21"
+          ],
+          [
+            "سنجه مطلق Absolute metric",
+            "مقدار کل یک اثر یا مصرف در دامنه و دوره مشخص، بدون تقسیم بر خروجی.",
+            "15 / K15-22"
+          ],
+          [
+            "سنجه شدتی Intensity metric",
+            "مقدار اثر یا مصرف به ازای واحد مشخص خروجی یا فعالیت، با مخرج روشن.",
+            "15 / K15-22"
+          ],
+          [
+            "تاب‌آوری سازمانی Organizational resilience",
+            "توان آماده‌شدن، پاسخ، سازگاری و بازیابی در برابر تغییر و اختلال متناسب با زمینه سازمان.",
+            "15 / K15-24"
+          ],
+          [
+            "تداوم کسب‌وکار Business continuity",
+            "حفظ یا بازیابی فعالیت‌های ضروری در سطح و زمان تعیین‌شده هنگام اختلال.",
+            "15 / K15-24"
+          ],
+          [
+            "وابستگی مشترک Common dependency",
+            "منبعی که چند گزینه ظاهراً مستقل به آن متکی‌اند و اختلالش می‌تواند همه را هم‌زمان متوقف کند.",
+            "15 / K15-25"
+          ],
+          [
+            "تحلیل اثر وقفه Business impact analysis — BIA",
+            "بررسی پیامد توقف فعالیت در گذر زمان برای تعیین اولویت و نیاز بازیابی.",
+            "15 / K15-26"
+          ],
+          [
+            "هدف زمان بازیابی Recovery time objective — RTO",
+            "مدت هدف برای بازگرداندن فعالیت یا خدمت پس از اختلال در سطح تعیین‌شده.",
+            "15 / K15-27"
+          ],
+          [
+            "هدف نقطه بازیابی Recovery point objective — RPO",
+            "حد قابل تحمل عقب‌بودن داده بازیابی‌شده نسبت به رخداد، بر حسب زمان.",
+            "15 / K15-27"
+          ],
+          [
+            "حداقل سطح خدمت Minimum service level",
+            "مقدار و کیفیت حداقلی فعالیت ضروری که هنگام اختلال باید حفظ یا بازیابی شود.",
+            "15 / K15-28"
+          ],
+          [
+            "سناریوی فشار Stress scenario",
+            "مجموعه فرض‌های نامساعد و روشن برای سنجش اثر بر نقد، ظرفیت، تعهد و تصمیم.",
+            "15 / K15-29"
+          ],
+          [
+            "برنامه کسب‌وکار Business plan",
+            "سند منسجم و قابل بازبینی شواهد، انتخاب‌ها، منابع، اعداد و اقدام‌ها برای مخاطب و تصمیم مشخص.",
+            "16 / K16-01"
+          ],
+          [
+            "شاخص کلیدی عملکرد Key performance indicator — KPI",
+            "سنجه مرتبط با نتیجه یا منطق کسب‌وکار که تغییر آن به تصمیم و اقدام مشخص وصل است.",
+            "16 / K16-13"
+          ],
+          [
+            "نسخه مرجع Source-of-truth version",
+            "نسخه مشخص و تاریخ‌داری از فرض‌ها و تصمیم‌ها که همه بخش‌های برنامه از آن استفاده می‌کنند.",
+            "16 / K16-22"
+          ],
+          [
+            "درآمد تکرارشونده ماهانه Monthly recurring revenue — MRR",
+            "مجموع درآمد اشتراک‌های فعال در یک ماه بر پایه تعریف ثابت؛ درآمد راه‌اندازی و پرداخت یک‌باره را جدا نگه دارید.",
+            "۱۰، ۱۶ / CASE-01"
+          ],
+          [
+            "هزینه جذب مشتری Customer acquisition cost — CAC",
+            "هزینه‌های فروش و بازاریابی قابل انتساب تقسیم بر تعداد مشتریان جدید در همان دامنه و دوره؛ اجزای صورت و مخرج باید ثابت باشند.",
+            "۸، ۱۶ / CASE-01"
+          ],
+          [
+            "نرخ ریزش مشتری Customer churn rate",
+            "نسبت مشتریان یا درآمد ازدست‌رفته در دوره به مقدار آغاز دوره؛ روش محاسبه و گروه هم‌دوره باید روشن باشد.",
+            "۱۰، ۱۵، ۱۶ / CASE-01"
+          ],
+          [
+            "دوام نقدی Cash runway",
+            "مدت زمانی که موجودی نقد با فرض جریان خروجی خالص و سناریوی مشخص می‌تواند تعهدها را پوشش دهد؛ پیش‌بینی قطعی نیست.",
+            "۱۰، ۱۱، ۱۵، ۱۶ / CASE-01"
+          ],
+          [
+            "فعال‌سازی مشتری Customer activation",
+            "رسیدن مشتری جدید به نقطه‌ای که ارزش اصلی خدمت را تجربه و استفاده مؤثر را آغاز کند؛ رویداد فعال‌سازی باید قابل مشاهده تعریف شود.",
+            "۸، ۱۴، ۱۶ / CASE-01"
+          ],
+          [
+            "دوره بازگشت هزینه جذب CAC payback period",
+            "مدت لازم تا حاشیه مشارکت تجمعی مشتری، هزینه جذب او را جبران کند؛ درآمد راه‌اندازی و هزینه خدمت باید جداگانه لحاظ شوند.",
+            "۱۰، ۱۱، ۱۶ / CASE-01"
+          ],
+          [
+            "نرخ حفظ مشتری Customer retention rate",
+            "سهم مشتریان آغاز دوره که تا پایان دوره باقی می‌مانند؛ دامنه مشتری، دوره و cohort باید ثابت تعریف شود.",
+            "۸، ۱۴، ۱۵، ۱۶ / CASE-01"
+          ]
+        ]
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s6",
+    "title": "پیوست A — ماتریس ارزیابی و شواهد یادگیری",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "این ماتریس نشان می‌دهد هر فصل چه توانایی‌ای می‌سازد، چه شاهدی باید تولید شود و چه چیزی مبنای ارزیابی قرار می‌گیرد. معیارها برای ارزیابی کیفیت تصمیم‌اند، نه تضمین موفقیت کسب‌وکار."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "شماره",
+          "فصل",
+          "هدف قابل مشاهده",
+          "شاهد/خروجی",
+          "معیار ارزیابی"
+        ],
+        "rows": [
+          [
+            "۱",
+            "آمادگی کارآفرینانه",
+            "تناسب فرد، نقش، انگیزه، قابلیت و محدودیت را با یک اقدام کوچک می‌سنجد.",
+            "پرونده آمادگی؛ تصمیم موقت و گام بعدی",
+            "تناسب با شواهد شخصی، واقع‌بینی، اقدام و بازبینی"
+          ],
+          [
+            "۲",
+            "کشف فرصت",
+            "مسئله، گروه، رفتار، راه‌حل فعلی و فرض حیاتی را با شواهد کشف می‌کند.",
+            "پرونده کشف فرصت؛ شواهد و آزمون اولیه",
+            "تفکیک گفته و رفتار، تنوع شواهد، فرض آزمون‌پذیر"
+          ],
+          [
+            "۳",
+            "امکان‌سنجی",
+            "امکان بازار، فنی، عملیاتی، مالی، حقوقی و ریسک را می‌سنجد.",
+            "پرونده امکان‌سنجی؛ تصمیم ادامه/تغییر/توقف",
+            "فرض‌های آشکار، محاسبه قابل‌ردیابی، معیار دروازه"
+          ],
+          [
+            "۴",
+            "مدل کسب‌وکار",
+            "خلق، تحویل و کسب ارزش را به یک منطق منسجم وصل می‌کند.",
+            "پرونده مدل کسب‌وکار و آزمون اجزای آن",
+            "سازگاری مشتری، ارزش، کانال، فعالیت، هزینه و درآمد"
+          ],
+          [
+            "۵",
+            "زمین بازی",
+            "بازار، رقبا، جایگزین‌ها و عوامل محیطی را در دامنه مشخص تحلیل می‌کند.",
+            "پرونده زمین بازی و انتخاب بازار آغازین",
+            "منابع معتبر، مرزبندی بازار، سناریو و عدم‌قطعیت"
+          ],
+          [
+            "۶",
+            "آمادگی حقوقی",
+            "تعهدها، مجوزها، داده، مالکیت، قرارداد و رابطه کار را شناسایی می‌کند.",
+            "پرونده آمادگی حقوقی و فهرست پرسش‌های محلی",
+            "تشخیص قلمرو، تفکیک اصل عمومی از قانون محلی، شاهد"
+          ],
+          [
+            "۷",
+            "اخلاق عملیاتی",
+            "اثر تصمیم بر ذی‌نفعان، مرزها، کنترل و جبران را طراحی می‌کند.",
+            "پرونده اخلاق عملیاتی و مسیر گزارش نگرانی",
+            "شناسایی آسیب، کنترل قابل اجرا، مسئول و جبران"
+          ],
+          [
+            "۸",
+            "بازاریابی و فروش",
+            "بازار هدف، جایگاه، پیشنهاد، قیف و تحویل تعهد به عملیات را می‌سازد.",
+            "پرونده بازاریابی آزمون‌پذیر و بسته تحویل",
+            "ادعای قابل‌اثبات، معیار قیف، کیفیت مشتری و handoff"
+          ],
+          [
+            "۹",
+            "شبکه‌سازی",
+            "نیازهای شبکه، حلقه‌های ارتباطی، معرفی و پیگیری را طراحی می‌کند.",
+            "نقشه شبکه و برنامه پیگیری",
+            "ارزش متقابل، رضایت در معرفی، پیگیری مسئولانه"
+          ],
+          [
+            "۱۰",
+            "مدیریت مالی",
+            "صورت‌ها، نقد، سرمایه در گردش، بودجه و نقطه سربه‌سر را تحلیل می‌کند.",
+            "پرونده مالی و پیش‌بینی نقدی",
+            "تفکیک سود و نقد، مفروضات، سناریو و هشدار"
+          ],
+          [
+            "۱۱",
+            "تأمین مالی",
+            "نیاز سرمایه و گزینه‌های بدهی/مالکانه را با ظرفیت بازپرداخت می‌سنجد.",
+            "ماتریس انتخاب تأمین مالی و مصرف وجوه",
+            "تناسب مرحله، هزینه سرمایه، رقیق‌شدن و ریسک"
+          ],
+          [
+            "۱۲",
+            "مدیریت نوآوری",
+            "فرضیه، آزمایش، سبد نوآوری و ظرفیت جذب را مدیریت می‌کند.",
+            "پرونده آزمایش و سبد نوآوری",
+            "یادگیری قابل‌اندازه‌گیری، معیار توقف و انتقال"
+          ],
+          [
+            "۱۳",
+            "مالکیت فکری",
+            "دارایی فکری، مالک، حفاظت، مجوز و بازار قلمرو را مدیریت می‌کند.",
+            "فهرست دارایی فکری و برنامه اقدام",
+            "مالکیت مستند، حق ثالث، هزینه و اولویت"
+          ],
+          [
+            "۱۴",
+            "مدیریت حرفه‌ای و عملیات",
+            "نقش، اختیار، فرایند، ظرفیت، کیفیت و کنترل را سازمان می‌دهد.",
+            "پرونده عملیات و استانداردهای اجرا",
+            "مالک فرایند، معیار پذیرش، گلوگاه و بازبینی"
+          ],
+          [
+            "۱۵",
+            "رشد، پایداری و تاب‌آوری",
+            "دروازه رشد، سنجه‌های پایداری، وابستگی و تداوم را می‌سنجد.",
+            "برنامه رشد مرحله‌ای و طرح تداوم",
+            "ظرفیت، اثر مطلق/شدتی، RTO/RPO و سناریو"
+          ],
+          [
+            "۱۶",
+            "برنامه کسب‌وکار",
+            "همه خروجی‌ها را به برنامه منسجم، مالی و قابل‌بازبینی تبدیل می‌کند.",
+            "برنامه کسب‌وکار و تصمیم نهایی",
+            "زنجیره شواهد، سازگاری مالی، ریسک و برنامه ۹۰روزه"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "مقیاس ارزیابی مشترک: ۰ = ارائه نشده؛ ۱ = ناقص یا بی‌شاهد؛ ۲ = قابل قبول و قابل ردیابی؛ ۳ = قوی، آزموده و دارای محدودیت/شرط بازبینی. برای عبور از هر فصل، معیارهای هسته باید حداقل سطح ۲ داشته باشند؛ امتیاز بالای تمرین تکمیلی جایگزین نقص در شواهد اصلی نمی‌شود."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s7",
+    "title": "پیوست B — پرونده کسب‌وکار پیوسته CASE-01",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "این پرونده، سناریوی نرم‌افزار مدیریت پیگیری متقاضیان برای مؤسسات آموزشی کوچک را که در فصل‌های نخست معرفی شده، تا فصل شانزدهم ادامه می‌دهد. همه اعداد مالی و هدف‌های عملیاتی این پیوست فرض‌های آموزشی‌اند؛ داده بازار واقعی، نرخ رایج صنعت یا توصیه قیمت‌گذاری محسوب نمی‌شوند. هرجا داده واقعی نداریم، فرض با برچسب «فرض سناریو» آمده است."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s8",
+    "title": "۱. نقطه شروع و مرز سناریو",
+    "content": [
+      {
+        "type": "table",
+        "headers": [
+          "موضوع",
+          "وضعیت سناریو"
+        ],
+        "rows": [
+          [
+            "مشتری و مسئله",
+            "آموزشگاه زبان کوچک؛ پیگیری متقاضیان میان تماس، پیام، جلسه آزمایشی و ثبت‌نام پراکنده است."
+          ],
+          [
+            "شواهد اولیه",
+            "شش مصاحبه مسئله، دو مشاهده، یک نمونه قابل کلیک و دو پایلوت محدود؛ این شواهد برای یادگیری‌اند، نه اثبات اندازه بازار."
+          ],
+          [
+            "وضعیت فروش",
+            "سه مشتری پرداخت‌کننده اولیه از سه زمینه متفاوت؛ بازار آغازین همچنان آموزشگاه زبان کوچک است و دو زمینه دیگر بازار مجاور تلقی می‌شوند."
+          ],
+          [
+            "محصول",
+            "خدمت اشتراکی برای ثبت سرنخ، تعیین مسئول، یادآوری، ثبت نتیجه و گزارش پیگیری؛ نه سامانه تصمیم‌گیری خودکار درباره پذیرش افراد."
+          ],
+          [
+            "مرز اخلاقی",
+            "ورود داده قدیمی یا پیام‌رسانی بدون اختیار روشن انجام نمی‌شود؛ انصراف و توقف تماس باید ساده و قابل‌اثبات باشد."
+          ]
+        ]
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s9",
+    "title": "۲. اتصال پرونده به شانزده فصل",
+    "content": [
+      {
+        "type": "table",
+        "headers": [
+          "فصل",
+          "شاهد و وضعیت",
+          "تصمیم",
+          "دروازه یا پرسش بعدی"
+        ],
+        "rows": [
+          [
+            "۱ آمادگی",
+            "دو بنیان‌گذار با قابلیت‌های مکمل؛ یکی محصول/فناوری و دیگری آموزش/فروش.",
+            "تصمیم به آزمون کم‌هزینه، نه ثبت شرکت یا ساخت محصول کامل.",
+            "نقش‌ها، محدودیت زمان و سقف تعهد روشن شود."
+          ],
+          [
+            "۲ کشف فرصت",
+            "شش مصاحبه مسئله، دو مشاهده و یک نمونه قابل کلیک؛ دو مؤسسه پایلوت محدود را می‌پذیرند.",
+            "تمرکز اولیه بر آموزشگاه زبان کوچک با ۳ تا ۸ نفر؛ شواهد هنوز بازار را تأیید نمی‌کند.",
+            "مصاحبه‌های بیشتر و رفتار واقعی در پایلوت."
+          ],
+          [
+            "۳ امکان‌سنجی",
+            "ساخت نمونه از نظر فنی ممکن است؛ ورود داده، آموزش و پشتیبانی هزینه‌سازند.",
+            "دو پایلوت با دامنه، قیمت و معیار خروج روشن.",
+            "هزینه واقعی راه‌اندازی و نرخ استفاده سنجیده شود."
+          ],
+          [
+            "۴ مدل کسب‌وکار",
+            "خدمت نرم‌افزاری اشتراکی برای مدیریت سرنخ، پیگیری و ثبت‌نام؛ قیمت به ازای شعبه.",
+            "اشتراک ماهانه به‌اضافه هزینه راه‌اندازی؛ فروش یک‌باره نیست.",
+            "ارزش مشتری و هزینه خدمت به‌صورت دوره‌ای بازبینی شود."
+          ],
+          [
+            "۵ زمین بازی",
+            "جایگزین‌ها شامل فایل، پیام‌رسان، دفتر کاغذی و نرم‌افزارهای عمومی‌اند.",
+            "بازار آغازین محدود به آموزشگاه‌های زبان کوچک؛ بازار کل ادعا نمی‌شود.",
+            "رقبا، جایگزین و دسترسی واقعی با داده محلی سنجیده شود."
+          ],
+          [
+            "۶ حقوقی",
+            "داده متقاضیان، پیام‌رسانی، قرارداد اشتراک، مالکیت کد و مجوز نرم‌افزار ثالث بررسی می‌شود.",
+            "پیش از استفاده عملیاتی، بررسی حقوق محلی و قرارداد پردازش داده لازم است.",
+            "قلمرو، نقش طرف‌ها، رضایت، نگهداری و حذف داده."
+          ],
+          [
+            "۷ اخلاق",
+            "پیگیری نباید به تماس مزاحم، ادعای ثبت‌نام تضمینی یا استفاده بی‌اجازه از داده قدیمی تبدیل شود.",
+            "انصراف آسان، سقف تماس، شفافیت و مسیر گزارش نگرانی الزامی در طراحی داخلی است.",
+            "شکایت، توقف تماس، حذف داده و کیفیت ثبت‌نام پایش شود."
+          ],
+          [
+            "۸ بازاریابی و فروش",
+            "سه مشتری پرداخت‌کننده اولیه از سه زمینه متفاوت؛ بازار آغازین همچنان آموزشگاه زبان کوچک است.",
+            "قیف با شرط ورود/خروج و بسته تحویل به عملیات مستند می‌شود.",
+            "کیفیت مشتری، وصول، زمان چرخه و تحویل بررسی شود."
+          ],
+          [
+            "۹ شبکه‌سازی",
+            "معرفی از سوی دو مشتری پایلوت، انجمن آموزشگاه‌ها، حسابدار، مشاور حقوقی و شریک فناوری.",
+            "شبکه‌سازی بر معرفی با رضایت و ارزش متقابل بنا می‌شود.",
+            "منبع هر معرفی و نتیجه پیگیری ثبت شود."
+          ],
+          [
+            "۱۰ مالی",
+            "قیمت نمونه ۱۲۰ واحد در ماه برای هر شعبه؛ هزینه متغیر ۳۰؛ هزینه ثابت ماهانه ۱٬۸۰۰.",
+            "حاشیه مشارکت ۹۰؛ نقطه سربه‌سر ساده ۲۰ شعبه فعال.",
+            "وصول، سرمایه در گردش، حاشیه و سناریوی حساسیت."
+          ],
+          [
+            "۱۱ تأمین مالی",
+            "پس از هزینه توسعه اولیه ۴٬۵۰۰ واحد، ۲۰٬۰۰۰ واحد نقد در شروع سناریو فرض می‌شود.",
+            "تأمین مالی بنیان‌گذاران و درآمد مشتری؛ سرمایه بیرونی تا اثبات اقتصاد واحد به تعویق می‌افتد.",
+            "اگر دوام نقدی زیر شش ماه رفت، گزینه‌های تأمین مالی بازبینی شود."
+          ],
+          [
+            "۱۲ نوآوری",
+            "آزمایش یادآورهای زمان‌مند و ورود داده ساده؛ قابلیت پیش‌بینی هوشمند فعلاً ادعا نمی‌شود.",
+            "آزمایش کوچک با گروه مقایسه و معیار توقف.",
+            "فعال‌سازی، پیگیری به‌موقع، خطا و شکایت."
+          ],
+          [
+            "۱۳ مالکیت فکری",
+            "کد، نام تجاری، طراحی رابط، داده، دانش راه‌اندازی و مجوزهای ثالث فهرست می‌شوند.",
+            "حفاظت متناسب؛ ثبت پتنت فرض اولیه نیست.",
+            "مالکیت کارکنان/پیمانکاران و مجوزهای متن‌باز کنترل شود."
+          ],
+          [
+            "۱۴ عملیات",
+            "فرایند ورود مشتری، انتقال داده، آموزش، پشتیبانی و تمدید استاندارد می‌شود.",
+            "هر وعده فروش مالک، موعد، ظرفیت و معیار پذیرش دارد.",
+            "زمان راه‌اندازی، خطای ورود داده و ساعت پشتیبانی."
+          ],
+          [
+            "۱۵ رشد و تاب‌آوری",
+            "هدف پایان سال ۲۲ شعبه فعال؛ ظرفیت پشتیبانی و نقد پیش از گسترش کنترل می‌شود.",
+            "دروازه رشد: حفظ مشتری، اقتصاد واحد، ظرفیت و بازیابی.",
+            "پشتیبان روزانه، آزمون بازیابی فصلی، سنجه مطلق و شدتی."
+          ],
+          [
+            "۱۶ برنامه کسب‌وکار",
+            "تمام شواهد، مدل، حقوق، اخلاق، بازاریابی، مالی، عملیات و ریسک در یک سند جمع می‌شود.",
+            "برنامه ۱۲ماهه و برنامه اقدام ۹۰روزه با دروازه بازبینی.",
+            "هر فرض، مالک، شاهد، تاریخ و شرط تغییر تصمیم دارد."
+          ]
+        ]
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s10",
+    "title": "۳. مدل درآمد و اقتصاد واحد — فرض آموزشی",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "واحد پولی در این مثال «واحد» است و به هیچ ارز یا نرخ واقعی متصل نیست. هزینه ثابت ماهانه شامل ارزش اقتصادی زمان بنیان‌گذاران، زیرساخت، پشتیبانی، بازاریابی و امور اداری فرض شده است. درآمد راه‌اندازی از درآمد تکرارشونده جدا نگه داشته می‌شود."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "فرض",
+          "مقدار نمونه",
+          "توضیح"
+        ],
+        "rows": [
+          [
+            "اشتراک ماهانه هر شعبه",
+            "۱۲۰ واحد",
+            "درآمد تکرارشونده؛ بدون هزینه راه‌اندازی."
+          ],
+          [
+            "هزینه راه‌اندازی هر شعبه",
+            "۲۰۰ واحد",
+            "دریافت یک‌باره برای انتقال داده و آموزش."
+          ],
+          [
+            "هزینه متغیر ماهانه هر شعبه",
+            "۳۰ واحد",
+            "زیرساخت و پشتیبانی متناسب با استفاده."
+          ],
+          [
+            "هزینه متغیر راه‌اندازی",
+            "۸۰ واحد",
+            "زمان و هزینه ورود/آموزش."
+          ],
+          [
+            "هزینه ثابت ماهانه",
+            "۱٬۸۰۰ واحد",
+            "شامل ارزش زمان بنیان‌گذاران و هزینه‌های ثابت."
+          ],
+          [
+            "هزینه توسعه اولیه",
+            "۴٬۵۰۰ واحد",
+            "هزینه یک‌باره پیش از شروع سناریو."
+          ],
+          [
+            "نقد موجود پس از پرداخت توسعه",
+            "۲۰٬۰۰۰ واحد",
+            "فرض مانده نقد در آغاز پیش‌بینی."
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "شاخص",
+          "محاسبه ساده",
+          "نتیجه"
+        ],
+        "rows": [
+          [
+            "حاشیه مشارکت ماهانه هر شعبه",
+            "۱۲۰ − ۳۰",
+            "۹۰ واحد"
+          ],
+          [
+            "نقطه سربه‌سر اشتراک",
+            "۱٬۸۰۰ ÷ ۹۰",
+            "۲۰ شعبه فعال"
+          ],
+          [
+            "درآمد تکرارشونده با ۳ شعبه",
+            "۳ × ۱۲۰",
+            "۳۶۰ واحد در ماه"
+          ],
+          [
+            "نتیجه عملیاتی ساده با ۳ شعبه",
+            "۳۶۰ − ۹۰ − ۱٬۸۰۰",
+            "۱٬۵۳۰ واحد کسری در ماه"
+          ],
+          [
+            "هزینه جذب نمونه",
+            "۶۰۰ هزینه فروش/بازاریابی ÷ ۲ مشتری جدید خالص",
+            "۳۰۰ واحد برای هر مشتری"
+          ],
+          [
+            "بازگشت هزینه جذب",
+            "(۳۰۰ − ۱۲۰ سهم راه‌اندازی) ÷ ۹۰",
+            "حدود ۲ ماه پس از راه‌اندازی"
+          ]
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/content-images/21b60a0a4a57e322482c3c458ab6bbb5a494641d731edd3b6b92d24a9477aa4a.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "نمودار D08 — درآمد تکرارشونده ماهانه و تعداد حساب فعال در سناریوی فرضی؛ مقادیر پایان هر فصل، نه درآمد تجمیعی فصل."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s11",
+    "title": "۴. مسیر رشد و حساسیت",
+    "content": [
+      {
+        "type": "table",
+        "headers": [
+          "پایان دوره",
+          "شعبه فعال هدف",
+          "درآمد تکرارشونده ماهانه",
+          "هزینه متغیر ماهانه",
+          "نتیجه عملیاتی در نرخ پایان دوره"
+        ],
+        "rows": [
+          [
+            "فصل ۱",
+            "۶",
+            "۷۲۰",
+            "۱۸۰",
+            "۱٬۲۶۰−"
+          ],
+          [
+            "فصل ۲",
+            "۱۱",
+            "۱٬۳۲۰",
+            "۳۳۰",
+            "۸۱۰−"
+          ],
+          [
+            "فصل ۳",
+            "۱۶",
+            "۱٬۹۲۰",
+            "۴۸۰",
+            "۳۶۰−"
+          ],
+          [
+            "فصل ۴",
+            "۲۲",
+            "۲٬۶۴۰",
+            "۶۶۰",
+            "۱۸۰+"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "این جدول run-rate پایان هر فصل است، نه جمع درآمد سه‌ماهه. درآمد راه‌اندازی، مالیات، تأخیر وصول، تغییر سرمایه در گردش و هزینه‌های پیش‌بینی‌نشده در نتیجه عملیاتی ساده بالا لحاظ نشده‌اند. در سناریوی فشار، کاهش ۱۰٪ قیمت، افزایش ۲۰٪ هزینه متغیر و افزایش ۱۰٪ هزینه ثابت می‌تواند نقطه سربه‌سر را از ۲۰ به حدود ۲۸ شعبه برساند. این حساسیت نشان می‌دهد چرا رشد فروش به‌تنهایی کافی نیست."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s12",
+    "title": "۵. ظرفیت، کیفیت و تداوم",
+    "content": [
+      {
+        "type": "table",
+        "headers": [
+          "کنترل",
+          "هدف نمونه و تفسیر"
+        ],
+        "rows": [
+          [
+            "راه‌اندازی",
+            "تکمیل ورود و آموزش در ۱۰ روز کاری؛ هدف داخلی قابل بازنگری."
+          ],
+          [
+            "ظرفیت",
+            "۶ ساعت برای راه‌اندازی هر شعبه و ۱٫۵ ساعت پشتیبانی ماهانه برای هر شعبه؛ با افزایش حساب‌ها، ظرفیت نیروی انسانی دوباره محاسبه شود."
+          ],
+          [
+            "کیفیت داده",
+            "خطای ورود/انتقال کمتر از ۲٪ در نمونه کنترل‌شده؛ معیار نمونه، نه استاندارد صنعت."
+          ],
+          [
+            "فعال‌سازی",
+            "حداقل ۷۰٪ مشتریان جدید تا ۳۰ روز به رویداد فعال‌سازی تعریف‌شده برسند."
+          ],
+          [
+            "پشتیبان و بازیابی",
+            "پشتیبان‌گیری روزانه و آزمون بازیابی فصلی؛ RTO هدف ۸ ساعت و RPO هدف ۲۴ ساعت در این سناریو، نه تضمین فنی یا الزام استاندارد."
+          ],
+          [
+            "پایداری",
+            "مصرف انرژی و فضای ذخیره‌سازی به ازای هر شعبه و مقدار مطلق کل پایش شود؛ کاهش شدت به‌تنهایی کافی نیست."
+          ],
+          [
+            "بازخورد و جبران",
+            "شکایت، توقف تماس، درخواست حذف داده و خطای پیگیری ثبت و با مالک و مهلت رسیدگی شود."
+          ]
+        ]
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s13",
+    "title": "۶. دروازه‌های رشد و برنامه ۹۰روزه",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/f0d1671611466dd8b9736a1c7999b166f714597d9f73cc8740b8da4c621e4d4a.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "نمودار D05 — رشد فقط پس از عبور از دروازه‌های بازار، اقتصاد واحد، ظرفیت، حاکمیت و تاب‌آوری باز می‌شود."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "بازه",
+          "اقدام",
+          "شاهد پایان بازه"
+        ],
+        "rows": [
+          [
+            "روز ۱ تا ۳۰",
+            "ممیزی دو پایلوت، ثبت استفاده، شکایت، زمان راه‌اندازی و وصول.",
+            "خط پایه فعال‌سازی، کیفیت داده، هزینه خدمت و حفظ مشتری."
+          ],
+          [
+            "روز ۳۱ تا ۶۰",
+            "استانداردسازی ورود داده، آموزش، پشتیبانی و تحویل از فروش.",
+            "SOP نسخه‌دار، مالک فرایند، معیار پذیرش و گزارش ظرفیت."
+          ],
+          [
+            "روز ۶۱ تا ۹۰",
+            "آزمون کانال جذب و قیمت، سناریوی نقد و آزمون بازیابی.",
+            "CAC، حاشیه مشارکت، runway، نتیجه بازیابی و تصمیم رشد/مکث."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "قاعده تصمیم: اگر حفظ مشتری، حاشیه مشارکت، کیفیت تحویل یا بازیابی به حداقل‌های توافق‌شده نرسید، توسعه جغرافیایی یا افزودن قابلیت جدید متوقف می‌شود تا علت روشن و اصلاح شود."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s14",
+    "title": "پیوست C — نقشه‌ها و نمودارهای آموزشی",
+    "content": [],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s15",
+    "title": "D01 — نقشه مسیر شانزده‌فصلی",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/647a37f685982a42a10dd4da8670325f7b975f2b7b0c05745439cfcf7e06c372.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "هر فصل یک تصمیم و یک خروجی به فصل بعد تحویل می‌دهد."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s16",
+    "title": "D02 — تحویل فروش به عملیات",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/2414e1387ce92646ac7e223d665ca200fdf7c2229262916b3ef3fedd701bda75.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "تعهد فروش باید به مالک، موعد، ظرفیت و معیار پذیرش وصل شود."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s17",
+    "title": "D03 — چرخه نقدینگی",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/a8dfbb8cbbe751d621986e8ecd4212692da0333e0a133c41dfda352db37c0031.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "سود حسابداری با جریان نقد یکسان نیست."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s18",
+    "title": "D04 — فرایند و گلوگاه",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/c23100bb91c5ffb0907d65aa41edaf32c3d38cdcb1173f93faa9d18e80cc9b69.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "گلوگاه، ظرفیت کل جریان را محدود می‌کند."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s19",
+    "title": "D05 — دروازه‌های رشد",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/f0d1671611466dd8b9736a1c7999b166f714597d9f73cc8740b8da4c621e4d4a.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "رشد پس از اثبات بازار، اقتصاد واحد، ظرفیت، حاکمیت و تاب‌آوری."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s20",
+    "title": "D06 — چرخه تداوم و تاب‌آوری",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/5a590a28a0ba95461b21478d906bd893ed0b565d471cea3c125887230cab3674.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "آمادگی، پاسخ، بازیابی و یادگیری باید به هم متصل باشند."
+      }
+    ],
+    "subsections": []
+  },
+  {
+    "id": "ch00-s21",
+    "title": "D07 — شدت و مقدار مطلق پایداری",
+    "content": [
+      {
+        "type": "image",
+        "src": "/content-images/efbffe13fdb5eb98baefb22dba52d9a8e812472ecad2ef764e66595a82a651cb.png",
+        "alt": "نمودار آموزشی منبع"
+      },
+      {
+        "type": "paragraph",
+        "text": "بهبود شدت مصرف/ضایعات لزوماً مقدار مطلق را کاهش نمی‌دهد."
+      },
+      {
+        "type": "paragraph",
+        "text": "یادداشت نسخه ۲.۱: اندازه صفحه A4 و نام‌خانواده Vazirmatn در سبک‌ها و متن سند تنظیم شده است. برای نمایش یکسان در محیط‌های فاقد Vazirmatn، لازم است فایل فونت اصلی در سیستم مقصد نصب باشد؛ نسخه PDF با فونت‌های در دسترس محیط رندر صادر می‌شود."
+      }
+    ],
+    "subsections": []
+  }
+]

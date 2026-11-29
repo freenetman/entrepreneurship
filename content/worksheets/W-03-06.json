@@ -1,0 +1,254 @@
+{
+  "id": "W-03-06",
+  "chapterId": 3,
+  "sequenceInChapter": 6,
+  "title": "زنجیره پذیرش و دسترسی",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "فرد/عنوان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مانع",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اختیار",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کاربر",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "بهره‌مند",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تصمیم‌گیرنده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پرداخت‌کننده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "دروازه‌بان",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فرد متأثر",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد فعلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "آزمون بعدی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کاربر",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "بهره‌مند",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تصمیم‌گیرنده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "پرداخت‌کننده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "دروازه‌بان",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "فرد متأثر",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کانال دسترسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "فهرست واقعی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نرخ پاسخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "زمان چرخه",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "هزینه/تلاش",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "table-rows",
+      "label": "جدول 4",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کانال دسترسی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مجهول",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch03-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "هر حلقه ضروری، مانع، شاهد و زمان خود را دارد."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «کانال دسترسی» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «کانال دسترسی» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}
