@@ -61,10 +61,10 @@ export async function extractWorksheetsFromWorkbook(path: string): Promise<Works
   const workbookGuide = parseChapterHTML('<h2>راهنمای دفتر تمرین</h2>' + supplement.join(''), 0)
     .map(section => ({
       ...section,
-      content: section.content.filter(block => !/نسخه جامع\\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
+      content: section.content.filter(block => !/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
       subsections: section.subsections.map(sub => ({
         ...sub,
-        content: sub.content.filter(block => !/نسخه جامع\\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
+        content: sub.content.filter(block => !/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
       })),
     }));
   writeFileSync(join(dirname(path), 'content/workbook-guide.json'), JSON.stringify(workbookGuide, null, 2));

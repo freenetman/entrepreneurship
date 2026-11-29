@@ -35,7 +35,7 @@ assert.equal(search.filter(d => d.type === 'worksheet').length, 280);
 assert.equal(search.filter(d => d.type === 'glossary').length, 107);
 const bookGuide = JSON.stringify(read('content/book-guide.json'));
 const workbookGuide = JSON.stringify(read('content/workbook-guide.json'));
-assert.ok(!/نسخه جامع\\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test(bookGuide + workbookGuide), 'Unconfirmed numeric source version must not be published');
+assert.ok(!/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test(bookGuide + workbookGuide), 'Unconfirmed numeric source version must not be published');
 const guide = workbookGuide;
 assert.ok(guide.includes('I-09'));
 for (let i = 1; i <= 16; i++) assert.ok(guide.includes(`P${String(i).padStart(2, '0')}`));

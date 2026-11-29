@@ -205,10 +205,10 @@ export async function extractChaptersFromBook(bookPath: string): Promise<{ chapt
   const bookGuide = parseChapterHTML('<h2>راهنمای کتاب</h2>' + preamble.join('') + appendixBlocks.map(b => '<h2>' + b.h1Text + '</h2>' + b.nodes.join('')).join(''), 0)
     .map(section => ({
       ...section,
-      content: section.content.filter(block => !/نسخه جامع\\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
+      content: section.content.filter(block => !/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
       subsections: section.subsections.map(sub => ({
         ...sub,
-        content: sub.content.filter(block => !/نسخه جامع\\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
+        content: sub.content.filter(block => !/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
       })),
     }));
   writeFileSync(join(ROOT, 'content/book-guide.json'), JSON.stringify(bookGuide, null, 2));
