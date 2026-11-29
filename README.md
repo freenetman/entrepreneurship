@@ -4,7 +4,7 @@
 
 ## وضعیت فعلی
 
-این مخزن در حال توسعه است. نسخه فعلی یک پیش‌نمایش اولیه از صفحه اصلی و صفحه یادبود است؛ هنوز برای انتشار عمومی نهایی نشده است.
+این مخزن شامل پلتفرم یادگیری فارسی کارآفرینی با ۱۶ فصل، ۲۸۰ برگه تمرین، پروژه‌های فصلی، مرورهای تلفیقی، واژه‌نامه، منابع و مسیر یادگیری محلی است. نسخه توسعه در حال بازبینی صاحب پروژه است؛ استقرار تولید یا انتشار نهایی از طریق این مخزن انجام نمی‌شود.
 
 ## فناوری‌ها
 
@@ -66,6 +66,6 @@ npm run build
 
 - `npm ci`, `npm run test:content`, `npm run typecheck`, `npm run build` validate the committed content and production build. CI runs these checks without private source documents.
 - To regenerate content locally, place only the public book and workbook source DOCX files at the project root, then run `npm run extract` and `npm run build:search`. The private knowledge base is never an extraction input.
-- The source has 280 numbered worksheets (226 core, 38 advanced, 16 optional). Continuation headings remain inside their worksheets. Chapter projects and integrated reviews are retained under the workbook's source guide; the library includes the book's shared glossary, bibliography, and appendices.
+- The source has 280 numbered worksheets (226 core, 38 advanced, 16 optional). Continuation headings remain inside their worksheets. Chapter projects and integrated reviews are retained under the workbook's source guide; the library includes the book's shared glossary, bibliography, and appendices. Numeric content-version labels are withheld from the web guides pending owner confirmation.
 - Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, and the service-worker offline fallback.
 - `NEXT_PUBLIC_SITE_URL` must be set to the site's actual origin when building for hosting. No hosting or deployment is performed by these checks.
