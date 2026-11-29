@@ -48,6 +48,20 @@ const fs = require('fs');
  // Wait for the controlled page to settle and the offline fallback to be cached.
  await page.waitForLoadState('networkidle');
  await page.waitForFunction(async () => Boolean(await caches.match('/~offline', { ignoreSearch: true })));
+ // CI supplies the PID of its own isolated server process group. Stopping it
+ // makes the origin unavailable even if browser offline emulation misses a worker.
+ if (process.env.TEST_SERVER_PID) {
+   const serverPid = Number(process.env.TEST_SERVER_PID);
+   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
+   process.kill(-serverPid, 'SIGTERM');
+   let originStopped = false;
+   for (let attempt = 0; attempt < 50; attempt++) {
+     try { await fetch(base, { signal: AbortSignal.timeout(1000) }); }
+     catch { originStopped = true; break; }
+     await new Promise(resolve => setTimeout(resolve, 100));
+   }
+   assert.ok(originStopped, 'The test origin must be stopped before offline navigation');
+ }
  await context.setOffline(true);
  await page.goto(base+'/unvisited-offline-test');await page.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor();console.log('PASS installed service worker and offline fallback');
  assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
