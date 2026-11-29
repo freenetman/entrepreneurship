@@ -143,7 +143,7 @@ async function main() {
 
   const manifest: ContentManifest = {
     generatedAt: new Date().toISOString(),
-    contentVersion: 'unknown', // version discrepancy unresolved — do not display publicly
+    contentVersion: '2.1', // Confirmed by the content owner; source title pages match.
     titlePageContent: {
       book: bookTitlePage || '(not detected)',
       workbook: '(see extraction logs)',

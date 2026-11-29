@@ -58,15 +58,7 @@ export async function extractWorksheetsFromWorkbook(path: string): Promise<Works
   }
   finish();
   if (worksheets.length !== 280 || new Set(worksheets.map(w => w.id)).size !== 280) throw new Error('Expected 280 unique numbered worksheets');
-  const workbookGuide = parseChapterHTML('<h2>راهنمای دفتر تمرین</h2>' + supplement.join(''), 0)
-    .map(section => ({
-      ...section,
-      content: section.content.filter(block => !/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
-      subsections: section.subsections.map(sub => ({
-        ...sub,
-        content: sub.content.filter(block => !/نسخه جامع\s*[۰-۹0-9]+(?:[.٫][۰-۹0-9]+)?/.test([block.label ?? '', block.text ?? ''].join(' '))),
-      })),
-    }));
+  const workbookGuide = parseChapterHTML('<h2>راهنمای دفتر تمرین</h2>' + supplement.join(''), 0);
   writeFileSync(join(dirname(path), 'content/workbook-guide.json'), JSON.stringify(workbookGuide, null, 2));
   return worksheets;
 }
