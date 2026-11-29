@@ -63,7 +63,18 @@ const fs = require('fs');
    assert.ok(originStopped, 'The test origin must be stopped before offline navigation');
  }
  await context.setOffline(true);
- await page.goto(base+'/unvisited-offline-test');await page.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor();console.log('PASS installed service worker and offline fallback');
+ const offlineResponse = await page.goto(base+'/unvisited-offline-test');
+ console.log('Offline navigation diagnostics', JSON.stringify({
+   url: page.url(), status: offlineResponse?.status(),
+   responseIsFallback: offlineResponse ? (await offlineResponse.text()).includes('بدون اتصال اینترنت') : null,
+   headings: await page.locator('h1').allTextContents(),
+ }));
+ try { await page.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor(); }
+ catch (error) {
+   console.error('Offline document state', JSON.stringify({url:page.url(),title:await page.title(),body:(await page.locator('body').innerText()).slice(0,500),errors}));
+   throw error;
+ }
+ console.log('PASS installed service worker and offline fallback');
  assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
