@@ -13,6 +13,9 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
   const [isComplete, setIsComplete] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const [loading, setLoading] = useState(true);
+  const [isClearing, setIsClearing] = useState(false);
+  const [clearStatus, setClearStatus] = useState<'idle' | 'clearing' | 'cleared'>('idle');
+  const clearingRef = useRef(false);
   const writes = useRef<Promise<void>>(Promise.resolve());
 
   // Load saved answers on mount
@@ -40,6 +43,8 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
 
   // Queue every change immediately: edits to separate fields cannot cancel each other.
   const handleChange = (fieldId: string, value: FieldValue) => {
+    if (clearingRef.current) return;
+    setClearStatus('idle');
     setValues(prev => new Map(prev).set(fieldId, value));
     setSaveStatus('saving');
     const write = writes.current.catch(() => {}).then(async () => {
@@ -70,6 +75,9 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
 
   const handleClear = async () => {
     if (!confirm('آیا مطمئن هستید؟ تمام پاسخ‌های این برگه پاک خواهد شد.')) return;
+    clearingRef.current = true;
+    setIsClearing(true);
+    setClearStatus('clearing');
     try {
       await writes.current.catch(() => {});
       const { clearWorksheetAnswers } = await import('@/lib/db');
@@ -77,8 +85,13 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
       setValues(new Map());
       setIsComplete(false);
       setSaveStatus('idle');
+      setClearStatus('cleared');
     } catch {
+      setClearStatus('idle');
       alert('خطا در پاک کردن داده‌ها.');
+    } finally {
+      clearingRef.current = false;
+      setIsClearing(false);
     }
   };
 
@@ -100,6 +113,12 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
         </p>
       )}
 
+      {clearStatus !== 'idle' && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {clearStatus === 'clearing' ? 'در حال پاک کردن پاسخ‌ها...' : 'پاسخ‌ها پاک شد ✓'}
+        </p>
+      )}
+
       {/* Fields */}
       {worksheet.fields.map((field) => (
         <div key={field.id} className="space-y-2">
@@ -114,6 +133,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
             field={field}
             value={values.get(field.id)}
             onChange={(v) => handleChange(field.id, v)}
+            disabled={isClearing}
           />
         </div>
       ))}
@@ -128,6 +148,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
               <button
                 type="button"
                 onClick={() => handleChange(group.id, [...groupValues, {}] as FieldValue)}
+                disabled={isClearing}
                 className="rounded-lg border border-dashed border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-secondary/40"
               >
                 + {group.addLabel}
@@ -140,6 +161,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
                     <button
                       type="button"
                       onClick={() => handleChange(group.id, groupValues.filter((_, i) => i !== rowIdx) as FieldValue)}
+                      disabled={isClearing}
                       className="text-xs text-muted-foreground hover:text-red-500"
                     >
                       حذف
@@ -158,6 +180,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
                         );
                         handleChange(group.id, updated as FieldValue);
                       }}
+                      disabled={isClearing}
                     />
                   </div>
                 ))}
@@ -173,6 +196,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
           <button
             type="button"
             onClick={handleMarkComplete}
+            disabled={isClearing}
             className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             علامت‌گذاری به عنوان تکمیل‌شده
@@ -181,6 +205,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
         <button
           type="button"
           onClick={handleClear}
+          disabled={isClearing}
           className="rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30"
         >
           پاک کردن پاسخ‌ها
