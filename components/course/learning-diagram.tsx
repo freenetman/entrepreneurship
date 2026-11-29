@@ -1,5 +1,7 @@
 'use client';
 
+import { trapDialogTab } from '@/lib/dialog-focus';
+
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -19,7 +21,7 @@ function ImageDialog({ src, alt, onDismiss }: { src: string; alt: string; onDism
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => { dialog.current?.showModal(); }, []);
-  return createPortal(<dialog ref={dialog} className="figure-dialog" aria-labelledby={id} onCancel={(event) => { event.preventDefault(); onDismiss(); }} onClose={onDismiss} onClick={(event) => { if (event.target === event.currentTarget) onDismiss(); }}><div className="figure-dialog-panel"><header className="source-dialog-header"><h2 id={id}>{alt}</h2><button type="button" autoFocus onClick={onDismiss} className="source-close" aria-label="بستن تصویر"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header><p className="figure-hint">برای دیدن جزئیات تصویر، در محدوده زیر پیمایش کنید.</p><div className="figure-zoom-region" tabIndex={0} role="region" aria-label="تصویر در اندازه اصلی"><img src={src} alt={alt} /></div></div></dialog>, document.body);
+  return createPortal(<dialog ref={dialog} onKeyDown={trapDialogTab} className="figure-dialog" aria-labelledby={id} onCancel={(event) => { event.preventDefault(); onDismiss(); }} onClose={onDismiss} onClick={(event) => { if (event.target === event.currentTarget) onDismiss(); }}><div className="figure-dialog-panel"><header className="source-dialog-header"><h2 id={id}>{alt}</h2><button type="button" autoFocus onClick={onDismiss} className="source-close" aria-label="بستن تصویر"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header><p className="figure-hint">برای دیدن جزئیات تصویر، در محدوده زیر پیمایش کنید.</p><div className="figure-zoom-region" tabIndex={0} role="region" aria-label="تصویر در اندازه اصلی"><img src={src} alt={alt} /></div></div></dialog>, document.body);
 }
 
 export function FigureZoom({ src, alt, label = 'بزرگ‌نمایی تصویر' }: { src: string; alt: string; label?: string }) {

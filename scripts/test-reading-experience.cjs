@@ -12,8 +12,29 @@ async function testReadingExperience(page, base, screenshotDir) {
 
   async function snapshot(name, fullPage = true) {
     if (!screenshotDir) return;
-    await page.evaluate(async () => { await document.fonts.ready; });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const measureLayout = () => page.evaluate(() => {
+      const heights = (element) => ({
+        scrollHeight: element.scrollHeight,
+        offsetHeight: element.offsetHeight,
+        clientHeight: element.clientHeight,
+      });
+      const footer = document.querySelector('.site-footer')?.getBoundingClientRect();
+      return {
+        viewport: { width: innerWidth, height: innerHeight, devicePixelRatio },
+        body: heights(document.body),
+        document: heights(document.documentElement),
+        footer: footer ? { x: footer.x, y: footer.y, width: footer.width, height: footer.height, top: footer.top, bottom: footer.bottom } : null,
+        scrollY,
+      };
+    });
+    const before = await measureLayout();
     await page.screenshot({ path: path.join(screenshotDir, `${name}.png`), fullPage });
+    const after = await measureLayout();
+    fs.writeFileSync(path.join(screenshotDir, `${name}.layout.json`), JSON.stringify({ name, fullPage, before, after }, null, 2));
   }
   async function assertFocused(locator, label) {
     const element = await locator.elementHandle();
@@ -90,6 +111,12 @@ async function testReadingExperience(page, base, screenshotDir) {
     await snapshot('home-desktop');
 
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.waitForFunction(() => {
+      const photo = document.querySelector('img[src="/learning-studio.webp"]');
+      return photo?.complete && photo.naturalWidth > 0;
+    });
     await snapshot('home-mobile');
     const menu = page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true });
     const mainNav = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });
@@ -163,7 +190,8 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.ok(await page.locator('#ch01-s6 .callout-definition .callout-label').filter({ hasText: 'تعریف کاری فصل' }).isVisible());
     await assertNoRawReferences('Chapter section');
     await assertNoOverflow('Mobile chapter');
-    await snapshot('chapter-mobile');
+    await snapshot('chapter-mobile', false);
+    await snapshot('chapter-mobile-full');
 
     const sourceTrigger = page.locator('#ch01-s6 button[data-source-ids*="S001"][data-source-ids*="S002"]').first();
     assert.deepEqual((await sourceTrigger.getAttribute('data-source-ids')).split(',').sort(), ['S001', 'S002'], 'Adjacent references must form one complete source control');
@@ -294,7 +322,7 @@ async function testReadingExperience(page, base, screenshotDir) {
         await assertNoOverflow(`${viewport.width}px ${route}`);
       }
     }
-    await snapshot('chapter-desktop');
+    await snapshot('chapter-desktop', false);
     assert.ok(await page.getByRole('navigation', { name: 'بخش‌های مطالعه', exact: true }).isVisible());
     assert.equal(await page.getByRole('button', { name: 'فهرست فصل', exact: true }).isVisible(), false);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -307,7 +335,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     await waitReader('ch01-s6');
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark', 'Theme preference must survive reload');
     await assertNoOverflow('Dark mobile chapter');
-    await snapshot('chapter-mobile-dark');
+    await snapshot('chapter-mobile-dark', false);
     await page.getByRole('button', { name: 'تغییر به حالت روشن', exact: true }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
     console.log('PASS mobile/desktop overflow checks, responsive outline and persistent dark mode');

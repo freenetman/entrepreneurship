@@ -1,5 +1,7 @@
 'use client';
 
+import { trapDialogTab } from '@/lib/dialog-focus';
+
 import Link from 'next/link';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -28,7 +30,7 @@ function SourcesDialog({ ids, references, onDismiss }: { ids: string[]; referenc
   const resolved = resolveSourceReferences(ids, references);
   useEffect(() => { dialog.current?.showModal(); }, []);
   return createPortal(
-    <dialog ref={dialog} className="source-dialog" aria-labelledby={headingId} onCancel={(event) => { event.preventDefault(); onDismiss(); }} onClose={onDismiss} onClick={(event) => { if (event.target === event.currentTarget) onDismiss(); }}>
+    <dialog ref={dialog} onKeyDown={trapDialogTab} className="source-dialog" aria-labelledby={headingId} onCancel={(event) => { event.preventDefault(); onDismiss(); }} onClose={onDismiss} onClick={(event) => { if (event.target === event.currentTarget) onDismiss(); }}>
       <div className="source-dialog-panel">
         <header className="source-dialog-header"><div><p className="source-eyebrow">برای مطالعه بیشتر</p><h2 id={headingId}>منابع این مطلب</h2></div><button type="button" autoFocus className="source-close" aria-label="بستن منابع" onClick={onDismiss}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
         <div className="source-dialog-body">

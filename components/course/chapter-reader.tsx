@@ -1,5 +1,7 @@
 'use client';
 
+import { trapDialogTab } from '@/lib/dialog-focus';
+
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Reference, Section } from '@/lib/types';
@@ -248,7 +250,7 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
         {active === units.length - 1 && <div className="reader-finish-links"><Link href={`/workbook?chapter=${chapterId}`}>رفتن به تمرین‌های فصل</Link>{nextChapterSlug && <Link href={`/course/${nextChapterSlug}`}>شروع فصل بعد</Link>}</div>}
       </div>
     </div>
-    <dialog ref={outline} className="reader-outline-dialog" aria-labelledby="reader-outline-title" onClick={event => { if (event.target === outline.current) outline.current.close(); }} onClose={() => { if (restoreOutlineFocus.current) outlineButton.current?.focus({ preventScroll: true }); restoreOutlineFocus.current = true; }}>
+    <dialog ref={outline} onKeyDown={trapDialogTab} className="reader-outline-dialog" aria-labelledby="reader-outline-title" onClick={event => { if (event.target === outline.current) outline.current.close(); }} onClose={() => { if (restoreOutlineFocus.current) outlineButton.current?.focus({ preventScroll: true }); restoreOutlineFocus.current = true; }}>
       <div className="reader-outline-dialog-inner"><div className="reader-dialog-heading"><h2 id="reader-outline-title">فهرست فصل {toPersianNumber(chapterId)}</h2><button type="button" aria-label="بستن فهرست فصل" onClick={() => outline.current?.close()}>✕</button></div>{lessonOutline(true)}</div>
     </dialog>
     <nav className="reader-dock" aria-label="جابه‌جایی بین بخش‌ها">
