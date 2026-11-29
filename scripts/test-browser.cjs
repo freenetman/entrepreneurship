@@ -44,7 +44,10 @@ const fs = require('fs');
  await page.getByRole('button',{name:'واژه‌نامه',exact:true}).click();await page.locator('a[href="/library#glossary"]').first().waitFor();console.log('PASS glossary search and type filter');
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')+'/course/chapter-01');
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
- await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
+ // Wait for the controlled page to settle and the offline fallback to be cached.
+ await page.waitForLoadState('networkidle');
+ await page.waitForFunction(async () => Boolean(await caches.match('/~offline', { ignoreSearch: true })));
  await context.setOffline(true);
  await page.goto(base+'/unvisited-offline-test');await page.getByRole('heading',{name:/بدون اتصال اینترنت/}).waitFor();console.log('PASS installed service worker and offline fallback');
  assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
