@@ -1,15 +1,14 @@
 {
   "id": "W-09-13",
   "chapterId": 9,
-  "sequenceInChapter": 124,
-  "title": "شبکه دیجیتال | مسیر: اختیاری (Optional)",
-  "description": "برای پیام سرد یا فعالیت آنلاین، زمینه مشترک و دلیل تماس را روشن کنید.",
+  "sequenceInChapter": 13,
+  "title": "شبکه دیجیتال",
   "category": "optional",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "کانالمخاطب/گروهارزش/زمینه مشترکقدم بعد",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "قدم بعد",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch09-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای پیام سرد یا فعالیت آنلاین، زمینه مشترک و دلیل تماس را روشن کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

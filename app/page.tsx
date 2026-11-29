@@ -8,7 +8,7 @@ const learningPaths = [
 ];
 const resources = [
   { value: "۱۶", label: "فصل آموزشی" },
-  { value: "۲۸۲", label: "برگه تمرین" },
+  { value: "۲۸۰", label: "برگه تمرین" },
   { value: "۱۶", label: "پروژه فصلی" },
 ];
 

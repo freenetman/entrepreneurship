@@ -1,15 +1,14 @@
 {
   "id": "W-15-06",
   "chapterId": 15,
-  "sequenceInChapter": 236,
-  "title": "آمادگی عملیات و ظرفیت | مسیر: هسته (Core)",
-  "description": "گلوگاه‌های سیستم را قبل از افزایش تقاضا ببینید.",
+  "sequenceInChapter": 6,
+  "title": "آمادگی عملیات و ظرفیت",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "فرایندظرفیت فعلیگلوگاهاقدام",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,70 @@
           "label": "اقدام",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch15-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "گلوگاه‌های سیستم را قبل از افزایش تقاضا ببینید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

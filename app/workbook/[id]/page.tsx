@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllWorksheetMetas, getWorksheet } from '@/lib/content';
+import { ContentRenderer } from '@/components/course/content-renderer';
 import { WorksheetPageClient } from './page-client';
 
 interface Props {
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ws = getWorksheet(id);
   if (!ws) return { title: 'برگه یافت نشد' };
   return {
+    alternates: { canonical: `/workbook/${ws.id}` },
     title: ws.title,
     description: ws.description ?? ws.objective ?? `برگه تمرین ${ws.id} از دوره جامع کارآفرینی`,
   };
@@ -97,6 +99,10 @@ export default async function WorksheetPage({ params }: Props) {
         )}
       </div>
 
+      {worksheet.instructions?.map(section => <section key={section.id} className="mb-6">
+        <ContentRenderer blocks={section.content} />
+        {section.subsections.map(sub => <div key={sub.id}><h2>{sub.title}</h2><ContentRenderer blocks={sub.content} /></div>)}
+      </section>)}
       {/* Form */}
       <WorksheetPageClient worksheet={worksheet} />
 

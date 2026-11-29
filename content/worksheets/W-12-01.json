@@ -1,15 +1,14 @@
 {
   "id": "W-12-01",
   "chapterId": 12,
-  "sequenceInChapter": 167,
-  "title": "تعریف مسئله نوآوری | مسیر: هسته (Core)",
-  "description": "نوآوری را به نتیجه قابل استفاده وصل کنید، نه صرف تازه‌بودن ایده.",
+  "sequenceInChapter": 1,
+  "title": "تعریف مسئله نوآوری",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "مسئله/فرصتذی‌نفعنتیجه مطلوبشاهد",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,52 @@
           "label": "شاهد",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch12-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "نوآوری را به نتیجه قابل استفاده وصل کنید، نه صرف تازه‌بودن ایده."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

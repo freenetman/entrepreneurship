@@ -1,15 +1,14 @@
 {
   "id": "W-12-11",
   "chapterId": 12,
-  "sequenceInChapter": 177,
-  "title": "منابع داخلی نوآوری | مسیر: اختیاری (Optional)",
-  "description": "مشاهده مشتری، داده عملیات و تجربه کارکنان را به فرصت تبدیل کنید.",
+  "sequenceInChapter": 11,
+  "title": "منابع داخلی نوآوری",
   "category": "optional",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "منبع داخلیسیگنالفرض/فرصتمالک بررسی",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "مالک بررسی",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch12-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "مشاهده مشتری، داده عملیات و تجربه کارکنان را به فرصت تبدیل کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

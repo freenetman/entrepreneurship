@@ -1,15 +1,14 @@
 {
   "id": "W-10-02",
   "chapterId": 10,
-  "sequenceInChapter": 129,
-  "title": "صورت وضعیت مالی ساده | مسیر: هسته (Core)",
-  "description": "آنچه دارید را از منبع تأمین آن جدا کنید.",
+  "sequenceInChapter": 2,
+  "title": "صورت وضعیت مالی ساده",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "داراییمبلغمنبع تأمین/بدهی یا سرمایهتاریخ",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -19,7 +18,7 @@
         {
           "key": "col2",
           "label": "مبلغ",
-          "inputType": "number"
+          "inputType": "text"
         },
         {
           "key": "col3",
@@ -31,7 +30,70 @@
           "label": "تاریخ",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch10-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "آنچه دارید را از منبع تأمین آن جدا کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

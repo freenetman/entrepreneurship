@@ -1,14 +1,14 @@
 {
   "id": "W-07-05",
   "chapterId": 7,
-  "sequenceInChapter": 79,
-  "title": "تشخیص وضعیت و تعارض منافع | مسیر: تکمیلی (Advanced)",
+  "sequenceInChapter": 5,
+  "title": "تشخیص وضعیت و تعارض منافع",
   "category": "advanced",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "موضوعمسئله/دوراهی/تعارض/تخلفتعهدهای در تنشمنفعت مؤثر بر قضاوتاقدام فوری",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -35,36 +35,99 @@
           "label": "اقدام فوری",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تعارض منافع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "افشا به چه کسی؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کناره‌گیری/تأیید مستقل/محدودیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
     }
   ],
-  "repeatableGroups": [
+  "instructions": [
     {
-      "id": "rg1",
-      "label": "ردیف 1",
-      "addLabel": "افزودن ردیف",
-      "fields": [
-        {
-          "id": "col1",
-          "type": "text",
-          "label": "تعارض منافع"
-        },
-        {
-          "id": "col2",
-          "type": "text",
-          "label": "افشا به چه کسی؟"
-        },
-        {
-          "id": "col3",
-          "type": "text",
-          "label": "کناره‌گیری/تأیید مستقل/محدودیت"
-        },
-        {
-          "id": "col4",
-          "type": "text",
-          "label": "شاهد"
-        }
-      ]
+      "id": "ch07-s1",
+      "title": "راهنمای برگه",
+      "content": [],
+      "subsections": []
     }
   ]
 }

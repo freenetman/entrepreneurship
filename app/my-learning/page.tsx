@@ -3,6 +3,7 @@ import { getAllChapterMetas } from '@/lib/content';
 import { MyLearningPageClient } from './page-client';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/my-learning" },
   title: 'پیشرفت من',
   description: 'مشاهده پیشرفت یادگیری، برگه‌های تکمیل‌شده و فصل‌های خوانده‌شده.',
 };

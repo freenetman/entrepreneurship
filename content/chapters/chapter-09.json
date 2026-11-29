@@ -1,11 +1,26 @@
 {
   "id": 9,
   "slug": "chapter-09",
-  "title": "فصل نهم: شبکه‌سازی را چگونه به سرمایه رابطه‌ای تبدیل کنیم؟",
+  "title": "فصل نهم شبکه‌سازی را چگونه به سرمایه رابطه‌ای تبدیل کنیم؟",
   "description": "ایجاد و مدیریت شبکه ارتباطی موثر به عنوان سرمایه رابطه‌ای کسب‌وکار",
   "learningObjectives": [
     {
-      "text": "درک مفاهیم اساسی شبکه‌سازی را چگونه به سرمایه رابطه‌ای تبدیل کنیم؟"
+      "text": "• تفاوت شبکه‌سازی، فروش، دوستی و جمع‌آوری مخاطب را توضیح دهید."
+    },
+    {
+      "text": "• نیازهای رابطه‌ای کسب‌وکار را از روی تصمیم‌ها و گلوگاه‌های واقعی استخراج کنید."
+    },
+    {
+      "text": "• شبکه موجود و حلقه‌های ذی‌نفع را بدون امتیازدهی نمایشی اولویت‌بندی کنید."
+    },
+    {
+      "text": "• برای معرفی خود، معرفی دیگران و درخواست کمک، پیام‌های کوتاه و مشخص طراحی کنید."
+    },
+    {
+      "text": "• برای رویداد حضوری یا آنلاین، قبل، حین و بعد از تعامل برنامه داشته باشید."
+    },
+    {
+      "text": "• پیگیری، نگهداری رابطه و ثبت اطلاعات را با مرزهای اخلاقی و حریم خصوصی اجرا کنید."
     }
   ],
   "sections": [
@@ -687,15 +702,14 @@
     {
       "id": "W-09-01",
       "chapterId": 9,
-      "sequenceInChapter": 112,
-      "title": "خط مبنا و سه تصمیم ۹۰روزه | مسیر: هسته (Core)",
-      "description": "شبکه را از نیاز واقعی کسب‌وکار شروع کنید؛ سه تصمیم یا گلوگاه ۹۰ روز آینده را ثبت کنید.",
+      "sequenceInChapter": 1,
+      "title": "خط مبنا و سه تصمیم ۹۰روزه",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "تصمیم/گلوگاهچرا مهم است؟چه چیزی کم دارم؟تاریخ بازبینی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -717,22 +731,60 @@
               "label": "تاریخ بازبینی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "شبکه را از نیاز واقعی کسب‌وکار شروع کنید؛ سه تصمیم یا گلوگاه ۹۰ روز آینده را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-02",
       "chapterId": 9,
-      "sequenceInChapter": 113,
-      "title": "نقشه نیازهای رابطه‌ای | مسیر: هسته (Core)",
-      "description": "برای هر تصمیم، نوع دانش، دسترسی یا همکاری لازم را مشخص کنید؛ هنوز اسم افراد را ننویسید.",
+      "sequenceInChapter": 2,
+      "title": "نقشه نیازهای رابطه‌ای",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "نیازنوع رابطه لازمخروجی مورد انتظاراولویت",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -754,22 +806,72 @@
               "label": "اولویت",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "برای هر تصمیم، نوع دانش، دسترسی یا همکاری لازم را مشخص کنید؛ هنوز اسم افراد را ننویسید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-03",
       "chapterId": 9,
-      "sequenceInChapter": 114,
-      "title": "موجودی شبکه فعلی | مسیر: هسته (Core)",
-      "description": "شبکه موجود را ببینید؛ رابطه را «دارایی» فرض نکنید و فقط زمینه واقعی دسترسی را ثبت کنید.",
+      "sequenceInChapter": 3,
+      "title": "موجودی شبکه فعلی",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فرد/سازمانزمینه آشناییدانش/دسترسی مرتبطوضعیت رابطه",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -791,60 +893,153 @@
               "label": "وضعیت رابطه",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "شبکه موجود را ببینید؛ رابطه را «دارایی» فرض نکنید و فقط زمینه واقعی دسترسی را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-04",
       "chapterId": 9,
-      "sequenceInChapter": 115,
-      "title": "سه حلقه ذی‌نفعان | مسیر: هسته (Core)",
-      "description": "رابطه‌ها را در حلقه نزدیک، بازار/زنجیره ارزش و توانمندسازان دسته‌بندی کنید.",
+      "sequenceInChapter": 4,
+      "title": "سه حلقه ذی‌نفعان",
       "category": "core",
-      "fields": [],
-      "repeatableGroups": [
+      "fields": [
         {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          "id": "f1",
+          "type": "table-rows",
+          "label": "جدول 1",
+          "columns": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "حلقه"
+              "key": "col1",
+              "label": "حلقه",
+              "inputType": "text"
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "فرد/سازمان"
+              "key": "col2",
+              "label": "فرد/سازمان",
+              "inputType": "text"
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "نقش احتمالی"
+              "key": "col3",
+              "label": "نقش احتمالی",
+              "inputType": "text"
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "نیاز/تصمیم مرتبط"
+              "key": "col4",
+              "label": "نیاز/تصمیم مرتبط",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "نزدیک",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "بازار/زنجیره ارزش",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "توانمندساز",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رابطه‌ها را در حلقه نزدیک، بازار/زنجیره ارزش و توانمندسازان دسته‌بندی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-05",
       "chapterId": 9,
-      "sequenceInChapter": 116,
-      "title": "اولویت رابطه‌ها | مسیر: هسته (Core)",
-      "description": "هر رابطه را در زمینه یک هدف بسنجید، نه با عنوان یا شهرت فرد.",
+      "sequenceInChapter": 5,
+      "title": "اولویت رابطه‌ها",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "رابطهدانش/دسترسیاعتماد/زنده‌بودنقدم بعدی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -866,22 +1061,84 @@
               "label": "قدم بعدی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "هر رابطه را در زمینه یک هدف بسنجید، نه با عنوان یا شهرت فرد."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-06",
       "chapterId": 9,
-      "sequenceInChapter": 117,
-      "title": "مسیر معرفی گرم | مسیر: هسته (Core)",
-      "description": "برای نیازهای مهم، مسیرهای معرفی از طریق افراد مورداعتماد را طراحی کنید.",
+      "sequenceInChapter": 6,
+      "title": "مسیر معرفی گرم",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فرد مقصدمعرف احتمالیدلیل ارتباطاجازه/قدم بعد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -903,22 +1160,72 @@
               "label": "اجازه/قدم بعد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "برای نیازهای مهم، مسیرهای معرفی از طریق افراد مورداعتماد را طراحی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-07",
       "chapterId": 9,
-      "sequenceInChapter": 118,
-      "title": "معرفی کوتاه خود | مسیر: هسته (Core)",
-      "description": "نسخه ۲۰ تا ۳۰ ثانیه‌ای بسازید: برای چه کسی چه مسئله‌ای را حل می‌کنید و اکنون دنبال چه گفت‌وگویی هستید؟",
+      "sequenceInChapter": 7,
+      "title": "معرفی کوتاه خود",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "جزءنسخه منبرای چه کسی؟چه مسئله/نتیجه‌ای؟چه می‌کنیم؟اکنون دنبال چه گفت‌وگویی هستم؟",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -930,22 +1237,52 @@
               "label": "نسخه من",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "برای چه کسی؟",
+              "col2": ""
+            },
+            {
+              "col1": "چه مسئله/نتیجه‌ای؟",
+              "col2": ""
+            },
+            {
+              "col1": "چه می‌کنیم؟",
+              "col2": ""
+            },
+            {
+              "col1": "اکنون دنبال چه گفت‌وگویی هستم؟",
+              "col2": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "نسخه ۲۰ تا ۳۰ ثانیه‌ای بسازید: برای چه کسی چه مسئله‌ای را حل می‌کنید و اکنون دنبال چه گفت‌وگویی هستید؟"
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-08",
       "chapterId": 9,
-      "sequenceInChapter": 119,
-      "title": "درخواست مشخص | مسیر: هسته (Core)",
-      "description": "درخواست را کوتاه، محدود و قابل ردکردن نگه دارید.",
+      "sequenceInChapter": 8,
+      "title": "درخواست مشخص",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "زمینهدرخواست مشخصاندازه کمکراه رد محترمانه",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -967,22 +1304,66 @@
               "label": "راه رد محترمانه",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "درخواست را کوتاه، محدود و قابل ردکردن نگه دارید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-09",
       "chapterId": 9,
-      "sequenceInChapter": 120,
-      "title": "معرفی دو نفر | مسیر: هسته (Core)",
-      "description": "پیش از معرفی رضایت بگیرید و دلیل ارتباط را برای هر دو طرف روشن کنید.",
+      "sequenceInChapter": 9,
+      "title": "معرفی دو نفر",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "طرف اولطرف دومدلیل ارتباطرضایت/پیام",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1004,60 +1385,135 @@
               "label": "رضایت/پیام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "پیش از معرفی رضایت بگیرید و دلیل ارتباط را برای هر دو طرف روشن کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-10",
       "chapterId": 9,
-      "sequenceInChapter": 121,
-      "title": "آمادگی رویداد | مسیر: اختیاری (Optional)",
-      "description": "پیش از رویداد هدف و فهرست کوتاه داشته باشید؛ هدف کیفیت گفت‌وگوست نه تعداد کارت.",
+      "sequenceInChapter": 10,
+      "title": "آمادگی رویداد",
       "category": "optional",
-      "fields": [],
-      "repeatableGroups": [
+      "fields": [
         {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          "id": "f1",
+          "type": "table-rows",
+          "label": "جدول 1",
+          "columns": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "رویداد/موقعیت"
+              "key": "col1",
+              "label": "رویداد/موقعیت",
+              "inputType": "text"
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "هدف"
+              "key": "col2",
+              "label": "هدف",
+              "inputType": "text"
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "۳ نفر/گروه اولویت‌دار"
+              "key": "col3",
+              "label": "۳ نفر/گروه اولویت‌دار",
+              "inputType": "text"
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "۳ سؤال باز"
+              "key": "col4",
+              "label": "۳ سؤال باز",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "پیش از رویداد هدف و فهرست کوتاه داشته باشید؛ هدف کیفیت گفت‌وگوست نه تعداد کارت."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-11",
       "chapterId": 9,
-      "sequenceInChapter": 122,
-      "title": "ثبت گفت‌وگوی شبکه | مسیر: هسته (Core)",
-      "description": "پس از هر گفت‌وگوی مهم، زمینه، نکته و وعده را ثبت کنید.",
+      "sequenceInChapter": 11,
+      "title": "ثبت گفت‌وگوی شبکه",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "تاریخ/فردنکته کلیدیوعده من/اوقدم بعد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1079,22 +1535,84 @@
               "label": "قدم بعد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "پس از هر گفت‌وگوی مهم، زمینه، نکته و وعده را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-12",
       "chapterId": 9,
-      "sequenceInChapter": 123,
-      "title": "پیگیری ۲۴ تا ۷۲ ساعت | مسیر: هسته (Core)",
-      "description": "یادآوری زمینه، نکته مشخص و قدم بعد را ثبت کنید؛ وعده‌های داده‌شده را انجام دهید.",
+      "sequenceInChapter": 12,
+      "title": "پیگیری ۲۴ تا ۷۲ ساعت",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "رابطهپیام پیگیریوعده انجام‌شده؟تاریخ بعدی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1116,22 +1634,84 @@
               "label": "تاریخ بعدی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "یادآوری زمینه، نکته مشخص و قدم بعد را ثبت کنید؛ وعده‌های داده‌شده را انجام دهید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-13",
       "chapterId": 9,
-      "sequenceInChapter": 124,
-      "title": "شبکه دیجیتال | مسیر: اختیاری (Optional)",
-      "description": "برای پیام سرد یا فعالیت آنلاین، زمینه مشترک و دلیل تماس را روشن کنید.",
+      "sequenceInChapter": 13,
+      "title": "شبکه دیجیتال",
       "category": "optional",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "کانالمخاطب/گروهارزش/زمینه مشترکقدم بعد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1153,22 +1733,72 @@
               "label": "قدم بعد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "برای پیام سرد یا فعالیت آنلاین، زمینه مشترک و دلیل تماس را روشن کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-14",
       "chapterId": 9,
-      "sequenceInChapter": 125,
-      "title": "مرزهای اخلاقی شبکه | مسیر: تکمیلی (Advanced)",
-      "description": "اعتماد را با فشار، استفاده ابزاری، افشای اطلاعات یا معرفی بدون رضایت نسازید.",
+      "sequenceInChapter": 14,
+      "title": "مرزهای اخلاقی شبکه",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "موقعیتخطر اعتماد/حریمقاعده رفتاریاقدام اصلاحی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1190,22 +1820,72 @@
               "label": "اقدام اصلاحی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "اعتماد را با فشار، استفاده ابزاری، افشای اطلاعات یا معرفی بدون رضایت نسازید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-15",
       "chapterId": 9,
-      "sequenceInChapter": 126,
-      "title": "داشبورد شبکه | مسیر: هسته (Core)",
-      "description": "خروجی را بسنجید، نه تعداد مخاطبان را.",
+      "sequenceInChapter": 15,
+      "title": "داشبورد شبکه",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "سنجهخط مبناهدف/آستانهدوره مرورگفت‌وگوی باکیفیتمعرفی مرتبطوعده انجام‌شدهزمان رسیدن به فرد مناسبهمکاری واقعی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1227,182 +1907,144 @@
               "label": "دوره مرور",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "گفت‌وگوی باکیفیت",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "معرفی مرتبط",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "وعده انجام‌شده",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "زمان رسیدن به فرد مناسب",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "همکاری واقعی",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "خروجی را بسنجید، نه تعداد مخاطبان را."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-09-16",
       "chapterId": 9,
-      "sequenceInChapter": 127,
-      "title": "برنامه ۹۰روزه شبکه | مسیر: هسته (Core)",
-      "description": "فعالیت را به نیاز، رابطه، اقدام و تاریخ بازبینی وصل کنید.",
+      "sequenceInChapter": 16,
+      "title": "برنامه ۹۰روزه شبکه",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "کنترل نهاییانجام شد؟یادداشتسه تصمیم و نیازهای رابطه‌ای روشن است□شبکه موجود و سه حلقه ذی‌نفعان مرور شده است□حداقل سه معرفی/درخواست مشخص آماده است□پیگیری‌ها با تاریخ و وعده ثبت می‌شوند□مرزهای اخلاقی و رضایت رعایت شده است□برنامه ۹۰روزه و سنجه نتیجه تعریف شده است□",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
-              "label": "کنترل نهایی",
+              "label": "ماه/چرخه",
               "inputType": "text"
             },
             {
               "key": "col2",
-              "label": "انجام شد؟",
+              "label": "نیاز اولویت‌دار",
               "inputType": "text"
             },
             {
               "key": "col3",
-              "label": "یادداشت",
+              "label": "اقدام رابطه‌ای",
+              "inputType": "text"
+            },
+            {
+              "key": "col4",
+              "label": "معیار نتیجه",
               "inputType": "text"
             }
-          ]
-        },
-        {
-          "id": "f2",
-          "type": "text",
-          "label": "بیانیه نهایی فصل"
-        },
-        {
-          "id": "f3",
-          "type": "textarea",
-          "label": "تصمیم فصل در ۹۰ روز آینده برای تصمیم‌های ...، روی رابطه‌های ... تمرکز می‌کنم؛ قدم‌های بعدی ... و معیار نتیجه ... است.",
-          "rows": 4
-        },
-        {
-          "id": "f4",
-          "type": "text",
-          "label": "بازگشت به فهرست"
-        },
-        {
-          "id": "f5",
-          "type": "date",
-          "label": "نام پرونده نسخه تاریخ مسئول"
-        },
-        {
-          "id": "f6",
-          "type": "text",
-          "label": "صورت‌های مالی، جریان نقد، سرمایه در گردش و کنترل مالی"
-        },
-        {
-          "id": "f7",
-          "type": "text",
-          "label": "خروجی عملی پرونده کنترل مالی"
-        }
-      ],
-      "repeatableGroups": [
-        {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          ],
+          "initialRows": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "ماه/چرخه"
+              "col1": "۱",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "نیاز اولویت‌دار"
+              "col1": "۲",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "اقدام رابطه‌ای"
-            },
-            {
-              "id": "col4",
-              "type": "text",
-              "label": "معیار نتیجه"
+              "col1": "۳",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch09-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "فعالیت را به نیاز، رابطه، اقدام و تاریخ بازبینی وصل کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     }
   ],
   "glossaryTerms": [
     {
-      "term": "خروجی عملی",
-      "definition": "",
+      "term": "شبکه‌سازی Networking",
+      "definition": "ساخت و نگهداری مسئولانه روابطی که به یادگیری، دسترسی، همکاری و حل مسئله کمک می‌کنند.",
       "chapterId": 9
     },
     {
-      "term": "پرونده شبکه روابط",
-      "definition": "",
+      "term": "ارزش متقابل Reciprocal value",
+      "definition": "فایده دوطرفه‌ای که از توجه و همکاری واقعی در رابطه ایجاد می‌شود، بدون طلبکاری برای هر کمک.",
       "chapterId": 9
     },
     {
-      "term": "تصمیم/گلوگاه",
-      "definition": "",
+      "term": "معرفی با رضایت Consent-based introduction",
+      "definition": "وصل‌کردن دو نفر پس از روشن‌کردن زمینه و کسب موافقت مناسب برای اشتراک تماس و گفت‌وگو.",
       "chapterId": 9
     },
     {
-      "term": "چه چیزی نمی‌دانیم یا نداریم؟",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "تا چه زمانی؟",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "رابطه",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "نقش مرتبط",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "وضعیت رابطه",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "اعتماد/شناخت",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "قدم بعدی",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "پرسش",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "پاسخ",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "دلیل",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "بازه",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "اقدام نمونه",
-      "definition": "",
-      "chapterId": 9
-    },
-    {
-      "term": "خروجی قابل‌مشاهده",
-      "definition": "",
+      "term": "پیگیری رابطه Relationship follow-up",
+      "definition": "ادامه مشخص و متناسب یک آشنایی با یادآوری زمینه، انجام وعده و پیشنهاد گام بعدی.",
       "chapterId": 9
     }
   ],

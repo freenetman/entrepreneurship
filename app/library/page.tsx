@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
-import { getGlossary, getReferences, getAllChapterMetas } from '@/lib/content';
+import { getGlossary, getReferences, getAllChapterMetas, getBookGuide } from '@/lib/content';
+import { SourceGuide } from '@/components/course/source-guide';
 import { DownloadCard } from '@/components/library/download-card';
 import { LibraryPageClient } from './page-client';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/library" },
   title: 'کتابخانه',
   description: 'دانلود کتاب و دفتر تمرین، واژه‌نامه و منابع مطالعاتی دوره جامع کارآفرینی.',
 };
@@ -52,6 +54,10 @@ export default function LibraryPage() {
         </p>
       </section>
 
+      <section className="mb-12">
+        <h2 className="mb-5 text-xl font-bold">راهنما و پیوست‌های کتاب</h2>
+        <SourceGuide sections={getBookGuide()} />
+      </section>
       {/* Glossary */}
       <section className="mb-12">
         <LibraryPageClient terms={glossary} />
@@ -59,7 +65,7 @@ export default function LibraryPage() {
 
       {/* References */}
       {references.length > 0 && (
-        <section aria-labelledby="refs-heading">
+        <section id="references" aria-labelledby="refs-heading">
           <h2 id="refs-heading" className="mb-5 text-xl font-bold text-foreground">منابع و مراجع</h2>
           <div className="space-y-3">
             {chapterMetas.map((ch) => {
@@ -68,7 +74,7 @@ export default function LibraryPage() {
               return (
                 <details key={ch.id} className="rounded-xl border border-border">
                   <summary className="cursor-pointer select-none rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-secondary/40">
-                    فصل {westernToPersian(ch.id)} — {westernToPersian(chRefs.length)} منبع
+                    فهرست منابع مشترک — {westernToPersian(chRefs.length)} منبع
                   </summary>
                   <ul className="divide-y divide-border border-t border-border">
                     {chRefs.map((ref) => (

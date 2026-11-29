@@ -1,11 +1,35 @@
 {
   "id": 15,
   "slug": "chapter-15",
-  "title": "فصل پانزدهم: رشد پایدار و تاب‌آور؛ چه چیزی، چرا و با چه ظرفیتی؟",
+  "title": "فصل پانزدهم رشد پایدار و تاب‌آور: چه چیزی، چرا و با چه ظرفیتی؟",
   "description": "استراتژی رشد پایدار: تعیین چه چیزی را، چرا و با چه ظرفیتی رشد دهیم",
   "learningObjectives": [
     {
-      "text": "درک مفاهیم اساسی رشد پایدار و تاب‌آور؛ چه چیزی، چرا و با چه ظرفیتی؟"
+      "text": "• تعریف رشد با چند سنجه و تمایز آن از سلامت کسب‌وکار."
+    },
+    {
+      "text": "• تشخیص انگیزه‌های رشد و تفکیک «فرصت» از «فشار برای بزرگ شدن»."
+    },
+    {
+      "text": "• ممیزی آمادگی در بازار، عملیات، مالی، تیم و سیستم."
+    },
+    {
+      "text": "• شناخت دام‌های رشد: کمبود نقد، افت کیفیت، استخدام شتاب‌زده، تمرکز مشتری و گلوگاه بنیان‌گذار."
+    },
+    {
+      "text": "• مقایسه رشد درونی، یکپارچه‌سازی افقی/عمودی، تنوع‌سازی، برون‌سپاری، اتحاد، ادغام/تملک، بین‌المللی‌شدن و فرانچایز."
+    },
+    {
+      "text": "• طراحی یک آزمایش رشد محدود با شاخص‌های توقف و ادامه."
+    },
+    {
+      "text": "• پایداری مالی، اثرهای اجتماعی و محیطی، تاب‌آوری و تداوم فعالیت را از یکدیگر تفکیک کنید."
+    },
+    {
+      "text": "• برای یک فعالیت حیاتی، حداقل خدمت، زمان بازیابی هدف و وابستگی‌های لازم را تعریف کنید."
+    },
+    {
+      "text": "• با سناریوی فشار نقد و یک تمرین بازیابی، آمادگی واقعی رشد را بسنجید."
     }
   ],
   "sections": [
@@ -956,15 +980,14 @@
     {
       "id": "W-15-01",
       "chapterId": 15,
-      "sequenceInChapter": 231,
-      "title": "تعریف هدف رشد | مسیر: هسته (Core)",
-      "description": "رشد را دقیق تعریف کنید: چه چیزی، چرا، برای چه مدت و با چه محدودیتی.",
+      "sequenceInChapter": 1,
+      "title": "تعریف هدف رشد",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "جزءنسخه منچه چیزی رشد کند؟چرا؟افق زمانیمحدودیت/خط قرمز",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -976,22 +999,52 @@
               "label": "نسخه من",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "چه چیزی رشد کند؟",
+              "col2": ""
+            },
+            {
+              "col1": "چرا؟",
+              "col2": ""
+            },
+            {
+              "col1": "افق زمانی",
+              "col2": ""
+            },
+            {
+              "col1": "محدودیت/خط قرمز",
+              "col2": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رشد را دقیق تعریف کنید: چه چیزی، چرا، برای چه مدت و با چه محدودیتی."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-02",
       "chapterId": 15,
-      "sequenceInChapter": 232,
-      "title": "خط مبنای رشد | مسیر: هسته (Core)",
-      "description": "پیش از انتخاب مسیر، وضعیت فعلی بازار، مالی، عملیات و تیم را ثبت کنید.",
+      "sequenceInChapter": 2,
+      "title": "خط مبنای رشد",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "حوزهشاخصخط مبنامنبعبازارمالیعملیاتتیم",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1013,60 +1066,123 @@
               "label": "منبع",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "بازار",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "مالی",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "عملیات",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "تیم",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "پیش از انتخاب مسیر، وضعیت فعلی بازار، مالی، عملیات و تیم را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-03",
       "chapterId": 15,
-      "sequenceInChapter": 233,
-      "title": "رشد یا عدم رشد | مسیر: هسته (Core)",
-      "description": "رشد نکردن هم گزینه است؛ بده‌بستان‌ها را ثبت کنید.",
+      "sequenceInChapter": 3,
+      "title": "رشد یا عدم رشد",
       "category": "core",
-      "fields": [],
-      "repeatableGroups": [
+      "fields": [
         {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          "id": "f1",
+          "type": "table-rows",
+          "label": "جدول 1",
+          "columns": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "گزینه"
+              "key": "col1",
+              "label": "گزینه",
+              "inputType": "text"
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "مزیت"
+              "key": "col2",
+              "label": "مزیت",
+              "inputType": "text"
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "هزینه/ریسک"
+              "key": "col3",
+              "label": "هزینه/ریسک",
+              "inputType": "text"
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "شرط انتخاب"
+              "key": "col4",
+              "label": "شرط انتخاب",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "رشد",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "ثبات/بهینه‌سازی",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رشد نکردن هم گزینه است؛ بده‌بستان‌ها را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-04",
       "chapterId": 15,
-      "sequenceInChapter": 234,
-      "title": "آمادگی بازار | مسیر: هسته (Core)",
-      "description": "تقاضا، حفظ مشتری و کانال را بررسی کنید.",
+      "sequenceInChapter": 4,
+      "title": "آمادگی بازار",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "سؤالشاهدوضعیتاقدامتقاضای تکرارشونده؟حفظ مشتری؟کانال مقیاس‌پذیر؟تمرکز مشتری؟",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1088,22 +1204,60 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "تقاضای تکرارشونده؟",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "حفظ مشتری؟",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "کانال مقیاس‌پذیر؟",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "تمرکز مشتری؟",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "تقاضا، حفظ مشتری و کانال را بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-05",
       "chapterId": 15,
-      "sequenceInChapter": 235,
-      "title": "آمادگی مالی و اقتصاد واحد | مسیر: هسته (Core)",
-      "description": "رشد فروش بدون حاشیه و نقد سالم می‌تواند خطرناک باشد.",
+      "sequenceInChapter": 5,
+      "title": "آمادگی مالی و اقتصاد واحد",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "شاخصخط مبناحد قابل‌قبولشکافحاشیه مشارکتنقدسرمایه در گردشزمان بازگشت",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1125,22 +1279,60 @@
               "label": "شکاف",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "حاشیه مشارکت",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "نقد",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "سرمایه در گردش",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "زمان بازگشت",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رشد فروش بدون حاشیه و نقد سالم می‌تواند خطرناک باشد."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-06",
       "chapterId": 15,
-      "sequenceInChapter": 236,
-      "title": "آمادگی عملیات و ظرفیت | مسیر: هسته (Core)",
-      "description": "گلوگاه‌های سیستم را قبل از افزایش تقاضا ببینید.",
+      "sequenceInChapter": 6,
+      "title": "آمادگی عملیات و ظرفیت",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فرایندظرفیت فعلیگلوگاهاقدام",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1162,22 +1354,84 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "گلوگاه‌های سیستم را قبل از افزایش تقاضا ببینید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-07",
       "chapterId": 15,
-      "sequenceInChapter": 237,
-      "title": "آمادگی تیم و مدیریت | مسیر: هسته (Core)",
-      "description": "نقش‌ها، تصمیم و دانش را برای حجم بیشتر بررسی کنید.",
+      "sequenceInChapter": 7,
+      "title": "آمادگی تیم و مدیریت",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "حوزهوضعیتریسک در رشداقدامرهبرینقش‌هااستخدامدانشکنترل",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1199,22 +1453,66 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "رهبری",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "نقش‌ها",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "استخدام",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "دانش",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "کنترل",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "نقش‌ها، تصمیم و دانش را برای حجم بیشتر بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-08",
       "chapterId": 15,
-      "sequenceInChapter": 238,
-      "title": "ریسک‌های تشدیدشونده | مسیر: هسته (Core)",
-      "description": "رشد مشکلات پنهان را نیز مقیاس می‌کند.",
+      "sequenceInChapter": 8,
+      "title": "ریسک‌های تشدیدشونده",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "مشکل فعلیاثر در رشدنشانه زودهنگاماقدام",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1236,60 +1534,153 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رشد مشکلات پنهان را نیز مقیاس می‌کند."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-09",
       "chapterId": 15,
-      "sequenceInChapter": 239,
-      "title": "رشد درونی | مسیر: تکمیلی (Advanced)",
-      "description": "بیشتر از موتور موجود را با ظرفیت و بازار بسنجید.",
+      "sequenceInChapter": 9,
+      "title": "رشد درونی",
       "category": "advanced",
-      "fields": [],
-      "repeatableGroups": [
+      "fields": [
         {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          "id": "f1",
+          "type": "table-rows",
+          "label": "جدول 1",
+          "columns": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "اهرم"
+              "key": "col1",
+              "label": "اهرم",
+              "inputType": "text"
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "شاهد"
+              "key": "col2",
+              "label": "شاهد",
+              "inputType": "text"
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "سرمایه لازم"
+              "key": "col3",
+              "label": "سرمایه لازم",
+              "inputType": "text"
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "ریسک"
+              "key": "col4",
+              "label": "ریسک",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "مشتری بیشتر",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "فروش بیشتر به مشتری فعلی",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "محصول/خدمت موجود",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "بیشتر از موتور موجود را با ظرفیت و بازار بسنجید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-10",
       "chapterId": 15,
-      "sequenceInChapter": 240,
-      "title": "یکپارچه‌سازی افقی | مسیر: تکمیلی (Advanced)",
-      "description": "خرید/ادغام رقیب یا هم‌سطح را با هدف روشن بررسی کنید.",
+      "sequenceInChapter": 10,
+      "title": "یکپارچه‌سازی افقی",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "گزینههدفهم‌افزاییریسک ادغام",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1311,22 +1702,60 @@
               "label": "ریسک ادغام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "خرید/ادغام رقیب یا هم‌سطح را با هدف روشن بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-11",
       "chapterId": 15,
-      "sequenceInChapter": 241,
-      "title": "یکپارچه‌سازی عمودی | مسیر: تکمیلی (Advanced)",
-      "description": "مالکیت بیشتر زنجیره ارزش را با سرمایه و پیچیدگی بسنجید.",
+      "sequenceInChapter": 11,
+      "title": "یکپارچه‌سازی عمودی",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "بخش زنجیرهدلیل ورودمزیتهزینه/ریسک",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1348,22 +1777,66 @@
               "label": "هزینه/ریسک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "مالکیت بیشتر زنجیره ارزش را با سرمایه و پیچیدگی بسنجید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-12",
       "chapterId": 15,
-      "sequenceInChapter": 242,
-      "title": "تنوع‌سازی | مسیر: تکمیلی (Advanced)",
-      "description": "مرتبط و نامرتبط را از نظر قابلیت مشترک و ریسک مقایسه کنید.",
+      "sequenceInChapter": 12,
+      "title": "تنوع‌سازی",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "گزینهمرتبط/نامرتبطقابلیت مشترکریسک",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1385,22 +1858,66 @@
               "label": "ریسک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "مرتبط و نامرتبط را از نظر قابلیت مشترک و ریسک مقایسه کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-13",
       "chapterId": 15,
-      "sequenceInChapter": 243,
-      "title": "برون‌سپاری | مسیر: تکمیلی (Advanced)",
-      "description": "رشد بدون مالکیت همه فعالیت‌ها را بررسی کنید.",
+      "sequenceInChapter": 13,
+      "title": "برون‌سپاری",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فعالیتچرا برون‌سپاری؟معیار شریکریسک کنترل",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1422,22 +1939,72 @@
               "label": "ریسک کنترل",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رشد بدون مالکیت همه فعالیت‌ها را بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-14",
       "chapterId": 15,
-      "sequenceInChapter": 244,
-      "title": "اتحاد راهبردی | مسیر: تکمیلی (Advanced)",
-      "description": "همکاری را به هدف، سهم و سازوکار خروج وصل کنید.",
+      "sequenceInChapter": 14,
+      "title": "اتحاد راهبردی",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "شریکهدف مشترکسهم هر طرفخروج/ریسک",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1459,22 +2026,66 @@
               "label": "خروج/ریسک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "همکاری را به هدف، سهم و سازوکار خروج وصل کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-15",
       "chapterId": 15,
-      "sequenceInChapter": 245,
-      "title": "ادغام و تملک | مسیر: تکمیلی (Advanced)",
-      "description": "رشد سریع را با ریسک قیمت، فرهنگ و یکپارچه‌سازی مقایسه کنید.",
+      "sequenceInChapter": 15,
+      "title": "ادغام و تملک",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "هدف/شرکتمنطق معاملهریسک ادغامشرط توقف",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1496,22 +2107,60 @@
               "label": "شرط توقف",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "رشد سریع را با ریسک قیمت، فرهنگ و یکپارچه‌سازی مقایسه کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-16",
       "chapterId": 15,
-      "sequenceInChapter": 246,
-      "title": "ورود جغرافیایی/بین‌المللی | مسیر: تکمیلی (Advanced)",
-      "description": "بازار جدید را از نظر تقاضا، دسترسی، قانون و عملیات بررسی کنید.",
+      "sequenceInChapter": 16,
+      "title": "ورود جغرافیایی/بین‌المللی",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "بازارشاهد تقاضامانع/قانونمدل ورود",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1533,22 +2182,72 @@
               "label": "مدل ورود",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "بازار جدید را از نظر تقاضا، دسترسی، قانون و عملیات بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-17",
       "chapterId": 15,
-      "sequenceInChapter": 247,
-      "title": "فرانچایز | مسیر: تکمیلی (Advanced)",
-      "description": "تکثیر سیستم را پیش از تکثیر نام بررسی کنید.",
+      "sequenceInChapter": 17,
+      "title": "فرانچایز",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "جزء سیستماستانداردشدنی؟شاهدشکافبرندعملیاتآموزشکیفیتاقتصاد واحد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1570,22 +2269,66 @@
               "label": "شکاف",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "برند",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "عملیات",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "آموزش",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "کیفیت",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "اقتصاد واحد",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "تکثیر سیستم را پیش از تکثیر نام بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-18",
       "chapterId": 15,
-      "sequenceInChapter": 248,
-      "title": "ماتریس بده‌بستان مسیر رشد | مسیر: هسته (Core)",
-      "description": "مسیرها را با ارزش، سرمایه، سرعت، کنترل، قابلیت و برگشت‌ناپذیری مقایسه کنید.",
+      "sequenceInChapter": 18,
+      "title": "ماتریس بده‌بستان مسیر رشد",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "مسیرارزش/سرعتسرمایه/قابلیتکنترل/ریسک",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1607,60 +2350,153 @@
               "label": "کنترل/ریسک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "مسیرها را با ارزش، سرمایه، سرعت، کنترل، قابلیت و برگشت‌ناپذیری مقایسه کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-19",
       "chapterId": 15,
-      "sequenceInChapter": 249,
-      "title": "رشد مرحله‌ای | مسیر: هسته (Core)",
-      "description": "هر مرحله فرض، سرمایه محدود، شاخص و تاریخ بازبینی داشته باشد.",
+      "sequenceInChapter": 19,
+      "title": "رشد مرحله‌ای",
       "category": "core",
-      "fields": [],
-      "repeatableGroups": [
+      "fields": [
         {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          "id": "f1",
+          "type": "table-rows",
+          "label": "جدول 1",
+          "columns": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "مرحله"
+              "key": "col1",
+              "label": "مرحله",
+              "inputType": "text"
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "فرض اصلی"
+              "key": "col2",
+              "label": "فرض اصلی",
+              "inputType": "text"
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "سرمایه/منبع"
+              "key": "col3",
+              "label": "سرمایه/منبع",
+              "inputType": "text"
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "دروازه تصمیم"
+              "key": "col4",
+              "label": "دروازه تصمیم",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "۱",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "۲",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "۳",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "هر مرحله فرض، سرمایه محدود، شاخص و تاریخ بازبینی داشته باشد."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-20",
       "chapterId": 15,
-      "sequenceInChapter": 250,
-      "title": "داشبورد رشد سالم | مسیر: هسته (Core)",
-      "description": "نتیجه و فشار سیستم را هم‌زمان ببینید.",
+      "sequenceInChapter": 20,
+      "title": "داشبورد رشد سالم",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "شاخصخط مبناهدف/آستانهمالکفروشحاشیهنقدحفظ مشتریزمان تحویلکیفیتظرفیت گلوگاهتمرکز مشتری",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1682,60 +2518,141 @@
               "label": "مالک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "فروش",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "حاشیه",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "نقد",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "حفظ مشتری",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "زمان تحویل",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "کیفیت",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "ظرفیت گلوگاه",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "تمرکز مشتری",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "نتیجه و فشار سیستم را هم‌زمان ببینید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-21",
       "chapterId": 15,
-      "sequenceInChapter": 251,
-      "title": "یادداشت تصمیم رشد | مسیر: هسته (Core)",
-      "description": "مسیر منتخب، دلیل، ریسک و شرط بازنگری را ثبت کنید.",
+      "sequenceInChapter": 21,
+      "title": "یادداشت تصمیم رشد",
       "category": "core",
-      "fields": [],
-      "repeatableGroups": [
+      "fields": [
         {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          "id": "f1",
+          "type": "table-rows",
+          "label": "جدول 1",
+          "columns": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "مسیر منتخب"
+              "key": "col1",
+              "label": "مسیر منتخب",
+              "inputType": "text"
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "دلیل"
+              "key": "col2",
+              "label": "دلیل",
+              "inputType": "text"
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "ریسک اصلی"
+              "key": "col3",
+              "label": "ریسک اصلی",
+              "inputType": "text"
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "شرط/تاریخ بازبینی"
+              "key": "col4",
+              "label": "شرط/تاریخ بازبینی",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "مسیر منتخب، دلیل، ریسک و شرط بازنگری را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-22",
       "chapterId": 15,
-      "sequenceInChapter": 252,
-      "title": "نقشه اثرات و سنجه‌های پایداری | مسیر: هسته (Core)",
-      "description": "اثر رشد را بر پول، افراد، جامعه و محیط بررسی کنید. اثر منفی بر یک گروه را با سود گروه دیگر پنهان نکنید. برای اثر قابل اندازه‌گیری، هم مقدار کل و هم شدت به‌ازای واحد را با مرز و دوره یکسان ثبت کنید؛ برای آثار کیفی، شاهد و روش ارزیابی بنویسید.",
+      "sequenceInChapter": 22,
+      "title": "نقشه اثرات و سنجه‌های پایداری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "اثر و فرد یا محیط متأثرمرز و دوره سنجشخط مبنا و منبعکل و شدت پس از رشدحد یا اقدام اصلاحینقد و توان انجام تعهدکیفیت و نتیجه مشتریبار کار و فرسودگی تیممواد، انرژی یا ضایعاتاثر بر گروه کم‌صدا",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1762,27 +2679,81 @@
               "label": "حد یا اقدام اصلاحی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "نقد و توان انجام تعهد",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "کیفیت و نتیجه مشتری",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "بار کار و فرسودگی تیم",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "مواد، انرژی یا ضایعات",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "اثر بر گروه کم‌صدا",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            }
           ]
-        },
+        }
+      ],
+      "instructions": [
         {
-          "id": "f2",
-          "type": "text",
-          "label": "محاسبه، تفسیر و تصمیم اصلاحی"
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "اثر رشد را بر پول، افراد، جامعه و محیط بررسی کنید. اثر منفی بر یک گروه را با سود گروه دیگر پنهان نکنید. برای اثر قابل اندازه‌گیری، هم مقدار کل و هم شدت به‌ازای واحد را با مرز و دوره یکسان ثبت کنید؛ برای آثار کیفی، شاهد و روش ارزیابی بنویسید."
+            },
+            {
+              "type": "paragraph",
+              "text": "تمرین فرضی: تولید از ۱۲۰ به ۱۸۰ بسته در روز می‌رسد و ضایعات هر بسته از ۰٫۰۸ به ۰٫۰۶ کیلوگرم کاهش می‌یابد. ضایعات کل را در دو وضعیت محاسبه کنید؛ سپس توضیح دهید چه ادعایی درباره بهبود، قابل دفاع است و چه ادعایی نیست."
+            },
+            {
+              "type": "callout",
+              "variant": "info",
+              "label": "محاسبه، تفسیر و تصمیم اصلاحی",
+              "content": []
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-23",
       "chapterId": 15,
-      "sequenceInChapter": 253,
-      "title": "وابستگی‌های مشترک و تمرکز | مسیر: هسته (Core)",
-      "description": "وابستگی را از روی نام تأمین‌کنندگان نشمارید. محل، زیرساخت، داده، حساب دسترسی، مالکیت و فرد مشترک را بررسی کنید تا معلوم شود با یک اختلال، چند مسیر هم‌زمان از دست می‌رود.",
+      "sequenceInChapter": 23,
+      "title": "وابستگی‌های مشترک و تمرکز",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "وابستگی حیاتیفرایندهای متأثرمنبع مشترک پنهانجایگزین و زمان فعال‌سازیشاهد آمادگی یا اقداممشتری یا کانال غالبتأمین‌کننده یا مادهفرد یا اختیار کلیدیابزار، داده یا زیرساخت",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1809,28 +2780,68 @@
               "label": "شاهد آمادگی یا اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "مشتری یا کانال غالب",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "تأمین‌کننده یا ماده",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "فرد یا اختیار کلیدی",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "ابزار، داده یا زیرساخت",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            }
           ]
-        },
+        }
+      ],
+      "instructions": [
         {
-          "id": "f2",
-          "type": "textarea",
-          "label": "کدام وابستگی با رشد تشدید می‌شود و پیش از افزایش تعهد چه چیزی باید تغییر کند؟",
-          "rows": 4
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "وابستگی را از روی نام تأمین‌کنندگان نشمارید. محل، زیرساخت، داده، حساب دسترسی، مالکیت و فرد مشترک را بررسی کنید تا معلوم شود با یک اختلال، چند مسیر هم‌زمان از دست می‌رود."
+            },
+            {
+              "type": "paragraph",
+              "text": "کدام وابستگی با رشد تشدید می‌شود و پیش از افزایش تعهد چه چیزی باید تغییر کند؟"
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-24",
       "chapterId": 15,
-      "sequenceInChapter": 254,
-      "title": "تحلیل اثر وقفه | مسیر: هسته (Core)",
-      "description": "برای یک فعالیت حیاتی، پیامد وقفه را در طول زمان بسنجید؛ فقط احتمال اختلال را امتیاز ندهید. زمان غیرقابل‌تحمل‌بودن توقف، هدف بازیابی، حداقل خدمت و حداکثر داده قابل ازدست‌رفتن را جدا تعیین و با توان واقعی مقایسه کنید.",
+      "sequenceInChapter": 24,
+      "title": "تحلیل اثر وقفه",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فیلدپاسخ و شاهدفعالیت و ذی‌نفعان متأثرپیامد وقفه پس از چند ساعت یا چند روزبیشترین وقفه قابل تحمل و دلیل آنهدف زمانی بازیابیحداقل خدمت قابل‌قبول در حالت موقتحداکثر داده قابل ازدست‌رفتن و مبنای آنمنابع و دسترسی ضروریشکاف میان هدف و توان آزموده‌شده",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1842,22 +2853,72 @@
               "label": "پاسخ و شاهد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "فعالیت و ذی‌نفعان متأثر",
+              "col2": ""
+            },
+            {
+              "col1": "پیامد وقفه پس از چند ساعت یا چند روز",
+              "col2": ""
+            },
+            {
+              "col1": "بیشترین وقفه قابل تحمل و دلیل آن",
+              "col2": ""
+            },
+            {
+              "col1": "هدف زمانی بازیابی",
+              "col2": ""
+            },
+            {
+              "col1": "حداقل خدمت قابل‌قبول در حالت موقت",
+              "col2": ""
+            },
+            {
+              "col1": "حداکثر داده قابل ازدست‌رفتن و مبنای آن",
+              "col2": ""
+            },
+            {
+              "col1": "منابع و دسترسی ضروری",
+              "col2": ""
+            },
+            {
+              "col1": "شکاف میان هدف و توان آزموده‌شده",
+              "col2": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "برای یک فعالیت حیاتی، پیامد وقفه را در طول زمان بسنجید؛ فقط احتمال اختلال را امتیاز ندهید. زمان غیرقابل‌تحمل‌بودن توقف، هدف بازیابی، حداقل خدمت و حداکثر داده قابل ازدست‌رفتن را جدا تعیین و با توان واقعی مقایسه کنید."
+            },
+            {
+              "type": "paragraph",
+              "text": "نمونه فرضی برای تمرین: توقف بیش از ۴۸ ساعت غیرقابل‌تحمل است؛ هدف بازیابی ۲۴ ساعت، حداقل خدمت ۴۰ بسته در روز و حداکثر داده ازدست‌رفته ۴ ساعت تعیین شده است. این اعداد استاندارد عمومی نیستند. بررسی کنید چه منابع و آزمونی برای پشتیبانی از این تعهد لازم است."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-25",
       "chapterId": 15,
-      "sequenceInChapter": 255,
-      "title": "برنامه تداوم حداقلی | مسیر: هسته (Core)",
-      "description": "نتیجه تحلیل اثر وقفه را به اقدام اجرایی تبدیل کنید. برنامه باید بدون حضور نویسنده نیز قابل استفاده باشد. عملیات موقت فقط در حدود اختیار، ایمنی، رضایت و تعهدهای مجاز انجام شود.",
+      "sequenceInChapter": 25,
+      "title": "برنامه تداوم حداقلی",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فیلدپاسخ و شاهدسناریو و محرک فعال‌سازیمسئول تصمیم و جانشینخدمت حداقلی و کارهای قابل تعلیقگام‌های فعال‌سازی راه‌حل موقتمنبع، بودجه و دسترسی لازمروش اطلاع به مشتری، تیم و شریکمدت قابل تحمل راه‌حل موقتمعیار بازگشت یا خاتمه منظممحل نسخه در دسترس و تاریخ بازبینی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1869,28 +2930,131 @@
               "label": "پاسخ و شاهد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "سناریو و محرک فعال‌سازی",
+              "col2": ""
+            },
+            {
+              "col1": "مسئول تصمیم و جانشین",
+              "col2": ""
+            },
+            {
+              "col1": "خدمت حداقلی و کارهای قابل تعلیق",
+              "col2": ""
+            },
+            {
+              "col1": "گام‌های فعال‌سازی راه‌حل موقت",
+              "col2": ""
+            },
+            {
+              "col1": "منبع، بودجه و دسترسی لازم",
+              "col2": ""
+            },
+            {
+              "col1": "روش اطلاع به مشتری، تیم و شریک",
+              "col2": ""
+            },
+            {
+              "col1": "مدت قابل تحمل راه‌حل موقت",
+              "col2": ""
+            },
+            {
+              "col1": "معیار بازگشت یا خاتمه منظم",
+              "col2": ""
+            },
+            {
+              "col1": "محل نسخه در دسترس و تاریخ بازبینی",
+              "col2": ""
+            }
           ]
-        },
+        }
+      ],
+      "instructions": [
         {
-          "id": "f2",
-          "type": "textarea",
-          "label": "کدام بخش برنامه صرفاً فرض شده و هنوز با شاهد یا تمرین تأیید نشده است؟",
-          "rows": 4
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "نتیجه تحلیل اثر وقفه را به اقدام اجرایی تبدیل کنید. برنامه باید بدون حضور نویسنده نیز قابل استفاده باشد. عملیات موقت فقط در حدود اختیار، ایمنی، رضایت و تعهدهای مجاز انجام شود."
+            },
+            {
+              "type": "paragraph",
+              "text": "کدام بخش برنامه صرفاً فرض شده و هنوز با شاهد یا تمرین تأیید نشده است؟"
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-26",
       "chapterId": 15,
-      "sequenceInChapter": 256,
-      "title": "آزمون فشار نقدی رشد | مسیر: هسته (Core)",
-      "description": "سناریوی وقفه یا تأخیر را وارد بودجه نقدی فصل ۱۰ کنید. کف نقد را با دلیل مدیریتی ثبت کنید و شکاف را نسبت به آن بسنجید. تعویق پرداخت فقط وقتی گزینه است که تعهد و حق طرف مقابل رعایت شده و تغییر مجاز یا توافق شده باشد.",
+      "sequenceInChapter": 26,
+      "title": "آزمون فشار نقدی رشد",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فیلدپاسخ و شاهدواحد پول، طول دوره و کف نقدعلت و اندازه شوک و شاهد یا فرض آنشکاف نقد با کف تعیین‌شدهاقدام مجاز، مسئول و موعدهزینه یا اثر جانبی اقدامشرط توقف توسعه یا فعال‌سازی گزینه جایگزین",
+          "label": "جدول 1",
+          "columns": [
+            {
+              "key": "col1",
+              "label": "سناریو و دوره",
+              "inputType": "text"
+            },
+            {
+              "key": "col2",
+              "label": "نقد آغاز",
+              "inputType": "text"
+            },
+            {
+              "key": "col3",
+              "label": "وصول نقدی",
+              "inputType": "text"
+            },
+            {
+              "key": "col4",
+              "label": "پرداخت نقدی",
+              "inputType": "text"
+            },
+            {
+              "key": "col5",
+              "label": "نقد پایان",
+              "inputType": "text"
+            }
+          ],
+          "initialRows": [
+            {
+              "col1": "پایه",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "فشار",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "پس از اقدام مجاز",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "type": "table-rows",
+          "label": "جدول 2",
           "columns": [
             {
               "key": "col1",
@@ -1902,61 +3066,70 @@
               "label": "پاسخ و شاهد",
               "inputType": "text"
             }
-          ]
-        },
-        {
-          "id": "f2",
-          "type": "text",
-          "label": "محاسبه و تصمیم"
-        }
-      ],
-      "repeatableGroups": [
-        {
-          "id": "rg1",
-          "label": "ردیف 1",
-          "addLabel": "افزودن ردیف",
-          "fields": [
+          ],
+          "initialRows": [
             {
-              "id": "col1",
-              "type": "text",
-              "label": "سناریو و دوره"
+              "col1": "واحد پول، طول دوره و کف نقد",
+              "col2": ""
             },
             {
-              "id": "col2",
-              "type": "text",
-              "label": "نقد آغاز"
+              "col1": "علت و اندازه شوک و شاهد یا فرض آن",
+              "col2": ""
             },
             {
-              "id": "col3",
-              "type": "text",
-              "label": "وصول نقدی"
+              "col1": "شکاف نقد با کف تعیین‌شده",
+              "col2": ""
             },
             {
-              "id": "col4",
-              "type": "text",
-              "label": "پرداخت نقدی"
+              "col1": "اقدام مجاز، مسئول و موعد",
+              "col2": ""
             },
             {
-              "id": "col5",
-              "type": "text",
-              "label": "نقد پایان"
+              "col1": "هزینه یا اثر جانبی اقدام",
+              "col2": ""
+            },
+            {
+              "col1": "شرط توقف توسعه یا فعال‌سازی گزینه جایگزین",
+              "col2": ""
             }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "سناریوی وقفه یا تأخیر را وارد بودجه نقدی فصل ۱۰ کنید. کف نقد را با دلیل مدیریتی ثبت کنید و شکاف را نسبت به آن بسنجید. تعویق پرداخت فقط وقتی گزینه است که تعهد و حق طرف مقابل رعایت شده و تغییر مجاز یا توافق شده باشد."
+            },
+            {
+              "type": "paragraph",
+              "text": "تمرین فرضی چهار هفته‌ای با واحد پول یکسان: نقد آغاز ۱۲۰، وصول ۱۸۰، پرداخت ۲۲۰ و کف نقد ۴۰ است. در فشار، وصول ۵۴ واحد به دوره بعد می‌رود. خرید توسعه‌ای ۲۰واحدی قابل‌تعویق و بدون نقض تعهد است. نقد پایان، شکاف و اثر تعویق را محاسبه کنید؛ وام تأییدنشده را وارد وصول نکنید. عبور دوباره از کف نقد، مجوز خودکار رشد نیست؛ زمان پرداخت‌های درون دوره، کیفیت، تیم و بازیابی نیز باید بررسی شوند."
+            },
+            {
+              "type": "callout",
+              "variant": "info",
+              "label": "محاسبه و تصمیم",
+              "content": []
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-27",
       "chapterId": 15,
-      "sequenceInChapter": 257,
-      "title": "گزارش تمرین بازیابی | مسیر: هسته (Core)",
-      "description": "یک تمرین رومیزی یا اجرای محدود و مجاز انجام دهید. سناریو، انتظار، نتیجه واقعی و فاصله را ثبت کنید. داشتن نسخه پشتیبان به‌تنهایی شاهد بازیابی نیست؛ توان دسترسی، صحت داده و اجرای کار با آن باید بررسی شود.",
+      "sequenceInChapter": 27,
+      "title": "گزارش تمرین بازیابی",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "گام آزمونانتظار و معیارنتیجه واقعی و زمانشکاف یا محدودیتاقدام و مالکتشخیص و فعال‌سازیدسترسی به منابع جایگزینبازیابی داده یا ابزاراجرای حداقل خدمتاطلاع‌رسانی و بازگشت",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1983,12 +3156,49 @@
               "label": "اقدام و مالک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "تشخیص و فعال‌سازی",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "دسترسی به منابع جایگزین",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "بازیابی داده یا ابزار",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "اجرای حداقل خدمت",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "اطلاع‌رسانی و بازگشت",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            }
           ]
         },
         {
           "id": "f2",
           "type": "table-rows",
-          "label": "فیلدپاسخ و شاهدتاریخ، دامنه و افراد حاضر در تمرینچیزی که در تمرین آزموده نشداصلاح ضروری پیش از افزایش تعهدتاریخ تمرین مجدد و شاهد بسته‌شدن شکاف",
+          "label": "جدول 2",
           "columns": [
             {
               "key": "col1",
@@ -2000,22 +3210,52 @@
               "label": "پاسخ و شاهد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "تاریخ، دامنه و افراد حاضر در تمرین",
+              "col2": ""
+            },
+            {
+              "col1": "چیزی که در تمرین آزموده نشد",
+              "col2": ""
+            },
+            {
+              "col1": "اصلاح ضروری پیش از افزایش تعهد",
+              "col2": ""
+            },
+            {
+              "col1": "تاریخ تمرین مجدد و شاهد بسته‌شدن شکاف",
+              "col2": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "یک تمرین رومیزی یا اجرای محدود و مجاز انجام دهید. سناریو، انتظار، نتیجه واقعی و فاصله را ثبت کنید. داشتن نسخه پشتیبان به‌تنهایی شاهد بازیابی نیست؛ توان دسترسی، صحت داده و اجرای کار با آن باید بررسی شود."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-15-28",
       "chapterId": 15,
-      "sequenceInChapter": 258,
-      "title": "دروازه رشد و شرط ازسرگیری | مسیر: هسته (Core)",
-      "description": "تصمیم رشد را پس از مرور آثار، وابستگی‌ها، نقد، کیفیت و بازیابی ثبت کنید. یک مانع بنیادی نباید با میانگین امتیازهای خوب پنهان شود. توقف رشد می‌تواند با ادامه خدمت فعلی یا اصلاح محدود همراه باشد.",
+      "sequenceInChapter": 28,
+      "title": "دروازه رشد و شرط ازسرگیری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "حوزهشاهد موجودحد توقف یا کاهش تعهداقدام و مسئولشاهد لازم برای ازسرگیرینقد و تعهدهای مالیکیفیت و ظرفیتتیم و آثار اجتماعیاثر محیطی و ادعاهاوابستگی و بازیابی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -2042,169 +3282,119 @@
               "label": "شاهد لازم برای ازسرگیری",
               "inputType": "text"
             }
-          ]
-        },
-        {
-          "id": "f2",
-          "type": "textarea",
-          "label": "تصمیم این مرحله: ادامه محدود، اصلاح، تعلیق توسعه یا توقف؛ دلیل، سقف تعهد و موعد بازبینی را بنویسید.",
-          "rows": 4
-        },
-        {
-          "id": "f3",
-          "type": "table-rows",
-          "label": "کنترل نهاییانجام شد؟یادداشتهدف و دلیل رشد روشن است□آمادگی بازار، مالی، عملیات و تیم سنجیده شده است□ریسک‌های تشدیدشونده ثبت شده‌اند□حداقل چهار مسیر رشد مقایسه شده‌اند□رشد مرحله‌ای و دروازه‌های تصمیم تعریف شده‌اند□داشبورد رشد سالم ساخته شده است□اثرات مالی، اجتماعی و محیطی با مرز، دوره و شاهد بررسی شده‌اند؛ سنجه کل از شدت جداست.□وابستگی مشترک و تمرکز حیاتی شناسایی شده و جایگزین واقعی آزمون یا برنامه آزمون دارد.□اثر وقفه، زمان بازیابی، حداقل خدمت و حدود داده جدا تعیین شده‌اند.□سناریوی فشار نقد با کف نقد و اقدامات مجاز سازگار است.□برنامه تداوم و تمرین بازیابی، شکاف و مالک اصلاح دارند.□دروازه توقف توسعه و شرط ازسرگیری به شاهد مشخص وصل‌اند.□",
-          "columns": [
+          ],
+          "initialRows": [
             {
-              "key": "col1",
-              "label": "کنترل نهایی",
-              "inputType": "text"
+              "col1": "نقد و تعهدهای مالی",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
             },
             {
-              "key": "col2",
-              "label": "انجام شد؟",
-              "inputType": "text"
+              "col1": "کیفیت و ظرفیت",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
             },
             {
-              "key": "col3",
-              "label": "یادداشت",
-              "inputType": "text"
+              "col1": "تیم و آثار اجتماعی",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "اثر محیطی و ادعاها",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
+            },
+            {
+              "col1": "وابستگی و بازیابی",
+              "col2": "",
+              "col3": "",
+              "col4": "",
+              "col5": ""
             }
           ]
-        },
+        }
+      ],
+      "instructions": [
         {
-          "id": "f4",
-          "type": "text",
-          "label": "بیانیه نهایی فصل"
-        },
-        {
-          "id": "f5",
-          "type": "textarea",
-          "label": "تصمیم فصل مسیر رشد منتخب ... است؛ مرحله اول ...، سرمایه/ظرفیت محدود ... و دروازه ادامه ... است.",
-          "rows": 4
-        },
-        {
-          "id": "f6",
-          "type": "text",
-          "label": "بازگشت به فهرست"
-        },
-        {
-          "id": "f7",
-          "type": "date",
-          "label": "نام پرونده نسخه تاریخ مسئول"
-        },
-        {
-          "id": "f8",
-          "type": "text",
-          "label": "یکپارچه‌سازی شواهد، اجرا، تیم، مالی، ریسک و نقاط عطف"
-        },
-        {
-          "id": "f9",
-          "type": "text",
-          "label": "خروجی عملی برنامه کسب‌وکار قابل دفاع"
+          "id": "ch15-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "تصمیم رشد را پس از مرور آثار، وابستگی‌ها، نقد، کیفیت و بازیابی ثبت کنید. یک مانع بنیادی نباید با میانگین امتیازهای خوب پنهان شود. توقف رشد می‌تواند با ادامه خدمت فعلی یا اصلاح محدود همراه باشد."
+            },
+            {
+              "type": "paragraph",
+              "text": "تصمیم این مرحله: ادامه محدود، اصلاح، تعلیق توسعه یا توقف؛ دلیل، سقف تعهد و موعد بازبینی را بنویسید."
+            }
+          ],
+          "subsections": []
         }
       ]
     }
   ],
   "glossaryTerms": [
     {
-      "term": "خروجی عملی",
-      "definition": "",
+      "term": "پایداری کسب‌وکار Business sustainability",
+      "definition": "توجه به امکان ادامه فعالیت در طول زمان و اثر آن بر انسان و محیط، در کنار دوام مالی.",
       "chapterId": 15
     },
     {
-      "term": "پرونده تصمیم رشد",
-      "definition": "",
+      "term": "سنجه مطلق Absolute metric",
+      "definition": "مقدار کل یک اثر یا مصرف در دامنه و دوره مشخص، بدون تقسیم بر خروجی.",
       "chapterId": 15
     },
     {
-      "term": "نشانه رشد ناسالم",
-      "definition": "",
+      "term": "سنجه شدتی Intensity metric",
+      "definition": "مقدار اثر یا مصرف به ازای واحد مشخص خروجی یا فعالیت، با مخرج روشن.",
       "chapterId": 15
     },
     {
-      "term": "پرسش کنترلی",
-      "definition": "",
+      "term": "تاب‌آوری سازمانی Organizational resilience",
+      "definition": "توان آماده‌شدن، پاسخ، سازگاری و بازیابی در برابر تغییر و اختلال متناسب با زمینه سازمان.",
       "chapterId": 15
     },
     {
-      "term": "گزینه",
-      "definition": "",
+      "term": "تداوم کسب‌وکار Business continuity",
+      "definition": "حفظ یا بازیابی فعالیت‌های ضروری در سطح و زمان تعیین‌شده هنگام اختلال.",
       "chapterId": 15
     },
     {
-      "term": "سرمایه",
-      "definition": "",
+      "term": "وابستگی مشترک Common dependency",
+      "definition": "منبعی که چند گزینه ظاهراً مستقل به آن متکی‌اند و اختلالش می‌تواند همه را هم‌زمان متوقف کند.",
       "chapterId": 15
     },
     {
-      "term": "سرعت",
-      "definition": "",
+      "term": "تحلیل اثر وقفه Business impact analysis — BIA",
+      "definition": "بررسی پیامد توقف فعالیت در گذر زمان برای تعیین اولویت و نیاز بازیابی.",
       "chapterId": 15
     },
     {
-      "term": "کنترل",
-      "definition": "",
+      "term": "هدف زمان بازیابی Recovery time objective — RTO",
+      "definition": "مدت هدف برای بازگرداندن فعالیت یا خدمت پس از اختلال در سطح تعیین‌شده.",
       "chapterId": 15
     },
     {
-      "term": "پیچیدگی",
-      "definition": "",
+      "term": "هدف نقطه بازیابی Recovery point objective — RPO",
+      "definition": "حد قابل تحمل عقب‌بودن داده بازیابی‌شده نسبت به رخداد، بر حسب زمان.",
       "chapterId": 15
     },
     {
-      "term": "وجه تصمیم",
-      "definition": "",
+      "term": "حداقل سطح خدمت Minimum service level",
+      "definition": "مقدار و کیفیت حداقلی فعالیت ضروری که هنگام اختلال باید حفظ یا بازیابی شود.",
       "chapterId": 15
     },
     {
-      "term": "نمونه سنجه",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "پرسش هنگام رشد",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "جزء",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "سناریو",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "نقد ابتدا",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "وصول",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "پرداخت",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "نقد پایان",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "پرسش",
-      "definition": "",
-      "chapterId": 15
-    },
-    {
-      "term": "پاسخ",
-      "definition": "",
+      "term": "سناریوی فشار Stress scenario",
+      "definition": "مجموعه فرض‌های نامساعد و روشن برای سنجش اثر بر نقد، ظرفیت، تعهد و تصمیم.",
       "chapterId": 15
     }
   ],

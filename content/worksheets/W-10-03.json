@@ -1,15 +1,14 @@
 {
   "id": "W-10-03",
   "chapterId": 10,
-  "sequenceInChapter": 130,
-  "title": "صورت سود و زیان ساده | مسیر: هسته (Core)",
-  "description": "درآمد و هزینه دوره را ثبت کنید؛ زمان دوره را روشن بنویسید.",
+  "sequenceInChapter": 3,
+  "title": "صورت سود و زیان ساده",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "ردیفمبلغواقعی/برآوردمنبعدرآمدهزینه مستقیمهزینه عملیاتیسود/زیان",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -19,7 +18,7 @@
         {
           "key": "col2",
           "label": "مبلغ",
-          "inputType": "number"
+          "inputType": "text"
         },
         {
           "key": "col3",
@@ -31,7 +30,46 @@
           "label": "منبع",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "درآمد",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "هزینه مستقیم",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "هزینه عملیاتی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "سود/زیان",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch10-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "درآمد و هزینه دوره را ثبت کنید؛ زمان دوره را روشن بنویسید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

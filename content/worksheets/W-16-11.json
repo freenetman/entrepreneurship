@@ -1,15 +1,14 @@
 {
   "id": "W-16-11",
   "chapterId": 16,
-  "sequenceInChapter": 269,
-  "title": "نقاط عطف ۱۲ماهه | مسیر: هسته (Core)",
-  "description": "خروجی‌های قابل مشاهده را با مالک و معیار تکمیل ثبت کنید.",
+  "sequenceInChapter": 11,
+  "title": "نقاط عطف ۱۲ماهه",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "نقطه عطفمالکموعدمعیار تکمیل",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,82 @@
           "label": "معیار تکمیل",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "خروجی‌های قابل مشاهده را با مالک و معیار تکمیل ثبت کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

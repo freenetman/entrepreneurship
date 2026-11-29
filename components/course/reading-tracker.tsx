@@ -28,7 +28,7 @@ export function ReadingTracker({ chapterId, sectionIds }: Props) {
           }
         });
       },
-      { rootMargin: '0px 0px -40% 0px', threshold: 0.1 }
+      { rootMargin: '0px 0px -40% 0px', threshold: 0 }
     );
 
     sectionIds.forEach((id) => {

@@ -1,15 +1,14 @@
 {
   "id": "W-11-15",
   "chapterId": 11,
-  "sequenceInChapter": 160,
-  "title": "تأمین مالی جمعی | مسیر: اختیاری (Optional)",
-  "description": "پول، اعتبارسنجی بازار و تعهد تحویل را هم‌زمان ببینید.",
+  "sequenceInChapter": 15,
+  "title": "تأمین مالی جمعی",
   "category": "optional",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "فرض/هدفمدل کمپینتعهد تحویلمعیار موفقیت",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,46 @@
           "label": "معیار موفقیت",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch11-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "پول، اعتبارسنجی بازار و تعهد تحویل را هم‌زمان ببینید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

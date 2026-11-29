@@ -7,7 +7,7 @@
  * Only the book and workbook are extracted for public use.
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync, unlinkSync } from 'fs';
 import { join, basename, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import type {
@@ -70,6 +70,9 @@ async function main() {
     process.exit(1);
   }
 
+  guardKnowledgeBase(BOOK_PATH);
+  guardKnowledgeBase(WORKBOOK_PATH);
+
   // Copy DOCX files to public downloads (book + workbook only)
   console.log('📦 Copying DOCX files to public/downloads/...');
   copyFileSync(BOOK_PATH, join(DOWNLOADS_DIR, 'book.docx'));
@@ -81,12 +84,7 @@ async function main() {
   const { extractWorksheetsFromWorkbook } = await import('./extract-worksheets.js');
 
   // Extract chapters
-  const extractResult = await extractChaptersFromBook(BOOK_PATH) as unknown as {
-    chapters: Chapter[];
-    titlePageContent: string;
-  };
-  const chapters: Chapter[] = Array.isArray(extractResult) ? extractResult : extractResult.chapters;
-  const bookTitlePage: string = Array.isArray(extractResult) ? '' : extractResult.titlePageContent;
+  const { chapters, titlePageContent: bookTitlePage } = await extractChaptersFromBook(BOOK_PATH);
 
   // Extract worksheets
   const worksheets: Worksheet[] = await extractWorksheetsFromWorkbook(WORKBOOK_PATH);
@@ -104,6 +102,10 @@ async function main() {
     writeJSON(join(CHAPTERS_DIR, `${chapter.slug}.json`), chapter);
   }
   console.log(`  ✅ Wrote ${chapters.length} chapter files`);
+
+  for (const name of readdirSync(WORKSHEETS_DIR)) {
+    if (name.endsWith(".json")) unlinkSync(join(WORKSHEETS_DIR, name));
+  }
 
   // Write individual worksheet files
   console.log('\n💾 Writing worksheet files...');
@@ -182,12 +184,12 @@ async function main() {
       sectionCount: ch.sections.length,
       subsectionCount: ch.sections.reduce((sum, s) => sum + s.subsections.length, 0),
       objectiveCount: ch.learningObjectives.length,
-      tableCount: ch.sections.flatMap((s) => s.content).filter((b) => b.type === 'table').length,
-      imageCount: 0, // TODO: count embedded images
+      tableCount: ch.sections.flatMap(s => [...s.content, ...s.subsections.flatMap(sub => sub.content)]).filter(b => b.type === 'table').length,
+      imageCount: ch.sections.flatMap(s => [...s.content, ...s.subsections.flatMap(sub => sub.content)]).filter(b => b.type === 'image').length,
       glossaryTermCount: ch.glossaryTerms.length,
       referenceCount: ch.references.length,
       worksheetIds: ch.worksheets.map((w) => w.id),
-      projectId: ch.project?.id,
+      projectId: `P${String(ch.id).padStart(2, '0')}`,
       status: ch.sections.length > 0 ? 'mapped' : 'partial',
       notes: ch.sections.length === 0 ? 'No sections extracted — may need manual review' : undefined,
     })),

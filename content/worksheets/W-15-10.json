@@ -1,15 +1,14 @@
 {
   "id": "W-15-10",
   "chapterId": 15,
-  "sequenceInChapter": 240,
-  "title": "یکپارچه‌سازی افقی | مسیر: تکمیلی (Advanced)",
-  "description": "خرید/ادغام رقیب یا هم‌سطح را با هدف روشن بررسی کنید.",
+  "sequenceInChapter": 10,
+  "title": "یکپارچه‌سازی افقی",
   "category": "advanced",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "گزینههدفهم‌افزاییریسک ادغام",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,46 @@
           "label": "ریسک ادغام",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch15-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "خرید/ادغام رقیب یا هم‌سطح را با هدف روشن بررسی کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

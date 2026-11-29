@@ -1,38 +1,57 @@
 {
   "id": "W-14-13",
   "chapterId": 14,
-  "sequenceInChapter": 215,
-  "title": "بیانیه راهبرد | مسیر: هسته (Core)",
-  "description": "راهبرد را انتخاب و بده‌بستان بدانید، نه فهرست آرزوها.",
+  "sequenceInChapter": 13,
+  "title": "بیانیه راهبرد",
   "category": "core",
-  "fields": [],
-  "repeatableGroups": [
+  "fields": [
     {
-      "id": "rg1",
-      "label": "ردیف 1",
-      "addLabel": "افزودن ردیف",
-      "fields": [
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
         {
-          "id": "col1",
-          "type": "text",
-          "label": "انتخاب اصلی"
+          "key": "col1",
+          "label": "انتخاب اصلی",
+          "inputType": "text"
         },
         {
-          "id": "col2",
-          "type": "text",
-          "label": "چه چیزی را انجام می‌دهیم؟"
+          "key": "col2",
+          "label": "چه چیزی را انجام می‌دهیم؟",
+          "inputType": "text"
         },
         {
-          "id": "col3",
-          "type": "text",
-          "label": "چه چیزی را عمداً نه؟"
+          "key": "col3",
+          "label": "چه چیزی را عمداً نه؟",
+          "inputType": "text"
         },
         {
-          "id": "col4",
-          "type": "text",
-          "label": "دلیل"
+          "key": "col4",
+          "label": "دلیل",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
         }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch14-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "راهبرد را انتخاب و بده‌بستان بدانید، نه فهرست آرزوها."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

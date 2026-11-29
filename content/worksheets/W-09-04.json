@@ -1,38 +1,69 @@
 {
   "id": "W-09-04",
   "chapterId": 9,
-  "sequenceInChapter": 115,
-  "title": "سه حلقه ذی‌نفعان | مسیر: هسته (Core)",
-  "description": "رابطه‌ها را در حلقه نزدیک، بازار/زنجیره ارزش و توانمندسازان دسته‌بندی کنید.",
+  "sequenceInChapter": 4,
+  "title": "سه حلقه ذی‌نفعان",
   "category": "core",
-  "fields": [],
-  "repeatableGroups": [
+  "fields": [
     {
-      "id": "rg1",
-      "label": "ردیف 1",
-      "addLabel": "افزودن ردیف",
-      "fields": [
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
         {
-          "id": "col1",
-          "type": "text",
-          "label": "حلقه"
+          "key": "col1",
+          "label": "حلقه",
+          "inputType": "text"
         },
         {
-          "id": "col2",
-          "type": "text",
-          "label": "فرد/سازمان"
+          "key": "col2",
+          "label": "فرد/سازمان",
+          "inputType": "text"
         },
         {
-          "id": "col3",
-          "type": "text",
-          "label": "نقش احتمالی"
+          "key": "col3",
+          "label": "نقش احتمالی",
+          "inputType": "text"
         },
         {
-          "id": "col4",
-          "type": "text",
-          "label": "نیاز/تصمیم مرتبط"
+          "key": "col4",
+          "label": "نیاز/تصمیم مرتبط",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "نزدیک",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "بازار/زنجیره ارزش",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "توانمندساز",
+          "col2": "",
+          "col3": "",
+          "col4": ""
         }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch09-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "رابطه‌ها را در حلقه نزدیک، بازار/زنجیره ارزش و توانمندسازان دسته‌بندی کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

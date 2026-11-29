@@ -105,7 +105,7 @@ export function NumberField({ field, value, onChange, disabled }: FieldProps) {
       type="number"
       id={field.id}
       value={(value as number) ?? ''}
-      onChange={(e) => onChange(e.target.valueAsNumber)}
+      onChange={(e) => onChange(e.target.value === '' ? '' : e.target.valueAsNumber)}
       min={field.min}
       max={field.max}
       disabled={disabled}
@@ -170,7 +170,7 @@ export function RatingField({ field, value, onChange, disabled }: FieldProps) {
 
 export function TableRowsField({ field, value, onChange, disabled }: FieldProps) {
   const columns = field.columns ?? [];
-  const rows = (value as Record<string, string | number>[]) ?? [];
+  const rows = (value as Record<string, string | number>[]) ?? field.initialRows ?? [];
 
   const addRow = () => {
     const newRow: Record<string, string | number> = {};
@@ -216,6 +216,7 @@ export function TableRowsField({ field, value, onChange, disabled }: FieldProps)
                     {col.inputType === 'textarea' ? (
                       <textarea
                         rows={2}
+                        aria-label={`${col.label}، ردیف ${ri + 1}`}
                         value={String(row[col.key] ?? '')}
                         onChange={(e) => updateCell(ri, col.key, e.target.value)}
                         disabled={disabled}
@@ -224,14 +225,16 @@ export function TableRowsField({ field, value, onChange, disabled }: FieldProps)
                     ) : col.inputType === 'number' ? (
                       <input
                         type="number"
+                        aria-label={`${col.label}، ردیف ${ri + 1}`}
                         value={row[col.key] ?? ''}
-                        onChange={(e) => updateCell(ri, col.key, e.target.valueAsNumber)}
+                        onChange={(e) => updateCell(ri, col.key, e.target.value === '' ? '' : e.target.valueAsNumber)}
                         disabled={disabled}
                         className="w-full rounded border border-border bg-card px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
                       />
                     ) : (
                       <input
                         type="text"
+                        aria-label={`${col.label}، ردیف ${ri + 1}`}
                         value={String(row[col.key] ?? '')}
                         onChange={(e) => updateCell(ri, col.key, e.target.value)}
                         disabled={disabled}

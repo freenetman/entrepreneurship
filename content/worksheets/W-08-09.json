@@ -1,15 +1,14 @@
 {
   "id": "W-08-09",
   "chapterId": 8,
-  "sequenceInChapter": 97,
-  "title": "انتخاب کانال و نقش آن | مسیر: هسته (Core)",
-  "description": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «کانال» به هم متصل‌اند.",
+  "sequenceInChapter": 9,
+  "title": "انتخاب کانال و نقش آن",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "کانالمرحله سفردسترسیاعتمادسرعت یادگیریمورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -36,17 +35,56 @@
           "label": "سرعت یادگیری",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
       ]
     },
     {
       "id": "f2",
       "type": "table-rows",
-      "label": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «کانال» به هم متصل‌اند."
-    },
-    {
-      "id": "f3",
-      "type": "table-rows",
-      "label": "کانالاقتصادظرفیتریسکتصمیممورد ۱مورد ۲مورد ۳مورد ۴مورد ۵مورد ۶",
+      "label": "جدول 2",
       "columns": [
         {
           "key": "col1",
@@ -73,41 +111,116 @@
           "label": "تصمیم",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "انتخاب",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سقف منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "فرضیه",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "معیار",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کانال اصلی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کانال مقایسه‌ای",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
       ]
     }
   ],
-  "repeatableGroups": [
+  "instructions": [
     {
-      "id": "rg1",
-      "label": "ردیف 1",
-      "addLabel": "افزودن ردیف",
-      "fields": [
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
         {
-          "id": "col1",
-          "type": "text",
-          "label": "نقش"
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «کانال» به هم متصل‌اند."
         },
         {
-          "id": "col2",
-          "type": "text",
-          "label": "انتخاب"
-        },
-        {
-          "id": "col3",
-          "type": "text",
-          "label": "سقف منبع"
-        },
-        {
-          "id": "col4",
-          "type": "text",
-          "label": "فرضیه"
-        },
-        {
-          "id": "col5",
-          "type": "text",
-          "label": "معیار"
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «کانال» به هم متصل‌اند."
         }
-      ]
+      ],
+      "subsections": []
     }
   ]
 }

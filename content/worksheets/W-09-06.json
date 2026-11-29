@@ -1,15 +1,14 @@
 {
   "id": "W-09-06",
   "chapterId": 9,
-  "sequenceInChapter": 117,
-  "title": "مسیر معرفی گرم | مسیر: هسته (Core)",
-  "description": "برای نیازهای مهم، مسیرهای معرفی از طریق افراد مورداعتماد را طراحی کنید.",
+  "sequenceInChapter": 6,
+  "title": "مسیر معرفی گرم",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "فرد مقصدمعرف احتمالیدلیل ارتباطاجازه/قدم بعد",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "اجازه/قدم بعد",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch09-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای نیازهای مهم، مسیرهای معرفی از طریق افراد مورداعتماد را طراحی کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

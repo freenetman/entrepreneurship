@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const chapter = getChapter(slug);
   if (!chapter) return { title: 'فصل یافت نشد' };
   return {
+    alternates: { canonical: `/course/${chapter.slug}` },
     title: chapter.title,
     description: chapter.description,
     openGraph: {

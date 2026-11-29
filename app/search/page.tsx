@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SearchPageClient } from './page-client';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/search" },
   title: 'جستجو',
   description: 'جستجو در تمام محتوای دوره، برگه‌های تمرین و واژه‌نامه.',
 };

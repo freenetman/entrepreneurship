@@ -1,15 +1,14 @@
 {
   "id": "W-09-14",
   "chapterId": 9,
-  "sequenceInChapter": 125,
-  "title": "مرزهای اخلاقی شبکه | مسیر: تکمیلی (Advanced)",
-  "description": "اعتماد را با فشار، استفاده ابزاری، افشای اطلاعات یا معرفی بدون رضایت نسازید.",
+  "sequenceInChapter": 14,
+  "title": "مرزهای اخلاقی شبکه",
   "category": "advanced",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "موقعیتخطر اعتماد/حریمقاعده رفتاریاقدام اصلاحی",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "اقدام اصلاحی",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch09-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "اعتماد را با فشار، استفاده ابزاری، افشای اطلاعات یا معرفی بدون رضایت نسازید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

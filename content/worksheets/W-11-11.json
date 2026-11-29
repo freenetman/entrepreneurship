@@ -1,15 +1,14 @@
 {
   "id": "W-11-11",
   "chapterId": 11,
-  "sequenceInChapter": 156,
-  "title": "مفروضات ارزش‌گذاری | مسیر: هسته (Core)",
-  "description": "ارزش‌گذاری را به مفروضات و دامنه مذاکره وصل کنید، نه عدد قطعی.",
+  "sequenceInChapter": 11,
+  "title": "مفروضات ارزش‌گذاری",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "فرضدامنهمنبع/منطقاثر بر ارزش",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "اثر بر ارزش",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch11-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "ارزش‌گذاری را به مفروضات و دامنه مذاکره وصل کنید، نه عدد قطعی."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

@@ -1,15 +1,14 @@
 {
   "id": "W-12-03",
   "chapterId": 12,
-  "sequenceInChapter": 169,
-  "title": "نوع و شدت نوآوری | مسیر: هسته (Core)",
-  "description": "محصول/خدمت یا فرایند و همچنین تدریجی/رادیکال را ثبت کنید.",
+  "sequenceInChapter": 3,
+  "title": "نوع و شدت نوآوری",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "ابتکارحوزهشدت تغییرریسک/فرصت",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "ریسک/فرصت",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch12-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "محصول/خدمت یا فرایند و همچنین تدریجی/رادیکال را ثبت کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

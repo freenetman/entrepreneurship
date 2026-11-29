@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: { default: "دانش برای ساختن | دوره جامع کارآفرینی", template: "%s | دانش برای ساختن" },
   description: "یک مجموعه آموزشی مستقل و رایگان برای یادگیری کارآفرینی؛ از شناخت فرصت تا طراحی و اداره یک کسب‌وکار پایدار.",
   applicationName: "دوره جامع کارآفرینی",
-  alternates: { canonical: "/" },
+
   openGraph: {
     type: "website",
     locale: "fa_IR",

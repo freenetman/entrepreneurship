@@ -1,38 +1,69 @@
 {
   "id": "W-11-19",
   "chapterId": 11,
-  "sequenceInChapter": 164,
-  "title": "تأمین مالی مرحله‌ای | مسیر: هسته (Core)",
-  "description": "تعهد را به نقاط عطف و شواهد مرحله بعد وصل کنید.",
+  "sequenceInChapter": 19,
+  "title": "تأمین مالی مرحله‌ای",
   "category": "core",
-  "fields": [],
-  "repeatableGroups": [
+  "fields": [
     {
-      "id": "rg1",
-      "label": "ردیف 1",
-      "addLabel": "افزودن ردیف",
-      "fields": [
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
         {
-          "id": "col1",
-          "type": "text",
-          "label": "مرحله"
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
         },
         {
-          "id": "col2",
-          "type": "number",
-          "label": "مبلغ"
+          "key": "col2",
+          "label": "مبلغ",
+          "inputType": "text"
         },
         {
-          "id": "col3",
-          "type": "text",
-          "label": "نقطه عطف"
+          "key": "col3",
+          "label": "نقطه عطف",
+          "inputType": "text"
         },
         {
-          "id": "col4",
-          "type": "text",
-          "label": "معیار ادامه"
+          "key": "col4",
+          "label": "معیار ادامه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "۲",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "۳",
+          "col2": "",
+          "col3": "",
+          "col4": ""
         }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch11-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "تعهد را به نقاط عطف و شواهد مرحله بعد وصل کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

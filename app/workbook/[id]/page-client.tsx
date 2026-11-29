@@ -9,5 +9,5 @@ const WorksheetForm = dynamic(
 );
 
 export function WorksheetPageClient({ worksheet }: { worksheet: Worksheet }) {
-  return <WorksheetForm worksheet={worksheet} />;
+  return <WorksheetForm key={worksheet.id} worksheet={worksheet} />;
 }

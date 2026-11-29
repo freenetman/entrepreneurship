@@ -1,19 +1,19 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Worksheet } from '@/lib/types';
 import { FieldRenderer } from './field-renderers';
 
 type FieldValue = string | string[] | number | Record<string, string | number>[];
 
-type SaveStatus = 'idle' | 'saving' | 'saved';
+type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
   const [values, setValues] = useState<Map<string, FieldValue>>(new Map());
   const [isComplete, setIsComplete] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
-  const [isPending, startTransition] = useTransition();
-  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [loading, setLoading] = useState(true);
+  const writes = useRef<Promise<void>>(Promise.resolve());
 
   // Load saved answers on mount
   useEffect(() => {
@@ -30,36 +30,31 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
         if (status?.isComplete) setIsComplete(true);
         await markWorksheetStarted(worksheet.id);
       } catch {
-        // IDB unavailable
+        setSaveStatus('error');
+      } finally {
+        setLoading(false);
       }
     };
     load();
   }, [worksheet.id]);
 
-  const persistAnswer = useCallback(
-    (fieldId: string, value: FieldValue) => {
-      startTransition(async () => {
-        try {
-          const { saveAnswer } = await import('@/lib/db');
-          await saveAnswer(worksheet.id, fieldId, value);
-          setSaveStatus('saved');
-        } catch {
-          setSaveStatus('idle');
-        }
-      });
-    },
-    [worksheet.id]
-  );
-
+  // Queue every change immediately: edits to separate fields cannot cancel each other.
   const handleChange = (fieldId: string, value: FieldValue) => {
-    setValues((prev) => new Map(prev).set(fieldId, value));
+    setValues(prev => new Map(prev).set(fieldId, value));
     setSaveStatus('saving');
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    saveTimerRef.current = setTimeout(() => persistAnswer(fieldId, value), 500);
+    const write = writes.current.catch(() => {}).then(async () => {
+      const { saveAnswer } = await import('@/lib/db');
+      await saveAnswer(worksheet.id, fieldId, value);
+    });
+    writes.current = write;
+    write.then(() => {
+      if (writes.current === write) setSaveStatus('saved');
+    }, () => setSaveStatus('error'));
   };
 
   const handleMarkComplete = async () => {
     try {
+      await writes.current;
       const filled = worksheet.fields.filter((f) => {
         const v = values.get(f.id);
         return v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0);
@@ -76,6 +71,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
   const handleClear = async () => {
     if (!confirm('آیا مطمئن هستید؟ تمام پاسخ‌های این برگه پاک خواهد شد.')) return;
     try {
+      await writes.current.catch(() => {});
       const { clearWorksheetAnswers } = await import('@/lib/db');
       await clearWorksheetAnswers(worksheet.id);
       setValues(new Map());
@@ -85,6 +81,8 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
       alert('خطا در پاک کردن داده‌ها.');
     }
   };
+
+  if (loading) return <p>در حال بارگذاری پاسخ‌ها...</p>;
 
   return (
     <div className="space-y-6">
@@ -98,7 +96,7 @@ export function WorksheetForm({ worksheet }: { worksheet: Worksheet }) {
       {/* Save status */}
       {saveStatus !== 'idle' && (
         <p className="text-xs text-muted-foreground">
-          {saveStatus === 'saving' || isPending ? 'در حال ذخیره...' : 'ذخیره شد ✓'}
+          {saveStatus === 'error' ? 'ذخیره‌سازی انجام نشد؛ از پاسخ‌های خود نسخه پشتیبان بگیرید.' : saveStatus === 'saving' ? 'در حال ذخیره...' : 'ذخیره شد ✓'}
         </p>
       )}
 

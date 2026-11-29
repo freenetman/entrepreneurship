@@ -91,20 +91,10 @@ export function LearningDashboard({ chapters }: Props) {
 
   const hasData = chaptersStarted > 0 || completedWorksheets > 0;
 
-  if (!hasData) {
-    return (
-      <div className="rounded-2xl border border-dashed border-border p-12 text-center">
-        <p className="mb-2 text-lg font-medium text-foreground">هنوز یادگیری شروع نشده است</p>
-        <p className="mb-6 text-sm text-muted-foreground">برای شروع، فصل اول دوره را باز کنید.</p>
-        <Link href="/course/chapter-01" className="rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
-          شروع از فصل اول
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8">
+      {!hasData && <p className="text-muted-foreground">هنوز یادگیری شروع نشده است. <Link href="/course/chapter-01" className="text-primary">شروع از فصل اول</Link></p>}
       {/* Overall stats */}
       <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
         <div className="flex items-center justify-center sm:justify-start">

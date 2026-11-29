@@ -1,5 +1,6 @@
 // Content block types for rendering educational text
 export type ContentBlockType =
+  | 'image'
   | 'paragraph'
   | 'heading'
   | 'unordered-list'
@@ -13,6 +14,8 @@ export type CalloutVariant = 'info' | 'tip' | 'example' | 'warning' | 'summary';
 
 export interface ContentBlock {
   type: ContentBlockType;
+  src?: string;
+  alt?: string;
   level?: 2 | 3 | 4;
   text?: string;
   items?: string[];
@@ -108,6 +111,7 @@ export interface WorksheetField {
   placeholder?: string;
   options?: FieldOption[];
   columns?: TableColumn[];
+  initialRows?: Record<string, string | number>[];
   min?: number;
   max?: number;
   rows?: number;
@@ -144,6 +148,7 @@ export interface Worksheet {
   category: WorksheetCategory;
   estimatedMinutes?: number;
   fields: WorksheetField[];
+  instructions?: Section[];
   repeatableGroups?: RepeatableGroup[];
   relatedWorksheetIds?: string[];
   relatedSectionId?: string;

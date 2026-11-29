@@ -1,15 +1,14 @@
 {
   "id": "W-10-08",
   "chapterId": 10,
-  "sequenceInChapter": 135,
-  "title": "مدیریت مطالبات | مسیر: هسته (Core)",
-  "description": "فروش انجام‌شده را تا وصول پیگیری کنید.",
+  "sequenceInChapter": 8,
+  "title": "مدیریت مطالبات",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "مشتری/فاکتورمبلغسررسیدوضعیت/اقدام",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -19,7 +18,7 @@
         {
           "key": "col2",
           "label": "مبلغ",
-          "inputType": "number"
+          "inputType": "text"
         },
         {
           "key": "col3",
@@ -31,7 +30,70 @@
           "label": "وضعیت/اقدام",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch10-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "فروش انجام‌شده را تا وصول پیگیری کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

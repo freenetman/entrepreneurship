@@ -1,15 +1,14 @@
 {
   "id": "W-14-17",
   "chapterId": 14,
-  "sequenceInChapter": 219,
-  "title": "هم‌راستایی سازمان | مسیر: هسته (Core)",
-  "description": "راهبرد باید در نقش، بودجه، سنجه و فرایند دیده شود.",
+  "sequenceInChapter": 17,
+  "title": "هم‌راستایی سازمان",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "جزء سازمانآنچه راهبرد می‌طلبدوضعیت فعلیشکافساختارافرادبودجهسنجهتصمیم",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,52 @@
           "label": "شکاف",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "ساختار",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "افراد",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "بودجه",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "سنجه",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "تصمیم",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch14-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "راهبرد باید در نقش، بودجه، سنجه و فرایند دیده شود."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

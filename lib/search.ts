@@ -8,6 +8,7 @@ let loaded = false;
 export async function loadSearchIndex(): Promise<void> {
   if (loaded) return;
   const res = await fetch('/search-index.json');
+  if (!res.ok) throw new Error('Search index unavailable');
   const docs: SearchDocument[] = await res.json();
   fuse = new Fuse(docs, {
     keys: [
@@ -25,6 +26,6 @@ export async function loadSearchIndex(): Promise<void> {
 
 export function search(query: string, typeFilter?: SearchDocument['type']) {
   if (!fuse || !query.trim()) return [];
-  const results = fuse.search(query, { limit: 50 });
-  return typeFilter ? results.filter((r) => r.item.type === typeFilter) : results;
+  const results = fuse.search(query);
+  return (typeFilter ? results.filter(r => r.item.type === typeFilter) : results).slice(0, 50);
 }

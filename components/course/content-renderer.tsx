@@ -20,6 +20,8 @@ function calloutBg(variant: string): string {
 
 function Block({ block }: { block: ContentBlock }) {
   switch (block.type) {
+    case 'image':
+      return <figure className="my-5"><img src={block.src} alt={block.alt ?? 'نمودار آموزشی'} className="mx-auto h-auto max-w-full rounded-lg" loading="lazy" /></figure>;
     case 'paragraph':
       return <p className="my-3 leading-8 text-foreground">{block.text}</p>;
 

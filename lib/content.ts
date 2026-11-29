@@ -2,7 +2,7 @@ import 'server-only';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import type {
-  Chapter, ContentManifest, GlossaryTerm, Reference,
+  Section, Chapter, ContentManifest, GlossaryTerm, Reference,
   SearchDocument, ChapterMeta, WorksheetMeta, Worksheet,
 } from './types';
 
@@ -25,6 +25,7 @@ export function getAllWorksheetMetas(): WorksheetMeta[] {
 }
 
 export function getChapter(slug: string): Chapter | null {
+  if (!/^chapter-(0[1-9]|1[0-6])$/.test(slug)) return null;
   const filePath = join(contentDir, 'chapters', `${slug}.json`);
   if (!existsSync(filePath)) return null;
   return readJSON<Chapter>(filePath);
@@ -36,6 +37,7 @@ export function getAllChapters(): Chapter[] {
 }
 
 export function getWorksheet(id: string): Worksheet | null {
+  if (!/^W-(0[1-9]|1[0-6])-\d{2}$/.test(id)) return null;
   const filePath = join(contentDir, 'worksheets', `${id}.json`);
   if (!existsSync(filePath)) return null;
   return readJSON<Worksheet>(filePath);
@@ -51,4 +53,11 @@ export function getReferences(): Reference[] {
   const filePath = join(contentDir, 'references.json');
   if (!existsSync(filePath)) return [];
   return readJSON<Reference[]>(filePath);
+}
+
+export function getBookGuide(): Section[] {
+  return readJSON<Section[]>(join(contentDir, 'book-guide.json'));
+}
+export function getWorkbookGuide(): Section[] {
+  return readJSON<Section[]>(join(contentDir, 'workbook-guide.json'));
 }

@@ -1,15 +1,14 @@
 {
   "id": "W-13-03",
   "chapterId": 13,
-  "sequenceInChapter": 187,
-  "title": "آثار و حق مؤلف | مسیر: هسته (Core)",
-  "description": "بیان و اثر را از ایده خام جدا کنید.",
+  "sequenceInChapter": 3,
+  "title": "آثار و حق مؤلف",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "اثرسازندهمالک/مجوزشاهد تاریخ",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "شاهد تاریخ",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch13-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بیان و اثر را از ایده خام جدا کنید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

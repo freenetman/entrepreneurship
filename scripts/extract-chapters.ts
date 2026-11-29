@@ -1,11 +1,12 @@
+import { convertImage } from './utils/images';
 import mammoth from 'mammoth';
 import { parse, HTMLElement } from 'node-html-parser';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'fs';
+import { writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import type { Chapter, ContentBlock, LearningObjective, GlossaryTerm, Reference, Section } from '../lib/types.js';
-import { chapterSlug, sectionId } from './utils/slug.js';
-import { chapterNumberFromTitle, persianToWestern } from './utils/persian-numbers.js';
+import type { Chapter, LearningObjective, GlossaryTerm, Reference } from '../lib/types.js';
+import { chapterSlug } from './utils/slug.js';
+import { chapterNumberFromTitle } from './utils/persian-numbers.js';
 import { parseChapterHTML } from './utils/html-parser.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -37,7 +38,7 @@ const CHAPTER_DESCRIPTIONS: Record<number, string> = {
   4: 'آشنایی با مدل کسب‌وکار، چرخه درآمد، هزینه‌ها و نحوه ایجاد ارزش پایدار',
   5: 'تحلیل محیط رقابتی، شناسایی بازیگران کلیدی و انتخاب جایگاه استراتژیک',
   6: 'آشنایی با الزامات حقوقی، قراردادها و ساختارهای مالکیت پیش از ثبت رسمی',
-  7: 'چارچوب تصمیم‌گیری برای سرمایه‌گذاری‌های اولیه در تجهیزات، فناوری و منابع انسانی',
+  7: 'تصمیم‌گیری اخلاقی، بررسی اثر تصمیم بر ذی‌نفعان و طراحی کنترل‌های عملیاتی',
   8: 'طراحی استراتژی بازاریابی آزمون‌پذیر، تعریف بازار هدف و ایجاد تعهدات قابل سنجش',
   9: 'ایجاد و مدیریت شبکه ارتباطی موثر به عنوان سرمایه رابطه‌ای کسب‌وکار',
   10: 'مدیریت مالی کسب‌وکار: درک صورت‌های مالی، جریان نقدی و تصمیم‌گیری مالی',
@@ -53,14 +54,7 @@ function cleanText(text: string): string {
   return text.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-interface ExtractedChapterRaw {
-  chapterNum: number;
-  titleFromDoc: string;
-  sectionsHTML: string[];
-  fullHTML: string;
-}
-
-export async function extractChaptersFromBook(bookPath: string): Promise<Chapter[]> {
+export async function extractChaptersFromBook(bookPath: string): Promise<{ chapters: Chapter[]; titlePageContent: string }> {
   console.log(`\n📖 Extracting chapters from: ${bookPath}`);
 
   const result = await mammoth.convertToHtml(
@@ -78,11 +72,7 @@ export async function extractChaptersFromBook(bookPath: string): Promise<Chapter
         "p[style-name='Heading2'] => h2:fresh",
         "p[style-name='Heading3'] => h3:fresh",
       ],
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      convertImage: (mammoth.images as any).inline(async (imageElement: any) => {
-        const buffer = await imageElement.read('base64');
-        return { src: `data:${imageElement.contentType};base64,${buffer}` };
-      }),
+      convertImage,
     }
   );
 
@@ -98,6 +88,7 @@ export async function extractChaptersFromBook(bookPath: string): Promise<Chapter
   const chapterBlocks: { h1Text: string; nodes: string[] }[] = [];
   let currentBlock: { h1Text: string; nodes: string[] } | null = null;
   let titlePageContent = '';
+  const preamble: string[] = [];
 
   for (const node of allNodes) {
     if (!(node instanceof HTMLElement)) continue;
@@ -119,6 +110,7 @@ export async function extractChaptersFromBook(bookPath: string): Promise<Chapter
     } else if (currentBlock) {
       currentBlock.nodes.push(node.outerHTML);
     } else {
+      preamble.push(node.outerHTML);
       // Before first H1 — title page area
       if (node instanceof HTMLElement && cleanText(node.text)) {
         if (!titlePageContent) titlePageContent = cleanText(node.text).substring(0, 200);
@@ -149,67 +141,23 @@ export async function extractChaptersFromBook(bookPath: string): Promise<Chapter
       matchingBlock = chapterOnlyBlocks[i];
     }
 
-    if (!matchingBlock) {
-      console.warn(`  ❌ Chapter ${chapterId} not found in document`);
-      // Create placeholder
-      const chapter: Chapter = {
-        id: chapterId,
-        slug,
-        title: CHAPTER_TITLES[chapterId],
-        description: CHAPTER_DESCRIPTIONS[chapterId],
-        learningObjectives: [],
-        sections: [],
-        worksheets: [],
-        glossaryTerms: [],
-        references: [],
-        prevChapterSlug: chapterId > 1 ? chapterSlug(chapterId - 1) : undefined,
-        nextChapterSlug: chapterId < 16 ? chapterSlug(chapterId + 1) : undefined,
-      };
-      chapters.push(chapter);
-      continue;
-    }
+    if (!matchingBlock) throw new Error(`Missing chapter ${chapterId} in source document`);
 
     const bodyHTML = matchingBlock.nodes.join('\n');
-    const bodyRoot = parse(`<div>${bodyHTML}</div>`);
 
-    // Extract learning objectives from first list after specific headings
-    const objectives: LearningObjective[] = [];
-    const allElems = bodyRoot.querySelectorAll('*');
-    let inObjectives = false;
-    for (const el of allElems) {
-      const t = cleanText(el.text);
-      if (el.tagName?.toLowerCase() === 'h2' || el.tagName?.toLowerCase() === 'h3') {
-        inObjectives = t.includes('هدف') || t.includes('یادگیری') || t.includes('نتیجه');
-      }
-      if (inObjectives && el.tagName?.toLowerCase() === 'li') {
-        objectives.push({ text: t });
-      }
-    }
-
+    // Read the actual objective section, including paragraphs used by the DOCX.
     const sections = parseChapterHTML(bodyHTML, chapterId);
-
-    // Extract glossary terms: bold text with colon pattern
+    const objectiveSection = sections.find(s => s.title.includes('اهداف یادگیری'));
+    const objectives: LearningObjective[] = (objectiveSection?.content ?? []).flatMap(b =>
+      b.items ? b.items.map(text => ({ text })) : b.text ? [{ text: b.text }] : []);
     const glossaryTerms: GlossaryTerm[] = [];
-    const seenTerms = new Set<string>();
-    bodyRoot.querySelectorAll('strong, b').forEach((el) => {
-      const t = cleanText(el.text);
-      if (t.length > 2 && t.length < 50 && !seenTerms.has(t)) {
-        seenTerms.add(t);
-        // Only add if it looks like a term (not a sentence)
-        if (!t.includes('،') && !t.includes('.') && t.split(' ').length <= 5) {
-          glossaryTerms.push({ term: t, definition: '', chapterId });
-        }
-      }
-    });
 
     const chapter: Chapter = {
       id: chapterId,
       slug,
-      title: CHAPTER_TITLES[chapterId] || matchingBlock.h1Text,
+      title: matchingBlock.h1Text,
       description: CHAPTER_DESCRIPTIONS[chapterId],
-      learningObjectives: objectives.length > 0 ? objectives : [
-        { text: `درک مفاهیم اساسی ${CHAPTER_TITLES[chapterId]?.split(':')[1]?.trim() ?? ''}` }
-      ],
+      learningObjectives: objectives,
       sections: sections.map((s) => ({
         id: s.id,
         title: s.title,
@@ -217,7 +165,7 @@ export async function extractChaptersFromBook(bookPath: string): Promise<Chapter
         subsections: s.subsections,
       })),
       worksheets: [], // filled by extract-worksheets step
-      glossaryTerms: glossaryTerms.slice(0, 20), // cap at 20 per chapter
+      glossaryTerms,
       references: [],
       estimatedReadMinutes: Math.max(10, Math.ceil(bodyHTML.length / 1500)),
       prevChapterSlug: chapterId > 1 ? chapterSlug(chapterId - 1) : undefined,
@@ -228,5 +176,32 @@ export async function extractChaptersFromBook(bookPath: string): Promise<Chapter
     console.log(`  ✅ Chapter ${chapterId}: ${sections.length} sections, ~${chapter.estimatedReadMinutes} min read`);
   }
 
-  return { chapters, titlePageContent } as unknown as Chapter[];
+  // Shared glossary and bibliography are real H1 blocks after the chapters.
+  const glossaryBlock = chapterBlocks.find(b => b.h1Text === 'واژه‌نامه مشترک دوره');
+  if (glossaryBlock) {
+    for (const row of parse(glossaryBlock.nodes.join('')).querySelectorAll('tr').slice(1)) {
+      const cells = row.querySelectorAll('td,th').map(c => cleanText(c.structuredText));
+      const chapterId = Number(cells[2]?.match(/\d+/)?.[0]);
+      if (cells[0] && cells[1] && chapterId >= 1 && chapterId <= 16) {
+        chapters[chapterId - 1].glossaryTerms.push({ term: cells[0], definition: cells[1], chapterId });
+      }
+    }
+  }
+  const refs = chapterBlocks.find(b => b.h1Text === 'فهرست منابع مشترک');
+  if (refs) {
+    let current: Reference | undefined;
+    for (const node of parse(refs.nodes.join('')).childNodes) {
+      if (!(node instanceof HTMLElement)) continue;
+      const text = cleanText(node.structuredText);
+      const match = /^\[\s*(S\d+)\s*\]\s*(.+)/.exec(text);
+      if (match) {
+        current = { id: match[1], title: match[2], type: 'book', chapterId: 16 };
+        chapters[15].references.push(current);
+      } else if (current && /^https?:\/\//.test(text)) current.url = text;
+      else if (current && text) current.author = [current.author, text].filter(Boolean).join(' — ');
+    }
+  }
+  const appendixBlocks = chapterBlocks.filter(b => chapterNumberFromTitle(b.h1Text) === null);
+  writeFileSync(join(ROOT, 'content/book-guide.json'), JSON.stringify(parseChapterHTML('<h2>راهنمای کتاب</h2>' + preamble.join('') + appendixBlocks.map(b => '<h2>' + b.h1Text + '</h2>' + b.nodes.join('')).join(''), 0), null, 2));
+  return { chapters, titlePageContent };
 }

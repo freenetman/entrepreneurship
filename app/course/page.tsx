@@ -4,6 +4,7 @@ import { getAllChapterMetas } from '@/lib/content';
 import { Badge } from '@/components/ui';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/course" },
   title: 'سرفصل دوره',
   description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.',
   openGraph: {
@@ -46,7 +47,7 @@ export default function CoursePage() {
           </span>
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-            ۲۸۲ برگه تمرین
+            ۲۸۰ برگه تمرین
           </span>
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />

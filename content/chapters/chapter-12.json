@@ -1,11 +1,29 @@
 {
   "id": 12,
   "slug": "chapter-12",
-  "title": "فصل دوازدهم: چطور نوآوری را از ایده به نتیجه قابل استفاده تبدیل کنیم؟",
+  "title": "فصل دوازدهم چطور نوآوری را از ایده به نتیجه قابل استفاده تبدیل کنیم؟",
   "description": "مدیریت نوآوری: از ایده تا محصول قابل استفاده از طریق فرآیند ساختارمند",
   "learningObjectives": [
     {
-      "text": "درک مفاهیم اساسی چطور نوآوری را از ایده به نتیجه قابل استفاده تبدیل کنیم؟"
+      "text": "• تفاوت ایده، خلاقیت، اختراع، بهبود و نوآوری را توضیح دهید."
+    },
+    {
+      "text": "• نوآوری محصول/خدمت را از نوآوری فرایند کسب‌وکار تشخیص دهید و ترکیب آن‌ها را ببینید."
+    },
+    {
+      "text": "• بین نوآوری تدریجی و رادیکال و نیز نوآوری فناورانه و غیرفناورانه تمایز بگذارید."
+    },
+    {
+      "text": "• فرایند نوآوری را از جست‌وجوی فرصت تا آزمایش، اجرا، یادگیری و گسترش مدیریت کنید."
+    },
+    {
+      "text": "• منابع داخلی و خارجی دانش را شناسایی و ظرفیت جذب و انتقال دانش را ارزیابی کنید."
+    },
+    {
+      "text": "• شرایط فرهنگی و مدیریتی لازم برای آزمایش مسئولانه و یادگیری از خطا را بسازید."
+    },
+    {
+      "text": "• یک سبد نوآوری متوازن و راهبرد متناسب با توان، بازار و زمان‌بندی کسب‌وکار طراحی کنید."
     }
   ],
   "sections": [
@@ -740,15 +758,14 @@
     {
       "id": "W-12-01",
       "chapterId": 12,
-      "sequenceInChapter": 167,
-      "title": "تعریف مسئله نوآوری | مسیر: هسته (Core)",
-      "description": "نوآوری را به نتیجه قابل استفاده وصل کنید، نه صرف تازه‌بودن ایده.",
+      "sequenceInChapter": 1,
+      "title": "تعریف مسئله نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "مسئله/فرصتذی‌نفعنتیجه مطلوبشاهد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -770,22 +787,66 @@
               "label": "شاهد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "نوآوری را به نتیجه قابل استفاده وصل کنید، نه صرف تازه‌بودن ایده."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-02",
       "chapterId": 12,
-      "sequenceInChapter": 168,
-      "title": "تفکیک مفاهیم | مسیر: هسته (Core)",
-      "description": "ایده، خلاقیت، اختراع، بهبود و نوآوری را از هم جدا کنید.",
+      "sequenceInChapter": 2,
+      "title": "تفکیک مفاهیم",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "موردنوعچراگام بعد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -807,22 +868,72 @@
               "label": "گام بعد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "ایده، خلاقیت، اختراع، بهبود و نوآوری را از هم جدا کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-03",
       "chapterId": 12,
-      "sequenceInChapter": 169,
-      "title": "نوع و شدت نوآوری | مسیر: هسته (Core)",
-      "description": "محصول/خدمت یا فرایند و همچنین تدریجی/رادیکال را ثبت کنید.",
+      "sequenceInChapter": 3,
+      "title": "نوع و شدت نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "ابتکارحوزهشدت تغییرریسک/فرصت",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -844,22 +955,72 @@
               "label": "ریسک/فرصت",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "محصول/خدمت یا فرایند و همچنین تدریجی/رادیکال را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-04",
       "chapterId": 12,
-      "sequenceInChapter": 170,
-      "title": "سبد نوآوری | مسیر: هسته (Core)",
-      "description": "صف بلند ایده نسازید؛ ابتکارها را با ارزش، شواهد و هزینه مقایسه کنید.",
+      "sequenceInChapter": 4,
+      "title": "سبد نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "ابتکارارزش محتملشاهد/عدم‌قطعیتاولویت",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -881,22 +1042,84 @@
               "label": "اولویت",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "صف بلند ایده نسازید؛ ابتکارها را با ارزش، شواهد و هزینه مقایسه کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-05",
       "chapterId": 12,
-      "sequenceInChapter": 171,
-      "title": "فرض‌های حیاتی | مسیر: هسته (Core)",
-      "description": "قبل از ساخت کامل، فرض‌هایی را پیدا کنید که شکستشان منطق ابتکار را می‌شکند.",
+      "sequenceInChapter": 5,
+      "title": "فرض‌های حیاتی",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فرضاثر اگر غلط باشدعدم‌اطمیناناولویت آزمون",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -918,22 +1141,84 @@
               "label": "اولویت آزمون",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "قبل از ساخت کامل، فرض‌هایی را پیدا کنید که شکستشان منطق ابتکار را می‌شکند."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-06",
       "chapterId": 12,
-      "sequenceInChapter": 172,
-      "title": "کارت آزمایش نوآوری | مسیر: هسته (Core)",
-      "description": "قبل از اجرا، یادگیری و حد تصمیم را تعریف کنید.",
+      "sequenceInChapter": 6,
+      "title": "کارت آزمایش نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "فرضآزمایشمعیار/حدزمان/هزینه",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -955,22 +1240,72 @@
               "label": "زمان/هزینه",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "قبل از اجرا، یادگیری و حد تصمیم را تعریف کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-07",
       "chapterId": 12,
-      "sequenceInChapter": 173,
-      "title": "ثبت یادگیری | مسیر: هسته (Core)",
-      "description": "نتیجه آزمایش را با تغییر تصمیم ثبت کنید.",
+      "sequenceInChapter": 7,
+      "title": "ثبت یادگیری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "آزمایششاهد موافق/مخالفیادگیریتصمیم بعد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -992,22 +1327,84 @@
               "label": "تصمیم بعد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "نتیجه آزمایش را با تغییر تصمیم ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-08",
       "chapterId": 12,
-      "sequenceInChapter": 174,
-      "title": "جریان مرحله‌ای ابتکار | مسیر: هسته (Core)",
-      "description": "هر ابتکار را از کشف تا آزمایش، توسعه و استقرار با دروازه تصمیم ببینید.",
+      "sequenceInChapter": 8,
+      "title": "جریان مرحله‌ای ابتکار",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "مرحلهخروجی لازمدروازه تصمیممالککشفآزمایشتوسعهاستقرار",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1029,22 +1426,60 @@
               "label": "مالک",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "کشف",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "آزمایش",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "توسعه",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "استقرار",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "هر ابتکار را از کشف تا آزمایش، توسعه و استقرار با دروازه تصمیم ببینید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-09",
       "chapterId": 12,
-      "sequenceInChapter": 175,
-      "title": "زیرساخت نوآوری | مسیر: هسته (Core)",
-      "description": "توان سازمانی، بودجه، زمان، داده و دسترسی را بررسی کنید.",
+      "sequenceInChapter": 9,
+      "title": "زیرساخت نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "منبع/قابلیتوضعیتشکافاقدامزمانبودجهدادهمهارتمالک تصمیم",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1066,22 +1501,66 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "زمان",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "بودجه",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "داده",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "مهارت",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "مالک تصمیم",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "توان سازمانی، بودجه، زمان، داده و دسترسی را بررسی کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-10",
       "chapterId": 12,
-      "sequenceInChapter": 176,
-      "title": "نشانه‌های فرهنگ نوآوری | مسیر: تکمیلی (Advanced)",
-      "description": "امنیت برای سؤال را با پاسخگویی و یادگیری همراه کنید.",
+      "sequenceInChapter": 10,
+      "title": "نشانه‌های فرهنگ نوآوری",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "نشانهشاهد واقعیرفتار مطلوباقدامگزارش خطاآزمایش کوچکبازخورد مخالفمالکیت تصمیم",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1103,22 +1582,60 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "گزارش خطا",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "آزمایش کوچک",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "بازخورد مخالف",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "مالکیت تصمیم",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "امنیت برای سؤال را با پاسخگویی و یادگیری همراه کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-11",
       "chapterId": 12,
-      "sequenceInChapter": 177,
-      "title": "منابع داخلی نوآوری | مسیر: اختیاری (Optional)",
-      "description": "مشاهده مشتری، داده عملیات و تجربه کارکنان را به فرصت تبدیل کنید.",
+      "sequenceInChapter": 11,
+      "title": "منابع داخلی نوآوری",
       "category": "optional",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "منبع داخلیسیگنالفرض/فرصتمالک بررسی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1140,22 +1657,72 @@
               "label": "مالک بررسی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "مشاهده مشتری، داده عملیات و تجربه کارکنان را به فرصت تبدیل کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-12",
       "chapterId": 12,
-      "sequenceInChapter": 178,
-      "title": "منابع خارجی نوآوری | مسیر: تکمیلی (Advanced)",
-      "description": "مشتری، بازار، تأمین‌کننده، شریک و اکوسیستم را ثبت کنید.",
+      "sequenceInChapter": 12,
+      "title": "منابع خارجی نوآوری",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "منبع خارجیچه چیزی می‌آموزیم؟روش دسترسیریسک/محرمانگی",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1177,22 +1744,72 @@
               "label": "ریسک/محرمانگی",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "مشتری، بازار، تأمین‌کننده، شریک و اکوسیستم را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-13",
       "chapterId": 12,
-      "sequenceInChapter": 179,
-      "title": "ظرفیت جذب | مسیر: تکمیلی (Advanced)",
-      "description": "دانش بیرونی را فقط وقتی وارد کنید که بتوانید بفهمید، تطبیق دهید و استفاده کنید.",
+      "sequenceInChapter": 13,
+      "title": "ظرفیت جذب",
       "category": "advanced",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "دانش/فناوریتوان فهمتوان تطبیقاقدام",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1214,22 +1831,66 @@
               "label": "اقدام",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "دانش بیرونی را فقط وقتی وارد کنید که بتوانید بفهمید، تطبیق دهید و استفاده کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-14",
       "chapterId": 12,
-      "sequenceInChapter": 180,
-      "title": "انتقال و تطبیق | مسیر: اختیاری (Optional)",
-      "description": "کپی مستقیم را پیش‌فرض نگیرید؛ تفاوت زمینه را ثبت کنید.",
+      "sequenceInChapter": 14,
+      "title": "انتقال و تطبیق",
       "category": "optional",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "راهکار مرجعچه چیزی قابل انتقال است؟چه چیزی باید تغییر کند؟شاهد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1251,22 +1912,66 @@
               "label": "شاهد",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "کپی مستقیم را پیش‌فرض نگیرید؛ تفاوت زمینه را ثبت کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-15",
       "chapterId": 12,
-      "sequenceInChapter": 181,
-      "title": "زمان‌بندی نوآوری | مسیر: هسته (Core)",
-      "description": "زود یا دیر بودن ورود را بخشی از تصمیم بدانید.",
+      "sequenceInChapter": 15,
+      "title": "زمان‌بندی نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "ابتکارپنجره فرصتریسک زود/دیرعلامت تصمیم",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1288,22 +1993,66 @@
               "label": "علامت تصمیم",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "زود یا دیر بودن ورود را بخشی از تصمیم بدانید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-16",
       "chapterId": 12,
-      "sequenceInChapter": 182,
-      "title": "راهبرد نوآوری | مسیر: هسته (Core)",
-      "description": "انتخاب کنید کجا نوآور باشید و کجا پیرو/بهینه‌ساز بمانید.",
+      "sequenceInChapter": 16,
+      "title": "راهبرد نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "حوزهموضع انتخابیدلیلمنبع لازم",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1325,22 +2074,66 @@
               "label": "منبع لازم",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "انتخاب کنید کجا نوآور باشید و کجا پیرو/بهینه‌ساز بمانید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-17",
       "chapterId": 12,
-      "sequenceInChapter": 183,
-      "title": "داشبورد نوآوری | مسیر: هسته (Core)",
-      "description": "تعداد ایده را به‌تنهایی سنجه موفقیت نگیرید.",
+      "sequenceInChapter": 17,
+      "title": "داشبورد نوآوری",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "سنجهتعریفخط مبناآستانه/هدفسرعت یادگیرینسبت آزمایش به توسعه کاملارزش تحقق‌یافتهزمان تا تصمیمابتکار متوقف‌شده به‌موقع",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1362,22 +2155,66 @@
               "label": "آستانه/هدف",
               "inputType": "text"
             }
+          ],
+          "initialRows": [
+            {
+              "col1": "سرعت یادگیری",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "نسبت آزمایش به توسعه کامل",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "ارزش تحقق‌یافته",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "زمان تا تصمیم",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "ابتکار متوقف‌شده به‌موقع",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            }
           ]
+        }
+      ],
+      "instructions": [
+        {
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "تعداد ایده را به‌تنهایی سنجه موفقیت نگیرید."
+            }
+          ],
+          "subsections": []
         }
       ]
     },
     {
       "id": "W-12-18",
       "chapterId": 12,
-      "sequenceInChapter": 184,
-      "title": "تصمیم توقف/ادامه/گسترش | مسیر: هسته (Core)",
-      "description": "تصمیم را به شواهد و هزینه مرحله بعد وصل کنید.",
+      "sequenceInChapter": 18,
+      "title": "تصمیم توقف/ادامه/گسترش",
       "category": "core",
       "fields": [
         {
           "id": "f1",
           "type": "table-rows",
-          "label": "ابتکاروضعیت شواهدتصمیمشرط مرحله بعد",
+          "label": "جدول 1",
           "columns": [
             {
               "key": "col1",
@@ -1399,148 +2236,86 @@
               "label": "شرط مرحله بعد",
               "inputType": "text"
             }
-          ]
-        },
-        {
-          "id": "f2",
-          "type": "table-rows",
-          "label": "کنترل نهاییانجام شد؟یادداشتمسئله و نتیجه نوآوری روشن است□سبد ابتکارها اولویت‌بندی شده است□فرض‌های حیاتی و کارت آزمایش وجود دارد□یادگیری هر آزمایش به تصمیم وصل است□زیرساخت، فرهنگ و ظرفیت جذب مرور شده‌اند□راهبرد و داشبورد نوآوری تعریف شده است□",
-          "columns": [
+          ],
+          "initialRows": [
             {
-              "key": "col1",
-              "label": "کنترل نهایی",
-              "inputType": "text"
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             },
             {
-              "key": "col2",
-              "label": "انجام شد؟",
-              "inputType": "text"
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             },
             {
-              "key": "col3",
-              "label": "یادداشت",
-              "inputType": "text"
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
+            },
+            {
+              "col1": "",
+              "col2": "",
+              "col3": "",
+              "col4": ""
             }
           ]
-        },
+        }
+      ],
+      "instructions": [
         {
-          "id": "f3",
-          "type": "text",
-          "label": "بیانیه نهایی فصل"
-        },
-        {
-          "id": "f4",
-          "type": "textarea",
-          "label": "تصمیم فصل ابتکار اولویت‌دار ... است؛ فرض حیاتی ...، آزمایش ...، حد تصمیم ... و مالک ... است.",
-          "rows": 4
-        },
-        {
-          "id": "f5",
-          "type": "text",
-          "label": "بازگشت به فهرست"
-        },
-        {
-          "id": "f6",
-          "type": "date",
-          "label": "نام پرونده نسخه تاریخ مسئول"
-        },
-        {
-          "id": "f7",
-          "type": "text",
-          "label": "نقشه دارایی، مالکیت، حفاظت و راهبرد مالکیت فکری"
-        },
-        {
-          "id": "f8",
-          "type": "text",
-          "label": "خروجی عملی پرونده دارایی و حفاظت"
+          "id": "ch12-s1",
+          "title": "راهنمای برگه",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "تصمیم را به شواهد و هزینه مرحله بعد وصل کنید."
+            }
+          ],
+          "subsections": []
         }
       ]
     }
   ],
   "glossaryTerms": [
     {
-      "term": "خروجی عملی",
-      "definition": "",
+      "term": "نوآوری Innovation",
+      "definition": "محصول یا فرایند جدید یا به‌طور معنادار بهبودیافته نسبت به مرجع مشخص که عرضه یا به کار گرفته شده است.",
       "chapterId": 12
     },
     {
-      "term": "پرونده مدیریت نوآوری",
-      "definition": "",
+      "term": "خلاقیت Creativity",
+      "definition": "توان تولید دیدگاه، ترکیب یا امکان تازه؛ به‌تنهایی اجرای نوآوری را اثبات نمی‌کند.",
       "chapterId": 12
     },
     {
-      "term": "نوع",
-      "definition": "",
+      "term": "نوآوری فرایند کسب‌وکار Business process innovation",
+      "definition": "فرایند جدید یا به‌طور معنادار بهبودیافته در یکی از کارکردهای کسب‌وکار که عملاً استفاده شده است.",
       "chapterId": 12
     },
     {
-      "term": "چه چیزی تغییر می‌کند؟",
-      "definition": "",
+      "term": "سبد نوآوری Innovation portfolio",
+      "definition": "مجموعه ابتکارهای اولویت‌بندی‌شده با توجه به ارزش، عدم‌قطعیت، هزینه، قابلیت و زمان اثر.",
       "chapterId": 12
     },
     {
-      "term": "نمونه آموزشی",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "ابتکار",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "ارزش احتمالی",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "عدم‌قطعیت",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "هزینه آزمون",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "تصمیم",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "فرض",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "اگر غلط باشد چه می‌شود؟",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "شاهد لازم",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "آزمایش کم‌هزینه",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "پرسش",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "پاسخ",
-      "definition": "",
-      "chapterId": 12
-    },
-    {
-      "term": "چرا؟",
-      "definition": "",
+      "term": "ظرفیت جذب Absorptive capacity",
+      "definition": "توان تشخیص، فهم، ترکیب و استفاده عملی از دانش مرتبط بیرونی.",
       "chapterId": 12
     }
   ],

@@ -33,18 +33,14 @@ function SearchInterfaceInner() {
   const [typeFilter, setTypeFilter] = useState<SearchDocument['type'] | undefined>();
   const [results, setResults] = useState<FuseResult[]>([]);
   const [indexLoaded, setIndexLoaded] = useState(false);
+  const [indexError, setIndexError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    loadSearchIndex().then(() => {
-      setIndexLoaded(true);
-      const q = searchParams.get('q');
-      if (q) {
-        setQuery(q);
-        setResults(search(q, typeFilter) as FuseResult[]);
-      }
-    });
+    loadSearchIndex().then(() => setIndexLoaded(true)).catch(() => setIndexError(true));
   }, []);
+
+  useEffect(() => { setQuery(searchParams.get('q') ?? ''); }, [searchParams]);
 
   useEffect(() => {
     if (!indexLoaded) return;
@@ -72,6 +68,7 @@ function SearchInterfaceInner() {
 
   return (
     <div className="space-y-6">
+      {indexError && <p role="alert">بارگذاری جستجو انجام نشد. اتصال را بررسی و صفحه را تازه کنید.</p>}
       {/* Search input */}
       <div className="relative">
         <input

@@ -1,15 +1,14 @@
 {
   "id": "W-13-11",
   "chapterId": 13,
-  "sequenceInChapter": 195,
-  "title": "مجوزدهی و انتقال | مسیر: هسته (Core)",
-  "description": "حفاظت را فقط جلوگیری از استفاده نبینید؛ درآمد و همکاری هم ممکن است.",
+  "sequenceInChapter": 11,
+  "title": "مجوزدهی و انتقال",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "دارایینوع مجوز/انتقالدامنه/مدتبده‌بستان",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,52 @@
           "label": "بده‌بستان",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch13-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "حفاظت را فقط جلوگیری از استفاده نبینید؛ درآمد و همکاری هم ممکن است."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

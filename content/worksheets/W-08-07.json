@@ -1,14 +1,14 @@
 {
   "id": "W-08-07",
   "chapterId": 8,
-  "sequenceInChapter": 95,
-  "title": "معماری پیشنهاد | مسیر: هسته (Core)",
+  "sequenceInChapter": 7,
+  "title": "معماری پیشنهاد",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "لایهتصمیمدلیل/شاهدریسک/مجهولآزموننتیجه اصلیدامنه و استثنافرایند و زمان شروعبسته/واحد قیمتکاهش ریسکشاهد اعتمادپشتیبانی و خروج",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -35,26 +35,89 @@
           "label": "آزمون",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "نتیجه اصلی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "دامنه و استثنا",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فرایند و زمان شروع",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "بسته/واحد قیمت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کاهش ریسک",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "شاهد اعتماد",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پشتیبانی و خروج",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نسخه پیشنهاد یک‌جمله‌ای",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "چه کسی + چه نتیجه‌ای + چه دامنه/زمانی + چه تعهدی + چه شاهدی",
+          "col2": ""
+        }
       ]
     }
   ],
-  "repeatableGroups": [
+  "instructions": [
     {
-      "id": "rg1",
-      "label": "ردیف 1",
-      "addLabel": "افزودن ردیف",
-      "fields": [
-        {
-          "id": "col1",
-          "type": "text",
-          "label": "نسخه پیشنهاد یک‌جمله‌ای"
-        },
-        {
-          "id": "col2",
-          "type": "text",
-          "label": "پاسخ"
-        }
-      ]
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [],
+      "subsections": []
     }
   ]
 }

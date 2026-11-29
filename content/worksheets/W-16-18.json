@@ -1,15 +1,14 @@
 {
   "id": "W-16-18",
   "chapterId": 16,
-  "sequenceInChapter": 276,
-  "title": "ثبت نسخه و تغییرات | مسیر: هسته (Core)",
-  "description": "برنامه را سند زنده نگه دارید.",
+  "sequenceInChapter": 18,
+  "title": "ثبت نسخه و تغییرات",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "نسخه/تاریختغییر اصلیشاهد جدیدتصمیم تغییرکرده",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,58 @@
           "label": "تصمیم تغییرکرده",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برنامه را سند زنده نگه دارید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

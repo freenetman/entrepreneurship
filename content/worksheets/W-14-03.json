@@ -1,15 +1,14 @@
 {
   "id": "W-14-03",
   "chapterId": 14,
-  "sequenceInChapter": 205,
-  "title": "فهرست رسمیت‌بخشی | مسیر: هسته (Core)",
-  "description": "فقط جایی فرایند و سند اضافه کنید که تصمیم را بهتر می‌کند.",
+  "sequenceInChapter": 3,
+  "title": "فهرست رسمیت‌بخشی",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "حوزهوضعیت فعلیحداقل استاندارد لازممالک",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,70 @@
           "label": "مالک",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch14-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "فقط جایی فرایند و سند اضافه کنید که تصمیم را بهتر می‌کند."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

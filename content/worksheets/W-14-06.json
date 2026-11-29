@@ -1,15 +1,14 @@
 {
   "id": "W-14-06",
   "chapterId": 14,
-  "sequenceInChapter": 208,
-  "title": "معماری تصمیم | مسیر: هسته (Core)",
-  "description": "مشخص کنید چه تصمیمی کجا و با چه آستانه‌ای گرفته می‌شود.",
+  "sequenceInChapter": 6,
+  "title": "معماری تصمیم",
   "category": "core",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "تصمیمپیشنهاددهندهتصمیم‌گیرآستانه/ثبت",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,82 @@
           "label": "آستانه/ثبت",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch14-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "مشخص کنید چه تصمیمی کجا و با چه آستانه‌ای گرفته می‌شود."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

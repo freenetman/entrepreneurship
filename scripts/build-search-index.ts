@@ -26,7 +26,7 @@ function flattenBlocks(blocks: { type: string; text?: string; items?: string[]; 
     if (block.headers) parts.push(block.headers.join(' '));
     if (block.rows) parts.push(block.rows.map((r) => r.join(' ')).join(' '));
   }
-  return parts.join(' ').substring(0, 500);
+  return parts.join(' ');
 }
 
 async function main() {
@@ -60,7 +60,7 @@ async function main() {
     for (const section of chapter.sections) {
       const body = flattenBlocks([
         ...section.content,
-        ...section.subsections.flatMap((s) => s.content),
+        ...section.subsections.flatMap((s) => [{ type: "heading", text: s.title }, ...s.content]),
       ]);
       documents.push({
         id: `section-${section.id}`,
@@ -93,7 +93,7 @@ async function main() {
     for (const term of glossary) {
       if (!term.term || !term.definition) continue;
       documents.push({
-        id: `glossary-${term.term.substring(0, 30).replace(/\s+/g, '-')}`,
+        id: `glossary-${term.chapterId}-${term.term.replace(/\s+/g, '-')}`,
         type: 'glossary',
         title: term.term,
         body: term.definition,

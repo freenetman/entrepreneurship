@@ -1,15 +1,14 @@
 {
   "id": "W-11-12",
   "chapterId": 11,
-  "sequenceInChapter": 157,
-  "title": "لیزینگ و اجاره | مسیر: تکمیلی (Advanced)",
-  "description": "اگر نیاز «استفاده» است، مالکیت فوری را پیش‌فرض نگیرید.",
+  "sequenceInChapter": 12,
+  "title": "لیزینگ و اجاره",
   "category": "advanced",
   "fields": [
     {
       "id": "f1",
       "type": "table-rows",
-      "label": "داراییخریداجاره/لیزینگاثر نقد/کنترل",
+      "label": "جدول 1",
       "columns": [
         {
           "key": "col1",
@@ -31,7 +30,52 @@
           "label": "اثر نقد/کنترل",
           "inputType": "text"
         }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
       ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch11-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "اگر نیاز «استفاده» است، مالکیت فوری را پیش‌فرض نگیرید."
+        }
+      ],
+      "subsections": []
     }
   ]
 }

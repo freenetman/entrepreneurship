@@ -126,11 +126,12 @@ export async function updateReadingProgress(
   totalSections: number
 ): Promise<void> {
   const db = await getDB();
-  const existing = (await db.get('reading-progress', chapterId)) as ReadingProgress | undefined;
+  const tx = db.transaction('reading-progress', 'readwrite');
+  const existing = (await tx.store.get(chapterId)) as ReadingProgress | undefined;
   const visited = new Set(existing?.visitedSectionIds ?? []);
   visited.add(sectionId);
-  const pct = Math.round((visited.size / totalSections) * 100);
-  await db.put('reading-progress', {
+  const pct = totalSections > 0 ? Math.min(100, Math.round((visited.size / totalSections) * 100)) : 0;
+  await tx.store.put({
     chapterId,
     visitedSectionIds: Array.from(visited),
     totalSections,
@@ -140,6 +141,7 @@ export async function updateReadingProgress(
     lastVisitedAt: Date.now(),
     lastSectionId: sectionId,
   });
+  await tx.done;
 }
 
 export async function getAllReadingProgress(): Promise<ReadingProgress[]> {
@@ -158,13 +160,26 @@ export async function exportAllData(): Promise<string> {
 }
 
 export async function importData(json: string): Promise<void> {
-  const data = JSON.parse(json) as {
-    version: number;
-    answers: WorksheetAnswer[];
-    statuses: WorksheetStatus[];
-    progress: ReadingProgress[];
-  };
-  if (data.version !== 1) throw new Error('نسخه داده ناسازگار است');
+  const data = JSON.parse(json);
+  const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+  const finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  const percentage = (v: unknown) => finite(v) && Number(v) >= 0 && Number(v) <= 100;
+  const scalar = (v: unknown) => typeof v === 'string' || finite(v);
+  const answerValue = (v: unknown) => scalar(v) || (Array.isArray(v) && v.every(item =>
+    typeof item === 'string' || (object(item) && Object.values(item).every(scalar))));
+  if (!object(data) || data.version !== 1 ||
+      !Array.isArray(data.answers) || !Array.isArray(data.statuses) || !Array.isArray(data.progress) ||
+      !data.answers.every((a: unknown) => object(a) && typeof a.worksheetId === 'string' && typeof a.fieldId === 'string' &&
+        a.key === `${a.worksheetId}::${a.fieldId}` && answerValue(a.value) && finite(a.updatedAt)) ||
+      !data.statuses.every((s: unknown) => object(s) && typeof s.worksheetId === 'string' && typeof s.isComplete === 'boolean' &&
+        percentage(s.percentFilled) && finite(s.startedAt) && finite(s.lastUpdatedAt) && (s.completedAt === undefined || finite(s.completedAt))) ||
+      !data.progress.every((p: unknown) => object(p) && Number.isInteger(p.chapterId) && Number(p.chapterId) >= 1 && Number(p.chapterId) <= 16 &&
+        Array.isArray(p.visitedSectionIds) && p.visitedSectionIds.every(id => typeof id === 'string') &&
+        Number.isInteger(p.totalSections) && Number(p.totalSections) > 0 && percentage(p.percentComplete) &&
+        finite(p.startedAt) && finite(p.lastVisitedAt) && typeof p.lastSectionId === 'string' &&
+        (p.completedAt === undefined || finite(p.completedAt)))) {
+    throw new Error('فایل داده نامعتبر است');
+  }
   const db = await getDB();
   const tx = db.transaction(['worksheet-answers', 'worksheet-status', 'reading-progress'], 'readwrite');
   await Promise.all([

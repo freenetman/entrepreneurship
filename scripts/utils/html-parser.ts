@@ -65,8 +65,14 @@ export function parseChapterHTML(html: string, chapterId: number): ParsedSection
   for (const node of children) {
     if (!(node instanceof HTMLElement)) continue;
     const tag = node.tagName?.toLowerCase() ?? '';
-    const text = cleanText(node.text);
+    const text = cleanText(node.structuredText);
 
+    const images = tag === 'img' ? [node] : node.querySelectorAll('img');
+    for (const image of images) {
+      const block: ContentBlock = { type: 'image', src: image.getAttribute('src'), alt: image.getAttribute('alt') || 'نمودار آموزشی منبع' };
+      if (currentSubsection) currentSubsection.content.push(block);
+      else if (currentSection) currentSection.content.push(block);
+    }
     if (!text && tag !== 'table') continue;
 
     if (tag === 'h2') {

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import { getAllWorksheetMetas } from '@/lib/content';
+import { getAllWorksheetMetas, getWorkbookGuide } from '@/lib/content';
+import { SourceGuide } from '@/components/course/source-guide';
 import { WorkbookPageClient } from './page-client';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/workbook" },
   title: 'دفتر تمرین',
-  description: '۲۸۲ برگه تمرین تعاملی برای تبدیل یادگیری به خروجی عملی. شامل برگه‌های ضروری، تکمیلی و اختیاری.',
+  description: '۲۸۰ برگه تمرین تعاملی برای تبدیل یادگیری به خروجی عملی. شامل برگه‌های ضروری، تکمیلی و اختیاری.',
   openGraph: {
     title: 'دفتر تمرین | دانش برای ساختن',
-    description: '۲۸۲ برگه تمرین تعاملی برای تبدیل یادگیری به خروجی عملی.',
+    description: '۲۸۰ برگه تمرین تعاملی برای تبدیل یادگیری به خروجی عملی.',
   },
 };
 
@@ -43,6 +45,10 @@ export default function WorkbookPage() {
           </span>
         </div>
       </div>
+      <section className="mb-8">
+        <h2 className="mb-4 text-xl font-bold">راهنما، پروژه‌های فصل و مرورهای تلفیقی</h2>
+        <SourceGuide sections={getWorkbookGuide()} />
+      </section>
       <WorkbookPageClient worksheets={worksheets} />
     </div>
   );

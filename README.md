@@ -61,3 +61,11 @@ npm run build
 ## یادداشت یادبود
 
 متن صفحه یادبود در این شاخه پیش‌نویس است و پیش از هر انتشار عمومی باید توسط صاحب پروژه بازبینی و تأیید شود. در این نسخه هیچ نام یا تصویر شخصی استفاده نشده است.
+
+## Learning platform checks
+
+- `npm ci`, `npm run test:content`, `npm run typecheck`, `npm run build` validate the committed content and production build. CI runs these checks without private source documents.
+- To regenerate content locally, place only the public book and workbook source DOCX files at the project root, then run `npm run extract` and `npm run build:search`. The private knowledge base is never an extraction input.
+- The source has 280 numbered worksheets (226 core, 38 advanced, 16 optional). Continuation headings remain inside their worksheets. Chapter projects and integrated reviews are retained under the workbook's source guide; the library includes the book's shared glossary, bibliography, and appendices.
+- Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, and the service-worker offline fallback.
+- `NEXT_PUBLIC_SITE_URL` must be set to the site's actual origin when building for hosting. No hosting or deployment is performed by these checks.
