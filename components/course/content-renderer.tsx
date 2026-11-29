@@ -1,113 +1,67 @@
-import type { ContentBlock } from '@/lib/types';
+import Link from 'next/link';
+import type { ContentBlock, Reference } from '@/lib/types';
+import { prepareContentBlocks, splitCalloutText } from '@/lib/content-presentation';
+import { ReferenceText } from './reference-text';
+import { ENTREPRENEURSHIP_DIAGRAM, FigureZoom, LearningDiagram } from './learning-diagram';
+import '@/app/content.css';
 
-function CalloutIcon({ variant }: { variant: string }) {
-  if (variant === 'warning') return <span aria-hidden>⚠️</span>;
-  if (variant === 'example') return <span aria-hidden>📌</span>;
-  if (variant === 'summary') return <span aria-hidden>📋</span>;
-  if (variant === 'tip') return <span aria-hidden>💡</span>;
-  return <span aria-hidden>ℹ️</span>;
+interface RendererProps { blocks: ContentBlock[]; references?: Reference[]; chapterId?: number }
+interface BlockProps { block: ContentBlock; caption?: string; references?: Reference[]; chapterId?: number }
+
+function CalloutIcon({ tone }: { tone: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={tone === 'reflection' ? 'M9 18h6m-6 3h6M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1.2 1.1-1.2 2.5H9.7c0-1.4-.4-1.9-1.2-2.5Z' : tone === 'warning' ? 'm12 3 10 18H2L12 3Zm0 6v5m0 3h.01' : 'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-function calloutBg(variant: string): string {
-  switch (variant) {
-    case 'warning': return 'border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-950/30';
-    case 'example': return 'border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/30';
-    case 'summary': return 'border-primary/30 bg-primary/5';
-    case 'tip': return 'border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950/30';
-    default: return 'border-border bg-secondary/40';
-  }
-}
-
-function Block({ block }: { block: ContentBlock }) {
+function Block({ block, caption, references, chapterId }: BlockProps) {
+  const text = (value?: string) => <ReferenceText text={value ?? ''} references={references} chapterId={chapterId} />;
   switch (block.type) {
-    case 'image':
-      return <figure className="my-5"><img src={block.src} alt={block.alt ?? 'نمودار آموزشی'} className="mx-auto h-auto max-w-full rounded-lg" loading="lazy" /></figure>;
-    case 'paragraph':
-      return <p className="my-3 leading-8 text-foreground">{block.text}</p>;
-
+    case 'image': {
+      if (!block.src) return null;
+      if (block.src === ENTREPRENEURSHIP_DIAGRAM) return <LearningDiagram caption={caption} />;
+      const alt = caption ?? (block.alt === 'نمودار آموزشی منبع' ? 'نمودار آموزشی' : block.alt ?? 'نمودار آموزشی');
+      return <figure className="content-figure"><img src={block.src} alt={alt} loading="lazy" /><figcaption>{caption && <span>{text(caption)}</span>}<FigureZoom src={block.src} alt={alt} /></figcaption></figure>;
+    }
+    case 'paragraph': {
+      if (block.text?.trim() === 'بازگشت به فهرست') return <Link className="content-back-link" href="/course">فهرست فصل‌های دوره</Link>;
+      const callout = splitCalloutText(block.text ?? '');
+      if (callout) return <aside className={`learning-callout callout-${callout.tone}`}><p className="callout-label"><CalloutIcon tone={callout.tone} />{callout.label}</p><p>{text(callout.text)}</p></aside>;
+      return <p>{text(block.text)}</p>;
+    }
     case 'heading':
-      if (block.level === 3) return <h3 className="mt-6 mb-2 text-lg font-semibold text-foreground">{block.text}</h3>;
-      if (block.level === 4) return <h4 className="mt-4 mb-2 font-medium text-foreground">{block.text}</h4>;
-      return <h2 className="mt-8 mb-3 text-xl font-bold text-foreground">{block.text}</h2>;
-
+      if (block.level === 3) return <h3>{text(block.text)}</h3>;
+      if (block.level === 4) return <h4>{text(block.text)}</h4>;
+      return <h2>{text(block.text)}</h2>;
     case 'unordered-list':
-      return (
-        <ul className="my-3 space-y-1 ps-6 list-disc marker:text-primary">
-          {block.items?.map((item, i) => (
-            <li key={i} className="leading-7">{item}</li>
-          ))}
-        </ul>
-      );
-
+      return <ul className="content-list">{block.items?.map((item, index) => <li key={index}>{text(item)}</li>)}</ul>;
     case 'ordered-list':
-      return (
-        <ol className="my-3 space-y-1 ps-6 list-decimal marker:text-primary">
-          {block.items?.map((item, i) => (
-            <li key={i} className="leading-7">{item}</li>
-          ))}
-        </ol>
-      );
-
+      return <ol className="content-list content-list-ordered">{block.items?.map((item, index) => <li key={index}>{text(item)}</li>)}</ol>;
     case 'blockquote':
-      return (
-        <blockquote className="my-4 border-s-4 border-primary/40 ps-4 italic text-muted-foreground leading-7">
-          {block.text}
-        </blockquote>
-      );
-
-    case 'callout':
-      return (
-        <aside className={`my-5 rounded-xl border p-4 ${calloutBg(block.variant ?? 'info')}`}>
-          {block.label && (
-            <p className="mb-2 flex items-center gap-2 font-semibold text-foreground">
-              <CalloutIcon variant={block.variant ?? 'info'} />
-              {block.label}
-            </p>
-          )}
-          {block.content?.map((inner, i) => <Block key={i} block={inner} />)}
-          {!block.content && block.text && <p className="leading-7 text-foreground">{block.text}</p>}
-        </aside>
-      );
-
-    case 'table':
-      return (
-        <div className="my-5 overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-sm">
-            {block.headers && block.headers.length > 0 && (
-              <thead>
-                <tr className="border-b border-border bg-secondary/50">
-                  {block.headers.map((h, i) => (
-                    <th key={i} scope="col" className="px-4 py-3 text-start font-semibold text-foreground">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-            )}
-            <tbody>
-              {block.rows?.map((row, ri) => (
-                <tr key={ri} className="border-b border-border/50 last:border-0 hover:bg-secondary/20">
-                  {row.map((cell, ci) => (
-                    <td key={ci} className="px-4 py-3 leading-6 text-foreground/90">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-
+      return <blockquote>{text(block.text)}</blockquote>;
+    case 'callout': {
+      const tone = block.variant === 'info' ? 'definition' : block.variant ?? 'definition';
+      return <aside className={`learning-callout callout-${tone}`}>
+        {block.label && <p className="callout-label"><CalloutIcon tone={tone} />{text(block.label)}</p>}
+        {block.content && <ContentRenderer blocks={block.content} references={references} chapterId={chapterId} />}
+        {!block.content && block.text && <p>{text(block.text)}</p>}
+      </aside>;
+    }
+    case 'table': {
+      const headers = block.headers ?? [];
+      const labelled = headers.length > 0 && (block.rows ?? []).every((row) => row.length === headers.length);
+      return <div className={`content-table-wrap ${labelled ? 'has-column-labels' : ''}`} tabIndex={0} role="region" aria-label="جدول آموزشی">
+        <table className="content-table">
+          {headers.length > 0 && <thead><tr>{headers.map((header, index) => <th key={index} scope="col">{text(header)}</th>)}</tr></thead>}
+          <tbody>{block.rows?.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{labelled && <span className="table-cell-label" aria-hidden="true">{text(headers[cellIndex])}</span>}<span className="table-cell-value">{text(cell)}</span></td>)}</tr>)}</tbody>
+        </table>
+      </div>;
+    }
+    case 'exercise-inline':
+      return <aside className="learning-callout callout-reflection">{block.label && <p className="callout-label"><CalloutIcon tone="reflection" />{text(block.label)}</p>}{block.text && <p>{text(block.text)}</p>}{block.content && <ContentRenderer blocks={block.content} references={references} chapterId={chapterId} />}</aside>;
     default:
       return null;
   }
 }
 
-export function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) {
-  return (
-    <div className="prose-farsi">
-      {blocks.map((block, i) => <Block key={i} block={block} />)}
-    </div>
-  );
+export function ContentRenderer({ blocks, references, chapterId }: RendererProps) {
+  return <div className="prose-farsi">{prepareContentBlocks(blocks).map(({ block, caption }, index) => <Block key={index} block={block} caption={caption} references={references} chapterId={chapterId} />)}</div>;
 }

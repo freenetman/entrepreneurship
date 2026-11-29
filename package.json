@@ -10,6 +10,7 @@
     "extract": "tsx scripts/extract-content.ts",
     "build:search": "tsx scripts/build-search-index.ts",
     "test:content": "node scripts/validate-content.mjs",
+    "test:presentation": "node --import tsx scripts/test-web-content.ts",
     "test:browser": "node scripts/test-browser.cjs"
   },
   "dependencies": {

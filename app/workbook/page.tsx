@@ -45,10 +45,10 @@ export default function WorkbookPage() {
           </span>
         </div>
       </div>
-      <section className="mb-8">
-        <h2 className="mb-4 text-xl font-bold">راهنما، پروژه‌های فصل و مرورهای تلفیقی</h2>
-        <SourceGuide sections={getWorkbookGuide()} />
-      </section>
+      <details className="mb-6 rounded-xl border border-border bg-card p-4">
+        <summary className="min-h-11 cursor-pointer content-center font-semibold">راهنما، پروژه‌های فصل و مرورهای تلفیقی</summary>
+        <div className="mt-3"><SourceGuide sections={getWorkbookGuide()} /></div>
+      </details>
       <WorkbookPageClient worksheets={worksheets} />
     </div>
   );

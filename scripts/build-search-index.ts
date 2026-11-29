@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import type { Chapter, ContentManifest, GlossaryTerm, SearchDocument } from '../lib/types.js';
+import { plainText } from '../lib/content-presentation.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -99,14 +100,14 @@ async function main() {
         body: term.definition,
         chapterId: term.chapterId,
         chapterSlug: `chapter-${String(term.chapterId).padStart(2, '0')}`,
-        url: `/library#glossary`,
+        url: `/library?term=${encodeURIComponent(term.term)}#glossary`,
       });
     }
   }
 
   writeFileSync(
     join(PUBLIC_DIR, 'search-index.json'),
-    JSON.stringify(documents, null, 0), // compact for smaller file size
+    JSON.stringify(documents.map(document => ({ ...document, title: plainText(document.title), body: plainText(document.body) })), null, 0), // compact for smaller file size
     'utf-8'
   );
 

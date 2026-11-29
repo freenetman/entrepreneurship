@@ -1,111 +1,57 @@
 import type { Metadata } from 'next';
-import { getGlossary, getReferences, getAllChapterMetas, getBookGuide, getManifest } from '@/lib/content';
+import { getGlossary, getReferences, getBookGuide, getManifest } from '@/lib/content';
 import { SourceGuide } from '@/components/course/source-guide';
+import { SourcesList } from '@/components/course/reference-text';
 import { DownloadCard } from '@/components/library/download-card';
 import { LibraryPageClient } from './page-client';
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/library" },
+  alternates: { canonical: '/library' },
   title: 'کتابخانه',
   description: 'دانلود کتاب و دفتر تمرین، واژه‌نامه و منابع مطالعاتی دوره جامع کارآفرینی.',
 };
 
-function westernToPersian(num: number): string {
-  return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
-}
-
 export default function LibraryPage() {
-  const version = getManifest().contentVersion.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+  const version = getManifest().contentVersion.replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
   const glossary = getGlossary();
   const references = getReferences();
-  const chapterMetas = getAllChapterMetas();
-
-  // Group references by chapter
-  const refsByChapter = new Map<number, typeof references>();
-  references.forEach((ref) => {
-    if (!refsByChapter.has(ref.chapterId)) refsByChapter.set(ref.chapterId, []);
-    refsByChapter.get(ref.chapterId)!.push(ref);
-  });
+  const bookGuide = getBookGuide();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="mb-3 text-3xl font-bold text-foreground">کتابخانه</h1>
-      <p className="mb-10 text-sm text-muted-foreground">نسخه {version}</p>
+    <div className="library-page mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <header className="library-heading">
+        <p className="text-sm font-semibold text-primary">همراه مطالعه و اجرا</p>
+        <h1 className="mt-2 text-3xl font-bold text-foreground">کتابخانه دوره</h1>
+        <p className="mt-3 max-w-xl leading-7 text-muted-foreground">نسخه کامل کتاب را همراه داشته باشید، معنای یک واژه را پیدا کنید یا منبع یک مطلب را بیشتر بخوانید.</p>
+        <nav aria-label="بخش‌های کتابخانه" className="library-jump-nav">
+          <a href="#downloads">دانلود فایل‌ها</a><a href="#glossary">واژه‌نامه</a><a href="#guides">راهنما و پیوست‌ها</a><a href="#references">منابع</a>
+        </nav>
+      </header>
 
-      {/* Downloads */}
-      <section className="mb-12" aria-labelledby="downloads-heading">
-        <h2 id="downloads-heading" className="mb-5 text-xl font-bold text-foreground">دانلود منابع</h2>
+      <section id="downloads" className="library-section" aria-labelledby="downloads-heading">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 id="downloads-heading" className="text-xl font-bold">کتاب و دفتر تمرین</h2><span className="rounded-full bg-secondary px-3 py-1 text-sm text-muted-foreground">نسخه {version}</span></div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <DownloadCard
-            title="کتاب جامع کارآفرینی"
-            description="متن کامل شانزده فصل دوره آموزشی کارآفرینی به زبان فارسی."
-            filename="book.docx"
-            fileType="DOCX"
-            href="/downloads/book.docx"
-          />
-          <DownloadCard
-            title="دفتر تمرین جامع"
-            description="تمام برگه‌های تمرین، پروژه‌های فصل و تمرین‌های یکپارچه."
-            filename="workbook.docx"
-            fileType="DOCX"
-            href="/downloads/workbook.docx"
-          />
+          <DownloadCard title="کتاب جامع کارآفرینی" description="متن کامل شانزده فصل؛ برای مطالعه و نگهداری آفلاین." filename="book.docx" fileType="DOCX" href="/downloads/book.docx" />
+          <DownloadCard title="دفتر تمرین جامع" description="برگه‌های تمرین، پروژه‌های فصل و تمرین‌های یکپارچه؛ آماده تکمیل و چاپ." filename="workbook.docx" fileType="DOCX" href="/downloads/workbook.docx" />
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          فایل‌های دانلود برای استفاده آموزشی و شخصی آزاد هستند. برای استفاده تجاری با صاحب پروژه تماس بگیرید.
-        </p>
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">فایل‌های دانلود برای استفاده آموزشی و شخصی آزاد هستند. برای استفاده تجاری با صاحب پروژه تماس بگیرید.</p>
       </section>
 
-      <section className="mb-12">
-        <h2 className="mb-5 text-xl font-bold">راهنما و پیوست‌های کتاب</h2>
-        <SourceGuide sections={getBookGuide()} />
-      </section>
-      {/* Glossary */}
-      <section className="mb-12">
-        <LibraryPageClient terms={glossary} />
+      <section className="library-section"><LibraryPageClient terms={glossary} /></section>
+
+      <section id="guides" className="library-section" aria-labelledby="guides-heading">
+        <details className="library-collection">
+          <summary><span><span id="guides-heading" className="library-collection-title">راهنما و پیوست‌های کتاب</span><span className="library-collection-description">روش استفاده، پرونده پیوسته، نقشه‌ها و نمودارهای آموزشی</span></span><span className="library-collection-action">مشاهده</span></summary>
+          <div className="library-collection-content"><SourceGuide sections={bookGuide} /></div>
+        </details>
       </section>
 
-      {/* References */}
-      {references.length > 0 && (
-        <section id="references" aria-labelledby="refs-heading">
-          <h2 id="refs-heading" className="mb-5 text-xl font-bold text-foreground">منابع و مراجع</h2>
-          <div className="space-y-3">
-            {chapterMetas.map((ch) => {
-              const chRefs = refsByChapter.get(ch.id) ?? [];
-              if (chRefs.length === 0) return null;
-              return (
-                <details key={ch.id} className="rounded-xl border border-border">
-                  <summary className="cursor-pointer select-none rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-secondary/40">
-                    فهرست منابع مشترک — {westernToPersian(chRefs.length)} منبع
-                  </summary>
-                  <ul className="divide-y divide-border border-t border-border">
-                    {chRefs.map((ref) => (
-                      <li key={ref.id} className="px-4 py-3">
-                        <p className="text-sm font-medium text-foreground">{ref.title}</p>
-                        {ref.author && (
-                          <p className="mt-0.5 text-xs text-muted-foreground">{ref.author}{ref.year ? ` (${westernToPersian(ref.year)})` : ''}</p>
-                        )}
-                        {ref.url && (
-                          <a href={ref.url} target="_blank" rel="noreferrer noopener" className="mt-1 block text-xs text-primary hover:underline" dir="ltr">
-                            {ref.url}
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {references.length === 0 && (
-        <section>
-          <h2 className="mb-3 text-xl font-bold text-foreground">منابع و مراجع</h2>
-          <p className="text-sm text-muted-foreground">منابع در نسخه بعدی اضافه خواهند شد.</p>
-        </section>
-      )}
+      <section id="references" className="library-section" aria-labelledby="refs-heading">
+        <details className="library-collection">
+          <summary><span><span id="refs-heading" className="library-collection-title">منابع و مطالعه بیشتر</span><span className="library-collection-description">فهرست مشترک دوره · {references.length.toLocaleString('fa-IR')} منبع</span></span><span className="library-collection-action">مشاهده</span></summary>
+          <div className="library-collection-content"><p className="mb-2 text-sm leading-7 text-muted-foreground">این منابع پشتوانه بخش‌های مختلف دوره‌اند. در متن هر درس، نشان «منبع» شما را به مراجع همان مطلب می‌رساند.</p><SourcesList references={references} /></div>
+        </details>
+      </section>
     </div>
   );
 }
