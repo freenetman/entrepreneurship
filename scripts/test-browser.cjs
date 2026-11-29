@@ -25,6 +25,8 @@ const fs = require('fs');
  console.log('PASS rapid edits to multiple fields survive reload');
  await page.locator('table').nth(0).locator('input').nth(1).fill('must-be-cleared');
  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'پاک کردن پاسخ‌ها',exact:true}).click();
+ // A click dispatches the async action; wait for the committed clear before reloading.
+ await page.waitForFunction(() => document.querySelectorAll('table')[0].querySelectorAll('input')[1].value !== 'must-be-cleared');
  await page.reload();await page.locator('table input').first().waitFor();
  assert.notEqual(await page.locator('table').nth(0).locator('input').nth(1).inputValue(),'must-be-cleared');
  console.log('PASS clear does not resurrect queued answers');
