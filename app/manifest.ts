@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'دانش برای ساختن | دوره جامع کارآفرینی',
+    name: 'دانشی برای ساختن | دوره جامع کارآفرینی',
     short_name: 'کارآفرینی',
-    description: 'یک مجموعه آموزشی مستقل و رایگان برای یادگیری کارآفرینی',
+    description: ' مجموعه آموزشی مستقل و رایگان کارآفرینی',
     start_url: '/',
     display: 'standalone',
     background_color: '#f5f8fc',
