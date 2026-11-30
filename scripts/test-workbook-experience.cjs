@@ -136,13 +136,32 @@ async function testWorkbookExperience(page, base, screenshotDir) {
       await page.waitForFunction(() => document.querySelectorAll('a[href^="/workbook/W-"]').length === 1);
       assert.equal(await page.locator('a[href^="/workbook/W-"]').getAttribute('href'), '/workbook/W-03-10');
     }
+    // Unlike fill(), sequential key events exercise controlled input rendering
+    // while App Router is still applying the previous URL transition.
+    await search.fill('');
+    await search.pressSequentially('تمرین ۱۰', { delay: 0 });
+    assert.equal(await search.inputValue(), 'تمرین ۱۰', 'Fast typing must retain every character');
+    await page.waitForURL((url) => url.searchParams.get('q') === 'تمرین ۱۰');
+    await page.waitForFunction(() => document.querySelectorAll('a[href^="/workbook/W-"]').length === 1);
+    assert.equal(await page.locator('a[href^="/workbook/W-"]').getAttribute('href'), '/workbook/W-03-10');
+    // External URL navigation and browser Back must also update the local input.
+    await page.evaluate(() => {
+      const params = new URLSearchParams(location.search);
+      params.set('q', 'تمرین ۱۱');
+      history.pushState(null, '', `${location.pathname}?${params}`);
+    });
+    await page.waitForFunction(() => document.querySelector('input[type="search"]').value === 'تمرین ۱۱');
+    await page.waitForFunction(() => document.querySelector('[data-workbook-card]')?.getAttribute('href') === '/workbook/W-03-11');
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector('input[type="search"]').value === 'تمرین ۱۰');
+    await page.waitForFunction(() => document.querySelector('[data-workbook-card]')?.getAttribute('href') === '/workbook/W-03-10');
     await assertNoOverflow('Mobile workbook filters');
     await snapshot('workbook-index-mobile');
     await page.getByRole('button', { name: /پاک کردن فیلتر|حذف فیلتر|بازنشانی فیلتر/ }).click();
     await page.waitForURL((url) => !url.searchParams.has('q') && !url.searchParams.has('chapter') && !url.searchParams.has('category'));
     assert.equal(await search.inputValue(), '');
     assert.equal(await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).inputValue(), '');
-    console.log('PASS human exercise labels, previous/next navigation, chapter return and Persian/Arabic digit search');
+    console.log('PASS human exercise labels, previous/next navigation, chapter return, fast typing, URL/Back synchronization and Persian/Arabic digit search');
   } catch (error) {
     if (screenshotDir) {
       await page.screenshot({ path: path.join(screenshotDir, 'workbook-failure.png'), fullPage: true }).catch(() => {});

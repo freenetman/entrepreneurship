@@ -1,6 +1,7 @@
 'use client';
 
 import { useSearchParams, usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import type { ChapterMeta } from '@/lib/types';
 import { readableTitle, toPersianNumber } from '@/lib/reading-units';
 
@@ -16,14 +17,34 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
   const category = searchParams.get('category') ?? '';
   const chapter = searchParams.get('chapter') ?? '';
   const q = searchParams.get('q') ?? '';
+  const [searchInput, setSearchInput] = useState(q);
+
+  useEffect(() => {
+    // App Router updates searchParams in a transition. An older URL render must
+    // not overwrite keystrokes already reflected in the browser's current URL.
+    const currentQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (currentQuery === q) setSearchInput(q);
+  }, [q]);
+
+  useEffect(() => {
+    // Back/Forward may return to the query from before a pending transition.
+    const restoreInput = () => setSearchInput(new URLSearchParams(window.location.search).get('q') ?? '');
+    window.addEventListener('popstate', restoreInput);
+    return () => window.removeEventListener('popstate', restoreInput);
+  }, []);
 
   function update(key: string, value: string) {
-    // Native history keeps client-side filtering immediate, including rapid typing.
+    // Keep filters in the URL without requesting a server render per keystroke.
     const params = new URLSearchParams(window.location.search);
     params.delete('page');
     if (value) params.set(key, value); else params.delete(key);
     const suffix = params.toString();
     window.history.replaceState(null, '', pathname + (suffix ? '?' + suffix : ''));
+  }
+
+  function resetFilters() {
+    setSearchInput('');
+    window.history.replaceState(null, '', pathname);
   }
 
   const categories = [
@@ -48,7 +69,10 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
         </label>
         <label className="workbook-control">
           <span>جستجو در تمرین‌ها</span>
-          <input type="search" value={q} onChange={event => update('q', event.target.value)} placeholder="نام تمرین یا مثلاً تمرین ۱" aria-label="جستجو" />
+          <input type="search" value={searchInput} onChange={event => {
+            setSearchInput(event.target.value);
+            update('q', event.target.value);
+          }} placeholder="نام تمرین یا مثلاً تمرین ۱" aria-label="جستجو" />
         </label>
       </div>
       <div className="workbook-category-filters" role="group" aria-label="فیلتر دسته‌بندی">
@@ -56,7 +80,7 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
       </div>
       <div className="workbook-filter-summary">
         <p role="status">{toPersianNumber(filtered)} از {toPersianNumber(total)} تمرین</p>
-        {(category || chapter || q) && <button type="button" onClick={() => window.history.replaceState(null, '', pathname)}>پاک کردن فیلترها</button>}
+        {(category || chapter || searchInput) && <button type="button" onClick={resetFilters}>پاک کردن فیلترها</button>}
       </div>
     </section>
   );
