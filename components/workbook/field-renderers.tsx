@@ -1,73 +1,107 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, type TextareaHTMLAttributes } from 'react';
 import type { WorksheetField } from '@/lib/types';
+import './worksheet-fields.css';
 
-type FieldValue = string | string[] | number | Record<string, string | number>[];
+export type FieldValue = string | string[] | number | Record<string, string | number>[];
 
 interface FieldProps {
   field: WorksheetField;
   value: FieldValue | undefined;
   onChange: (v: FieldValue) => void;
   disabled?: boolean;
+  controlId?: string;
+  labelledBy?: string;
+  describedBy?: string;
 }
 
-const inputClass =
-  'w-full rounded-lg border border-border bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60';
-const textareaClass =
-  'w-full rounded-lg border border-border bg-card px-3 py-2 text-sm leading-7 focus:outline-none focus:ring-2 focus:ring-ring resize-y disabled:opacity-60';
+const fa = (value: number) => value.toLocaleString('fa-IR');
+const inputClass = 'worksheet-input';
 
-export function TextField({ field, value, onChange, disabled }: FieldProps) {
+/** Keep long questions and answers visible, including after a viewport change. */
+function GrowingTextarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const element = useRef<HTMLTextAreaElement>(null);
+  const resize = () => {
+    const textarea = element.current;
+    if (!textarea) return;
+    textarea.style.height = 'auto';
+    textarea.style.height = `${Math.max(88, textarea.scrollHeight)}px`;
+  };
+
+  useLayoutEffect(resize, [props.value]);
+  useEffect(() => {
+    const textarea = element.current;
+    if (!textarea || typeof ResizeObserver === 'undefined') return;
+    let previousWidth = textarea.getBoundingClientRect().width;
+    const observer = new ResizeObserver(() => {
+      const width = textarea.getBoundingClientRect().width;
+      if (width !== previousWidth) {
+        previousWidth = width;
+        resize();
+      }
+    });
+    observer.observe(textarea);
+    return () => observer.disconnect();
+  }, []);
+
+  return <textarea {...props} ref={element} />;
+}
+
+export function TextField({ field, value, onChange, disabled, controlId, describedBy }: FieldProps) {
   return (
     <input
       type="text"
-      id={field.id}
+      id={controlId ?? field.id}
       value={(value as string) ?? ''}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(event) => onChange(event.target.value)}
       placeholder={field.placeholder}
       maxLength={field.maxLength}
+      aria-describedby={describedBy}
+      aria-required={field.required || undefined}
       disabled={disabled}
       className={inputClass}
     />
   );
 }
 
-export function TextareaField({ field, value, onChange, disabled }: FieldProps) {
+export function TextareaField({ field, value, onChange, disabled, controlId, describedBy }: FieldProps) {
   return (
-    <textarea
-      id={field.id}
+    <GrowingTextarea
+      id={controlId ?? field.id}
       rows={field.rows ?? 4}
       value={(value as string) ?? ''}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(event) => onChange(event.target.value)}
       placeholder={field.placeholder}
       maxLength={field.maxLength}
+      aria-describedby={describedBy}
+      aria-required={field.required || undefined}
       disabled={disabled}
-      className={textareaClass}
+      className={inputClass}
     />
   );
 }
 
-export function CheckboxGroupField({ field, value, onChange, disabled }: FieldProps) {
+export function CheckboxGroupField({ field, value, onChange, disabled, controlId, labelledBy, describedBy }: FieldProps) {
   const selected = (value as string[]) ?? [];
-  const toggle = (v: string) => {
-    const next = selected.includes(v) ? selected.filter((s) => s !== v) : [...selected, v];
-    onChange(next);
-  };
+  const toggle = (option: string) => onChange(selected.includes(option) ? selected.filter((item) => item !== option) : [...selected, option]);
+
   return (
-    <fieldset>
+    <fieldset aria-labelledby={labelledBy} aria-describedby={describedBy} className="min-w-0">
       <legend className="sr-only">{field.label}</legend>
       <div className="grid gap-2 sm:grid-cols-2">
-        {field.options?.map((opt) => (
-          <label key={opt.value} className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border p-2.5 text-sm transition-colors hover:bg-secondary/40">
+        {field.options?.map((option, index) => (
+          <label key={option.value} className="worksheet-choice">
             <input
               type="checkbox"
-              value={opt.value}
-              checked={selected.includes(opt.value)}
-              onChange={() => toggle(opt.value)}
+              id={`${controlId ?? field.id}-${index}`}
+              value={option.value}
+              checked={selected.includes(option.value)}
+              onChange={() => toggle(option.value)}
               disabled={disabled}
-              className="h-4 w-4 rounded accent-primary"
+              className="h-5 w-5 shrink-0 rounded accent-primary"
             />
-            {opt.label}
+            <span>{option.label}</span>
           </label>
         ))}
       </div>
@@ -75,23 +109,24 @@ export function CheckboxGroupField({ field, value, onChange, disabled }: FieldPr
   );
 }
 
-export function RadioGroupField({ field, value, onChange, disabled }: FieldProps) {
+export function RadioGroupField({ field, value, onChange, disabled, controlId, labelledBy, describedBy }: FieldProps) {
   return (
-    <fieldset>
+    <fieldset aria-labelledby={labelledBy} aria-describedby={describedBy} className="min-w-0">
       <legend className="sr-only">{field.label}</legend>
       <div className="grid gap-2 sm:grid-cols-2">
-        {field.options?.map((opt) => (
-          <label key={opt.value} className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border p-2.5 text-sm transition-colors hover:bg-secondary/40">
+        {field.options?.map((option, index) => (
+          <label key={option.value} className="worksheet-choice">
             <input
               type="radio"
-              name={field.id}
-              value={opt.value}
-              checked={value === opt.value}
-              onChange={() => onChange(opt.value)}
+              id={`${controlId ?? field.id}-${index}`}
+              name={controlId ?? field.id}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
               disabled={disabled}
-              className="h-4 w-4 accent-primary"
+              className="h-5 w-5 shrink-0 accent-primary"
             />
-            {opt.label}
+            <span>{option.label}</span>
           </label>
         ))}
       </div>
@@ -99,28 +134,33 @@ export function RadioGroupField({ field, value, onChange, disabled }: FieldProps
   );
 }
 
-export function NumberField({ field, value, onChange, disabled }: FieldProps) {
+export function NumberField({ field, value, onChange, disabled, controlId, describedBy }: FieldProps) {
   return (
     <input
       type="number"
-      id={field.id}
+      inputMode="decimal"
+      id={controlId ?? field.id}
       value={(value as number) ?? ''}
-      onChange={(e) => onChange(e.target.value === '' ? '' : e.target.valueAsNumber)}
+      onChange={(event) => onChange(Number.isFinite(event.target.valueAsNumber) ? event.target.valueAsNumber : '')}
       min={field.min}
       max={field.max}
+      aria-describedby={describedBy}
+      aria-required={field.required || undefined}
       disabled={disabled}
       className={inputClass}
     />
   );
 }
 
-export function DateField({ field, value, onChange, disabled }: FieldProps) {
+export function DateField({ field, value, onChange, disabled, controlId, describedBy }: FieldProps) {
   return (
     <input
       type="date"
-      id={field.id}
+      id={controlId ?? field.id}
       value={(value as string) ?? ''}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(event) => onChange(event.target.value)}
+      aria-describedby={describedBy}
+      aria-required={field.required || undefined}
       disabled={disabled}
       className={inputClass}
       dir="ltr"
@@ -128,164 +168,172 @@ export function DateField({ field, value, onChange, disabled }: FieldProps) {
   );
 }
 
-export function RatingField({ field, value, onChange, disabled }: FieldProps) {
+export function RatingField({ field, value, onChange, disabled, labelledBy, describedBy }: FieldProps) {
   const max = field.max ?? 5;
   const current = (value as number) ?? 0;
-  if (max <= 5) {
-    return (
-      <div className="flex gap-1" role="group" aria-label={field.label}>
-        {Array.from({ length: max }, (_, i) => i + 1).map((n) => (
-          <button
-            key={n}
-            type="button"
-            onClick={() => onChange(n)}
-            disabled={disabled}
-            aria-label={`${n} ستاره`}
-            className={`text-2xl transition-colors ${n <= current ? 'text-amber-400' : 'text-muted-foreground/30'}`}
-          >
-            ★
-          </button>
-        ))}
-      </div>
-    );
-  }
   return (
-    <div className="flex flex-wrap gap-1.5" role="group" aria-label={field.label}>
-      {Array.from({ length: max }, (_, i) => i + 1).map((n) => (
+    <div className="flex flex-wrap gap-2" role="group" aria-label={labelledBy ? undefined : field.label} aria-labelledby={labelledBy} aria-describedby={describedBy}>
+      {Array.from({ length: max }, (_, index) => index + 1).map((rating) => (
         <button
-          key={n}
+          key={rating}
           type="button"
-          onClick={() => onChange(n)}
+          onClick={() => onChange(rating)}
           disabled={disabled}
-          className={`min-w-8 rounded-lg border px-2 py-1 text-sm transition-colors ${
-            n === current ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-secondary'
+          aria-label={`${fa(rating)} از ${fa(max)}`}
+          aria-pressed={rating === current}
+          className={`min-h-11 min-w-11 rounded-lg border px-3 py-2 text-base transition-colors disabled:opacity-60 ${
+            rating === current ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-secondary'
           }`}
         >
-          {n}
+          {max <= 5 ? <span aria-hidden="true" className={`text-xl ${rating <= current ? 'text-amber-500' : 'text-muted-foreground'}`}>★</span> : fa(rating)}
         </button>
       ))}
     </div>
   );
 }
 
-export function TableRowsField({ field, value, onChange, disabled }: FieldProps) {
+/** Source-provided prompts are not learner answers, even after rows are removed. */
+export function isSourceCell(field: WorksheetField, key: string, value: string | number): boolean {
+  return String(value).trim() !== '' && (field.initialRows ?? []).some((row) => row[key] === value);
+}
+
+export function TableRowsField({ field, value, onChange, disabled, controlId, labelledBy, describedBy }: FieldProps) {
   const columns = field.columns ?? [];
   const rows = (value as Record<string, string | number>[]) ?? field.initialRows ?? [];
+  const id = controlId ?? field.id;
+  const container = useRef<HTMLDivElement>(null);
+  const addButton = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (pendingFocus.current === null) return;
+    const row = container.current?.querySelector(`[data-row-index="${pendingFocus.current}"]`);
+    const input = row?.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+    (input ?? addButton.current)?.focus();
+    pendingFocus.current = null;
+  }, [rows.length]);
 
   const addRow = () => {
-    const newRow: Record<string, string | number> = {};
-    columns.forEach((col) => (newRow[col.key] = ''));
-    onChange([...rows, newRow]);
+    pendingFocus.current = rows.length;
+    onChange([...rows, Object.fromEntries(columns.map((column) => [column.key, '']))]);
   };
 
-  const removeRow = (idx: number) => {
-    onChange(rows.filter((_, i) => i !== idx));
+  const removeRow = (index: number) => {
+    const hasAnswer = columns.some((column) => {
+      const cell = rows[index][column.key] ?? '';
+      return String(cell).trim() !== '' && !isSourceCell(field, column.key, cell);
+    });
+    if (hasAnswer && !confirm(`ردیف ${fa(index + 1)} و پاسخ‌های آن حذف شود؟`)) return;
+    pendingFocus.current = Math.min(index, rows.length - 2);
+    onChange(rows.filter((_, rowIndex) => rowIndex !== index));
   };
 
-  const updateCell = (rowIdx: number, colKey: string, cellValue: string | number) => {
-    const updated = rows.map((row, i) => (i === rowIdx ? { ...row, [colKey]: cellValue } : row));
-    onChange(updated);
+  const updateCell = (rowIndex: number, key: string, cell: string | number) => {
+    onChange(rows.map((row, index) => index === rowIndex ? { ...row, [key]: cell } : row));
   };
 
   return (
-    <div className="space-y-3">
-      <div className="overflow-x-auto rounded-xl border border-border">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border bg-secondary/50">
-              {columns.map((col) => (
-                <th key={col.key} scope="col" className="px-3 py-2.5 text-start font-medium text-foreground" style={col.width ? { width: col.width } : {}}>
-                  {col.label}
-                </th>
-              ))}
-              {!disabled && <th scope="col" className="w-10 px-2 py-2.5" />}
+    <div ref={container} className="worksheet-table-field min-w-0 space-y-3">
+      <div className="worksheet-table-wrap">
+        <table className="worksheet-table" role="table" aria-labelledby={labelledBy} aria-describedby={describedBy}>
+          {!labelledBy && <caption className="sr-only">{field.label}</caption>}
+          <thead role="rowgroup">
+            <tr role="row">
+              {columns.map((column) => <th key={column.key} scope="col" role="columnheader">{column.label}</th>)}
+              <th scope="col" role="columnheader" className="worksheet-actions-heading">ردیف</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.length === 0 && (
-              <tr>
-                <td colSpan={columns.length + 1} className="py-4 text-center text-xs text-muted-foreground">
-                  هنوز ردیفی اضافه نشده
+              <tr role="row">
+                <td role="cell" colSpan={columns.length + 1} className="worksheet-empty-row">
+                  برای شروع، یک ردیف اضافه کنید.
                 </td>
               </tr>
             )}
-            {rows.map((row, ri) => (
-              <tr key={ri} className="border-b border-border/50 last:border-0">
-                {columns.map((col) => (
-                  <td key={col.key} className="px-2 py-1.5">
-                    {col.inputType === 'textarea' ? (
-                      <textarea
-                        rows={2}
-                        aria-label={`${col.label}، ردیف ${ri + 1}`}
-                        value={String(row[col.key] ?? '')}
-                        onChange={(e) => updateCell(ri, col.key, e.target.value)}
-                        disabled={disabled}
-                        className="w-full rounded border border-border bg-card px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-ring resize-none"
-                      />
-                    ) : col.inputType === 'number' ? (
-                      <input
-                        type="number"
-                        aria-label={`${col.label}، ردیف ${ri + 1}`}
-                        value={row[col.key] ?? ''}
-                        onChange={(e) => updateCell(ri, col.key, e.target.value === '' ? '' : e.target.valueAsNumber)}
-                        disabled={disabled}
-                        className="w-full rounded border border-border bg-card px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                      />
-                    ) : (
-                      <input
-                        type="text"
-                        aria-label={`${col.label}، ردیف ${ri + 1}`}
-                        value={String(row[col.key] ?? '')}
-                        onChange={(e) => updateCell(ri, col.key, e.target.value)}
-                        disabled={disabled}
-                        className="w-full rounded border border-border bg-card px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                      />
-                    )}
-                  </td>
-                ))}
-                {!disabled && (
-                  <td className="px-2 py-1.5">
+            {rows.map((row, rowIndex) => (
+              <tr key={rowIndex} role="row" data-row-index={rowIndex}>
+                {columns.map((column) => {
+                  const cellId = `${id}-row-${rowIndex}-${column.key}`;
+                  const label = `${column.label}، ردیف ${fa(rowIndex + 1)}`;
+                  const cell = row[column.key] ?? '';
+                  return (
+                    <td key={column.key} role="cell">
+                      <label htmlFor={cellId} className="worksheet-cell-label">{column.label}</label>
+                      {column.inputType === 'number' || column.inputType === 'rating' ? (
+                        <input
+                          type="number"
+                          inputMode="decimal"
+                          id={cellId}
+                          aria-label={label}
+                          value={cell}
+                          onChange={(event) => updateCell(rowIndex, column.key, Number.isFinite(event.target.valueAsNumber) ? event.target.valueAsNumber : '')}
+                          disabled={disabled}
+                          className={inputClass}
+                        />
+                      ) : column.inputType === 'date' ? (
+                        <input
+                          type="date"
+                          id={cellId}
+                          aria-label={label}
+                          value={String(cell)}
+                          onChange={(event) => updateCell(rowIndex, column.key, event.target.value)}
+                          disabled={disabled}
+                          className={inputClass}
+                          dir="ltr"
+                        />
+                      ) : (
+                        <GrowingTextarea
+                          rows={2}
+                          id={cellId}
+                          aria-label={label}
+                          value={String(cell)}
+                          onChange={(event) => updateCell(rowIndex, column.key, event.target.value)}
+                          disabled={disabled}
+                          className={`${inputClass}${isSourceCell(field, column.key, cell) ? ' worksheet-source-cell' : ''}`}
+                        />
+                      )}
+                    </td>
+                  );
+                })}
+                <td role="cell" className="worksheet-row-actions">
+                  <div>
+                    <span className="worksheet-row-number">ردیف {fa(rowIndex + 1)}</span>
                     <button
                       type="button"
-                      onClick={() => removeRow(ri)}
-                      aria-label="حذف ردیف"
-                      className="rounded p-1 text-muted-foreground hover:bg-red-100 hover:text-red-600 dark:hover:bg-red-900/40"
+                      onClick={() => removeRow(rowIndex)}
+                      aria-label={`حذف ردیف ${fa(rowIndex + 1)} از ${field.label}`}
+                      disabled={disabled}
+                      className="worksheet-remove-row"
                     >
-                      ✕
+                      حذف ردیف
                     </button>
-                  </td>
-                )}
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {!disabled && (
-        <button
-          type="button"
-          onClick={addRow}
-          className="rounded-lg border border-dashed border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary/40 hover:text-foreground"
-        >
-          + افزودن ردیف
-        </button>
-      )}
+      <button ref={addButton} type="button" onClick={addRow} disabled={disabled} className="worksheet-add-row">
+        <span aria-hidden="true">+</span> افزودن ردیف
+      </button>
     </div>
   );
 }
 
-export function FieldRenderer({ field, value, onChange, disabled }: FieldProps) {
-  switch (field.type) {
-    case 'text': return <TextField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'textarea': return <TextareaField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'checkbox': return <CheckboxGroupField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'radio': return <RadioGroupField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'number': return <NumberField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'date': return <DateField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'rating': return <RatingField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'table-rows': return <TableRowsField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'derived': return <TextareaField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'evidence': return <TextareaField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    case 'decision-record': return <TextareaField field={field} value={value} onChange={onChange} disabled={disabled} />;
-    default: return <TextField field={field} value={value} onChange={onChange} disabled={disabled} />;
+export function FieldRenderer(props: FieldProps) {
+  switch (props.field.type) {
+    case 'textarea':
+    case 'derived':
+    case 'evidence':
+    case 'decision-record': return <TextareaField {...props} />;
+    case 'checkbox': return <CheckboxGroupField {...props} />;
+    case 'radio': return <RadioGroupField {...props} />;
+    case 'number': return <NumberField {...props} />;
+    case 'date': return <DateField {...props} />;
+    case 'rating': return <RatingField {...props} />;
+    case 'table-rows': return <TableRowsField {...props} />;
+    default: return <TextField {...props} />;
   }
 }

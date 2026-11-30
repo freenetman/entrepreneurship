@@ -111,7 +111,7 @@
 .memorial-banner-copy { flex: 1; }
 .memorial-banner-eyebrow { font-size: .8125rem; color: #d8cbb5; }
 .memorial-banner-copy h2 { margin-top: .2rem; font-size: 1.05rem; font-weight: 650; line-height: 1.8; }
-.memorial-banner-copy > p:last-child { margin-top: .25rem; font-size: .875rem; line-height: 1.85; color: #ced1cf; }
+.memorial-banner-copy > p:last-child { margin-top: .5rem; font-size: 1rem; line-height: 2; color: #ced1cf; }
 .memorial-banner-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 44px; border: 1px solid #758081; border-radius: .6rem; padding: .5rem .85rem; font-size: .875rem; }
 .memorial-banner-link:hover { background: #384144; }
 

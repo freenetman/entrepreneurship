@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Chapter, ContentBlock, Reference, Section } from '../lib/types';
-import { buildReadingUnits, decodeAnchor, findReadingUnit, isAnswerTitle, sectionKind } from '../lib/reading-units';
+import { buildReadingUnits, decodeAnchor, findReadingUnit, isAnswerTitle, sectionKind, toPersianNumber } from '../lib/reading-units';
 import { extractSourceIds, isSafeSourceUrl, parseLearningText, plainText, prepareContentBlocks, resolveLearningLink, resolveSourceReferences, splitCalloutText } from '../lib/content-presentation';
+import { matchesWorksheetQuery, normalizeWorkbookQuery, worksheetLabel } from '../lib/workbook-presentation';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const references: Reference[] = read('content/references.json');
@@ -48,7 +49,17 @@ for (const path of ['content/book-guide.json', 'content/workbook-guide.json']) {
 for (const worksheet of manifest.worksheets) {
   const link = resolveLearningLink(worksheet.id);
   assert.equal(link?.href, `/workbook/${worksheet.id}`);
+  const source = read(`content/worksheets/${worksheet.id}.json`);
+  assert.equal(worksheetLabel(worksheet.id), `تمرین ${toPersianNumber(source.sequenceInChapter)}`, 'Visible numbering must match the original worksheet sequence');
+  const query = `تمرین ${toPersianNumber(source.sequenceInChapter)} فصل ${toPersianNumber(source.chapterId)}`;
+  assert.deepEqual(manifest.worksheets.filter((item: typeof worksheet) => matchesWorksheetQuery(item, query)).map((item: typeof worksheet) => item.id), [worksheet.id], 'A specific exercise and chapter query must preserve canonical identity');
 }
+
+const exerciseTen = manifest.worksheets.filter((worksheet: { id: string }) => read(`content/worksheets/${worksheet.id}.json`).sequenceInChapter === 10).map((worksheet: { id: string }) => worksheet.id);
+for (const query of ['تمرین 10', 'تمرین ۱۰', 'تمرین ١٠', '10', '۱۰', '١٠']) {
+  assert.deepEqual(manifest.worksheets.filter((worksheet: typeof manifest.worksheets[number]) => matchesWorksheetQuery(worksheet, query)).map((worksheet: { id: string }) => worksheet.id), exerciseTen, 'Persian, Arabic and ASCII exercise numbers must find the same exact sequence');
+}
+assert.equal(normalizeWorkbookQuery('  تمرين ١٠  '), 'تمرین 10');
 
 const tokens = parseLearningText('متن [S001][S002] و [گروه]؛ W14-19 و P01.');
 assert.equal(tokens.filter(part => part.type === 'sources').length, 1);
@@ -65,4 +76,4 @@ assert.equal(sectionKind('۱۹. پروژه عملی: انتخاب منبع ما�
 assert.equal(isAnswerTitle('پاسخ‌نامه تشریحی'), true);
 assert.equal(splitCalloutText('تعریف کاری فصل کارآفرینی فرایندی است.')?.text, 'کارآفرینی فرایندی است.');
 assert.ok(!/\[S\d{3}\]/.test(JSON.stringify(read('public/search-index.json'))), 'Search snippets must not expose source codes');
-console.log(`Web presentation passed: ${sections} sections preserved, ${anchors} subsection routes, ${citations} chapter-source mappings, 280 worksheet links, placeholders and unresolved-source handling.`);
+console.log(`Web presentation passed: ${sections} sections preserved, ${anchors} subsection routes, ${citations} chapter-source mappings, 280 stable worksheet links/labels and exact numeric searches, placeholders and unresolved-source handling.`);

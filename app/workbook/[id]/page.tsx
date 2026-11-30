@@ -1,122 +1,75 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getAllWorksheetMetas, getWorksheet } from '@/lib/content';
+import { getAllChapterMetas, getAllWorksheetMetas, getWorksheet } from '@/lib/content';
 import { ContentRenderer } from '@/components/course/content-renderer';
+import { plainText } from '@/lib/content-presentation';
+import { readableTitle, toPersianNumber } from '@/lib/reading-units';
+import { worksheetCategoryLabels, worksheetLabel } from '@/lib/workbook-presentation';
 import { WorksheetPageClient } from './page-client';
 
-interface Props {
-  params: Promise<{ id: string }>;
-}
+interface Props { params: Promise<{ id: string }> }
 
 export async function generateStaticParams() {
-  const metas = getAllWorksheetMetas();
-  return metas.map((m) => ({ id: m.id }));
+  return getAllWorksheetMetas().map(worksheet => ({ id: worksheet.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const ws = getWorksheet(id);
-  if (!ws) return { title: 'برگه یافت نشد' };
+  const worksheet = getWorksheet(id);
+  if (!worksheet) return { title: 'تمرین یافت نشد' };
   return {
-    alternates: { canonical: `/workbook/${ws.id}` },
-    title: ws.title,
-    description: ws.description ?? ws.objective ?? `برگه تمرین ${ws.id} از دوره جامع کارآفرینی`,
+    alternates: { canonical: '/workbook/' + worksheet.id },
+    title: worksheetLabel(worksheet.id) + ': ' + worksheet.title,
+    description: plainText(worksheet.description ?? worksheet.objective ?? (worksheetLabel(worksheet.id) + ' از فصل ' + toPersianNumber(worksheet.chapterId) + ' دوره جامع کارآفرینی')),
   };
-}
-
-function categoryLabel(cat: string): string {
-  if (cat === 'core') return 'ضروری';
-  if (cat === 'advanced') return 'تکمیلی';
-  return 'اختیاری';
-}
-
-function categoryClass(cat: string): string {
-  if (cat === 'core') return 'bg-primary/10 text-primary';
-  if (cat === 'advanced') return 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300';
-  return 'bg-secondary text-muted-foreground';
-}
-
-function westernToPersian(num: number): string {
-  return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
 }
 
 export default async function WorksheetPage({ params }: Props) {
   const { id } = await params;
   const worksheet = getWorksheet(id);
   if (!worksheet) notFound();
+  const sameChapter = getAllWorksheetMetas().filter(item => item.chapterId === worksheet.chapterId);
+  const currentIndex = sameChapter.findIndex(item => item.id === worksheet.id);
+  const previous = sameChapter[currentIndex - 1];
+  const next = sameChapter[currentIndex + 1];
+  const chapter = getAllChapterMetas().find(item => item.id === worksheet.chapterId)!;
+  const label = worksheetLabel(worksheet.id);
 
-  // Find next worksheet in same chapter
-  const allMetas = getAllWorksheetMetas();
-  const sameChapter = allMetas.filter((m) => m.chapterId === worksheet.chapterId);
-  const currentIdx = sameChapter.findIndex((m) => m.id === worksheet.id);
-  const nextWs = currentIdx >= 0 && currentIdx < sameChapter.length - 1 ? sameChapter[currentIdx + 1] : null;
-  const chapterSlug = `chapter-${String(worksheet.chapterId).padStart(2, '0')}`;
-
-  return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      {/* Breadcrumb */}
-      <nav aria-label="مسیر" className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground">خانه</Link>
-        <span aria-hidden>/</span>
-        <Link href="/workbook" className="hover:text-foreground">دفتر تمرین</Link>
-        <span aria-hidden>/</span>
-        <span className="text-foreground">{worksheet.id}</span>
-      </nav>
-
-      {/* Header */}
-      <div className="mb-8">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className={`rounded-md px-2.5 py-1 text-xs font-bold ${categoryClass(worksheet.category)}`}>
-            {worksheet.id}
-          </span>
-          <span className={`rounded-md px-2 py-0.5 text-xs ${categoryClass(worksheet.category)} opacity-80`}>
-            {categoryLabel(worksheet.category)}
-          </span>
-          <Link
-            href={`/course/${chapterSlug}`}
-            className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
-          >
-            فصل {westernToPersian(worksheet.chapterId)}
-          </Link>
-          {worksheet.estimatedMinutes && (
-            <span className="text-xs text-muted-foreground">
-              ~{westernToPersian(worksheet.estimatedMinutes)} دقیقه
-            </span>
-          )}
-        </div>
-        <h1 className="mb-2 text-2xl font-bold leading-tight text-foreground sm:text-3xl">
-          {worksheet.title}
-        </h1>
-        {worksheet.description && (
-          <p className="mt-2 text-sm leading-7 text-muted-foreground">{worksheet.description}</p>
-        )}
-        {worksheet.objective && (
-          <div className="mt-3 rounded-lg bg-secondary/40 px-4 py-3 text-sm leading-6 text-muted-foreground">
-            <span className="font-medium text-foreground">هدف: </span>
-            {worksheet.objective}
-          </div>
-        )}
+  return <article className="worksheet-page">
+    <nav aria-label="مسیر" className="worksheet-breadcrumb">
+      <Link href="/workbook">دفتر تمرین</Link><span aria-hidden="true">/</span>
+      <Link href={'/workbook?chapter=' + worksheet.chapterId}>فصل {toPersianNumber(worksheet.chapterId)}</Link><span aria-hidden="true">/</span>
+      <span aria-current="page">{label}</span>
+    </nav>
+    <header className="worksheet-header">
+      <div className="worksheet-heading-meta">
+        <span className="worksheet-number">{label}</span>
+        <span className="worksheet-category" data-category={worksheet.category}>{worksheetCategoryLabels[worksheet.category]}</span>
+        <span>{toPersianNumber(currentIndex + 1)} از {toPersianNumber(sameChapter.length)} تمرین این فصل</span>
+        {worksheet.estimatedMinutes && <span>حدود {toPersianNumber(worksheet.estimatedMinutes)} دقیقه</span>}
       </div>
-
-      {worksheet.instructions?.map(section => <section key={section.id} className="mb-6">
-        <ContentRenderer blocks={section.content} />
-        {section.subsections.map(sub => <div key={sub.id}><h2>{sub.title}</h2><ContentRenderer blocks={sub.content} /></div>)}
-      </section>)}
-      {/* Form */}
+      <h1>{worksheet.title}</h1>
+      <p className="worksheet-chapter-context">فصل {toPersianNumber(chapter.id)} · {readableTitle(chapter.title)}</p>
+      {worksheet.description && <p className="worksheet-description">{plainText(worksheet.description)}</p>}
+      {worksheet.objective && <p className="worksheet-objective"><strong>هدف تمرین: </strong>{plainText(worksheet.objective)}</p>}
+      <div className="worksheet-header-actions"><a href="#worksheet-responses">رفتن به پاسخ‌ها</a><Link href={'/course/' + chapter.slug}>مطالعه فصل</Link><Link href={'/workbook?chapter=' + chapter.id}>تمرین‌های این فصل</Link></div>
+    </header>
+    {!!worksheet.instructions?.length && <details className="worksheet-instructions" open>
+      <summary>راهنمای انجام تمرین</summary>
+      {worksheet.instructions.map(section => <div key={section.id}>
+        <ContentRenderer blocks={section.content} chapterId={worksheet.chapterId} />
+        {section.subsections.map(subsection => <section key={subsection.id}><h2>{plainText(subsection.title)}</h2><ContentRenderer blocks={subsection.content} chapterId={worksheet.chapterId} /></section>)}
+      </div>)}
+    </details>}
+    <section id="worksheet-responses" className="worksheet-responses" aria-labelledby="worksheet-responses-title">
+      <h2 id="worksheet-responses-title">پاسخ‌های شما</h2>
       <WorksheetPageClient worksheet={worksheet} />
-
-      {/* Footer navigation */}
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-sm">
-        <Link href={`/course/${chapterSlug}`} className="text-muted-foreground hover:text-foreground">
-          → بازگشت به فصل {westernToPersian(worksheet.chapterId)}
-        </Link>
-        {nextWs && (
-          <Link href={`/workbook/${nextWs.id}`} className="rounded-lg border border-border px-4 py-2 transition-colors hover:bg-secondary/40">
-            برگه بعدی: {nextWs.id} ←
-          </Link>
-        )}
-      </div>
-    </div>
-  );
+    </section>
+    <nav className="worksheet-navigation" aria-label="جابه‌جایی بین تمرین‌ها">
+      {previous ? <Link href={'/workbook/' + previous.id} rel="prev"><span>تمرین قبلی · {worksheetLabel(previous.id)}</span><strong>{previous.title}</strong></Link> : <Link href={'/course/' + chapter.slug}><span>پیش از شروع تمرین‌ها</span><strong>مطالعه فصل {toPersianNumber(chapter.id)}</strong></Link>}
+      {next ? <Link href={'/workbook/' + next.id} rel="next"><span>تمرین بعدی · {worksheetLabel(next.id)}</span><strong>{next.title}</strong></Link> : <Link href={'/workbook?chapter=' + chapter.id}><span>به پایان تمرین‌های این فصل رسیدید</span><strong>مرور تمرین‌های فصل {toPersianNumber(chapter.id)}</strong></Link>}
+    </nav>
+    <Link href={'/workbook?chapter=' + chapter.id} className="worksheet-back-link">بازگشت به تمرین‌های فصل {toPersianNumber(chapter.id)}</Link>
+  </article>;
 }
