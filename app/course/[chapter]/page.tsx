@@ -7,6 +7,7 @@ import { ChapterNav } from '@/components/course/chapter-nav';
 import { SourcesList } from '@/components/course/reference-text';
 import { extractSourceIds } from '@/lib/content-presentation';
 import { buildReadingUnits, readableTitle, toPersianNumber } from '@/lib/reading-units';
+import { worksheetLabel } from '@/lib/workbook-presentation';
 
 interface Props { params: Promise<{ chapter: string }>; }
 
@@ -51,7 +52,7 @@ export default async function ChapterPage({ params }: Props) {
 
     {chapter.worksheets.length > 0 && <details className="chapter-extras" id="chapter-worksheets">
       <summary>دفتر تمرین این فصل · {toPersianNumber(chapter.worksheets.length)} برگه</summary>
-      <div className="chapter-worksheet-links">{chapter.worksheets.map(worksheet => <Link key={worksheet.id} href={`/workbook/${worksheet.id}`}><span>{worksheet.category === 'core' ? 'ضروری' : worksheet.category === 'advanced' ? 'تکمیلی' : 'اختیاری'}</span>{worksheet.title}</Link>)}</div>
+      <div className="chapter-worksheet-links">{chapter.worksheets.map(worksheet => <Link key={worksheet.id} href={`/workbook/${worksheet.id}`}><span>{worksheet.category === 'core' ? 'ضروری' : worksheet.category === 'advanced' ? 'تکمیلی' : 'اختیاری'}</span>{worksheetLabel(worksheet.id)}: {worksheet.title}</Link>)}</div>
     </details>}
     {sources.length > 0 && <details className="chapter-extras" id="chapter-sources">
       <summary>منابع و مطالعهٔ بیشتر · {toPersianNumber(sources.length)} منبع</summary>

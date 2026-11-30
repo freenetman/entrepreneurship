@@ -1,13 +1,8 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import type { WorksheetMeta } from '@/lib/types';
+import type { ChapterMeta, WorksheetMeta } from '@/lib/types';
+import { WorkbookContent } from '@/components/workbook/workbook-content';
 
-const WorkbookContent = dynamic(
-  () => import('@/components/workbook/workbook-content').then((m) => m.WorkbookContent),
-  { ssr: false, loading: () => <p className="text-sm text-muted-foreground py-8">در حال بارگذاری...</p> }
-);
-
-export function WorkbookPageClient({ worksheets }: { worksheets: WorksheetMeta[] }) {
-  return <WorkbookContent worksheets={worksheets} />;
+export function WorkbookPageClient({ worksheets, chapters }: { worksheets: WorksheetMeta[]; chapters: ChapterMeta[] }) {
+  return <WorkbookContent worksheets={worksheets} chapters={chapters} />;
 }

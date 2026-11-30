@@ -47,7 +47,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <div className="site-footer-note"><p>دانش برای ساختن</p><span>آموزش آزاد و رایگان؛ بدون تبلیغ و الزام به ثبت‌نام.</span></div>
+        <div className="site-footer-note"><p>دانش برای ساختن</p><span>آموزش آزاد و رایگان؛ بدون نیاز به ثبت‌نام</span></div>
         <nav aria-label="پیوندهای پایانی" className="site-footer-links">
           <Link href="/library">کتابخانه</Link>
           <Link href="/library#glossary">واژه‌نامه</Link>
@@ -66,9 +66,8 @@ export function MemorialBanner() {
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-6.5-3.8-6.5-9.2A3.8 3.8 0 0 1 12 8.5a3.8 3.8 0 0 1 6.5 2.3C18.5 16.2 12 20 12 20Z" stroke="currentColor" strokeWidth="1.4" /></svg>
       </span>
       <div className="memorial-banner-copy">
-        <p className="memorial-banner-eyebrow">به یاد جاویدنامان</p>
-        <h2 id="memorial-banner-title">یادشان را با ساختن آینده‌ای انسانی زنده نگه می‌داریم.</h2>
-        <p>این مجموعه آموزشی، ادای احترامی کوچک به جوانانی است که در دی‌ماه جان خود را از دست دادند.</p>
+        <h2 id="memorial-banner-title">به یاد جانفشانان راه آزادی</h2>
+        <p>این مجموعه آموزشی را بهانه می‌کنم برای یادآوری ارزشهای بازتعریف شده‌ای که تکه پاره های وجودمان که در دی‌ماه خونین 1404 با جان فشانی آفریدند. کارآفرینان حقیقی که ارزشهای بنیادین را بازآفرینی کردند و دوباره در سرزمینمان دانه‌های امید کاشتند.</p>
       </div>
       <Link href="/memorial/" className="memorial-banner-link">یادداشت یادبود</Link>
     </section>

@@ -1,13 +1,17 @@
 'use client';
 
+import Link from 'next/link';
 import { Suspense, useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { toPersianNumber } from '@/lib/reading-units';
-import type { WorksheetMeta } from '@/lib/types';
+import { readableTitle, toPersianNumber } from '@/lib/reading-units';
+import { matchesWorksheetQuery } from '@/lib/workbook-presentation';
+import type { ChapterMeta, WorksheetMeta } from '@/lib/types';
 import { WorkbookFilters } from './workbook-filters';
 import { WorksheetCard } from './worksheet-card';
 
-function WorkbookContentInner({ worksheets }: { worksheets: WorksheetMeta[] }) {
+interface Props { worksheets: WorksheetMeta[]; chapters: ChapterMeta[] }
+
+function WorkbookContentInner({ worksheets, chapters }: Props) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -15,13 +19,9 @@ function WorkbookContentInner({ worksheets }: { worksheets: WorksheetMeta[] }) {
   const category = searchParams.get('category') ?? '';
   const chapter = searchParams.get('chapter') ?? '';
   const q = searchParams.get('q') ?? '';
-
-  const filtered = worksheets.filter((ws) => {
-    if (category && ws.category !== category) return false;
-    if (chapter && String(ws.chapterId) !== chapter) return false;
-    if (q && !ws.title.includes(q) && !ws.id.includes(q)) return false;
-    return true;
-  });
+  const filtered = worksheets.filter(worksheet =>
+    (!category || worksheet.category === category) &&
+    (!chapter || String(worksheet.chapterId) === chapter) && matchesWorksheetQuery(worksheet, q));
   const pageSize = 12;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const requested = Number(searchParams.get('page') || 1);
@@ -31,38 +31,35 @@ function WorkbookContentInner({ worksheets }: { worksheets: WorksheetMeta[] }) {
   function changePage(next: number) {
     const params = new URLSearchParams(searchParams.toString());
     if (next === 1) params.delete('page'); else params.set('page', String(next));
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    router.push(pathname + '?' + params.toString(), { scroll: false });
     resultsStart.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
     resultsStart.current?.focus({ preventScroll: true });
   }
 
-  return (
-    <>
-      <div ref={resultsStart} tabIndex={-1} className="scroll-mt-24"><WorkbookFilters total={worksheets.length} filtered={filtered.length} /></div>
-      {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border p-12 text-center">
-          <p className="text-sm text-muted-foreground">برگه‌ای با این فیلترها یافت نشد.</p>
+  return <>
+    <div ref={resultsStart} tabIndex={-1} className="workbook-results-start"><WorkbookFilters chapters={chapters} total={worksheets.length} filtered={filtered.length} /></div>
+    {filtered.length === 0 ? <div className="workbook-empty">
+      <h2>تمرینی با این انتخاب‌ها پیدا نشد.</h2>
+      <p>نام کوتاه‌تری جستجو کنید یا با «پاک کردن فیلترها» همه تمرین‌ها را ببینید.</p>
+    </div> : chapters.map(item => {
+      const items = visible.filter(worksheet => worksheet.chapterId === item.id);
+      if (!items.length) return null;
+      return <section key={item.id} className="workbook-chapter-group" aria-labelledby={'workbook-chapter-' + item.id}>
+        <div className="workbook-chapter-heading">
+          <div><p>فصل {toPersianNumber(item.id)}</p><h2 id={'workbook-chapter-' + item.id}>{readableTitle(item.title)}</h2></div>
+          <Link href={'/course/' + item.slug}>مطالعه فصل</Link>
         </div>
-      ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((ws) => (
-            <WorksheetCard key={ws.id} worksheet={ws} />
-          ))}
-        </div>
-      )}
-      {filtered.length > pageSize && <nav className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-3" aria-label="صفحه‌بندی تمرین‌ها">
-        <button type="button" onClick={() => changePage(page - 1)} disabled={page === 1} className="min-h-11 rounded-lg border border-border px-3 text-sm disabled:opacity-40">صفحه قبلی</button>
-        <span className="text-sm text-muted-foreground" aria-live="polite">صفحه {toPersianNumber(page)} از {toPersianNumber(totalPages)}</span>
-        <button type="button" onClick={() => changePage(page + 1)} disabled={page === totalPages} className="min-h-11 rounded-lg bg-primary px-3 text-sm text-primary-foreground disabled:opacity-40">صفحه بعدی</button>
-      </nav>}
-    </>
-  );
+        <div className="workbook-card-grid">{items.map(worksheet => <WorksheetCard key={worksheet.id} worksheet={worksheet} />)}</div>
+      </section>;
+    })}
+    {filtered.length > pageSize && <nav className="workbook-pagination" aria-label="صفحه‌بندی تمرین‌ها">
+      <button type="button" onClick={() => changePage(page - 1)} disabled={page === 1}>صفحه قبلی</button>
+      <span aria-live="polite">صفحه {toPersianNumber(page)} از {toPersianNumber(totalPages)}</span>
+      <button type="button" onClick={() => changePage(page + 1)} disabled={page === totalPages}>صفحه بعدی</button>
+    </nav>}
+  </>;
 }
 
-export function WorkbookContent({ worksheets }: { worksheets: WorksheetMeta[] }) {
-  return (
-    <Suspense fallback={<p className="text-sm text-muted-foreground">در حال بارگذاری...</p>}>
-      <WorkbookContentInner worksheets={worksheets} />
-    </Suspense>
-  );
+export function WorkbookContent(props: Props) {
+  return <Suspense fallback={<p className="text-muted-foreground">در حال بارگذاری تمرین‌ها...</p>}><WorkbookContentInner {...props} /></Suspense>;
 }
