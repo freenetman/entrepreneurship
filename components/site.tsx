@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BrandMark } from './brand-mark';
 import { ThemeToggle } from './theme-toggle';
 import { SiteNavigation } from './site-navigation';
 import '@/app/discovery.css';
@@ -20,13 +21,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link href="/" className="site-brand" aria-label="دانش برای ساختن، صفحه نخست">
-          <span aria-hidden="true" className="site-brand-mark">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 20c-4.5-2.3-6.8-5.5-6.8-9.2 0-2.2 1.5-4.1 3.6-4.1 1.5 0 2.6.8 3.2 2.1.7-1.3 1.8-2.1 3.3-2.1 2.1 0 3.5 1.9 3.5 4.1 0 3.7-2.3 6.9-6.8 9.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-              <path d="M12 18.5c-.1-4.2.8-7.2 3.1-9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </span>
+        <Link href="/" className="site-brand" aria-label="دانشی برای ساختن، صفحه نخست">
+          <BrandMark />
           <span className="site-brand-copy"><strong>دانشی برای ساختن</strong><span>دوره جامع کارآفرینی</span></span>
         </Link>
         <div className="site-header-controls">
@@ -47,7 +43,13 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <div className="site-footer-note"><p>دانشی برای ساختن</p><span>آموزش آزاد و رایگان؛ بدون نیاز به ثبت‌نام</span></div>
+        <div className="site-footer-note">
+          <Link href="/" className="site-brand site-footer-brand" aria-label="دانشی برای ساختن، صفحه نخست">
+            <BrandMark />
+            <strong>دانشی برای ساختن</strong>
+          </Link>
+          <span>آموزش آزاد و رایگان؛ بدون نیاز به ثبت‌نام</span>
+        </div>
         <nav aria-label="پیوندهای پایانی" className="site-footer-links">
           <Link href="/library">کتابخانه</Link>
           <Link href="/library#glossary">واژه‌نامه</Link>

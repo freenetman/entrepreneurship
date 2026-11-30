@@ -8,6 +8,7 @@ import { SourcesList } from '@/components/course/reference-text';
 import { extractSourceIds } from '@/lib/content-presentation';
 import { buildReadingUnits, readableTitle, toPersianNumber } from '@/lib/reading-units';
 import { worksheetLabel } from '@/lib/workbook-presentation';
+import { brandSocialImage } from '@/lib/brand';
 
 interface Props { params: Promise<{ chapter: string }>; }
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: { canonical: `/course/${chapter.slug}` },
     title: chapter.title, description: chapter.description,
-    openGraph: { title: `${chapter.title} | دانش برای ساختن`, description: chapter.description },
+    openGraph: { title: `${chapter.title} | دانش برای ساختن`, description: chapter.description, images: [brandSocialImage] },
   };
 }
 

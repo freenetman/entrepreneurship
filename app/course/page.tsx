@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
 import { DiscoveryIcon } from '@/components/site';
+import { brandSocialImage } from '@/lib/brand';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/course' },
   title: 'سرفصل دوره',
   description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.',
-  openGraph: { title: 'سرفصل دوره | دانش برای ساختن', description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.' },
+  openGraph: { title: 'سرفصل دوره | دانش برای ساختن', description: 'شانزده فصل برای یادگیری کارآفرینی از شناخت فرصت تا تدوین برنامه کسب‌وکار.', images: [brandSocialImage] },
 };
 
 const groups = [

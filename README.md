@@ -70,6 +70,18 @@ npm run build
 - Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, and the service-worker offline fallback.
 - `NEXT_PUBLIC_SITE_URL` must be set to the site's actual origin when building for hosting. No hosting or deployment is performed by these checks.
 
+## هویت بصری وب‌سایت
+
+نشان تأییدشدهٔ «کارآفرینی و امید» در سربرگ، فوتر، فاوآیکون، آیکون نصب و تصویر اشتراک‌گذاری پیوندها استفاده می‌شود. فایل اصلی برداری، خروجی‌های PNG و WebP، اندازه‌ها و روش بازتولید در [راهنمای دارایی‌های برند](docs/brand-assets.md) آمده‌اند.
+
+نشانی تصویر اشتراک‌گذاری هنگام build ساخته می‌شود. Docker Compose مقدار `NEXT_PUBLIC_SITE_URL` را هم به مرحلهٔ build و هم به برنامهٔ اجراشده می‌رساند. برای ساخت تصویر با دامنهٔ سایت:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://entrepreneurship.artemisclinics.com docker compose build
+```
+
+تغییر این مقدار پس از build به‌تنهایی متادیتای صفحات ازپیش‌ساخته‌شده را تغییر نمی‌دهد؛ تصویر برنامه باید دوباره ساخته شود.
+
 ## نسخه محتوای آموزشی
 
 نسخه تأییدشده توسط صاحب محتوا **۲.۱** است. عنوان‌های قدیمی ۲.۰ در فایل‌های منبع محلی و فایل‌های دانلود کتاب و دفتر تمرین اصلاح شده‌اند؛ عنوان نسخه در راهنمای منابع سایت نیز نمایش داده می‌شود. هسته دانشی همچنان خصوصی است و منتشر نمی‌شود.

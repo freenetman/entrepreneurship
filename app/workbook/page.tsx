@@ -4,12 +4,13 @@ import { getAllChapterMetas, getAllWorksheetMetas, getWorkbookGuide } from '@/li
 import { SourceGuide } from '@/components/course/source-guide';
 import { toPersianNumber } from '@/lib/reading-units';
 import { WorkbookPageClient } from './page-client';
+import { brandSocialImage } from '@/lib/brand';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/workbook' },
   title: 'دفتر تمرین',
   description: '۲۸۰ تمرین تعاملی برای تبدیل یادگیری به خروجی عملی. شامل تمرین‌های ضروری، تکمیلی و اختیاری.',
-  openGraph: { title: 'دفتر تمرین | دانش برای ساختن', description: '۲۸۰ تمرین تعاملی برای تبدیل یادگیری به خروجی عملی.' },
+  openGraph: { title: 'دفتر تمرین | دانش برای ساختن', description: '۲۸۰ تمرین تعاملی برای تبدیل یادگیری به خروجی عملی.', images: [brandSocialImage] },
 };
 
 export default function WorkbookPage() {
