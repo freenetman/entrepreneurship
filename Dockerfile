@@ -8,6 +8,8 @@ COPY package.json ./
 RUN npm install --no-audit --no-fund
 
 FROM base AS builder
+ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_ENV=production
