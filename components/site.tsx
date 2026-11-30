@@ -27,7 +27,7 @@ export function SiteHeader() {
               <path d="M12 18.5c-.1-4.2.8-7.2 3.1-9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </span>
-          <span className="site-brand-copy"><strong>دانش برای ساختن</strong><span>دوره جامع کارآفرینی</span></span>
+          <span className="site-brand-copy"><strong>دانشی برای ساختن</strong><span>دوره جامع کارآفرینی</span></span>
         </Link>
         <div className="site-header-controls">
           <SiteNavigation />
@@ -47,7 +47,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <div className="site-footer-note"><p>دانش برای ساختن</p><span>آموزش آزاد و رایگان؛ بدون نیاز به ثبت‌نام</span></div>
+        <div className="site-footer-note"><p>دانشی برای ساختن</p><span>آموزش آزاد و رایگان؛ بدون نیاز به ثبت‌نام</span></div>
         <nav aria-label="پیوندهای پایانی" className="site-footer-links">
           <Link href="/library">کتابخانه</Link>
           <Link href="/library#glossary">واژه‌نامه</Link>
@@ -66,8 +66,7 @@ export function MemorialBanner() {
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-6.5-3.8-6.5-9.2A3.8 3.8 0 0 1 12 8.5a3.8 3.8 0 0 1 6.5 2.3C18.5 16.2 12 20 12 20Z" stroke="currentColor" strokeWidth="1.4" /></svg>
       </span>
       <div className="memorial-banner-copy">
-        <h2 id="memorial-banner-title">به یاد جانفشانان راه آزادی</h2>
-        <p>این مجموعه آموزشی را بهانه می‌کنم برای یادآوری ارزشهای بازتعریف شده‌ای که تکه پاره های وجودمان که در دی‌ماه خونین 1404 با جان فشانی آفریدند. کارآفرینان حقیقی که ارزشهای بنیادین را بازآفرینی کردند و دوباره در سرزمینمان دانه‌های امید کاشتند.</p>
+        <h2 id="memorial-banner-title">به یاد جانفدایان راه آزادی</h2>این مجموعه‌ی آموزشی بهانه‌ایست برای یادآوری ارزش‌هایی که تکه‌پاره‌های وجودمان در دی‌ماه خونین 1404 با جان‌فشانی خود انشا کردند. کارآفرینان حقیقی که ارزشهای بنیادین را بازآفرینی کردند و دوباره در سرزمینمان دانه‌های امید کاشتند.</p>
       </div>
       <Link href="/memorial/" className="memorial-banner-link">یادداشت یادبود</Link>
     </section>
