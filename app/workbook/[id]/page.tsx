@@ -50,7 +50,7 @@ export default async function WorksheetPage({ params }: Props) {
         {worksheet.estimatedMinutes && <span>حدود {toPersianNumber(worksheet.estimatedMinutes)} دقیقه</span>}
       </div>
       <h1>{worksheet.title}</h1>
-      <p className="worksheet-chapter-context">فصل {toPersianNumber(chapter.id)} · {readableTitle(chapter.title)}</p>
+      <p className="worksheet-chapter-context">فصل {toPersianNumber(chapter.id)} | {readableTitle(chapter.title)}</p>
       {worksheet.description && <p className="worksheet-description">{plainText(worksheet.description)}</p>}
       {worksheet.objective && <p className="worksheet-objective"><strong>هدف تمرین: </strong>{plainText(worksheet.objective)}</p>}
       <div className="worksheet-header-actions"><a href="#worksheet-responses">رفتن به پاسخ‌ها</a><Link href={'/course/' + chapter.slug}>مطالعه فصل</Link><Link href={'/workbook?chapter=' + chapter.id}>تمرین‌های این فصل</Link></div>
@@ -67,8 +67,8 @@ export default async function WorksheetPage({ params }: Props) {
       <WorksheetPageClient worksheet={worksheet} />
     </section>
     <nav className="worksheet-navigation" aria-label="جابه‌جایی بین تمرین‌ها">
-      {previous ? <Link href={'/workbook/' + previous.id} rel="prev"><span>تمرین قبلی · {worksheetLabel(previous.id)}</span><strong>{previous.title}</strong></Link> : <Link href={'/course/' + chapter.slug}><span>پیش از شروع تمرین‌ها</span><strong>مطالعه فصل {toPersianNumber(chapter.id)}</strong></Link>}
-      {next ? <Link href={'/workbook/' + next.id} rel="next"><span>تمرین بعدی · {worksheetLabel(next.id)}</span><strong>{next.title}</strong></Link> : <Link href={'/workbook?chapter=' + chapter.id}><span>به پایان تمرین‌های این فصل رسیدید</span><strong>مرور تمرین‌های فصل {toPersianNumber(chapter.id)}</strong></Link>}
+      {previous ? <Link href={'/workbook/' + previous.id} rel="prev"><span>تمرین قبلی | {worksheetLabel(previous.id)}</span><strong>{previous.title}</strong></Link> : <Link href={'/course/' + chapter.slug}><span>پیش از شروع تمرین‌ها</span><strong>مطالعه فصل {toPersianNumber(chapter.id)}</strong></Link>}
+      {next ? <Link href={'/workbook/' + next.id} rel="next"><span>تمرین بعدی | {worksheetLabel(next.id)}</span><strong>{next.title}</strong></Link> : <Link href={'/workbook?chapter=' + chapter.id}><span>به پایان تمرین‌های این فصل رسیدید</span><strong>مرور تمرین‌های فصل {toPersianNumber(chapter.id)}</strong></Link>}
     </nav>
     <Link href={'/workbook?chapter=' + chapter.id} className="worksheet-back-link">بازگشت به تمرین‌های فصل {toPersianNumber(chapter.id)}</Link>
   </article>;
