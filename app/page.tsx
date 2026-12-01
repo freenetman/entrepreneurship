@@ -14,7 +14,7 @@ export default function HomePage() {
       <section className="discovery-hero" aria-labelledby="home-title">
         <div className="discovery-hero-copy">
           <p className="discovery-eyebrow">کارآفرینی، از شناخت تا عمل</p>
-          <h1 id="home-title">از یک سؤال شروع کنید.<br /><span>به یک تصمیم برسید.</span></h1>
+          <h1 id="home-title">از سوال/مشکل شروع کنید.<br /><span>به تصمیم/راه‌حل برسید.</span></h1>
           <p className="discovery-intro">فرصت را بشناسید، فرض‌هایتان را بیازمایید و برای کسب‌وکارتان تصمیم بگیرید. خودآموز فارسی و کاربردی؛ با درس، مثال و تمرین.</p>
           <div className="discovery-actions">
             <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول</Link>
