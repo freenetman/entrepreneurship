@@ -177,7 +177,7 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       <p id="pwa-dialog-description">«دانشی برای ساختن» را به برنامه‌های دستگاه اضافه کنید تا از نشان آن وارد دوره شوید و محتوای ذخیره‌شده را آفلاین بخوانید.</p>
       {mode === 'guide'
         ? <InstallInstructions platform={platform} installed={installed} secure={secure} />
-        : <p className="pwa-dialog-offline">برای استفادهٔ آفلاین، فصل‌ها و برگه‌های لازم را ابتدا با اینترنت در همین مرورگر یا وب‌اپ باز کنید. نصب، همهٔ دوره یا فایل‌های دانلودی را یک‌جا ذخیره نمی‌کند.</p>}
+        : <p className="pwa-dialog-offline">برای استفادهٔ آفلاین، در «پیشرفت من» گزینهٔ «آماده‌سازی همهٔ بخش‌ها برای آفلاین» را بزنید. پس از پایان دانلود، همهٔ فصل‌ها، تمرین‌ها و جستجو بدون اینترنت در دسترس‌اند؛ نصب به‌تنهایی محتوا را دانلود نمی‌کند.</p>}
       <div className="pwa-dialog-actions">
         {canInstall && <Button onClick={install} disabled={prompting}>نصب وب‌اپ</Button>}
         {mode === 'intro' && <Button variant={canInstall ? 'outline' : 'default'} onClick={() => setMode('guide')}>راهنمای نصب</Button>}

@@ -6,6 +6,7 @@ const { testReadingExperience } = require('./test-reading-experience.cjs');
 const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
 const { testPwaInstall } = require('./test-pwa-install.cjs');
 const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
+const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-offline-package.cjs');
 (async () => {
  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}),args:['--no-sandbox']});
  const context=await browser.newContext();
@@ -89,6 +90,7 @@ const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
  console.log('PASS reading-location reset and backup reconciliation');
  await testPwaInstall(browser, base);
  await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ const offlinePackage = await prepareOfflinePackageContext(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')+'/course/chapter-01');
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
  await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
@@ -131,6 +133,7 @@ const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
    throw error;
  }
  console.log('PASS installed service worker and offline fallback');
+ await testOfflinePackage(offlinePackage, base, path.join(process.cwd(), 'test-results/reading-experience'));
  assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -52,7 +52,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
         await document.fonts.ready;
       }, theme);
       const flags = page.locator('main img[src="/images/iran-lion-sun.svg"]');
-      assert.equal(await flags.count(), 2);
+      assert.equal(await flags.count(), 1);
+      assert.equal(await flags.getAttribute('alt'), '');
+      assert.equal(await flags.getAttribute('aria-hidden'), 'true');
       await page.waitForFunction(() => Array.from(document.querySelectorAll('main img')).every(img => img.complete && img.naturalWidth > 0));
       const layout = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
@@ -62,7 +64,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(layout.overflow, false, `Memorial overflow at ${width}px`);
       assert.ok(layout.paragraphs.length >= 4);
       assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === 'center'));
-      assert.deepEqual(layout.flags, [width < 640 ? 42 : 49, width < 640 ? 42 : 49]);
+      assert.deepEqual(layout.flags, [width < 640 ? 42 : 49]);
       if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `memorial-${width}-${theme}.png`), fullPage: true });
     }
     assert.deepEqual(errors, []);
