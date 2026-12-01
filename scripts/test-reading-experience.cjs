@@ -101,10 +101,8 @@ async function testReadingExperience(page, base, screenshotDir) {
     });
     // Other regression fixtures, especially saved worksheet answers, remain intact.
     await readingProgress(true);
-    await page.waitForFunction(() => {
-      const photo = document.querySelector('img[src="/learning-studio.webp"]');
-      return photo?.complete && photo.naturalWidth > 0;
-    });
+    await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
+    assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
     assert.equal(await page.locator('.site-navigation a').count(), 5);
     await assertNoOverflow('Desktop home');
@@ -113,10 +111,8 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await page.waitForFunction(() => {
-      const photo = document.querySelector('img[src="/learning-studio.webp"]');
-      return photo?.complete && photo.naturalWidth > 0;
-    });
+    await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
+    assert.equal(await page.locator('.discovery-workshop').count(), 0);
     await snapshot('home-mobile');
     const menu = page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true });
     const mainNav = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });

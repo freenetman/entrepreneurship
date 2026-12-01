@@ -25,7 +25,7 @@ export default function CoursePage() {
   return (
     <div className="discovery-page course-map-page">
       <header className="course-map-header">
-        <div><p className="discovery-eyebrow">دوره جامع کارآفرینی · {fa(chapters.length)} فصل</p><h1>جای خودتان را در مسیر پیدا کنید.</h1><p className="discovery-intro">از ابتدا پیش بروید یا سراغ مسئله‌ای بروید که امروز با آن روبه‌رو هستید. هر فصل با مطالعه و تمرین همراه است.</p><div className="discovery-actions"><Link href="/course/chapter-01" className="discovery-button">شروع از فصل اول</Link><Link href="/my-learning" className="discovery-text-link">ادامه یادگیری من</Link></div></div>
+        <div><p className="discovery-eyebrow">دوره جامع کارآفرینی؛ {fa(chapters.length)} فصل</p><h1>جای خودتان را در مسیر پیدا کنید.</h1><p className="discovery-intro">از ابتدا پیش بروید یا سراغ مسئله‌ای بروید که امروز با آن روبه‌رو هستید. هر فصل با مطالعه و تمرین همراه است.</p><div className="discovery-actions"><Link href="/course/chapter-01" className="discovery-button">شروع از فصل اول</Link><Link href="/my-learning" className="discovery-text-link">ادامه یادگیری من</Link></div></div>
         <form action="/search" method="get" className="course-map-search" role="search" aria-label="جستجو در محتوای دوره">
           <label htmlFor="course-search">موضوع مشخصی در ذهن دارید؟</label>
           <div><input id="course-search" type="search" name="q" placeholder="مثلاً اعتبارسنجی یا جریان نقدی" required /><button type="submit" aria-label="جستجو در محتوای دوره"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></button></div>
