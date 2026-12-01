@@ -62,7 +62,7 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
           <span className="workbook-select">
             <select value={chapter} onChange={event => update('chapter', event.target.value)} aria-label="فیلتر فصل">
               <option value="">همه فصل‌ها</option>
-              {chapters.map(item => <option key={item.id} value={item.id}>فصل {toPersianNumber(item.id)} · {readableTitle(item.title)}</option>)}
+              {chapters.map(item => <option key={item.id} value={item.id}>فصل {toPersianNumber(item.id)} | {readableTitle(item.title)}</option>)}
             </select>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 7.5 5 5 5-5" strokeWidth="1.5" /></svg>
           </span>

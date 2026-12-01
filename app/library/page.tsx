@@ -51,7 +51,7 @@ export default function LibraryPage() {
 
       <section id="references" className="library-section" aria-labelledby="refs-heading">
         <details className="library-collection">
-          <summary><span><span id="refs-heading" className="library-collection-title">منابع و مطالعه بیشتر</span><span className="library-collection-description">فهرست مشترک دوره · {references.length.toLocaleString('fa-IR')} منبع</span></span><span className="library-collection-action">مشاهده</span></summary>
+          <summary><span><span id="refs-heading" className="library-collection-title">منابع و مطالعه بیشتر</span><span className="library-collection-description">فهرست مشترک دوره | {references.length.toLocaleString('fa-IR')} منبع</span></span><span className="library-collection-action">مشاهده</span></summary>
           <div className="library-collection-content"><p className="mb-2 text-sm leading-7 text-muted-foreground">این منابع پشتوانه بخش‌های مختلف دوره‌اند. در متن هر درس، نشان «منبع» شما را به مراجع همان مطلب می‌رساند.</p><SourcesList references={references} /></div>
         </details>
       </section>
