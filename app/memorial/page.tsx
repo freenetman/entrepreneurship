@@ -13,7 +13,6 @@ export default function MemorialPage() {
     <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="rounded-3xl bg-[#24292b] px-5 py-9 text-[#f6f3ec] sm:px-10 sm:py-14">
         <div className="flex items-center justify-center gap-4 sm:gap-5">
-          <Image src="/images/iran-lion-sun.svg" width={49} height={28} alt="پرچم شیر و خورشید ایران" className="h-auto w-[42px] shrink-0 sm:w-[49px]" />
           <p className="text-center text-base text-[#d8cbb5]">به نام ایران</p>
           <Image src="/images/iran-lion-sun.svg" width={49} height={28} alt="" aria-hidden="true" className="h-auto w-[42px] shrink-0 sm:w-[49px]" />
         </div>
