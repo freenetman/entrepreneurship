@@ -118,11 +118,11 @@ export function OfflineDownload() {
       });
       if (mounted.current) {
         setStatus(saved);
-        setNotice('آماده‌سازی کامل شد. اکنون همهٔ بخش‌های سایت را در همین مرورگر یا وب‌اپ، بدون اینترنت باز کنید.');
+        setNotice('آماده‌سازی کامل شد. همهٔ بخش‌ها در همین مرورگر یا برنامه، بدون اینترنت در دسترس‌اند.');
       }
     } catch (error) {
       if (mounted.current) {
-        if (controller.signal.aborted) setNotice('دانلود متوقف شد. با زدن «ادامهٔ آماده‌سازی»، بخش‌های باقی‌مانده دریافت می‌شوند.');
+        if (controller.signal.aborted) setNotice('دانلود متوقف شد. با زدن «ادامه»، بخش‌های باقی‌مانده دریافت می‌شوند.');
         else setError(offlineErrorMessage(error));
         try { setStatus(await getOfflineStatus()); } catch { /* The original error explains unavailable storage. */ }
       }
@@ -146,31 +146,31 @@ export function OfflineDownload() {
   }
 
   return <section className="pwa-offline-download" aria-labelledby="offline-download-title" data-offline-state={state}>
-    <h3 id="offline-download-title">همهٔ سایت، همراه شما</h3>
-    <p>همهٔ فصل‌ها، تمرین‌ها، جستجو، واژه‌نامه و پیشرفت را یک‌جا برای آفلاین آماده کنید؛ نیازی به بازکردن تک‌تک صفحات نیست.</p>
+    <h3 id="offline-download-title">آماده‌سازی آفلاین</h3>
+    <p>محتوای دوره را یک‌جا ذخیره کنید؛ نیازی به بازکردن صفحه‌ها نیست.</p>
     {supported === false ? <p className="pwa-notice">آماده‌سازی آفلاین در این مرورگر یا نشانی فعال نیست. نسخهٔ اصلی سایت را با HTTPS در مرورگر به‌روز باز کنید.</p> : <>
-      {ready && <p className="pwa-offline-ready" role="status">✓ همهٔ بخش‌ها برای استفادهٔ آفلاین آماده‌اند.{newer ? ' نسخهٔ تازه‌ای برای دریافت موجود است.' : ''}</p>}
+      {ready && <p className="pwa-offline-ready" role="status">✓ همهٔ بخش‌ها آفلاین آماده‌اند.{newer ? ' نسخهٔ تازه‌ای برای دریافت موجود است.' : ''}</p>}
       {!ready && partial && <p className="pwa-notice">آماده‌سازی هنوز کامل نیست. برای دسترسی به همهٔ صفحات، دریافت باقی‌مانده را ادامه دهید.</p>}
-      {current && <p className="pwa-offline-size">حدود {megabytes(current.estimatedTransferBytes)} مگابایت دانلود فشرده و {megabytes(current.totalBytes)} مگابایت فضای محتوا؛ حجم واقعی با مرورگر و سرور فرق می‌کند. فقط با انتخاب شما دانلود می‌شود.</p>}
+      {current && <p className="pwa-offline-size">حدود {megabytes(current.estimatedTransferBytes)} مگابایت دانلود و {megabytes(current.totalBytes)} مگابایت فضای دستگاه.</p>}
       {busy === 'downloading' && <div className="pwa-offline-progress">
         <progress value={progress?.completedBytes ?? 0} max={progress?.totalBytes ?? 1} aria-label="آماده‌سازی برای آفلاین" />
-        <p role="status">{progress ? `${percent.toLocaleString('fa-IR')}٪ آماده شد` : 'در حال بررسی نسخه و فضای ذخیره‌سازی…'}</p>
-        <p>تا پایان، این صفحه را باز نگه دارید. با توقف یا قطع اتصال، می‌توانید بعداً ادامه دهید.</p>
+        <p role="status">{progress ? `${percent.toLocaleString('fa-IR')}٪ آماده شد` : 'در حال بررسی…'}</p>
+        <p>تا پایان، صفحه را باز نگه دارید. دانلود را بعداً می‌توانید ادامه دهید.</p>
       </div>}
       <div className="pwa-card-actions">
         {busy === 'downloading'
           ? <Button variant="outline" onClick={() => download.current?.abort()}>توقف دانلود</Button>
           : ready && !newer && !partial
-            ? <Button variant="outline" disabled={Boolean(busy) || !online} onClick={checkForUpdate}>بررسی نسخهٔ تازه</Button>
+            ? <Button variant="outline" disabled={Boolean(busy) || !online} onClick={checkForUpdate}>بررسی به‌روزرسانی</Button>
             : <Button disabled={Boolean(busy) || !supported || !online} onClick={start}>
-              {busy === 'checking' ? 'در حال بررسی…' : newer ? 'به‌روزرسانی نسخهٔ آفلاین' : partial ? 'ادامهٔ آماده‌سازی' : 'آماده‌سازی همهٔ بخش‌ها برای آفلاین'}
+              {busy === 'checking' ? 'در حال بررسی…' : newer ? 'به‌روزرسانی آفلاین' : partial ? 'ادامهٔ آماده‌سازی' : 'آماده‌سازی آفلاین'}
             </Button>}
         {(status.active || status.draft) && <Button variant="ghost" disabled={Boolean(busy)} onClick={remove}>حذف محتوای آفلاین</Button>}
       </div>
       {!online && !ready && <p>برای دریافت محتوا ابتدا به اینترنت وصل شوید.</p>}
       {error && <p className="pwa-notice" role="alert">{error}</p>}
       {notice && <p className="pwa-notice" role="status">{notice}</p>}
-      <p className="pwa-offline-scope">لینک‌های بیرونی و فایل‌های دانلودی جزو این نسخه نیستند. پاک‌کردن داده‌های سایت یا کمبود فضای دستگاه ممکن است محتوای ذخیره‌شده را حذف کند.</p>
+      <p className="pwa-offline-scope">پیوندهای بیرونی و فایل‌های دانلودی ذخیره نمی‌شوند. پاک‌کردن داده‌های سایت، محتوای آفلاین را حذف می‌کند.</p>
     </>}
   </section>;
 }
