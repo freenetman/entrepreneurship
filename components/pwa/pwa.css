@@ -55,6 +55,11 @@
 .pwa-offline-progress progress::-webkit-progress-value { background: var(--primary); border-radius: 999px; }
 .pwa-offline-progress progress::-moz-progress-bar { background: var(--primary); border-radius: 999px; }
 @media (max-width: 380px) {
+  .pwa-install-card { padding: .95rem; }
+  .pwa-install-card > p, .pwa-offline-download p { font-size: .9rem; line-height: 1.75; }
+  .pwa-offline-download { margin-top: 1rem; padding-top: .9rem; }
+  .pwa-instructions { margin-top: .9rem; font-size: .9rem; line-height: 1.8; }
+  .pwa-steps li + li { margin-top: .35rem; }
   .pwa-install-dialog { padding: 1.15rem; }
   .pwa-install-dialog h2 { font-size: 1.3rem; }
 }
