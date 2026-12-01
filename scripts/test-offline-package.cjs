@@ -287,7 +287,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.goto(base + lateWorksheetPath);
     await answerInput.waitFor();
     assert.equal(await answerInput.inputValue(), answer, 'Offline backup import must restore the exact saved worksheet answer');
-    await page.locator('footer a[href="/memorial/"]').click();
+    await page.locator('footer').getByRole('link', { name: 'یادبود', exact: true }).click();
     await page.getByRole('heading', { name: 'به یاد جانفدایان راه آزادی', exact: true }).waitFor();
     await page.waitForFunction(() => {
       const flag = document.querySelector('main img[src="/images/iran-lion-sun.svg"]');
