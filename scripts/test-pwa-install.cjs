@@ -70,9 +70,9 @@ async function testPwaInstall(browser, base) {
 
     await installCandidate(page);
     assert.equal(await page.evaluate(() => window.__pwaDefaultPrevented), true);
-    await page.getByRole('button', { name: 'نصب وب‌اپ', exact: true }).click();
+    await page.getByRole('button', { name: 'نصب', exact: true }).click();
     assert.equal(await page.evaluate(() => window.__pwaPromptCalls), 1);
-    assert.equal(await page.getByRole('button', { name: 'نصب وب‌اپ', exact: true }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: 'نصب', exact: true }).count(), 0);
     await page.evaluate(() => window.__resolvePwaChoice({ outcome: 'dismissed', platform: '' }));
     await page.getByRole('status').filter({ hasText: 'نصب انجام نشد' }).waitFor();
     assert.equal(await page.locator('[data-pwa-installed]').getAttribute('data-pwa-installed'), 'false');
@@ -80,20 +80,20 @@ async function testPwaInstall(browser, base) {
     assert.equal(await suggestion.isVisible(), false, 'Rejecting native installation must not trigger another suggestion.');
 
     await installCandidate(page, 'error');
-    await page.getByRole('button', { name: 'نصب وب‌اپ', exact: true }).click();
+    await page.getByRole('button', { name: 'نصب', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'پنجرهٔ نصب باز نشد' }).waitFor();
     assert.equal(await page.evaluate(() => window.__pwaPromptCalls), 1);
 
     await installCandidate(page);
-    await page.getByRole('button', { name: 'نصب وب‌اپ', exact: true }).click();
+    await page.getByRole('button', { name: 'نصب', exact: true }).click();
     await page.evaluate(() => window.__resolvePwaChoice({ outcome: 'accepted', platform: 'web' }));
     await page.getByRole('status').filter({ hasText: 'درخواست نصب تأیید شد' }).waitFor();
     assert.equal(await page.locator('[data-pwa-installed]').getAttribute('data-pwa-installed'), 'false', 'Acceptance alone must not fabricate confirmed installation.');
     await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
     await page.locator('[data-pwa-installed="true"]').waitFor();
-    await page.getByRole('status').filter({ hasText: 'وب‌اپ نصب شد' }).waitFor();
+    await page.getByRole('status').filter({ hasText: 'برنامه نصب شد' }).waitFor();
     await installCandidate(page);
-    assert.equal(await page.getByRole('button', { name: 'نصب وب‌اپ', exact: true }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: 'نصب', exact: true }).count(), 0);
     console.log('PASS native prompt is consumed once, handles refusal/error, and confirms installation by event');
 
     const ios = await newContext({
@@ -111,9 +111,9 @@ async function testPwaInstall(browser, base) {
     await iosPage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
     await iosPage.locator('.pwa-install-dialog').getByRole('button', { name: 'راهنمای نصب', exact: true }).click();
     await iosPage.locator('.pwa-install-dialog').getByRole('heading', { name: 'نصب روی آیفون و آیپد', exact: true }).waitFor();
-    assert.ok((await iosPage.locator('.pwa-install-dialog').innerText()).includes('Open as Web App'));
+    assert.ok((await iosPage.locator('.pwa-install-dialog').innerText()).includes('افزودن به صفحهٔ اصلی'));
     await iosPage.keyboard.press('Escape');
-    const helpButton = iosPage.getByRole('button', { name: 'راهنمای نصب و آفلاین', exact: true });
+    const helpButton = iosPage.getByRole('button', { name: 'راهنما', exact: true });
     assert.equal(await helpButton.getAttribute('aria-expanded'), 'false');
     await helpButton.click();
     await iosPage.locator('#pwa-card-guide').getByRole('heading', { name: 'قبل از قطع اینترنت', exact: true }).waitFor();
@@ -130,7 +130,7 @@ async function testPwaInstall(browser, base) {
     await appPage.locator('[data-pwa-installed="true"]').waitFor();
     await appPage.clock.fastForward(6000);
     assert.equal(await appPage.locator('.pwa-install-dialog').isVisible(), false);
-    assert.equal(await appPage.getByRole('button', { name: 'نصب وب‌اپ', exact: true }).count(), 0);
+    assert.equal(await appPage.getByRole('button', { name: 'نصب', exact: true }).count(), 0);
     console.log('PASS standalone launch suppresses installation promotion');
 
     const blockedStorage = await newContext();
