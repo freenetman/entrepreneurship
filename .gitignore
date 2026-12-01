@@ -22,3 +22,5 @@ public/sw.js
 public/sw.js.map
 public/swe-worker-*.js
 public/swe-worker-*.js.map
+public/offline-data/
+public/offline-manifest.json

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Suspense, useRef } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { readableTitle, toPersianNumber } from '@/lib/reading-units';
 import { matchesWorksheetQuery } from '@/lib/workbook-presentation';
 import type { ChapterMeta, WorksheetMeta } from '@/lib/types';
@@ -13,7 +13,6 @@ interface Props { worksheets: WorksheetMeta[]; chapters: ChapterMeta[] }
 
 function WorkbookContentInner({ worksheets, chapters }: Props) {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
   const resultsStart = useRef<HTMLDivElement>(null);
   const category = searchParams.get('category') ?? '';
@@ -29,9 +28,12 @@ function WorkbookContentInner({ worksheets, chapters }: Props) {
   const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   function changePage(next: number) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     if (next === 1) params.delete('page'); else params.set('page', String(next));
-    router.push(pathname + '?' + params.toString(), { scroll: false });
+    const suffix = params.toString();
+    // All worksheet metadata is already local; retain browser Back/Forward
+    // without requiring a new server component response for pagination.
+    window.history.pushState(null, '', pathname + (suffix ? '?' + suffix : ''));
     resultsStart.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
     resultsStart.current?.focus({ preventScroll: true });
   }

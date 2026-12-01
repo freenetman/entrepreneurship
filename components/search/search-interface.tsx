@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { loadSearchIndex, search } from '@/lib/search';
 import type { SearchDocument } from '@/lib/types';
 import { plainText } from '@/lib/content-presentation';
@@ -29,8 +29,8 @@ function typeColor(type: SearchDocument['type']): string {
 
 function SearchInterfaceInner() {
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const [query, setQuery] = useState(searchParams.get('q') ?? '');
+  const urlQuery = searchParams.get('q') ?? '';
+  const [query, setQuery] = useState(urlQuery);
   const [typeFilter, setTypeFilter] = useState<SearchDocument['type'] | undefined>();
   const [results, setResults] = useState<FuseResult[]>([]);
   const [indexLoaded, setIndexLoaded] = useState(false);
@@ -41,7 +41,18 @@ function SearchInterfaceInner() {
     loadSearchIndex().then(() => setIndexLoaded(true)).catch(() => setIndexError(true));
   }, []);
 
-  useEffect(() => { setQuery(searchParams.get('q') ?? ''); }, [searchParams]);
+  useEffect(() => {
+    // Ignore an older App Router transition when newer keystrokes are already
+    // reflected in the browser URL.
+    const currentQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (currentQuery === urlQuery) setQuery(urlQuery);
+  }, [urlQuery]);
+
+  useEffect(() => {
+    const restoreQuery = () => setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+    window.addEventListener('popstate', restoreQuery);
+    return () => window.removeEventListener('popstate', restoreQuery);
+  }, []);
 
   useEffect(() => {
     if (!indexLoaded) return;
@@ -54,10 +65,12 @@ function SearchInterfaceInner() {
 
   const handleSearch = (q: string) => {
     setQuery(q);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     if (q) params.set('q', q);
     else params.delete('q');
-    router.replace(`/search?${params.toString()}`, { scroll: false });
+    const suffix = params.toString();
+    // Search runs against the local index; changing its query needs no server render.
+    window.history.replaceState(null, '', '/search' + (suffix ? '?' + suffix : ''));
   };
 
   const filters: { value: SearchDocument['type'] | undefined; label: string }[] = [

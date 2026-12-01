@@ -58,9 +58,20 @@ npm run build
 - یک پیشنهاد نصب با توضیح کوتاه آفلاین، یک بار در هر مرورگر نمایش داده می‌شود. ثبت نمایش مستقل از داده‌های پیشرفت است؛ پاک‌کردن پیشرفت یا واردکردن نسخهٔ پشتیبان باعث تکرار پیشنهاد نمی‌شود. پاک‌شدن داده‌های خود مرورگر، این ترجیح را هم پاک می‌کند.
 - مسیر دائمی نصب و راهنما: **پیشرفت من ← نصب و استفادهٔ آفلاین**، کنار مدیریت داده‌ها. در مرورگرهایی که نصب مستقیم را ارائه می‌کنند، دکمهٔ نصب پنجرهٔ خود مرورگر را باز می‌کند؛ در سایر حالت‌ها راهنمای سادهٔ دستگاه در دسترس است.
 - نصب تنها پس از انتخاب کاربر انجام می‌شود. بستن پیشنهاد یا ردکردن پنجرهٔ مرورگر، نصب موفق محسوب نمی‌شود. در حالت اجرای نصب‌شده و در صفحهٔ یادبود پیشنهاد خودکار نمایش داده نمی‌شود.
-- ابتدا با اینترنت فصل‌ها و برگه‌های موردنیاز را باز کنید تا در حافظهٔ موقت ذخیره شوند. نصب به‌تنهایی همهٔ دوره را دانلود نمی‌کند؛ بازشدن صفحات مشاهده‌نشده یا فایل‌های دانلود در حالت آفلاین تضمین نمی‌شود. مرورگر ممکن است حافظهٔ موقت را پاک کند.
+- برای دسترسی به **همهٔ بخش‌های سایت**، در همین بخش دکمهٔ **«آماده‌سازی همهٔ بخش‌ها برای آفلاین»** را بزنید و تا پیام تکمیل، صفحه را باز نگه دارید. تمام ۱۶ فصل، ۲۸۰ برگهٔ تمرین، خانه، مسیر دوره، دفتر تمرین، کتابخانه و واژه‌نامه، جستجو، یادبود و پیشرفت من در نسخهٔ آفلاین قرار می‌گیرند. لازم نیست صفحات را جداگانه باز کنید. نصب برنامه اختیاری است و به‌تنهایی این دانلود را شروع نمی‌کند.
+- دریافت کامل فقط با انتخاب کاربر و حداکثر دو درخواست هم‌زمان انجام می‌شود. اندازهٔ تقریبی دانلود فشرده و فضای محتوا از build واقعی در همان بخش نمایش داده می‌شود. بارگذاری عادی سایت هیچ‌یک از صفحات یا داده‌های اضافی این بسته را یک‌جا دانلود نمی‌کند. فایل‌های PDF آینده و لینک‌های بیرونی جزو بسته نیستند و خودکار پیش‌بارگیری نمی‌شوند.
+- توقف، قطع اتصال یا بستن صفحه، دانلود ناقص را به نسخهٔ کامل تبدیل نمی‌کند. «ادامهٔ آماده‌سازی» فایل‌های معتبر موجود را دوباره استفاده می‌کند. پس از آماده‌شدن، «بررسی نسخهٔ تازه» و در صورت نیاز «به‌روزرسانی نسخهٔ آفلاین» در دسترس است. نسخهٔ قبلی تا تکمیل جایگزین حفظ می‌شود. «حذف محتوای آفلاین» فقط محتوای دانلودشده را حذف می‌کند و پاسخ‌ها و پیشرفت را پاک نمی‌کند.
+- بدون آماده‌سازی کامل، دسترسی آفلاین به کش محدودِ صفحات اخیراً مشاهده‌شده وابسته است؛ بازکردن تک‌تک صفحات تضمین جایگزین برای دانلود کامل نیست. مرورگر می‌تواند داده‌های سایت را پاک کند؛ درخواست نگهداری پایدار در مرورگرهای پشتیبان به‌صورت بهترین تلاش انجام می‌شود و موفقیت آن شرط کامل‌شدن دانلود نیست. پس از نصب، آماده‌بودن و وجود پاسخ‌ها را در همان محیطی که استفاده می‌کنید بررسی کنید.
 - پاسخ تمرین‌ها و پیشرفت روی همان مرورگر و دستگاه ذخیره می‌شوند و همگام‌سازی ابری ندارند. برای نگهداری یا انتقال، از خروجی JSON و واردکردن داده در همان بخش استفاده کنید.
 - سرویس‌ورکر در اجرای توسعهٔ `npm run dev` خاموش است. بررسی واقعی آفلاین به build تولید و اجرای `npm run start` روی HTTPS یا localhost نیاز دارد. نمایش پنجرهٔ نصب نیز به پشتیبانی و معیارهای مرورگر بستگی دارد.
+
+### ساخت و نگهداری نسخهٔ آفلاین
+
+`npm run build` پس از ساخت Next.js، فهرست `public/offline-manifest.json` و داده‌های لازم برای جابه‌جایی بین صفحات را زیر `public/offline-data/` تولید می‌کند. این خروجی‌ها در Git ثبت نمی‌شوند و در ساخت Docker همراه فایل‌های عمومی قرار می‌گیرند. فهرست فقط از مسیرهای عمومی ازپیش‌ساخته‌شده و دارایی‌های سمت مرورگر ساخته می‌شود؛ وجود مسیر عمومیِ پوشش‌داده‌نشده یا فایل مفقود، build را ناموفق می‌کند. مسیرهای منابع خصوصی و فایل‌های دانلودی وارد آن نمی‌شوند.
+
+هر نسخه، HTML و پاسخ کامل RSC مربوط به همان build را همراه فایل‌های JavaScript، CSS، فونت، تصاویر و نمایهٔ جستجو نگه می‌دارد. این تفکیک برای کارکرد هم‌زمان ورود مستقیم به صفحه و جابه‌جایی با App Router لازم است؛ کش‌کردن HTML به‌تنهایی کافی نیست. جستجو، فیلترها و صفحه‌بندی که دادهٔ خود را در مرورگر دارند، نشانی را با History API تغییر می‌دهند و درخواست رندر تازه نمی‌فرستند.
+
+دانلودگر SHA-256 و اندازهٔ پاسخ هر فایل را با فهرست مقایسه می‌کند؛ صفحهٔ خطای آفلاین یا ترکیبی از دو build نمی‌تواند به‌جای فایل درست ثبت شود. فقط بعد از بررسی پوشش کامل، اشاره‌گر نسخهٔ فعال عوض می‌شود. وضعیت «آماده» هنگام بازکردن بخش مدیریت با کلیدهای واقعی Cache Storage تطبیق داده می‌شود. کش کامل با محدودیت ۳۲ صفحه/۲۴ ساعتِ کش مرور عادی حذف نمی‌شود. یک نسخهٔ کامل قبلی و دارایی‌هایش برای زبانه‌های باز نگهداری می‌شود؛ به‌روزرسانی سرویس‌ورکر یا وصل‌شدن اینترنت نیز صفحهٔ تمرین را به‌اجبار تازه نمی‌کند.
 
 ## فایل‌های دانلود و منابع پروژه
 
@@ -81,7 +92,7 @@ PDFهای عمومیِ کتاب و دفتر تمرین پس از دریافت و
 
 ## یادداشت یادبود
 
-متن صفحهٔ یادبود در `app/memorial/page.tsx` نگهداری می‌شود. آخرین ویرایش صاحب پروژه بدون تغییر واژه‌ها حفظ شده است؛ پاراگراف‌های بلند جاستیفای و خط آخر آن‌ها وسط‌چین است. دو پرچم کوچک شیر و خورشید در دو سوی «به نام ایران» قرار دارند.
+متن صفحهٔ یادبود در `app/memorial/page.tsx` نگهداری می‌شود. آخرین ویرایش صاحب پروژه بدون تغییر واژه‌ها حفظ شده است؛ پاراگراف‌های بلند جاستیفای و خط آخر آن‌ها وسط‌چین است. نشان کوچک شیر و خورشید کنار «به نام ایران» قرار دارد.
 
 فایل `public/images/iran-lion-sun.svg` نسخهٔ استاندارد و بدون تغییر از [FlagOfIran](https://flagofiran.com/fa/) است ([فایل اصلی](https://flagofiran.com/files/Flag_of_Iran.svg)). منبع، دارایی را با مجوز دامنهٔ عمومی معرفی کرده است. تصویر روی خود سایت میزبانی می‌شود و به دریافت خارجی هنگام مشاهدهٔ صفحه نیاز ندارد.
 
@@ -90,7 +101,7 @@ PDFهای عمومیِ کتاب و دفتر تمرین پس از دریافت و
 - `npm ci`, `npm run test:content`, `npm run typecheck`, `npm run build` validate the committed content and production build. CI runs these checks without private source documents.
 - To regenerate content locally, place only the public book and workbook source DOCX files at the project root, then run `npm run extract` and `npm run build:search`. The private knowledge base is never an extraction input.
 - The source has 280 numbered worksheets (226 core, 38 advanced, 16 optional). Continuation headings remain inside their worksheets. Chapter projects and integrated reviews are retained under the workbook's source guide; the library includes the book's shared glossary, bibliography, and appendices.
-- Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, installation lifecycle, memorial layout, retired downloads, source-file isolation, and the service-worker offline fallback.
+- Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, installation lifecycle, memorial layout, retired downloads, source-file isolation, complete offline preparation, and the service-worker offline fallback. CI stops its own isolated origin before verifying cold launch, unseen routes, internal navigation and local learning operations offline.
 - `NEXT_PUBLIC_SITE_URL` must be set to the site's actual origin when building for hosting. No hosting or deployment is performed by these checks.
 
 ## هویت بصری وب‌سایت
