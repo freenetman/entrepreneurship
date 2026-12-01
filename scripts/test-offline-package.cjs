@@ -25,10 +25,12 @@ async function snapshotCard(page, screenshotDir, phase) {
   }
 }
 
-async function diagnostics(page, screenshotDir, label, error) {
+async function diagnostics(page, screenshotDir, label, error, pageErrors) {
   if (!page || page.isClosed()) return;
   console.error(`Offline package ${label}`, JSON.stringify({
     message: error.message,
+    stack: error.stack,
+    pageErrors,
     url: page.url(),
     state: await page.locator('[data-offline-state]').getAttribute('data-offline-state', { timeout: 1000 }).catch(() => null),
     notices: await page.locator('[role="alert"], .pwa-offline-download [role="status"]').allTextContents().catch(() => []),
@@ -55,9 +57,13 @@ async function activePackage(page) {
 async function prepareOfflinePackageContext(browser, base, screenshotDir) {
   const context = await browser.newContext();
   const errors = [];
-  context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
+  context.on('page', page => page.on('pageerror', error => errors.push({
+    url: page.url(), name: error.name, message: error.message, stack: error.stack,
+  })));
   await context.addInitScript(() => {
-    localStorage.setItem('entrepreneurship:install-prompt-seen:v1', '1');
+    // Context init scripts also run in the initial opaque about:blank document.
+    // Keep storage failures on the actual site observable, but skip that document.
+    if (location.origin !== 'null') localStorage.setItem('entrepreneurship:install-prompt-seen:v1', '1');
     window.__offlinePrepareRequests = [];
     window.__offlinePrepareDelayMs = 0;
     window.__offlineCorruptUrl = null;
@@ -169,7 +175,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     console.log('PASS actual cache coverage detects a missing page and repairs it before a cold offline launch');
     return { context, errors };
   } catch (error) {
-    await diagnostics(page, screenshotDir, 'preparation', error);
+    await diagnostics(page, screenshotDir, 'preparation', error, errors);
     await context.close();
     throw error;
   }
@@ -299,7 +305,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     assert.deepEqual(errors, [], 'Full offline use must not raise browser runtime errors');
     console.log('PASS removing the offline package preserves answers and installation preferences');
   } catch (error) {
-    await diagnostics(page, screenshotDir, 'usage', error);
+    await diagnostics(page, screenshotDir, 'usage', error, errors);
     throw error;
   } finally {
     await context.close();
