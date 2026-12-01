@@ -141,12 +141,31 @@ async function testPwaInstall(browser, base) {
     await storagePage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
     await storagePage.keyboard.press('Escape');
     assert.equal(await storagePage.evaluate(key => sessionStorage.getItem(key), seenKey), '1');
+    const previousTheme = await storagePage.locator('html').getAttribute('data-theme');
+    await storagePage.getByRole('button', { name: /تغییر به حالت (روشن|تاریک)/ }).click();
+    assert.equal(await storagePage.locator('html').getAttribute('data-theme'), previousTheme === 'dark' ? 'light' : 'dark');
     await storagePage.reload();
     await storagePage.locator('[data-pwa-ready="true"]').waitFor();
     await storagePage.clock.fastForward(5500);
     assert.equal(await storagePage.locator('.pwa-install-dialog').isVisible(), false);
     console.log('PASS denied localStorage falls back without repeated prompts or broken guide');
     assert.deepEqual(errors, [], 'PWA flows must not raise browser runtime errors.');
+  } catch (error) {
+    const pages = contexts.flatMap(context => context.pages());
+    const diagnostics = await Promise.all(pages.map(async page => {
+      try {
+        return {
+          url: page.url(),
+          title: await page.title(),
+          body: (await page.locator('body').innerText({ timeout: 2000 })).slice(0, 900),
+          pwaReady: await page.locator('[data-pwa-ready]').getAttribute('data-pwa-ready', { timeout: 2000 }).catch(() => null),
+        };
+      } catch (diagnosticError) {
+        return { url: page.url(), diagnosticError: diagnosticError.message };
+      }
+    }));
+    console.error('PWA regression diagnostics', JSON.stringify({ errors, pages: diagnostics }));
+    throw error;
   } finally {
     await Promise.all(contexts.map(context => context.close()));
   }
