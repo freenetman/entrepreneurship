@@ -109,7 +109,7 @@ async function testPwaInstall(browser, base) {
     await iosPage.locator('[data-pwa-ready="true"]').waitFor();
     await iosPage.clock.fastForward(5500);
     await iosPage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
-    await iosPage.locator('.pwa-install-dialog').getByRole('button', { name: 'راهنمای نصب', exact: true }).click();
+    await iosPage.locator('.pwa-install-dialog').getByRole('button', { name: 'راهنما', exact: true }).click();
     await iosPage.locator('.pwa-install-dialog').getByRole('heading', { name: 'نصب روی آیفون و آیپد', exact: true }).waitFor();
     assert.ok((await iosPage.locator('.pwa-install-dialog').innerText()).includes('افزودن به صفحهٔ اصلی'));
     await iosPage.keyboard.press('Escape');
@@ -118,7 +118,7 @@ async function testPwaInstall(browser, base) {
     await helpButton.click();
     await iosPage.locator('#pwa-card-guide').getByRole('heading', { name: 'قبل از قطع اینترنت', exact: true }).waitFor();
     const guideText = await iosPage.locator('#pwa-card-guide').innerText();
-    assert.ok(guideText.includes('آماده‌سازی همهٔ بخش‌ها برای آفلاین'));
+    assert.ok(guideText.includes('آماده‌سازی آفلاین'));
     assert.ok(guideText.includes('نصب برنامه اختیاری است و به‌تنهایی محتوا را دانلود نمی‌کند'));
     assert.ok(guideText.includes('همگام‌سازی ابری ندارند'));
     assert.equal(await iosPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);

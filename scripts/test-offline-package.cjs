@@ -122,7 +122,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     console.log('PASS offline inventory covers every route while ordinary browsing performs no bulk preparation');
 
     await page.evaluate(() => { window.__offlinePrepareDelayMs = 150; });
-    await card.getByRole('button', { name: 'آماده‌سازی همهٔ بخش‌ها برای آفلاین', exact: true }).click();
+    await card.getByRole('button', { name: 'آماده‌سازی آفلاین', exact: true }).click();
     await page.waitForFunction(() => {
       const progress = document.querySelector('progress[aria-label="آماده‌سازی برای آفلاین"]');
       return progress && progress.value > 0 && progress.value < progress.max;
@@ -198,7 +198,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     assert.equal(home?.fromServiceWorker(), true);
     await page.locator('#home-title').waitFor();
     await page.waitForFunction(() => {
-      const image = document.querySelector('img[src="/learning-studio.webp"]');
+      const image = document.querySelector('header .site-brand-mark img');
       return image?.complete && image.naturalWidth > 0;
     });
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
