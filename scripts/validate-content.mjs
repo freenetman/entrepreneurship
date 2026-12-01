@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import mammoth from 'mammoth';
-import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const manifest = read('content/manifest.json');
 assert.equal(manifest.contentVersion, '2.1');
@@ -41,15 +42,39 @@ for (const guide of [bookGuide, workbookGuide]) {
   assert.ok(guide.includes('نسخه جامع ۲.۱'), 'Confirmed title-page version must be published');
   assert.ok(!/نسخه جامع\s*(?:۲[.٫]۰|2\.0)/.test(guide), 'Outdated version title must not be published');
 }
-for (const file of ['book.docx', 'workbook.docx']) {
-  const { value } = await mammoth.extractRawText({ path: `public/downloads/${file}` });
-  assert.ok(value.includes('نسخه جامع ۲.۱'), `${file} must carry version 2.1`);
-  assert.ok(!/نسخه جامع\s*(?:۲[.٫]۰|2\.0)/.test(value), `${file} must not carry version 2.0`);
-}
 const guide = workbookGuide;
 assert.ok(guide.includes('I-09'));
 for (let i = 1; i <= 16; i++) assert.ok(guide.includes(`P${String(i).padStart(2, '0')}`));
 assert.ok(!JSON.stringify(manifest).includes('W-00-'));
 for (const size of [192,512]) assert.equal(readFileSync(`public/icons/icon-${size}.png`).subarray(0,8).toString('hex'), '89504e470d0a1a0a');
-assert.deepEqual(readdirSync('public/downloads').sort(), ['book.docx', 'workbook.docx']);
-console.log('Content validation passed: 16 chapters, 280 worksheets, 107 glossary terms, 72 references, project/review supplements, valid PNG icons and public download allowlist.');
+
+// Word files are no longer public. Owner-supplied PDFs will be enabled separately;
+// an empty download directory is valid while those final files are pending.
+const downloads = existsSync('public/downloads') ? readdirSync('public/downloads') : [];
+for (const file of downloads) {
+  assert.ok(['book.pdf', 'workbook.pdf'].includes(file), `Unapproved public download: ${file}`);
+  assert.equal(readFileSync(`public/downloads/${file}`).subarray(0, 5).toString(), '%PDF-', `Invalid PDF: ${file}`);
+}
+const sourceHashes = new Map([
+  ['KOSGEB_Girisimcilik_Ders_Kitabi_2020.pdf', '96cfb9d4508911a94476dcf0dbc931ded06dc31c5ed72f4bac72181ae3b16bb9'],
+  ['KOSGEB_Ileri_Girisimcilik_El_Kitabi.pdf', '01c0771f9dcd4544241eee7efc4ab2bf0287a1a62af8b39f8372fc567bb0ada0'],
+]);
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+for (const [file, hash] of sourceHashes) {
+  const path = `source-materials/kosgeb/${file}`;
+  // Source PDFs are optional local references and intentionally absent from public Git/CI.
+  if (existsSync(path)) assert.equal(sha256(readFileSync(path)), hash, `Source PDF changed: ${file}`);
+}
+function verifyPublicFiles(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    assert.ok(!entry.isSymbolicLink(), `Public assets must not link to source materials: ${path}`);
+    assert.ok(!/kosgeb|source-materials|\.docx$/i.test(path), `Source material exposed under public: ${path}`);
+    if (entry.isDirectory()) verifyPublicFiles(path);
+    else if (/\.pdf$/i.test(path)) {
+      assert.ok(![...sourceHashes.values()].includes(sha256(readFileSync(path))), `Source PDF exposed under public: ${path}`);
+    }
+  }
+}
+verifyPublicFiles('public');
+console.log('Content validation passed: 16 chapters, 280 worksheets, 107 glossary terms, 72 references, project/review supplements, valid PNG icons, PDF-only downloads and non-public source materials.');
