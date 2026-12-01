@@ -7,7 +7,7 @@
  * Only the book and workbook are extracted for public use.
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync, unlinkSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'fs';
 import { join, basename, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import type {
@@ -26,7 +26,6 @@ const KNOWLEDGE_BASE_PATH = join(ROOT, 'هسته_دانشی_جامع_کارآف�
 const CONTENT_DIR = join(ROOT, 'content');
 const CHAPTERS_DIR = join(CONTENT_DIR, 'chapters');
 const WORKSHEETS_DIR = join(CONTENT_DIR, 'worksheets');
-const DOWNLOADS_DIR = join(ROOT, 'public', 'downloads');
 
 function ensureDir(dir: string) {
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
@@ -58,7 +57,6 @@ async function main() {
   ensureDir(CONTENT_DIR);
   ensureDir(CHAPTERS_DIR);
   ensureDir(WORKSHEETS_DIR);
-  ensureDir(DOWNLOADS_DIR);
 
   // Check source files exist
   if (!existsSync(BOOK_PATH)) {
@@ -73,11 +71,8 @@ async function main() {
   guardKnowledgeBase(BOOK_PATH);
   guardKnowledgeBase(WORKBOOK_PATH);
 
-  // Copy DOCX files to public downloads (book + workbook only)
-  console.log('📦 Copying DOCX files to public/downloads/...');
-  copyFileSync(BOOK_PATH, join(DOWNLOADS_DIR, 'book.docx'));
-  copyFileSync(WORKBOOK_PATH, join(DOWNLOADS_DIR, 'workbook.docx'));
-  console.log('  ✅ book.docx and workbook.docx copied\n');
+  // Source DOCX files are extraction inputs only. Public PDF downloads are
+  // supplied and approved separately; extraction must never publish source files.
 
   // Import extractors dynamically to avoid TypeScript module resolution issues
   const { extractChaptersFromBook } = await import('./extract-chapters.js');

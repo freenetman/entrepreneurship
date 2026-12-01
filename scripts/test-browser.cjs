@@ -4,9 +4,14 @@ const fs = require('fs');
 const path = require('path');
 const { testReadingExperience } = require('./test-reading-experience.cjs');
 const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
+const { testPwaInstall } = require('./test-pwa-install.cjs');
+const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
 (async () => {
  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}),args:['--no-sandbox']});
- const context=await browser.newContext();const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const context=await browser.newContext();
+ // The one-time suggestion has its own fresh-context tests below.
+ await context.addInitScript(() => localStorage.setItem('entrepreneurship:install-prompt-seen:v1', '1'));
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.TEST_BASE_URL || 'http://localhost:3102';
  for (let attempt = 0; ; attempt++) {
    try { const response = await fetch(base); if (!response.ok) throw new Error('Site not ready'); break; }
@@ -82,6 +87,8 @@ const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
  await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
  await Promise.all([page.waitForEvent('load'),page.locator('input[type=file]').setInputFiles({name:'reading-backup.json',mimeType:'application/json',buffer:Buffer.from(readingBackup)})]);
  console.log('PASS reading-location reset and backup reconciliation');
+ await testPwaInstall(browser, base);
+ await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')+'/course/chapter-01');
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
  await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
@@ -105,6 +112,11 @@ const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
  await context.setOffline(true);
  const offlinePage = await context.newPage();
  offlinePage.on('pageerror', error => errors.push(error.message));
+ const cachedChapter = await offlinePage.goto(base+'/course/chapter-01');
+ assert.equal(cachedChapter?.status(), 200);
+ assert.equal(cachedChapter?.fromServiceWorker(), true, 'An opened chapter must be served by the worker with the origin stopped');
+ await offlinePage.locator('.chapter-reader[data-reading-ready="true"]').waitFor();
+ console.log('PASS previously opened chapter remains usable without the origin');
  const offlineResponse = await offlinePage.goto(base+'/unvisited-offline-test');
  assert.ok(offlineResponse, 'Offline navigation must produce a document response');
  assert.equal(offlineResponse.status(), 200);

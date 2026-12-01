@@ -7,6 +7,7 @@ import type { ReadingProgress, WorksheetStatus } from '@/lib/db';
 import { ProgressRing } from './progress-ring';
 import { ChapterProgressRow } from './chapter-progress-row';
 import { calcWorksheetProgress } from '@/lib/progress';
+import { PwaInstallCard } from '@/components/pwa/install-card';
 
 interface Props {
   chapters: ChapterMeta[];
@@ -138,9 +139,12 @@ export function LearningDashboard({ chapters }: Props) {
         </div>
       </div>
 
-      {/* Data management */}
-      <div className="rounded-xl border border-border p-5">
-        <h2 className="mb-4 text-sm font-semibold text-foreground">مدیریت داده‌ها</h2>
+      {/* Installation and local data stay together. */}
+      <div id="app-and-data" className="grid items-start gap-4 md:grid-cols-2">
+      <PwaInstallCard />
+      <div className="rounded-xl border border-border bg-card p-5">
+        <h2 className="mb-2 text-base font-bold text-foreground">مدیریت داده‌ها</h2>
+        <p className="mb-4 text-base leading-8 text-muted-foreground">از پیشرفت و پاسخ‌ها نسخهٔ پشتیبان بگیرید یا آن‌ها را در همین مرورگر بازیابی کنید.</p>
         <div className="flex flex-wrap gap-3">
           <button
             onClick={handleExport}
@@ -162,6 +166,7 @@ export function LearningDashboard({ chapters }: Props) {
             پاک کردن همه داده‌ها
           </button>
         </div>
+      </div>
       </div>
     </div>
   );

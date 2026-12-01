@@ -1,0 +1,49 @@
+.pwa-install-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--card);
+  padding: 1.25rem;
+}
+.pwa-card-heading, .pwa-dialog-heading { display: flex; align-items: center; gap: .75rem; }
+.pwa-card-heading { color: var(--primary); }
+.pwa-card-heading svg { flex: 0 0 auto; }
+.pwa-card-heading h2 { font-size: 1rem; line-height: 1.8; font-weight: 700; color: var(--foreground); }
+.pwa-install-card > p { margin-top: .75rem; font-size: 1rem; line-height: 1.9; color: var(--muted-foreground); }
+.pwa-card-actions, .pwa-dialog-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
+.pwa-install-dialog {
+  margin: auto;
+  width: min(33rem, calc(100vw - 2rem));
+  max-height: min(85dvh, 48rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+  color: var(--foreground);
+  padding: 1.5rem;
+  box-shadow: 0 24px 80px rgb(0 0 0 / .2);
+}
+.pwa-install-dialog::backdrop { background: rgb(10 22 36 / .6); }
+.pwa-dialog-heading { justify-content: space-between; }
+.pwa-close { width: 2.75rem; height: 2.75rem; border-radius: .75rem; font-size: 1.75rem; line-height: 1; cursor: pointer; color: var(--muted-foreground); }
+.pwa-close:hover { background: var(--secondary); color: var(--foreground); }
+.pwa-install-dialog h2 { margin-top: 1rem; font-size: 1.5rem; font-weight: 700; line-height: 1.6; }
+.pwa-install-dialog > p { margin-top: .75rem; font-size: 1rem; line-height: 1.95; color: var(--muted-foreground); }
+.pwa-dialog-offline { padding: .85rem 1rem; border-radius: .85rem; background: var(--secondary); }
+.pwa-install-dialog .pwa-dialog-later { margin-top: 1.25rem; font-size: .875rem; line-height: 1.9; }
+.pwa-dialog-later a { color: var(--primary); text-decoration: underline; }
+.pwa-instructions { margin-top: 1.25rem; font-size: 1rem; line-height: 1.95; color: var(--muted-foreground); }
+.pwa-instructions h3, .pwa-instructions h4 { font-size: 1rem; font-weight: 700; color: var(--foreground); }
+.pwa-instructions p { margin-top: .65rem; }
+.pwa-steps { list-style: decimal; padding-inline-start: 1.4rem; margin-top: .65rem; }
+.pwa-steps li + li { margin-top: .5rem; }
+.pwa-other-platforms { margin-top: 1rem; }
+.pwa-other-platforms summary { cursor: pointer; color: var(--primary); font-size: .875rem; font-weight: 600; }
+.pwa-other-platforms section { margin-top: 1rem; }
+.pwa-offline-help { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.pwa-notice { padding: .75rem; border-radius: .65rem; background: var(--secondary); color: var(--foreground); }
+@media (max-width: 380px) {
+  .pwa-install-dialog { padding: 1.15rem; }
+  .pwa-install-dialog h2 { font-size: 1.3rem; }
+}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "@/components/site";
 import { brandSocialImage } from "@/lib/brand";
+import { PwaInstallProvider } from "@/components/pwa/install-provider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         }}
       />
       <body className="font-sans">
+        <PwaInstallProvider>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
+        </PwaInstallProvider>
       </body>
     </html>
   );

@@ -34,6 +34,6 @@ export default function WorkbookPage() {
       <summary>راهنما، پروژه‌های فصل و مرورهای تلفیقی</summary>
       <SourceGuide sections={getWorkbookGuide()} />
     </details>
-    <div className="workbook-download-note"><p>نوشتن روی کاغذ را ترجیح می‌دهید؟</p><Link href="/library#downloads">دریافت فایل دفتر تمرین</Link></div>
+    <div className="workbook-download-note"><p>نوشتن روی کاغذ را ترجیح می‌دهید؟</p><Link href="/library#downloads">وضعیت نسخهٔ PDF دفتر تمرین</Link></div>
   </div>;
 }

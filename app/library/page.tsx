@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getGlossary, getReferences, getBookGuide, getManifest } from '@/lib/content';
 import { SourceGuide } from '@/components/course/source-guide';
 import { SourcesList } from '@/components/course/reference-text';
-import { DownloadCard } from '@/components/library/download-card';
 import { LibraryPageClient } from './page-client';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/library' },
   title: 'کتابخانه',
-  description: 'دانلود کتاب و دفتر تمرین، واژه‌نامه و منابع مطالعاتی دوره جامع کارآفرینی.',
+  description: 'کتاب و دفتر تمرین، واژه‌نامه و منابع مطالعاتی دوره جامع کارآفرینی.',
 };
 
 export default function LibraryPage() {
@@ -24,17 +24,20 @@ export default function LibraryPage() {
         <h1 className="mt-2 text-3xl font-bold text-foreground">کتابخانه دوره</h1>
         <p className="mt-3 max-w-xl leading-7 text-muted-foreground">نسخه کامل کتاب را همراه داشته باشید، معنای یک واژه را پیدا کنید یا منبع یک مطلب را بیشتر بخوانید.</p>
         <nav aria-label="بخش‌های کتابخانه" className="library-jump-nav">
-          <a href="#downloads">دانلود فایل‌ها</a><a href="#glossary">واژه‌نامه</a><a href="#guides">راهنما و پیوست‌ها</a><a href="#references">منابع</a>
+          <a href="#downloads">نسخهٔ PDF</a><a href="#glossary">واژه‌نامه</a><a href="#guides">راهنما و پیوست‌ها</a><a href="#references">منابع</a>
         </nav>
       </header>
 
       <section id="downloads" className="library-section" aria-labelledby="downloads-heading">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 id="downloads-heading" className="text-xl font-bold">کتاب و دفتر تمرین</h2><span className="rounded-full bg-secondary px-3 py-1 text-sm text-muted-foreground">نسخه {version}</span></div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <DownloadCard title="کتاب جامع کارآفرینی" description="متن کامل شانزده فصل؛ برای مطالعه و نگهداری آفلاین." filename="book.docx" fileType="DOCX" href="/downloads/book.docx" />
-          <DownloadCard title="دفتر تمرین جامع" description="برگه‌های تمرین، پروژه‌های فصل و تمرین‌های یکپارچه؛ آماده تکمیل و چاپ." filename="workbook.docx" fileType="DOCX" href="/downloads/workbook.docx" />
+        <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+          <h3 className="font-semibold text-foreground">نسخهٔ PDF به‌زودی در دسترس خواهد بود</h3>
+          <p className="mt-2 leading-8 text-muted-foreground">فایل‌های PDF کتاب و دفتر تمرین در حال آماده‌سازی‌اند. تا آن زمان، متن کامل دوره و تمرین‌ها همین‌جا در دسترس شماست.</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/course" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">مطالعهٔ دوره</Link>
+            <Link href="/workbook" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground">رفتن به دفتر تمرین</Link>
+          </div>
         </div>
-        <p className="mt-3 text-sm leading-7 text-muted-foreground">فایل‌های دانلود برای استفاده آموزشی و شخصی آزاد هستند. برای استفاده تجاری با صاحب پروژه تماس بگیرید.</p>
       </section>
 
       <section className="library-section"><LibraryPageClient terms={glossary} /></section>
