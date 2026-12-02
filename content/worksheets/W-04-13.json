@@ -1,0 +1,210 @@
+{
+  "id": "W-04-13",
+  "chapterId": 4,
+  "sequenceInChapter": 13,
+  "title": "دفتر فرض و نسخه بعد",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرض",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اجزای درگیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر اگر غلط",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "آزمون",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرض",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "معیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سقف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "موعد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بیانیه نسخه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "آنچه اکنون انتخاب شده",
+          "col2": ""
+        },
+        {
+          "col1": "آنچه موقت است",
+          "col2": ""
+        },
+        {
+          "col1": "آنچه رد/خارج از دامنه است",
+          "col2": ""
+        },
+        {
+          "col1": "شرط حرکت به نسخه بعد",
+          "col2": ""
+        },
+        {
+          "col1": "تاریخ و مسئول بازبینی",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch04-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "یک فرض با اثر بالا و شاهد ضعیف را انتخاب کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «فرض» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «فرض» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

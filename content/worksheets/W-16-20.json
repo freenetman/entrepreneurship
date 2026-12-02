@@ -1,0 +1,81 @@
+{
+  "id": "W-16-20",
+  "chapterId": 16,
+  "sequenceInChapter": 20,
+  "title": "دفاع ۱۰دقیقه‌ای",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "پیام اصلی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مسئله/فرصت",
+          "col2": "۱ دقیقه",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مشتری/شواهد",
+          "col2": "۲ دقیقه",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مدل/بازار",
+          "col2": "۲ دقیقه",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "اجرا/تیم",
+          "col2": "۲ دقیقه",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "مالی/ریسک/درخواست",
+          "col2": "۳ دقیقه",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "در تمرین دفاع ۱۰دقیقه‌ای، منطق تصمیم را فشرده و روشن ارائه کنید؛ جزئیات و شواهد را برای پرسش‌ها در پیوست نگه دارید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

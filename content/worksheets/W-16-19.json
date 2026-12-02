@@ -1,0 +1,65 @@
+{
+  "id": "W-16-19",
+  "chapterId": 16,
+  "sequenceInChapter": 19,
+  "title": "خلاصه اجرایی",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جزء",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نسخه کوتاه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مسئله/فرصت",
+          "col2": ""
+        },
+        {
+          "col1": "مشتری/ارزش",
+          "col2": ""
+        },
+        {
+          "col1": "مدل/شواهد",
+          "col2": ""
+        },
+        {
+          "col1": "تیم/وضعیت",
+          "col2": ""
+        },
+        {
+          "col1": "اعداد/نیاز",
+          "col2": ""
+        },
+        {
+          "col1": "ریسک/درخواست تصمیم",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "پس از تکمیل سند، در یک تا دو صفحه منطق و درخواست تصمیم را جمع کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

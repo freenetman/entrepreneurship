@@ -1,0 +1,81 @@
+{
+  "id": "W-09-15",
+  "chapterId": 9,
+  "sequenceInChapter": 15,
+  "title": "داشبورد شبکه",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "سنجه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "خط مبنا",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هدف/آستانه",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "دوره مرور",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "گفت‌وگوی باکیفیت",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "معرفی مرتبط",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "وعده انجام‌شده",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "زمان رسیدن به فرد مناسب",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "همکاری واقعی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch09-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "خروجی را بسنجید، نه تعداد مخاطبان را."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

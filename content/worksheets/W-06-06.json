@@ -1,0 +1,208 @@
+{
+  "id": "W-06-06",
+  "chapterId": 6,
+  "sequenceInChapter": 6,
+  "title": "نقشه قرارداد و تعهد",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "رابطه/طرف",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سند",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تعهد ما",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تعهد طرف",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "ریسک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۹",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۱۰",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "رابطه/طرف",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک/موعد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "خروج",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۹",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۱۰",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch06-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "هر رابطه مهم را به سند، تعهد، مالک و خروج وصل کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «رابطه/طرف» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «رابطه/طرف» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "W-13-15",
+  "chapterId": 13,
+  "sequenceInChapter": 15,
+  "title": "پایش و اجرا",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "دارایی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه چیزی پایش شود؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "کانال/تناوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مسیر واکنش",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch13-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "پس از ثبت/تصمیم حفاظت، پایش و واکنش را طراحی کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

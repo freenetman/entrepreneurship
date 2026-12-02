@@ -1,0 +1,81 @@
+{
+  "id": "W-16-08",
+  "chapterId": 16,
+  "sequenceInChapter": 8,
+  "title": "برنامه بازاریابی و فروش",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام/کانال",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاخص",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "فرض/منبع",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "آگاهی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "جذب/سرنخ",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "ارزیابی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "فروش",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "نگهداشت/معرفی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بازار هدف، جایگاه، کانال، تبدیل و فروش را به شاخص وصل کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

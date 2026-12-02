@@ -1,0 +1,199 @@
+{
+  "id": "W-08-05",
+  "chapterId": 8,
+  "sequenceInChapter": 5,
+  "title": "واحد تصمیم و زمینه خرید",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شخص/سمت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نتیجه مطلوب",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نگرانی/ریسک",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "قدرت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کاربر",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "خریدار",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تأییدکننده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "اثرگذار",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مانع/حافظ وضع موجود",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فرد متأثر خاموش",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد لازم",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "گام بعد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "کاربر",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "خریدار",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "تأییدکننده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "اثرگذار",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مانع/حافظ وضع موجود",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "فرد متأثر خاموش",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "زمینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "محرک آغاز تصمیم",
+          "col2": ""
+        },
+        {
+          "col1": "هزینه تعویق",
+          "col2": ""
+        },
+        {
+          "col1": "دوره و مراحل تصمیم",
+          "col2": ""
+        },
+        {
+          "col1": "جایگزین‌های واقعی",
+          "col2": ""
+        },
+        {
+          "col1": "شرط اعتماد",
+          "col2": ""
+        },
+        {
+          "col1": "شرط رد فوری",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نقش» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

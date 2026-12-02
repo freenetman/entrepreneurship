@@ -1,0 +1,2125 @@
+{
+  "generatedAt": "2026-11-29T14:48:17.342Z",
+  "contentVersion": "2.1",
+  "titlePageContent": {
+    "book": "کتاب جامع کارآفرینی فارسی",
+    "workbook": "(see extraction logs)"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "slug": "chapter-01",
+      "title": "فصل اول کارآفرینی واقعاً چیست و آیا برای من مناسب است؟",
+      "description": "تعریف عملی کارآفرینی، سنجش انگیزه‌ها و منابع، شناخت عدم‌قطعیت و انتخاب گامی کوچک و آگاهانه برای آغاز مسیر.",
+      "worksheetCount": 9,
+      "coreWorksheetCount": 7,
+      "estimatedReadMinutes": 18
+    },
+    {
+      "id": 2,
+      "slug": "chapter-02",
+      "title": "فصل دوم ایده‌ام واقعاً یک فرصت است؟",
+      "description": "تبدیل ایده به فرصت واقعی از طریق تحلیل بازار، نیاز مشتری و ارزیابی پتانسیل تجاری",
+      "worksheetCount": 12,
+      "coreWorksheetCount": 10,
+      "estimatedReadMinutes": 25
+    },
+    {
+      "id": 3,
+      "slug": "chapter-03",
+      "title": "فصل سوم این فرصت واقعاً شدنی است؟",
+      "description": "سنجش امکان‌پذیری فرصت از نظر فنی، مالی، بازار و عملیاتی پیش از سرمایه‌گذاری",
+      "worksheetCount": 16,
+      "coreWorksheetCount": 14,
+      "estimatedReadMinutes": 30
+    },
+    {
+      "id": 4,
+      "slug": "chapter-04",
+      "title": "فصل چهارم کسب‌وکار چگونه واقعاً کار می‌کند؟",
+      "description": "آشنایی با مدل کسب‌وکار، چرخه درآمد، هزینه‌ها و نحوه ایجاد ارزش پایدار",
+      "worksheetCount": 13,
+      "coreWorksheetCount": 11,
+      "estimatedReadMinutes": 19
+    },
+    {
+      "id": 5,
+      "slug": "chapter-05",
+      "title": "فصل پنجم در چه زمینی بازی می‌کنید؟",
+      "description": "تحلیل محیط رقابتی، شناسایی بازیگران کلیدی و انتخاب جایگاه استراتژیک",
+      "worksheetCount": 12,
+      "coreWorksheetCount": 10,
+      "estimatedReadMinutes": 16
+    },
+    {
+      "id": 6,
+      "slug": "chapter-06",
+      "title": "فصل ششم پیش از امضا و ثبت، چه چیزی باید روشن باشد؟",
+      "description": "آشنایی با الزامات حقوقی، قراردادها و ساختارهای مالکیت پیش از ثبت رسمی",
+      "worksheetCount": 12,
+      "coreWorksheetCount": 10,
+      "estimatedReadMinutes": 17
+    },
+    {
+      "id": 7,
+      "slug": "chapter-07",
+      "title": "فصل هفتم وقتی کار درست هزینه دارد، چگونه تصمیم بگیریم؟",
+      "description": "تصمیم‌گیری اخلاقی، بررسی اثر تصمیم بر ذی‌نفعان و طراحی کنترل‌های عملیاتی",
+      "worksheetCount": 13,
+      "coreWorksheetCount": 10,
+      "estimatedReadMinutes": 20
+    },
+    {
+      "id": 8,
+      "slug": "chapter-08",
+      "title": "فصل هشتم بازاریابی و فروش آزمون‌پذیر: چگونه انتخاب بازار را به تعهد قابل‌تحویل تبدیل کنیم؟",
+      "description": "طراحی استراتژی بازاریابی آزمون‌پذیر، تعریف بازار هدف و ایجاد تعهدات قابل سنجش",
+      "worksheetCount": 22,
+      "coreWorksheetCount": 20,
+      "estimatedReadMinutes": 27
+    },
+    {
+      "id": 9,
+      "slug": "chapter-09",
+      "title": "فصل نهم شبکه‌سازی را چگونه به سرمایه رابطه‌ای تبدیل کنیم؟",
+      "description": "ایجاد و مدیریت شبکه ارتباطی موثر به عنوان سرمایه رابطه‌ای کسب‌وکار",
+      "worksheetCount": 16,
+      "coreWorksheetCount": 13,
+      "estimatedReadMinutes": 12
+    },
+    {
+      "id": 10,
+      "slug": "chapter-10",
+      "title": "فصل دهم پول کسب‌وکار را چگونه بفهمیم و مدیریت کنیم؟",
+      "description": "مدیریت مالی کسب‌وکار: درک صورت‌های مالی، جریان نقدی و تصمیم‌گیری مالی",
+      "worksheetCount": 18,
+      "coreWorksheetCount": 13,
+      "estimatedReadMinutes": 14
+    },
+    {
+      "id": 11,
+      "slug": "chapter-11",
+      "title": "فصل یازدهم پول را از کجا بیاوریم و کدام منبع مالی واقعاً به کسب‌وکار ما می‌خورد؟",
+      "description": "آشنایی با منابع تامین مالی: وام، سرمایه‌گذار، کرادفاندینگ و انتخاب مناسب‌ترین گزینه",
+      "worksheetCount": 21,
+      "coreWorksheetCount": 15,
+      "estimatedReadMinutes": 16
+    },
+    {
+      "id": 12,
+      "slug": "chapter-12",
+      "title": "فصل دوازدهم چطور نوآوری را از ایده به نتیجه قابل استفاده تبدیل کنیم؟",
+      "description": "مدیریت نوآوری: از ایده تا محصول قابل استفاده از طریق فرآیند ساختارمند",
+      "worksheetCount": 18,
+      "coreWorksheetCount": 13,
+      "estimatedReadMinutes": 13
+    },
+    {
+      "id": 13,
+      "slug": "chapter-13",
+      "title": "فصل سیزدهم چه چیزی از کسب‌وکار من باید محافظت شود و چگونه؟",
+      "description": "حمایت از دارایی‌های فکری: برند، اختراع، اسرار تجاری و مدیریت ریسک",
+      "worksheetCount": 18,
+      "coreWorksheetCount": 14,
+      "estimatedReadMinutes": 15
+    },
+    {
+      "id": 14,
+      "slug": "chapter-14",
+      "title": "فصل چهاردهم اداره تکرارپذیر کسب‌وکار: چگونه وابستگی خطرناک به افراد را کم کنیم؟",
+      "description": "ایجاد فرآیندهای تکرارپذیر برای کاهش وابستگی به افراد کلیدی و پایداری عملیاتی",
+      "worksheetCount": 28,
+      "coreWorksheetCount": 25,
+      "estimatedReadMinutes": 20
+    },
+    {
+      "id": 15,
+      "slug": "chapter-15",
+      "title": "فصل پانزدهم رشد پایدار و تاب‌آور: چه چیزی، چرا و با چه ظرفیتی؟",
+      "description": "استراتژی رشد پایدار: تعیین چه چیزی را، چرا و با چه ظرفیتی رشد دهیم",
+      "worksheetCount": 28,
+      "coreWorksheetCount": 19,
+      "estimatedReadMinutes": 17
+    },
+    {
+      "id": 16,
+      "slug": "chapter-16",
+      "title": "فصل شانزدهم برنامه کسب‌وکار: چگونه همه تصمیم‌ها را در یک منطق واحد جمع کنیم؟",
+      "description": "تدوین برنامه کسب‌وکار جامع که همه تصمیم‌ها را در یک منطق واحد یکپارچه می‌کند",
+      "worksheetCount": 24,
+      "coreWorksheetCount": 22,
+      "estimatedReadMinutes": 14
+    }
+  ],
+  "worksheets": [
+    {
+      "id": "W-01-01",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "تعریف اولیه و نهایی",
+      "category": "core"
+    },
+    {
+      "id": "W-01-02",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "نقش مطلوب من",
+      "category": "advanced"
+    },
+    {
+      "id": "W-01-03",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "نقشه خلق ارزش",
+      "category": "core"
+    },
+    {
+      "id": "W-01-04",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "قابلیت‌های من",
+      "category": "core"
+    },
+    {
+      "id": "W-01-05",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "انگیزه‌ها و بده‌بستان‌ها",
+      "category": "advanced"
+    },
+    {
+      "id": "W-01-06",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "موجودی امکانات",
+      "category": "core"
+    },
+    {
+      "id": "W-01-07",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "نقشه عدم‌قطعیت",
+      "category": "core"
+    },
+    {
+      "id": "W-01-08",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "گام هفت‌روزه",
+      "category": "core"
+    },
+    {
+      "id": "W-01-09",
+      "chapterId": 1,
+      "chapterSlug": "chapter-01",
+      "title": "تصمیم موقت",
+      "category": "core"
+    },
+    {
+      "id": "W-02-01",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "کالبدشکافی ایده",
+      "category": "core"
+    },
+    {
+      "id": "W-02-02",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "رصد سیگنال‌های فرصت",
+      "category": "core"
+    },
+    {
+      "id": "W-02-03",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "تعریف گروه اولیه",
+      "category": "core"
+    },
+    {
+      "id": "W-02-04",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "طرح دور کشف",
+      "category": "core"
+    },
+    {
+      "id": "W-02-05",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "جذب مشارکت‌کنندگان",
+      "category": "optional"
+    },
+    {
+      "id": "W-02-06",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "راهنمای مصاحبه و رضایت",
+      "category": "core"
+    },
+    {
+      "id": "W-02-07",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "یادداشت جلسه",
+      "category": "core"
+    },
+    {
+      "id": "W-02-08",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "نقشه تجربه و مشاهده",
+      "category": "advanced"
+    },
+    {
+      "id": "W-02-09",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "ترکیب شواهد",
+      "category": "core"
+    },
+    {
+      "id": "W-02-10",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "کار مشتری و صورت مسئله",
+      "category": "core"
+    },
+    {
+      "id": "W-02-11",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "فرض حیاتی و کارت آزمایش",
+      "category": "core"
+    },
+    {
+      "id": "W-02-12",
+      "chapterId": 2,
+      "chapterSlug": "chapter-02",
+      "title": "نمونه، قیمت و تصمیم",
+      "category": "core"
+    },
+    {
+      "id": "W-03-01",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "تصمیم، گزینه‌ها و دامنه",
+      "category": "core"
+    },
+    {
+      "id": "W-03-02",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "دفتر ادعا و شواهد",
+      "category": "core"
+    },
+    {
+      "id": "W-03-03",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "غربال هفت بُعد",
+      "category": "core"
+    },
+    {
+      "id": "W-03-04",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "محدودیت‌ها و معیارهای توقف",
+      "category": "core"
+    },
+    {
+      "id": "W-03-05",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "بازار ورودی پایین‌به‌بالا",
+      "category": "core"
+    },
+    {
+      "id": "W-03-06",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "زنجیره پذیرش و دسترسی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-03-07",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "مرز راه‌حل و معیار پذیرش",
+      "category": "core"
+    },
+    {
+      "id": "W-03-08",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "وابستگی و آزمون فنی",
+      "category": "core"
+    },
+    {
+      "id": "W-03-09",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "جریان عملیات و ظرفیت",
+      "category": "core"
+    },
+    {
+      "id": "W-03-10",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "منابع، تیم و شکاف",
+      "category": "core"
+    },
+    {
+      "id": "W-03-11",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "غربال مسئولیت و الزام",
+      "category": "core"
+    },
+    {
+      "id": "W-03-12",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "هزینه، اقتصاد واحد و نقد",
+      "category": "core"
+    },
+    {
+      "id": "W-03-13",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "سناریو، حساسیت و ارزش مرزی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-03-14",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "ثبت ریسک و پیش‌مرگ",
+      "category": "core"
+    },
+    {
+      "id": "W-03-15",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "نقشه آزمون‌های امکان‌پذیری",
+      "category": "core"
+    },
+    {
+      "id": "W-03-16",
+      "chapterId": 3,
+      "chapterSlug": "chapter-03",
+      "title": "یادداشت تصمیم امکان‌پذیری",
+      "category": "core"
+    },
+    {
+      "id": "W-04-01",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "مرز نسخه مدل",
+      "category": "core"
+    },
+    {
+      "id": "W-04-02",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "بخش مشتری و نقش‌ها",
+      "category": "core"
+    },
+    {
+      "id": "W-04-03",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "ارزش پیشنهادی",
+      "category": "core"
+    },
+    {
+      "id": "W-04-04",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "مسیر کانال",
+      "category": "core"
+    },
+    {
+      "id": "W-04-05",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "سازوکار رابطه",
+      "category": "core"
+    },
+    {
+      "id": "W-04-06",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "جریان‌های درآمد",
+      "category": "core"
+    },
+    {
+      "id": "W-04-07",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "فعالیت‌های کلیدی",
+      "category": "core"
+    },
+    {
+      "id": "W-04-08",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "منابع و قابلیت‌های کلیدی",
+      "category": "core"
+    },
+    {
+      "id": "W-04-09",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "شرکا و وابستگی‌ها",
+      "category": "core"
+    },
+    {
+      "id": "W-04-10",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "محرک‌های هزینه و ظرفیت",
+      "category": "core"
+    },
+    {
+      "id": "W-04-11",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "سه جریان مدل",
+      "category": "advanced"
+    },
+    {
+      "id": "W-04-12",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "آزمون انسجام و تناقض",
+      "category": "core"
+    },
+    {
+      "id": "W-04-13",
+      "chapterId": 4,
+      "chapterSlug": "chapter-04",
+      "title": "دفتر فرض و نسخه بعد",
+      "category": "advanced"
+    },
+    {
+      "id": "W-05-01",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "پرسش تصمیم و مرز بازار",
+      "category": "core"
+    },
+    {
+      "id": "W-05-02",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "نقشه داده و اعتبار منابع",
+      "category": "core"
+    },
+    {
+      "id": "W-05-03",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "رصد انتخابی محیط",
+      "category": "optional"
+    },
+    {
+      "id": "W-05-04",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "نقشه زنجیره ارزش و قدرت",
+      "category": "core"
+    },
+    {
+      "id": "W-05-05",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "پنج فشار صنعت",
+      "category": "core"
+    },
+    {
+      "id": "W-05-06",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "عرصه جایگزین و وضع موجود",
+      "category": "core"
+    },
+    {
+      "id": "W-05-07",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "معیار خرید و مقایسه رقبا",
+      "category": "core"
+    },
+    {
+      "id": "W-05-08",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "فرایند و رفتار خرید",
+      "category": "core"
+    },
+    {
+      "id": "W-05-09",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "برآورد پایین‌به‌بالای تقاضا",
+      "category": "core"
+    },
+    {
+      "id": "W-05-10",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "مثلث‌بندی برآوردها",
+      "category": "core"
+    },
+    {
+      "id": "W-05-11",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "سناریو و هشدار زودهنگام",
+      "category": "advanced"
+    },
+    {
+      "id": "W-05-12",
+      "chapterId": 5,
+      "chapterSlug": "chapter-05",
+      "title": "پیامد راهبردی و تصمیم",
+      "category": "core"
+    },
+    {
+      "id": "W-06-01",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "نقشه رخدادهای حقوقی مدل",
+      "category": "core"
+    },
+    {
+      "id": "W-06-02",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "نقشه حوزه و مرجع",
+      "category": "core"
+    },
+    {
+      "id": "W-06-03",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "مقایسه گزینه‌های ساختار",
+      "category": "advanced"
+    },
+    {
+      "id": "W-06-04",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "توافق بنیان‌گذاران",
+      "category": "core"
+    },
+    {
+      "id": "W-06-05",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "ماتریس اختیار و تأیید",
+      "category": "core"
+    },
+    {
+      "id": "W-06-06",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "نقشه قرارداد و تعهد",
+      "category": "core"
+    },
+    {
+      "id": "W-06-07",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "بازبینی یک قرارداد مهم",
+      "category": "core"
+    },
+    {
+      "id": "W-06-08",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "مجوز، محصول و مصرف‌کننده",
+      "category": "core"
+    },
+    {
+      "id": "W-06-09",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "نقشه نیروی کار",
+      "category": "optional"
+    },
+    {
+      "id": "W-06-10",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "فهرست دارایی فکری",
+      "category": "core"
+    },
+    {
+      "id": "W-06-11",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "چرخه داده و رخداد",
+      "category": "core"
+    },
+    {
+      "id": "W-06-12",
+      "chapterId": 6,
+      "chapterSlug": "chapter-06",
+      "title": "تقویم تعهد، خروج و بسته مشاوره",
+      "category": "core"
+    },
+    {
+      "id": "W-07-01",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "تعریف پرونده و تصمیم",
+      "category": "core"
+    },
+    {
+      "id": "W-07-02",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "زنجیره تصمیم تا اثر",
+      "category": "core"
+    },
+    {
+      "id": "W-07-03",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "نقشه ذی‌نفع و قدرت",
+      "category": "core"
+    },
+    {
+      "id": "W-07-04",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "اولویت اثرها",
+      "category": "core"
+    },
+    {
+      "id": "W-07-05",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "تشخیص وضعیت و تعارض منافع",
+      "category": "advanced"
+    },
+    {
+      "id": "W-07-06",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "ساخت گزینه‌ها و دروازه توقف",
+      "category": "core"
+    },
+    {
+      "id": "W-07-07",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "ماتریس هشت آزمون",
+      "category": "core"
+    },
+    {
+      "id": "W-07-08",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "ممیزی وعده، داده و اختیار",
+      "category": "core"
+    },
+    {
+      "id": "W-07-09",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "از اصل تا کنترل",
+      "category": "core"
+    },
+    {
+      "id": "W-07-10",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "مشوق و فرهنگ",
+      "category": "advanced"
+    },
+    {
+      "id": "W-07-11",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "مسیر گزارش نگرانی",
+      "category": "core"
+    },
+    {
+      "id": "W-07-12",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "رخداد و جبران",
+      "category": "core"
+    },
+    {
+      "id": "W-07-13",
+      "chapterId": 7,
+      "chapterSlug": "chapter-07",
+      "title": "چرخه، داشبورد و برنامه سی‌روزه",
+      "category": "optional"
+    },
+    {
+      "id": "W-08-01",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "تعریف پرونده و خط مبنا",
+      "category": "core"
+    },
+    {
+      "id": "W-08-02",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "از شاهد تا فرضیه",
+      "category": "core"
+    },
+    {
+      "id": "W-08-03",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "ساخت بخش‌های بازار",
+      "category": "core"
+    },
+    {
+      "id": "W-08-04",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "امتیازدهی و انتخاب بازار هدف",
+      "category": "core"
+    },
+    {
+      "id": "W-08-05",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "واحد تصمیم و زمینه خرید",
+      "category": "core"
+    },
+    {
+      "id": "W-08-06",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "جایگاه و آزمون فهم",
+      "category": "core"
+    },
+    {
+      "id": "W-08-07",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "معماری پیشنهاد",
+      "category": "core"
+    },
+    {
+      "id": "W-08-08",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "دفتر ادعا و شاهد",
+      "category": "core"
+    },
+    {
+      "id": "W-08-09",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "انتخاب کانال و نقش آن",
+      "category": "core"
+    },
+    {
+      "id": "W-08-10",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "نقشه سفر و اصطکاک",
+      "category": "core"
+    },
+    {
+      "id": "W-08-11",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "سبد و اولویت آزمایش‌ها",
+      "category": "advanced"
+    },
+    {
+      "id": "W-08-12",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "کارت آزمایش و ثبت نتیجه",
+      "category": "core"
+    },
+    {
+      "id": "W-08-13",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "درخت معیار و اقتصاد",
+      "category": "core"
+    },
+    {
+      "id": "W-08-14",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "برنامه ۹۰روزه و مرور هفتگی",
+      "category": "core"
+    },
+    {
+      "id": "W-08-15",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "تعریف قیف و شرط عبور",
+      "category": "core"
+    },
+    {
+      "id": "W-08-16",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "تشخیص تناسب مشتری",
+      "category": "core"
+    },
+    {
+      "id": "W-08-17",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "گفت‌وگوی کشف فروش",
+      "category": "core"
+    },
+    {
+      "id": "W-08-18",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "نقشه تصمیم خرید",
+      "category": "core"
+    },
+    {
+      "id": "W-08-19",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "کنترل پیشنهاد تجاری",
+      "category": "core"
+    },
+    {
+      "id": "W-08-20",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "ثبت اعتراض و بده‌بستان مذاکره",
+      "category": "advanced"
+    },
+    {
+      "id": "W-08-21",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "تحویل فروش به عملیات",
+      "category": "core"
+    },
+    {
+      "id": "W-08-22",
+      "chapterId": 8,
+      "chapterSlug": "chapter-08",
+      "title": "تحلیل برد/باخت و آزمایش ۳۰روزه",
+      "category": "core"
+    },
+    {
+      "id": "W-09-01",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "خط مبنا و سه تصمیم ۹۰روزه",
+      "category": "core"
+    },
+    {
+      "id": "W-09-02",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "نقشه نیازهای رابطه‌ای",
+      "category": "core"
+    },
+    {
+      "id": "W-09-03",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "موجودی شبکه فعلی",
+      "category": "core"
+    },
+    {
+      "id": "W-09-04",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "سه حلقه ذی‌نفعان",
+      "category": "core"
+    },
+    {
+      "id": "W-09-05",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "اولویت رابطه‌ها",
+      "category": "core"
+    },
+    {
+      "id": "W-09-06",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "مسیر معرفی گرم",
+      "category": "core"
+    },
+    {
+      "id": "W-09-07",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "معرفی کوتاه خود",
+      "category": "core"
+    },
+    {
+      "id": "W-09-08",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "درخواست مشخص",
+      "category": "core"
+    },
+    {
+      "id": "W-09-09",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "معرفی دو نفر",
+      "category": "core"
+    },
+    {
+      "id": "W-09-10",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "آمادگی رویداد",
+      "category": "optional"
+    },
+    {
+      "id": "W-09-11",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "ثبت گفت‌وگوی شبکه",
+      "category": "core"
+    },
+    {
+      "id": "W-09-12",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "پیگیری ۲۴ تا ۷۲ ساعت",
+      "category": "core"
+    },
+    {
+      "id": "W-09-13",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "شبکه دیجیتال",
+      "category": "optional"
+    },
+    {
+      "id": "W-09-14",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "مرزهای اخلاقی شبکه",
+      "category": "advanced"
+    },
+    {
+      "id": "W-09-15",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "داشبورد شبکه",
+      "category": "core"
+    },
+    {
+      "id": "W-09-16",
+      "chapterId": 9,
+      "chapterSlug": "chapter-09",
+      "title": "برنامه ۹۰روزه شبکه",
+      "category": "core"
+    },
+    {
+      "id": "W-10-01",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "خط مبنای کنترل مالی",
+      "category": "core"
+    },
+    {
+      "id": "W-10-02",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "صورت وضعیت مالی ساده",
+      "category": "core"
+    },
+    {
+      "id": "W-10-03",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "صورت سود و زیان ساده",
+      "category": "core"
+    },
+    {
+      "id": "W-10-04",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "نقشه جریان نقد",
+      "category": "core"
+    },
+    {
+      "id": "W-10-05",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "سرمایه ثابت",
+      "category": "core"
+    },
+    {
+      "id": "W-10-06",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "سرمایه در گردش",
+      "category": "core"
+    },
+    {
+      "id": "W-10-07",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "چرخه تبدیل نقد",
+      "category": "core"
+    },
+    {
+      "id": "W-10-08",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "مدیریت مطالبات",
+      "category": "core"
+    },
+    {
+      "id": "W-10-09",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "مدیریت موجودی",
+      "category": "optional"
+    },
+    {
+      "id": "W-10-10",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "بودجه نقدی ۱۲ هفته‌ای",
+      "category": "core"
+    },
+    {
+      "id": "W-10-11",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "سه سناریوی مالی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-10-12",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "هزینه ثابت و متغیر",
+      "category": "core"
+    },
+    {
+      "id": "W-10-13",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "حاشیه مشارکت",
+      "category": "core"
+    },
+    {
+      "id": "W-10-14",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "نقطه سربه‌سر",
+      "category": "core"
+    },
+    {
+      "id": "W-10-15",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "حاشیه ایمنی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-10-16",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "نسبت‌ها و علامت‌های هشدار",
+      "category": "advanced"
+    },
+    {
+      "id": "W-10-17",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "داشبورد مالی کوچک",
+      "category": "advanced"
+    },
+    {
+      "id": "W-10-18",
+      "chapterId": 10,
+      "chapterSlug": "chapter-10",
+      "title": "ثبت هشدار و اقدام",
+      "category": "core"
+    },
+    {
+      "id": "W-11-01",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "تعریف مسئله تأمین مالی",
+      "category": "core"
+    },
+    {
+      "id": "W-11-02",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "کوچک‌کردن نیاز",
+      "category": "core"
+    },
+    {
+      "id": "W-11-03",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "کاربرد وجوه",
+      "category": "core"
+    },
+    {
+      "id": "W-11-04",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "چهار خانواده منابع",
+      "category": "core"
+    },
+    {
+      "id": "W-11-05",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "هزینه واقعی بدهی",
+      "category": "core"
+    },
+    {
+      "id": "W-11-06",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "ظرفیت بازپرداخت",
+      "category": "core"
+    },
+    {
+      "id": "W-11-07",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "رقیق‌شدن مالکیت",
+      "category": "core"
+    },
+    {
+      "id": "W-11-08",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "کنترل و هم‌راستایی",
+      "category": "core"
+    },
+    {
+      "id": "W-11-09",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "تناسب نوع سرمایه‌گذار",
+      "category": "core"
+    },
+    {
+      "id": "W-11-10",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "شواهد برای متقاعدسازی",
+      "category": "core"
+    },
+    {
+      "id": "W-11-11",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "مفروضات ارزش‌گذاری",
+      "category": "core"
+    },
+    {
+      "id": "W-11-12",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "لیزینگ و اجاره",
+      "category": "advanced"
+    },
+    {
+      "id": "W-11-13",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "تأمین مالی مطالبات",
+      "category": "advanced"
+    },
+    {
+      "id": "W-11-14",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "اعتبار تجاری و پیش‌پرداخت",
+      "category": "advanced"
+    },
+    {
+      "id": "W-11-15",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "تأمین مالی جمعی",
+      "category": "optional"
+    },
+    {
+      "id": "W-11-16",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "حمایت عمومی و بلاعوض",
+      "category": "optional"
+    },
+    {
+      "id": "W-11-17",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "خانواده و دوستان",
+      "category": "optional"
+    },
+    {
+      "id": "W-11-18",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "ماتریس انتخاب منبع",
+      "category": "core"
+    },
+    {
+      "id": "W-11-19",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "تأمین مالی مرحله‌ای",
+      "category": "core"
+    },
+    {
+      "id": "W-11-20",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "آمادگی مذاکره",
+      "category": "core"
+    },
+    {
+      "id": "W-11-21",
+      "chapterId": 11,
+      "chapterSlug": "chapter-11",
+      "title": "یادداشت تصمیم تأمین مالی",
+      "category": "core"
+    },
+    {
+      "id": "W-12-01",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "تعریف مسئله نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-02",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "تفکیک مفاهیم",
+      "category": "core"
+    },
+    {
+      "id": "W-12-03",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "نوع و شدت نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-04",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "سبد نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-05",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "فرض‌های حیاتی",
+      "category": "core"
+    },
+    {
+      "id": "W-12-06",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "کارت آزمایش نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-07",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "ثبت یادگیری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-08",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "جریان مرحله‌ای ابتکار",
+      "category": "core"
+    },
+    {
+      "id": "W-12-09",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "زیرساخت نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-10",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "نشانه‌های فرهنگ نوآوری",
+      "category": "advanced"
+    },
+    {
+      "id": "W-12-11",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "منابع داخلی نوآوری",
+      "category": "optional"
+    },
+    {
+      "id": "W-12-12",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "منابع خارجی نوآوری",
+      "category": "advanced"
+    },
+    {
+      "id": "W-12-13",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "ظرفیت جذب",
+      "category": "advanced"
+    },
+    {
+      "id": "W-12-14",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "انتقال و تطبیق",
+      "category": "optional"
+    },
+    {
+      "id": "W-12-15",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "زمان‌بندی نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-16",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "راهبرد نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-17",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "داشبورد نوآوری",
+      "category": "core"
+    },
+    {
+      "id": "W-12-18",
+      "chapterId": 12,
+      "chapterSlug": "chapter-12",
+      "title": "تصمیم توقف/ادامه/گسترش",
+      "category": "core"
+    },
+    {
+      "id": "W-13-01",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "فهرست دارایی‌های فکری",
+      "category": "core"
+    },
+    {
+      "id": "W-13-02",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "نگاشت دارایی به ابزار حفاظت",
+      "category": "core"
+    },
+    {
+      "id": "W-13-03",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "آثار و حق مؤلف",
+      "category": "core"
+    },
+    {
+      "id": "W-13-04",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "علامت و هویت بازار",
+      "category": "core"
+    },
+    {
+      "id": "W-13-05",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "راه‌حل فنی و امکان پتنت",
+      "category": "core"
+    },
+    {
+      "id": "W-13-06",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "طراحی صنعتی",
+      "category": "optional"
+    },
+    {
+      "id": "W-13-07",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "اسرار تجاری",
+      "category": "core"
+    },
+    {
+      "id": "W-13-08",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "ثبت یا محرمانگی",
+      "category": "core"
+    },
+    {
+      "id": "W-13-09",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "مالکیت در برابر سازندگی",
+      "category": "core"
+    },
+    {
+      "id": "W-13-10",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "استفاده از دارایی دیگران",
+      "category": "core"
+    },
+    {
+      "id": "W-13-11",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "مجوزدهی و انتقال",
+      "category": "core"
+    },
+    {
+      "id": "W-13-12",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "نقشه سرزمینی",
+      "category": "optional"
+    },
+    {
+      "id": "W-13-13",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "تقویم افشا و اقدام",
+      "category": "core"
+    },
+    {
+      "id": "W-13-14",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "سبد و بودجه حفاظت",
+      "category": "core"
+    },
+    {
+      "id": "W-13-15",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "پایش و اجرا",
+      "category": "advanced"
+    },
+    {
+      "id": "W-13-16",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "آمادگی سرمایه‌گذار/خریدار",
+      "category": "advanced"
+    },
+    {
+      "id": "W-13-17",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "درخت تصمیم حفاظت",
+      "category": "core"
+    },
+    {
+      "id": "W-13-18",
+      "chapterId": 13,
+      "chapterSlug": "chapter-13",
+      "title": "بسته سؤال برای متخصص",
+      "category": "core"
+    },
+    {
+      "id": "W-14-01",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "نقشه وابستگی به بنیان‌گذار",
+      "category": "core"
+    },
+    {
+      "id": "W-14-02",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "چهار نشانه شکنندگی",
+      "category": "core"
+    },
+    {
+      "id": "W-14-03",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "فهرست رسمیت‌بخشی",
+      "category": "core"
+    },
+    {
+      "id": "W-14-04",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "نقشه نقش تا نتیجه",
+      "category": "core"
+    },
+    {
+      "id": "W-14-05",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "مقایسه ساختار",
+      "category": "optional"
+    },
+    {
+      "id": "W-14-06",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "معماری تصمیم",
+      "category": "core"
+    },
+    {
+      "id": "W-14-07",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "مشارکت در تصمیم",
+      "category": "core"
+    },
+    {
+      "id": "W-14-08",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "برنامه ظرفیت نیروی انسانی",
+      "category": "core"
+    },
+    {
+      "id": "W-14-09",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "تحلیل نقش و استخدام",
+      "category": "core"
+    },
+    {
+      "id": "W-14-10",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "ورود و انتقال دانش",
+      "category": "core"
+    },
+    {
+      "id": "W-14-11",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "جبران خدمات",
+      "category": "core"
+    },
+    {
+      "id": "W-14-12",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "مدیریت عملکرد",
+      "category": "core"
+    },
+    {
+      "id": "W-14-13",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "بیانیه راهبرد",
+      "category": "core"
+    },
+    {
+      "id": "W-14-14",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "رهبری هزینه",
+      "category": "core"
+    },
+    {
+      "id": "W-14-15",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "تمایز",
+      "category": "advanced"
+    },
+    {
+      "id": "W-14-16",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "رویکرد تلفیقی و بده‌بستان",
+      "category": "advanced"
+    },
+    {
+      "id": "W-14-17",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "هم‌راستایی سازمان",
+      "category": "core"
+    },
+    {
+      "id": "W-14-18",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "برنامه واگذاری بنیان‌گذار",
+      "category": "core"
+    },
+    {
+      "id": "W-14-19",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "نقشه فرایند از وعده تا نتیجه",
+      "category": "core"
+    },
+    {
+      "id": "W-14-20",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "استاندارد کار و کنترل استثنا",
+      "category": "core"
+    },
+    {
+      "id": "W-14-21",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "ظرفیت قابل تعهد و گلوگاه",
+      "category": "core"
+    },
+    {
+      "id": "W-14-22",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "معیار پذیرش و کنترل کیفیت",
+      "category": "core"
+    },
+    {
+      "id": "W-14-23",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "ثبت خطا و دوباره‌کاری",
+      "category": "core"
+    },
+    {
+      "id": "W-14-24",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "تأمین‌کننده و سطح خدمت",
+      "category": "core"
+    },
+    {
+      "id": "W-14-25",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "رخداد عملیاتی و پاسخ",
+      "category": "core"
+    },
+    {
+      "id": "W-14-26",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "تداوم یک فرایند حیاتی",
+      "category": "core"
+    },
+    {
+      "id": "W-14-27",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "داشبورد کوچک عملیات",
+      "category": "core"
+    },
+    {
+      "id": "W-14-28",
+      "chapterId": 14,
+      "chapterSlug": "chapter-14",
+      "title": "چرخه بهبود و واگذاری کار",
+      "category": "core"
+    },
+    {
+      "id": "W-15-01",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "تعریف هدف رشد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-02",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "خط مبنای رشد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-03",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "رشد یا عدم رشد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-04",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "آمادگی بازار",
+      "category": "core"
+    },
+    {
+      "id": "W-15-05",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "آمادگی مالی و اقتصاد واحد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-06",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "آمادگی عملیات و ظرفیت",
+      "category": "core"
+    },
+    {
+      "id": "W-15-07",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "آمادگی تیم و مدیریت",
+      "category": "core"
+    },
+    {
+      "id": "W-15-08",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "ریسک‌های تشدیدشونده",
+      "category": "core"
+    },
+    {
+      "id": "W-15-09",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "رشد درونی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-10",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "یکپارچه‌سازی افقی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-11",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "یکپارچه‌سازی عمودی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-12",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "تنوع‌سازی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-13",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "برون‌سپاری",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-14",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "اتحاد راهبردی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-15",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "ادغام و تملک",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-16",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "ورود جغرافیایی/بین‌المللی",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-17",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "فرانچایز",
+      "category": "advanced"
+    },
+    {
+      "id": "W-15-18",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "ماتریس بده‌بستان مسیر رشد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-19",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "رشد مرحله‌ای",
+      "category": "core"
+    },
+    {
+      "id": "W-15-20",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "داشبورد رشد سالم",
+      "category": "core"
+    },
+    {
+      "id": "W-15-21",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "یادداشت تصمیم رشد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-22",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "نقشه اثرات و سنجه‌های پایداری",
+      "category": "core"
+    },
+    {
+      "id": "W-15-23",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "وابستگی‌های مشترک و تمرکز",
+      "category": "core"
+    },
+    {
+      "id": "W-15-24",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "تحلیل اثر وقفه",
+      "category": "core"
+    },
+    {
+      "id": "W-15-25",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "برنامه تداوم حداقلی",
+      "category": "core"
+    },
+    {
+      "id": "W-15-26",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "آزمون فشار نقدی رشد",
+      "category": "core"
+    },
+    {
+      "id": "W-15-27",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "گزارش تمرین بازیابی",
+      "category": "core"
+    },
+    {
+      "id": "W-15-28",
+      "chapterId": 15,
+      "chapterSlug": "chapter-15",
+      "title": "دروازه رشد و شرط ازسرگیری",
+      "category": "core"
+    },
+    {
+      "id": "W-16-01",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "مخاطب و تصمیم برنامه",
+      "category": "core"
+    },
+    {
+      "id": "W-16-02",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "جدول مفروضات و شواهد",
+      "category": "core"
+    },
+    {
+      "id": "W-16-03",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "مسئله و فرصت",
+      "category": "core"
+    },
+    {
+      "id": "W-16-04",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "مشتری و ارزش پیشنهادی",
+      "category": "core"
+    },
+    {
+      "id": "W-16-05",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "بازار، صنعت و رقابت",
+      "category": "core"
+    },
+    {
+      "id": "W-16-06",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "مدل کسب‌وکار و درآمد",
+      "category": "core"
+    },
+    {
+      "id": "W-16-07",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "محصول/خدمت و وضعیت واقعی",
+      "category": "core"
+    },
+    {
+      "id": "W-16-08",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "برنامه بازاریابی و فروش",
+      "category": "core"
+    },
+    {
+      "id": "W-16-09",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "تأمین، تولید و عملیات",
+      "category": "core"
+    },
+    {
+      "id": "W-16-10",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "تیم و حاکمیت",
+      "category": "core"
+    },
+    {
+      "id": "W-16-11",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "نقاط عطف ۱۲ماهه",
+      "category": "core"
+    },
+    {
+      "id": "W-16-12",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "KPI تصمیم‌ساز",
+      "category": "core"
+    },
+    {
+      "id": "W-16-13",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "ریسک و فرض حیاتی",
+      "category": "core"
+    },
+    {
+      "id": "W-16-14",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "ورودی برنامه مالی",
+      "category": "core"
+    },
+    {
+      "id": "W-16-15",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "سناریو و نیاز تأمین مالی",
+      "category": "core"
+    },
+    {
+      "id": "W-16-16",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "نقشه پیوست‌ها",
+      "category": "core"
+    },
+    {
+      "id": "W-16-17",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "کنترل سازگاری بین فصل‌ها",
+      "category": "core"
+    },
+    {
+      "id": "W-16-18",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "ثبت نسخه و تغییرات",
+      "category": "core"
+    },
+    {
+      "id": "W-16-19",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "خلاصه اجرایی",
+      "category": "core"
+    },
+    {
+      "id": "W-16-20",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "دفاع ۱۰دقیقه‌ای",
+      "category": "advanced"
+    },
+    {
+      "id": "W-16-21",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "تصمیم ۹۰روزه بعد از دوره",
+      "category": "core"
+    },
+    {
+      "id": "W-16-22",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "پایداری و تداوم در برنامه کسب‌وکار",
+      "category": "core"
+    },
+    {
+      "id": "W-16-23",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "کنترل مفروضات مشترک و نسخه",
+      "category": "core"
+    },
+    {
+      "id": "W-16-24",
+      "chapterId": 16,
+      "chapterSlug": "chapter-16",
+      "title": "دفاع از برنامه در سناریوی اختلال",
+      "category": "optional"
+    }
+  ],
+  "stats": {
+    "totalChapters": 16,
+    "totalWorksheets": 280,
+    "coreWorksheets": 226,
+    "advancedWorksheets": 38,
+    "optionalWorksheets": 16,
+    "totalGlossaryTerms": 107,
+    "totalReferences": 72
+  }
+}

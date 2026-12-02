@@ -1,0 +1,252 @@
+{
+  "id": "W-06-12",
+  "chapterId": 6,
+  "sequenceInChapter": 12,
+  "title": "تقویم تعهد، خروج و بسته مشاوره",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تعهد/رویداد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "منبع",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "موعد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تعهد/رویداد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هشدار",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۷",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۸",
+          "col2": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پرسش برای متخصص",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمینه/سند",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اولویت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch06-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "موعدها و سؤال‌های متخصص را یکجا جمع کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «تعهد/رویداد» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «تعهد/رویداد» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "خروج برای شریک، نیروی کار، مشتری، تأمین‌کننده و خود کسب‌وکار: اطلاع، تسویه، تحویل، لغو دسترسی، داده و سوابق را مشخص کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: Quality
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Validate content
+        run: npm run test:content
+      - name: Validate web content and reading routes
+        run: npm run test:presentation
+      - name: Type check
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
+      - name: Install browser for regression checks
+        run: npx playwright install --with-deps chromium
+      - name: Browser regressions
+        run: |
+          setsid npm run start -- --port 3102 > /tmp/entrepreneurship-browser.log 2>&1 &
+          TEST_SERVER_PID=$! npm run test:browser
+      - name: Save visual review screenshots
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reading-experience-screenshots
+          path: test-results/reading-experience
+          if-no-files-found: ignore
+          retention-days: 5

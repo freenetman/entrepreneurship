@@ -1,0 +1,195 @@
+{
+  "id": "W-02-09",
+  "chapterId": 2,
+  "sequenceInChapter": 9,
+  "title": "ترکیب شواهد",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "یافته/الگو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "رخداد یا شاهد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تکرار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شدت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "سطح شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "یافته/الگو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مورد مخالف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اطمینان",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "جمع‌بندی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "چه چیزی را اکنون با اطمینان بیشتری می‌دانم؟",
+          "col2": ""
+        },
+        {
+          "col1": "کدام فرض ضعیف یا رد شد؟",
+          "col2": ""
+        },
+        {
+          "col1": "مرز گروه هدف چگونه تغییر کرد؟",
+          "col2": ""
+        },
+        {
+          "col1": "کدام سؤال برای دور بعد مهم‌تر است؟",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch02-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "پس از یک دور، یافته‌ها را خوشه‌بندی کنید. تکرار، شدت، موارد مخالف و سطح شاهد را کنار هم ببینید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «یافته/الگو» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «یافته/الگو» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

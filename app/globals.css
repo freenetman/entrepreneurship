@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn/wght.css";
+
+@theme inline {
+  --font-sans: "Vazirmatn Variable", Vazirmatn, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+:root {
+  color-scheme: light;
+  --background: #f5f8fc;
+  --foreground: #172b45;
+  --card: #ffffff;
+  --card-foreground: #172b45;
+  --primary: #245b91;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eff7;
+  --secondary-foreground: #24425f;
+  --muted: #edf2f8;
+  --muted-foreground: #586a80;
+  --border: #d8e2ef;
+  --ring: #245b91;
+  --teal: #1b756b;
+  --teal-soft: #eaf5f1;
+  --amber: #945018;
+  --amber-soft: #fff3df;
+  --violet: #6b56a6;
+  --violet-soft: #f1edf9;
+  --learning-teal: var(--teal);
+  --learning-amber: var(--amber);
+  --learning-violet: var(--violet);
+}
+/* Dark mode: data-theme attribute takes precedence over system preference */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101c2b;
+  --foreground: #e7edf7;
+  --card: #17283b;
+  --card-foreground: #e7edf7;
+  --primary: #9ac8f5;
+  --primary-foreground: #101c2b;
+  --secondary: #21374f;
+  --secondary-foreground: #d4e3f4;
+  --muted: #1b2c40;
+  --muted-foreground: #b1c1d5;
+  --border: #344b63;
+  --ring: #9ac8f5;
+  --teal: #8dd8c8;
+  --teal-soft: #183b39;
+  --amber: #edc18e;
+  --amber-soft: #403322;
+  --violet: #c8b7f5;
+  --violet-soft: #312c48;
+  --learning-teal: var(--teal);
+  --learning-amber: var(--amber);
+  --learning-violet: var(--violet);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #101c2b;
+    --foreground: #e7edf7;
+    --card: #17283b;
+    --card-foreground: #e7edf7;
+    --primary: #9ac8f5;
+    --primary-foreground: #101c2b;
+    --secondary: #21374f;
+    --secondary-foreground: #d4e3f4;
+    --muted: #1b2c40;
+    --muted-foreground: #b1c1d5;
+    --border: #344b63;
+    --ring: #9ac8f5;
+  --teal: #8dd8c8;
+  --teal-soft: #183b39;
+  --amber: #edc18e;
+  --amber-soft: #403322;
+  --violet: #c8b7f5;
+  --violet-soft: #312c48;
+  --learning-teal: var(--teal);
+  --learning-amber: var(--amber);
+  --learning-violet: var(--violet);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 9.5rem; }
+body {
+  min-height: 100vh; margin: 0; background: var(--background); color: var(--foreground);
+  font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, sans-serif;
+  font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+::selection { background: #245b91; color: white; }
+a { text-underline-offset: 0.22em; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+button, summary, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }

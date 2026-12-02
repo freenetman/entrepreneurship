@@ -1,0 +1,99 @@
+{
+  "id": "W-14-04",
+  "chapterId": 14,
+  "sequenceInChapter": 4,
+  "title": "نقشه نقش تا نتیجه",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نتیجه مورد انتظار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "تصمیم/اختیار",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "سنجه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch14-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "نقش را با نتیجه و اختیار تعریف کنید، نه فقط فهرست وظایف."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "W-13-17",
+  "chapterId": 13,
+  "sequenceInChapter": 17,
+  "title": "درخت تصمیم حفاظت",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پرسش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اثر بر تصمیم",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "دارایی چه ارزشی دارد؟",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "چه نوع حقی ممکن است؟",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "آیا افشا شده؟",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "کدام کشورها مهم‌اند؟",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "بودجه و زمان چیست؟",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch13-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "از ارزش، قابلیت حفاظت، افشا، بازار و هزینه به تصمیم برسید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "W-04-10",
+  "chapterId": 4,
+  "sequenceInChapter": 10,
+  "title": "محرک‌های هزینه و ظرفیت",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "هزینه/زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ثابت/متغیر/پله‌ای",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "واحد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "مقدار/بازه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "هر مشتری جدید",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "هر واحد تحویل",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تنوع/سفارشی‌سازی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کیفیت/خطا",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کانال/شریک",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "پشتیبانی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "انطباق/امنیت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "راه کنترل",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اثر بر ارزش",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "هر مشتری جدید",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "هر واحد تحویل",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "تنوع/سفارشی‌سازی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "کیفیت/خطا",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "کانال/شریک",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "پشتیبانی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "انطباق/امنیت",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "محاسبه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "گلوگاه ظرفیت",
+          "col2": ""
+        },
+        {
+          "col1": "اولین هزینه پله‌ای در رشد",
+          "col2": ""
+        },
+        {
+          "col1": "هزینه پنهان حذف‌شده از قیمت",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch04-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "هزینه را به عامل ایجادکننده و تصمیم مدل وصل کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «محرک» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «محرک» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "W-07-04",
+  "chapterId": 7,
+  "sequenceInChapter": 4,
+  "title": "اولویت اثرها",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "اثر منفی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شدت ۱–۵",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "گستره",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "احتمال ۱–۵",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "برگشت‌پذیری",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "اثر منفی",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "آسیب‌پذیری",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اولویت/دلیل",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch07-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "شدت بالا یا برگشت‌ناپذیری را با احتمال پایین حذف نکنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «اثر منفی» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «اثر منفی» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "اثر اولویت‌دار اثر [...] به دلیل [...] پیش از ادامه باید متوقف، پیشگیری یا کاهش یابد. شاهد فعلی [...] و مجهول حیاتی [...] است."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

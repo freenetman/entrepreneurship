@@ -1,0 +1,111 @@
+{
+  "id": "W-16-02",
+  "chapterId": 16,
+  "sequenceInChapter": 2,
+  "title": "جدول مفروضات و شواهد",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "ادعا/عدد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع: شاهد/فرض/مجهول",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "منبع/مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تاریخ بازبینی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "هر ادعای مهم را به منبع، فرض یا مجهول وصل کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "W-07-12",
+  "chapterId": 7,
+  "sequenceInChapter": 12,
+  "title": "رخداد و جبران",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مالک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مهلت",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اطلاع به چه کسی؟",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مهار",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "حفظ حقیقت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "ارزیابی اثر",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "ارتباط",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "جبران",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "اصلاح علت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تأیید نتیجه",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد پایان",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مهار",
+          "col2": ""
+        },
+        {
+          "col1": "حفظ حقیقت",
+          "col2": ""
+        },
+        {
+          "col1": "ارزیابی اثر",
+          "col2": ""
+        },
+        {
+          "col1": "ارتباط",
+          "col2": ""
+        },
+        {
+          "col1": "جبران",
+          "col2": ""
+        },
+        {
+          "col1": "اصلاح علت",
+          "col2": ""
+        },
+        {
+          "col1": "تأیید نتیجه",
+          "col2": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فرد/گروه متأثر",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نوع آسیب",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "ترجیح/نظر او",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "جبران پیشنهادی",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "چگونه اثر تأیید می‌شود؟",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch07-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "یک رخداد محتمل را پیش از وقوع تمرین کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

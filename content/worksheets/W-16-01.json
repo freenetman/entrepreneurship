@@ -1,0 +1,69 @@
+{
+  "id": "W-16-01",
+  "chapterId": 16,
+  "sequenceInChapter": 1,
+  "title": "مخاطب و تصمیم برنامه",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مخاطب",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "تصمیم مورد انتظار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "سؤال اصلی او",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "سطح جزئیات",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "تیم داخلی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "شریک/بانک/سرمایه‌گذار",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "خود بنیان‌گذار",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch16-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "یک نسخه واحد برای همه مخاطبان مناسب نیست."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

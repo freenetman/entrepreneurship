@@ -1,0 +1,87 @@
+{
+  "id": "W-10-18",
+  "chapterId": 10,
+  "sequenceInChapter": 18,
+  "title": "ثبت هشدار و اقدام",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نشانه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "آستانه",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اقدام از پیش تعریف‌شده",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک/موعد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch10-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "هر نشانه را به تصمیم و مالک وصل کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

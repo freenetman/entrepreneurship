@@ -1,0 +1,160 @@
+{
+  "id": "W-05-03",
+  "chapterId": 5,
+  "sequenceInChapter": 3,
+  "title": "رصد انتخابی محیط",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیرو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "سیگنال/تغییر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "بازیگر",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "فرض متأثر",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "جهت/شدت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "اقتصادی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "اجتماعی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فناورانه",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "حقوقی/سیاسی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "زیست‌محیطی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "زیرساختی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیرو",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "زمان",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "نشانه/منبع",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "اقتصادی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "اجتماعی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "فناورانه",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "حقوقی/سیاسی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "زیست‌محیطی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "زیرساختی",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch05-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای هر تغییر، زنجیره اثر و نشانه پایش بسازید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «نیرو» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «نیرو» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

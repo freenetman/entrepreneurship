@@ -1,0 +1,185 @@
+{
+  "id": "W-04-12",
+  "chapterId": 4,
+  "sequenceInChapter": 12,
+  "title": "آزمون انسجام و تناقض",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "شاهد موافق",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد مخالف",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "تناقض",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "وضعیت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مطلوبیت",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": "سبز/زرد/قرمز"
+        },
+        {
+          "col1": "قابلیت تحویل",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "دوام اقتصادی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مسئولانه‌بودن",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "تاب‌آوری",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "آزمون",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقدام",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مطلوبیت",
+          "col2": ""
+        },
+        {
+          "col1": "قابلیت تحویل",
+          "col2": ""
+        },
+        {
+          "col1": "دوام اقتصادی",
+          "col2": ""
+        },
+        {
+          "col1": "مسئولانه‌بودن",
+          "col2": ""
+        },
+        {
+          "col1": "تاب‌آوری",
+          "col2": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تناقض اولویت‌دار",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اجزای درگیر",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "گزینه اصلاح",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "اثر جانبی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch04-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "مانع بنیادی را با میانگین نمره پنهان نکنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «آزمون» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «آزمون» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

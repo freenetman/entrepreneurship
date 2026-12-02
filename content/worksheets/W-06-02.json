@@ -1,0 +1,184 @@
+{
+  "id": "W-06-02",
+  "chapterId": 6,
+  "sequenceInChapter": 2,
+  "title": "نقشه حوزه و مرجع",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "حوزه/کشور",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "مرجع رسمی",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "متن/پیوند",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "متخصص",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "ثبت/مالیات",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مجوز",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مصرف‌کننده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "کار",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "داده",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "دارایی فکری",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "قرارداد/اختلاف",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "فرامرزی",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "موضوع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "نتیجه/تاریخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "بازبینی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "ثبت/مالیات",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مجوز",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مصرف‌کننده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "کار",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "داده",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "دارایی فکری",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "قرارداد/اختلاف",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "فرامرزی",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch06-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای هر موضوع، منبع رسمی و فرد مناسب را مشخص کنید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «موضوع» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «موضوع» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

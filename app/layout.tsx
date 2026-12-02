@@ -1,0 +1,71 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "./globals.css";
+import { SiteHeader, SiteFooter } from "@/components/site";
+import { brandSocialImage } from "@/lib/brand";
+import { PwaInstallProvider } from "@/components/pwa/install-provider";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: "دانشی برای ساختن | دوره جامع کارآفرینی", template: "%s | دانشی برای ساختن" },
+  description: " مجموعه آموزشی مستقل و رایگان کارآفرینی؛ از شناخت فرصت تا طراحی و اداره یک کسب‌وکار پایدار.",
+  applicationName: "دوره جامع کارآفرینی",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/icons/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg?v=hope-1", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: { capable: true, title: "دانشی برای ساختن", statusBarStyle: "default" },
+
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    siteName: "دوره جامع کارآفرینی",
+    title: "دانشی برای ساختن",
+    description: "دانش آزاد، یادگیری و امکان ساختن آینده‌.",
+    images: [brandSocialImage],
+  },
+  twitter: { card: "summary_large_image", images: [brandSocialImage] },
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#101c2b" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+      {/* Anti-FOUC: set data-theme before first paint */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}`,
+        }}
+      />
+      <body className="font-sans">
+        <PwaInstallProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        >
+          برو به محتوا
+        </a>
+        <SiteHeader />
+        <main id="main-content">{children}</main>
+        <SiteFooter />
+        </PwaInstallProvider>
+      </body>
+    </html>
+  );
+}

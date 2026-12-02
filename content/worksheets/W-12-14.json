@@ -1,0 +1,81 @@
+{
+  "id": "W-12-14",
+  "chapterId": 12,
+  "sequenceInChapter": 14,
+  "title": "انتقال و تطبیق",
+  "category": "optional",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "راهکار مرجع",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "چه چیزی قابل انتقال است؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "چه چیزی باید تغییر کند؟",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch12-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "کپی مستقیم را پیش‌فرض نگیرید؛ تفاوت زمینه را ثبت کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

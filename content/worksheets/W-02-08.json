@@ -1,0 +1,191 @@
+{
+  "id": "W-02-08",
+  "chapterId": 2,
+  "sequenceInChapter": 8,
+  "title": "نقشه تجربه و مشاهده",
+  "category": "advanced",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "محرک/هدف",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "اقدام",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "ابزار/فرد",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "اصطکاک",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "مرحله",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پیامد",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "۶",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "تفکیک",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "یادداشت",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "آنچه واقعاً مشاهده یا نقل شد",
+          "col2": ""
+        },
+        {
+          "col1": "تفسیر یا فرض من",
+          "col2": ""
+        },
+        {
+          "col1": "چیزی که باید دوباره بررسی شود",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch02-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "یک رخداد را از آغاز تا نتیجه دنبال کنید. فقط آنچه دیده یا به‌طور مشخص گزارش شده است بنویسید."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «مرحله» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

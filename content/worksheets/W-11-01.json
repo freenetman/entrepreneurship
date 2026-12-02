@@ -1,0 +1,81 @@
+{
+  "id": "W-11-01",
+  "chapterId": 11,
+  "sequenceInChapter": 1,
+  "title": "تعریف مسئله تأمین مالی",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نیاز/تصمیم",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مبلغ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "زمان نیاز",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "نقطه‌ای که باید برسیم",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch11-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "ابتدا مشخص کنید پول برای چه تصمیم و تا چه نقطه‌ای لازم است."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "W-05-01",
+  "chapterId": 5,
+  "sequenceInChapter": 1,
+  "title": "پرسش تصمیم و مرز بازار",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "فیلد",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "دلیل/شاهد",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "تصمیم موردنظر",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "کار/نیاز",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مرز محصولی",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مرز کاری",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مرز بودجه‌ای",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "جغرافیا/نهاد",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "افق",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "خارج دامنه",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch05-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بازار را با کار مشتری و عرصه انتخاب تعریف کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "W-14-10",
+  "chapterId": 14,
+  "sequenceInChapter": 10,
+  "title": "ورود و انتقال دانش",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "نقش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "دانش حیاتی",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "روش انتقال",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "مالک/نسخه",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch14-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "برای نقش‌های کلیدی، ورود، آموزش و خروج امن طراحی کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

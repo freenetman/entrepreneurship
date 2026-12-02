@@ -1,0 +1,187 @@
+{
+  "id": "W-08-03",
+  "chapterId": 8,
+  "sequenceInChapter": 3,
+  "title": "ساخت بخش‌های بازار",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مسئله/کار",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "محرک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "وضع موجود",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "واحد تصمیم",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "بخش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "اقتصاد/ظرفیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "راه دسترسی",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۵",
+          "col2": "",
+          "col3": ""
+        },
+        {
+          "col1": "مورد ۶",
+          "col2": "",
+          "col3": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "table-rows",
+      "label": "جدول 3",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "کنترل",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "پاسخ",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "برای کدام دو بخش پیشنهاد یا پیام واقعاً متفاوت می‌شود؟",
+          "col2": ""
+        },
+        {
+          "col1": "کدام بخش فقط روی کاغذ قابل‌شناسایی است اما دسترسی عملی ندارد؟",
+          "col2": ""
+        },
+        {
+          "col1": "کدام گروه را به دلیل ریسک، عدم تناسب یا ناتوانی در خدمت فعلاً کنار می‌گذاریم؟",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «بخش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «بخش» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

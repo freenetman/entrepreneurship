@@ -1,0 +1,127 @@
+{
+  "id": "W-08-17",
+  "chapterId": 8,
+  "sequenceInChapter": 17,
+  "title": "گفت‌وگوی کشف فروش",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پرسش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "واقعیت گفته‌شده",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "شاهد رفتاری",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "پیامد مسئله",
+          "inputType": "text"
+        },
+        {
+          "key": "col5",
+          "label": "مجهول",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": "",
+          "col3": "",
+          "col4": "",
+          "col5": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "table-rows",
+      "label": "جدول 2",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "پرسش",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "گام توافق‌شده",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "مورد ۱",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۲",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۳",
+          "col2": ""
+        },
+        {
+          "col1": "مورد ۴",
+          "col2": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch08-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "پرسش‌های باز درباره موقعیت فعلی، هزینه مسئله، گزینه‌های موجود و معیار تصمیم بنویسید. گفته مشتری، شاهد رفتاری و برداشت خود را جدا ثبت کنید. پایان گفت‌وگو باید گام بعدی دوطرفه و قابل رد داشته باشد."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۱ از ۲ همان جدول؛ ردیف‌ها با «پرسش» به هم متصل‌اند."
+        },
+        {
+          "type": "paragraph",
+          "text": "بخش ۲ از ۲ همان جدول؛ ردیف‌ها با «پرسش» به هم متصل‌اند."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}

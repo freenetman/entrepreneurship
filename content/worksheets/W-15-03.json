@@ -1,0 +1,63 @@
+{
+  "id": "W-15-03",
+  "chapterId": 15,
+  "sequenceInChapter": 3,
+  "title": "رشد یا عدم رشد",
+  "category": "core",
+  "fields": [
+    {
+      "id": "f1",
+      "type": "table-rows",
+      "label": "جدول 1",
+      "columns": [
+        {
+          "key": "col1",
+          "label": "گزینه",
+          "inputType": "text"
+        },
+        {
+          "key": "col2",
+          "label": "مزیت",
+          "inputType": "text"
+        },
+        {
+          "key": "col3",
+          "label": "هزینه/ریسک",
+          "inputType": "text"
+        },
+        {
+          "key": "col4",
+          "label": "شرط انتخاب",
+          "inputType": "text"
+        }
+      ],
+      "initialRows": [
+        {
+          "col1": "رشد",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        },
+        {
+          "col1": "ثبات/بهینه‌سازی",
+          "col2": "",
+          "col3": "",
+          "col4": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "id": "ch15-s1",
+      "title": "راهنمای برگه",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "رشد نکردن هم گزینه است؛ بده‌بستان‌ها را ثبت کنید."
+        }
+      ],
+      "subsections": []
+    }
+  ]
+}
