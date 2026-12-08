@@ -43,6 +43,10 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  assert.ok(entries.some(url => url.pathname === '/course/chapter-01'));
  assert.ok(entries.every(url => url.origin === siteOrigin));
  console.log('PASS deployment origin in canonical URLs and sitemap, and HTTPS handling');
+ const worker = await fetch(`${base}/sw.js`, { redirect: 'manual' });
+ assert.equal(worker.status, 200, 'The deployment must serve the service worker at /sw.js');
+ assert.match(worker.headers.get('content-type') || '', /\bjavascript\b/);
+ assert.match(worker.headers.get('cache-control') || '', /\bno-cache\b/);
  const fallback = await fetch(`${base}/offline`, { redirect: 'manual' });
  assert.equal(fallback.status, 200, 'The precached fallback must be directly reachable on the hosting origin');
  assert.match(await fallback.text(), /بدون اتصال اینترنت/);
