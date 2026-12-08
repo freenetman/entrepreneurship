@@ -67,7 +67,11 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     window.__offlinePrepareRequests = [];
     window.__offlinePrepareDelayMs = 0;
     window.__offlineCorruptUrl = null;
+    window.__offlineCorruptCount = 0;
     window.__offlineCorrupted = false;
+    window.__offlineFailUrl = null;
+    window.__offlineFailCount = 0;
+    window.__offlineFailAttempts = 0;
     const originalFetch = window.fetch.bind(window);
     // Intercept the caller, before its request reaches a real service worker.
     // Browser routing alone cannot intercept requests handled by a worker.
@@ -85,8 +89,13 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
             const abort = () => { clearTimeout(timer); reject(new DOMException('Test preparation paused', 'AbortError')); };
             signal?.addEventListener('abort', abort, { once: true });
           });
-          if (requestUrl.pathname === window.__offlineCorruptUrl) {
-            window.__offlineCorruptUrl = null;
+          if (requestUrl.pathname === window.__offlineFailUrl && window.__offlineFailCount > 0) {
+            window.__offlineFailCount--;
+            window.__offlineFailAttempts++;
+            return new Response('Synthetic temporary origin failure', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+          }
+          if (requestUrl.pathname === window.__offlineCorruptUrl && window.__offlineCorruptCount > 0) {
+            window.__offlineCorruptCount--;
             window.__offlineCorrupted = true;
             return new Response('Synthetic incomplete offline page', { status: 200, headers: { 'Content-Type': 'text/html' } });
           }
@@ -123,11 +132,26 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     console.log('PASS offline inventory covers every route while ordinary browsing performs no bulk preparation');
 
     await page.evaluate(() => { window.__offlinePrepareDelayMs = 150; });
-    await card.getByRole('button', { name: 'آماده‌سازی آفلاین', exact: true }).click();
+    const manifestRequestsBeforeStart = await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url === '/offline-manifest.json').length);
+    // Dispatch repeated clicks in one task, before React has a chance to render
+    // the disabled state. The synchronous ref guard must admit only one run.
+    await card.getByRole('button', { name: 'آماده‌سازی آفلاین', exact: true }).evaluate(button => {
+      button.click();
+      button.click();
+      button.click();
+    });
     await page.waitForFunction(() => {
       const progress = document.querySelector('progress[aria-label="آماده‌سازی برای آفلاین"]');
       return progress && progress.value > 0 && progress.value < progress.max;
     });
+    const manifestRequestsAfterStart = await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url === '/offline-manifest.json').length);
+    assert.equal(manifestRequestsAfterStart, manifestRequestsBeforeStart, 'Starting from the loaded manifest must not fetch it again, even after rapid clicks');
+    const preparationDuplicates = await page.evaluate(() => {
+      const counts = new Map();
+      for (const url of window.__offlinePrepareRequests) counts.set(url, (counts.get(url) || 0) + 1);
+      return Array.from(counts.entries()).filter(([, count]) => count > 1);
+    });
+    assert.deepEqual(preparationDuplicates, [], 'Rapid clicks must not create duplicate preparation requests');
     await snapshotCard(page, screenshotDir, 'downloading');
     await card.getByRole('button', { name: 'توقف دانلود', exact: true }).click();
     await page.locator('[data-offline-state="partial"]').waitFor();
@@ -140,17 +164,37 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     await page.reload();
     await page.locator('[data-offline-state="partial"]').waitFor();
 
-    // A successful HTTP response with incorrect bytes must not count as a page.
+    // A single transient 503 should be retried automatically without another click.
     assert.equal(await page.evaluate(route => caches.match(route).then(Boolean), lateWorksheetPath), false);
-    await page.evaluate(route => { window.__offlineCorruptUrl = route; }, lateWorksheetPath);
+    await page.evaluate(route => {
+      window.__offlineFailUrl = route;
+      window.__offlineFailCount = 1;
+    }, lateWorksheetPath);
+    await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
+    await page.locator('[data-offline-state="ready"]').waitFor({ timeout: 180000 });
+    assert.equal(await page.evaluate(() => window.__offlineFailAttempts), 1, 'The test must inject exactly one temporary 503');
+    let active = await activePackage(page);
+    assert.ok(manifest.entries.every(entry => active.paths.includes(entry.url)), 'A transient failure must recover automatically and complete the package');
+
+    // A persistently corrupt resource is retried a bounded number of times,
+    // reported with its exact path, and never counted as a complete package.
+    await page.evaluate(async ({ cacheName, route }) => { await (await caches.open(cacheName)).delete(route); }, { cacheName: active.cacheName, route: lateWorksheetPath });
+    await page.reload();
+    await page.locator('[data-offline-state="partial"]').waitFor();
+    await page.evaluate(route => {
+      window.__offlineCorruptUrl = route;
+      window.__offlineCorruptCount = 3;
+    }, lateWorksheetPath);
     await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await card.getByRole('alert').waitFor({ timeout: 180000 });
     await page.locator('[data-offline-state="partial"]').waitFor();
     assert.equal(await page.evaluate(() => window.__offlineCorrupted), true, 'The fixture must exercise response validation rather than an unrelated failure');
-    assert.equal(await activePackage(page), null, 'A bad response must never produce a ready package');
+    const incomplete = await activePackage(page);
+    assert.ok(!manifest.entries.every(entry => incomplete.paths.includes(entry.url)), 'A corrupt resource must never produce a ready package');
+    assert.ok((await card.getByRole('alert').innerText()).includes(lateWorksheetPath), 'The alert must identify the failed resource');
     await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await page.locator('[data-offline-state="ready"]').waitFor({ timeout: 180000 });
-    const active = await activePackage(page);
+    active = await activePackage(page);
     assert.equal(active.manifest.version, manifest.version);
     assert.ok(manifest.entries.every(entry => active.paths.includes(entry.url)), 'Ready must mean every manifest entry is present');
     assert.equal(await page.evaluate(async ({ controlName, draftKey }) => Boolean(await (await caches.open(controlName)).match(draftKey)), { controlName: CONTROL_CACHE, draftKey: DRAFT_KEY }), false);

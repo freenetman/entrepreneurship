@@ -30,6 +30,26 @@ export interface OfflineProgress {
 
 const REVISION_HEADER = 'X-Offline-Revision';
 const DOWNLOAD_LOCK = 'entrepreneurship-offline-download';
+const MAX_RESOURCE_ATTEMPTS = 3;
+
+function waitBeforeRetry(attempt: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException('Download paused', 'AbortError'));
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', abort);
+      resolve();
+    }, 250 * attempt);
+    const abort = () => {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+      reject(new DOMException('Download paused', 'AbortError'));
+    };
+    signal.addEventListener('abort', abort, { once: true });
+  });
+}
 
 export function supportsOfflinePackage() {
   return process.env.NODE_ENV === 'production' && window.isSecureContext &&
@@ -69,7 +89,7 @@ async function fetchWithTimeout(url: string, signal?: AbortSignal): Promise<Resp
       cache: 'no-store', credentials: 'same-origin', signal: controller.signal,
       headers: { 'X-Offline-Prepare': '1' },
     });
-    if (!response.ok) throw new Error('یکی از فایل‌های این نسخه در دسترس نیست. اتصال را بررسی و دوباره تلاش کنید.');
+    if (!response.ok) throw new Error(`دریافت «${url}» با پاسخ HTTP ${response.status} ناموفق بود.`);
     // Keep timeout and cancellation attached until the body has actually arrived.
     const body = await response.arrayBuffer();
     const headers = new Headers(response.headers);
@@ -182,7 +202,7 @@ export async function prepareOfflinePackage(
     const progress: OfflineProgress = { completed: 0, total: manifest.entries.length, completedBytes: 0, totalBytes: manifest.totalBytes };
     onProgress({ ...progress });
     let index = 0;
-    let firstError: unknown;
+    const failures: Array<{ entry: OfflineEntry; error: unknown }> = [];
     const downloads = new AbortController();
     const pause = () => downloads.abort();
     signal.addEventListener('abort', pause, { once: true });
@@ -190,35 +210,64 @@ export async function prepareOfflinePackage(
     async function download() {
       while (index < manifest.entries.length && !downloads.signal.aborted) {
         const entry = manifest.entries[index++];
-        try {
-          let response = await verifiedResponse(await cache.match(entry.url, { ignoreVary: true }), entry);
-          if (!response) {
-            // Reuse already-downloaded assets, including a previous complete package.
-            response = await verifiedResponse(await caches.match(entry.url, {
-              ignoreVary: true, ignoreSearch: entry.kind === 'asset',
-            }), entry);
-            if (!response) response = await verifiedResponse(await fetchWithTimeout(entry.url, downloads.signal), entry);
-            if (!response) throw new Error('یکی از فایل‌ها کامل دریافت نشد یا سایت به‌روز شده است. دوباره ادامه دهید.');
-            if (downloads.signal.aborted) break;
-            await cache.put(entry.url, response);
+        let lastError: unknown;
+        let completed = false;
+        // A transient CDN/origin failure must not cancel the other worker or
+        // force the user to restart the whole package manually.
+        for (let attempt = 1; attempt <= MAX_RESOURCE_ATTEMPTS && !downloads.signal.aborted; attempt++) {
+          try {
+            let response = await verifiedResponse(await cache.match(entry.url, { ignoreVary: true }), entry);
+            if (!response) {
+              // Reuse already-downloaded assets, including a previous complete package.
+              response = await verifiedResponse(await caches.match(entry.url, {
+                ignoreVary: true, ignoreSearch: entry.kind === 'asset',
+              }), entry);
+              if (!response) response = await verifiedResponse(await fetchWithTimeout(entry.url, downloads.signal), entry);
+              if (!response) throw new Error(`محتوای «${entry.url}» با نسخه‌ی مورد انتظار مطابقت ندارد.`);
+              if (downloads.signal.aborted) break;
+              await cache.put(entry.url, response);
+              // Read back and verify the durable copy before counting it as complete.
+              const stored = await verifiedResponse(await cache.match(entry.url, { ignoreVary: true }), entry);
+              if (!stored) {
+                await cache.delete(entry.url);
+                throw new Error(`فایل «${entry.url}» پس از ذخیره‌سازی قابل تأیید نبود.`);
+              }
+            }
+            progress.completed++;
+            progress.completedBytes += entry.bytes;
+            onProgress({ ...progress });
+            completed = true;
+            lastError = undefined;
+            break;
+          } catch (error) {
+            if (downloads.signal.aborted) {
+              lastError = error;
+              break;
+            }
+            lastError = error;
+            const quotaExceeded = error instanceof DOMException && error.name === 'QuotaExceededError';
+            if (attempt < MAX_RESOURCE_ATTEMPTS && !quotaExceeded) {
+              try { await waitBeforeRetry(attempt, downloads.signal); }
+              catch (pauseError) { lastError = pauseError; break; }
+            } else break;
           }
-          progress.completed++;
-          progress.completedBytes += entry.bytes;
-          onProgress({ ...progress });
-        } catch (error) {
-          if (!signal.aborted && !firstError) firstError = error;
-          downloads.abort();
         }
+        if (!completed && !downloads.signal.aborted) failures.push({ entry, error: lastError });
       }
     }
     try {
       // Two requests at a time keep preparation from saturating normal browsing.
+      // A failed entry is retried locally; it no longer aborts its healthy sibling.
       await Promise.all([download(), download()]);
     } finally {
       signal.removeEventListener('abort', pause);
     }
     if (signal.aborted) throw new DOMException('Download paused', 'AbortError');
-    if (firstError) throw firstError;
+    if (failures.length) {
+      const details = failures.slice(0, 3).map(({ entry, error }) =>
+        `«${entry.url}»: ${error instanceof Error ? error.message : 'خطای نامشخص'}`).join('؛ ');
+      throw new Error(`دریافت ${failures.length.toLocaleString('fa-IR')} فایل پس از ${MAX_RESOURCE_ATTEMPTS} تلاش کامل نشد. ${details}. فایل‌های سالم حفظ شده‌اند؛ پس از رفع خطا «ادامه‌ی آماده‌سازی» را بزنید.`);
+    }
     const keys = new Set((await cache.keys()).map(request => new URL(request.url).pathname));
     if (progress.completed !== manifest.entries.length || manifest.entries.some(entry => !keys.has(entry.url))) {
       throw new Error('آماده‌سازی کامل نشد. برای دریافت بخش‌های باقی‌مانده، ادامه را بزنید.');

@@ -23,6 +23,9 @@ export function OfflineDownload() {
   const [error, setError] = useState('');
   const download = useRef<AbortController | null>(null);
   const mounted = useRef(false);
+  // A ref closes the gap before React commits the busy-state render. It also
+  // serializes check/remove/download actions in this tab.
+  const operation = useRef<'checking' | 'downloading' | 'removing' | null>('checking');
 
   useEffect(() => {
     mounted.current = true;
@@ -43,11 +46,16 @@ export function OfflineDownload() {
         if (saved.status === 'fulfilled') setStatus(saved.value);
         else setError(offlineErrorMessage(saved.reason));
         if (available.status === 'fulfilled') setManifest(available.value);
+        operation.current = null;
         setBusy(null);
       });
-    } else setBusy(null);
+    } else {
+      operation.current = null;
+      setBusy(null);
+    }
     return () => {
       mounted.current = false;
+      operation.current = null;
       controller.abort();
       download.current?.abort();
       window.removeEventListener('online', updateConnection);
@@ -84,6 +92,8 @@ export function OfflineDownload() {
   const state = busy === 'downloading' ? 'downloading' : busy === 'checking' ? 'checking' : ready ? 'ready' : partial ? 'partial' : 'empty';
 
   async function checkForUpdate() {
+    if (operation.current) return;
+    operation.current = 'checking';
     setBusy('checking');
     setError('');
     setNotice('');
@@ -96,11 +106,15 @@ export function OfflineDownload() {
         setNotice('نسخه‌ی آفلاین شما به‌روز و کامل است.');
       }
     } catch (error) { setError(offlineErrorMessage(error)); }
-    finally { setBusy(null); }
+    finally {
+      if (operation.current === 'checking') operation.current = null;
+      if (mounted.current) setBusy(null);
+    }
   }
 
   async function start() {
-    if (busy) return;
+    if (operation.current) return;
+    operation.current = 'downloading';
     const controller = new AbortController();
     download.current = controller;
     setBusy('downloading');
@@ -108,9 +122,11 @@ export function OfflineDownload() {
     setNotice('');
     setProgress(null);
     try {
-      // Refresh the inventory on a deliberate retry/update, so a failed deployment
-      // version does not leave the user retrying an obsolete file list forever.
-      const available = await fetchOfflineManifest(controller.signal);
+      // Keep one manifest version for the whole resumable attempt. Re-fetching it
+      // on every retry can switch cache namespaces during a rolling deployment and
+      // discard useful partial progress. The mount check supplies the fresh version;
+      // "Check for updates" explicitly refreshes it when a complete package exists.
+      const available = manifest ?? await fetchOfflineManifest(controller.signal);
       if (!mounted.current) return;
       setManifest(available);
       const saved = await prepareOfflinePackage(available, controller.signal, value => {
@@ -127,12 +143,15 @@ export function OfflineDownload() {
         try { setStatus(await getOfflineStatus()); } catch { /* The original error explains unavailable storage. */ }
       }
     } finally {
+      if (download.current === controller) download.current = null;
+      if (operation.current === 'downloading') operation.current = null;
       if (mounted.current) setBusy(null);
-      download.current = null;
     }
   }
 
   async function remove() {
+    if (operation.current) return;
+    operation.current = 'removing';
     setBusy('removing');
     setError('');
     setNotice('');
@@ -142,7 +161,10 @@ export function OfflineDownload() {
       setProgress(null);
       setNotice('محتوای آفلاین حذف شد. پاسخ‌ها و پیشرفت شما محفوظ‌اند.');
     } catch (error) { setError(offlineErrorMessage(error)); }
-    finally { setBusy(null); }
+    finally {
+      if (operation.current === 'removing') operation.current = null;
+      if (mounted.current) setBusy(null);
+    }
   }
 
   return <section className="pwa-offline-download" aria-labelledby="offline-download-title" data-offline-state={state}>
