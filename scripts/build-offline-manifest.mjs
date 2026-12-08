@@ -71,10 +71,14 @@ for (const route of routes) {
   // Base64url avoids encoded slash handling and keeps names collision-free.
   // .txt gives Next's static server a compressible MIME type. The worker restores
   // text/x-component when serving the unchanged, hash-validated flight bytes.
-  const filename = `${Buffer.from(route).toString('base64url')}.rsc.txt`;
-  await writeFile(path.join(dataDirectory, filename), rsc);
-  addEntry(route, html, 'page', route);
-  addEntry(`/offline-data/${buildId}/${filename}`, rsc, 'rsc', route);
+  // Serve immutable build-owned HTML bytes instead of hashing the live route response.
+  // CDN/proxy HTML rewriting can otherwise make an otherwise healthy page fail SHA-256.
+  const pageFilename = `${Buffer.from(route).toString('base64url')}.html`;
+  await writeFile(path.join(dataDirectory, pageFilename), html);
+  const rscFilename = `${Buffer.from(route).toString('base64url')}.rsc.txt`;
+  await writeFile(path.join(dataDirectory, rscFilename), rsc);
+  addEntry(`/offline-data/${buildId}/${pageFilename}`, html, 'page', route);
+  addEntry(`/offline-data/${buildId}/${rscFilename}`, rsc, 'rsc', route);
 }
 
 async function* files(directory, relative = '') {

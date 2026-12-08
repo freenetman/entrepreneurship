@@ -124,9 +124,9 @@ export function OfflineDownload() {
     setNotice('');
     setProgress(null);
     try {
-      // Fetch one fresh inventory for this user-initiated run. Repeated clicks
-      // are coalesced by the synchronous operation guard above.
-      const available = await fetchOfflineManifest(controller.signal);
+      // Reuse the page's already-loaded immutable inventory for resume/retry.
+      // A deliberate update check is the only action that refreshes the manifest.
+      const available = manifest ?? await fetchOfflineManifest(controller.signal);
       if (!mounted.current || controller.signal.aborted) return;
       setManifest(available);
       const saved = await prepareOfflinePackage(available, controller.signal, value => {

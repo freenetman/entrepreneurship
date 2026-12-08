@@ -117,9 +117,9 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];
     const pages = manifest.entries.filter(entry => entry.kind === 'page');
-    assert.ok(pages.some(entry => entry.url === '/offline'), 'The downloadable package must include the fallback');
-    assert.equal(manifest.pageCount, pages.filter(entry => entry.url !== '/offline').length);
-    assert.ok(publicRoutes.every(route => pages.some(entry => entry.url === route)), 'The package must contain every public route, including every chapter and worksheet');
+    assert.ok(pages.some(entry => entry.route === '/offline'), 'The downloadable package must include the fallback');
+    assert.equal(manifest.pageCount, pages.filter(entry => entry.route !== '/offline').length);
+    assert.ok(publicRoutes.every(route => pages.some(entry => entry.route === route && entry.url.startsWith('/offline-data/'))), 'Every page must use an immutable build-owned payload URL rather than the live route URL');
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));
     assert.ok(manifest.entries.some(entry => /\.woff2$/.test(entry.url)));
@@ -127,6 +127,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.deepEqual(await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url !== '/offline-manifest.json')), [], 'Ordinary browsing must not trigger full content preparation');
     assert.equal(await page.evaluate(prefix => caches.keys().then(keys => keys.some(key => key.startsWith(prefix))), CACHE_PREFIX), false);
     assert.equal(await page.evaluate(route => caches.match(route).then(Boolean), lateWorksheetPath), false, 'An unopened late worksheet must not have been bulk-cached before consent');
+    assert.ok(pages.every(entry => entry.url !== entry.route), 'No page payload should be downloaded from a mutable Next route URL');
     await snapshotCard(page, screenshotDir, 'initial');
     console.log('PASS offline inventory covers every route while ordinary browsing performs no bulk preparation');
 
