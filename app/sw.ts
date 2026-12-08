@@ -56,12 +56,13 @@ function getPreparedSnapshots(): Promise<PreparedSnapshots> {
 
 // Reconstructing the response leaves its URL empty, so Fetch uses the original
 // requested route instead of the generated /offline-data/... download URL.
-function snapshotResponse(response: Response, requestUrl: URL, rsc = false): Response {
+function snapshotResponse(response: Response, requestUrl: URL, rsc = false, page = false): Response {
   const headers = new Headers(response.headers);
   headers.delete('content-encoding');
   headers.delete('content-length');
   headers.delete('x-nextjs-postponed');
   headers.set('X-Offline-Source', 'complete-package');
+  if (page) headers.set('Content-Type', 'text/html; charset=utf-8');
   if (rsc) {
     const params = new URLSearchParams(requestUrl.search);
     params.delete('_rsc');
@@ -93,7 +94,7 @@ async function preparedResponse(request: Request): Promise<Response | undefined>
     const entry = active.pages.get(route);
     if (entry) {
       const response = await active.cache.match(entry.url, { ignoreVary: true });
-      if (response?.ok) return snapshotResponse(response, url);
+      if (response?.ok) return snapshotResponse(response, url, false, true);
     }
   }
   if (active?.assets.has(url.pathname)) {
@@ -138,7 +139,7 @@ async function offlineDocument(request: Request): Promise<Response | undefined> 
   if (request.destination !== 'document' && request.mode !== 'navigate') return;
   const { active } = await getPreparedSnapshots();
   const response = await active?.cache.match(OFFLINE_FALLBACK_PATH, { ignoreVary: true });
-  return response?.ok ? snapshotResponse(response, new URL(request.url)) : await serwist.matchPrecache(OFFLINE_FALLBACK_PATH);
+  return response?.ok ? snapshotResponse(response, new URL(request.url), false, true) : await serwist.matchPrecache(OFFLINE_FALLBACK_PATH);
 }
 const snapshotPlugin: SerwistPlugin = {
   // Keep the normal cache's current resources while online. The package supplies
