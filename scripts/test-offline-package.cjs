@@ -97,14 +97,14 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
   });
   const page = await context.newPage();
   try {
-    await page.goto(base + '/my-learning');
+    await page.goto(base + '/about');
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
     await page.locator('[data-offline-state="empty"]').waitFor();
     const card = page.locator('[data-offline-state]');
     const manifest = await page.evaluate(async () => (await fetch('/offline-manifest.json')).json());
     const publicRoutes = [
-      '/', '/course', '/workbook', '/search', '/library', '/my-learning', '/memorial',
+      '/', '/course', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about',
       ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];
@@ -143,12 +143,12 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     // A successful HTTP response with incorrect bytes must not count as a page.
     assert.equal(await page.evaluate(route => caches.match(route).then(Boolean), lateWorksheetPath), false);
     await page.evaluate(route => { window.__offlineCorruptUrl = route; }, lateWorksheetPath);
-    await card.getByRole('button', { name: 'ادامهٔ آماده‌سازی', exact: true }).click();
+    await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await card.getByRole('alert').waitFor({ timeout: 180000 });
     await page.locator('[data-offline-state="partial"]').waitFor();
     assert.equal(await page.evaluate(() => window.__offlineCorrupted), true, 'The fixture must exercise response validation rather than an unrelated failure');
     assert.equal(await activePackage(page), null, 'A bad response must never produce a ready package');
-    await card.getByRole('button', { name: 'ادامهٔ آماده‌سازی', exact: true }).click();
+    await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await page.locator('[data-offline-state="ready"]').waitFor({ timeout: 180000 });
     const active = await activePackage(page);
     assert.equal(active.manifest.version, manifest.version);
@@ -160,7 +160,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     await page.reload();
     await page.locator('[data-offline-state="partial"]').waitFor();
     assert.equal(await card.locator('.pwa-offline-ready').count(), 0, 'Evicted content must revoke the ready claim');
-    await card.getByRole('button', { name: 'ادامهٔ آماده‌سازی', exact: true }).click();
+    await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await page.locator('[data-offline-state="ready"]').waitFor({ timeout: 180000 });
     await snapshotCard(page, screenshotDir, 'ready');
     assert.deepEqual(errors, [], 'Preparing the offline package must not cause browser runtime errors');
@@ -276,12 +276,15 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     console.log('PASS offline workbook pagination/history, unseen late worksheet and persisted completion/answers');
 
     await page.goto(base + '/my-learning');
+    await page.getByRole('heading', { name: 'پیشرفت فصل‌ها', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'نصب و مدیریت داده‌ها', exact: true }).click();
+    await page.waitForURL(url => url.pathname === '/about' && url.hash === '#app-and-data');
     await page.locator('[data-offline-state="ready"]').waitFor();
     const backup = await downloadBackup(page);
     assert.ok(backup.includes(answer) && backup.includes(lateWorksheet.id));
     assert.ok(JSON.parse(backup).progress.some(item => item.chapterId === lateWorksheet.chapterId));
     page.once('dialog', dialog => dialog.accept());
-    await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'پاک کردن همه داده‌ها', exact: true }).click()]);
+    await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'پاک کردن همه‌ی داده‌ها', exact: true }).click()]);
     await page.locator('[data-offline-state="ready"]').waitFor();
     await Promise.all([page.waitForEvent('load'), page.locator('input[type="file"]').setInputFiles({ name: 'offline-backup.json', mimeType: 'application/json', buffer: Buffer.from(backup) })]);
     await page.locator('[data-offline-state="ready"]').waitFor();
@@ -294,9 +297,9 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       const flag = document.querySelector('main img[src="/images/iran-lion-sun.svg"]');
       return flag?.complete && flag.naturalWidth > 0;
     });
-    console.log('PASS offline progress, JSON export/clear/import, and memorial with its local flag');
+    console.log('PASS offline progress, About data controls and the memorial with its local flag');
 
-    await page.goto(base + '/my-learning');
+    await page.goto(base + '/about');
     await page.locator('[data-offline-state="ready"]').waitFor();
     await page.getByRole('button', { name: 'حذف محتوای آفلاین', exact: true }).click();
     await page.locator('[data-offline-state="empty"]').waitFor();

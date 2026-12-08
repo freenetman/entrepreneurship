@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${siteUrl}/library`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/my-learning`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${siteUrl}/about`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${siteUrl}/search`, changeFrequency: 'monthly', priority: 0.5 },
   ];
 }

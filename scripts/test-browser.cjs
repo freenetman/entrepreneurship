@@ -41,6 +41,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  assert.equal(sitemap.status, 200);
  const entries = Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]));
  assert.ok(entries.some(url => url.pathname === '/course/chapter-01'));
+ assert.ok(entries.some(url => url.pathname === '/about'));
  assert.ok(entries.every(url => url.origin === siteOrigin));
  console.log('PASS deployment origin in canonical URLs and sitemap, and HTTPS handling');
  const worker = await fetch(`${base}/sw.js`, { redirect: 'manual' });
@@ -50,9 +51,18 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  const fallback = await fetch(`${base}/offline`, { redirect: 'manual' });
  assert.equal(fallback.status, 200, 'The precached fallback must be directly reachable on the hosting origin');
  assert.match(await fallback.text(), /بدون اتصال اینترنت/);
- await page.goto(base+'/my-learning');
+ await page.goto(base+'/my-learning#app-and-data');
+ await page.getByRole('heading',{name:'پیشرفت من',exact:true}).waitFor();
+ assert.equal(await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).count(),0);
+ assert.equal(await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).count(),0);
+ await page.getByRole('link',{name:'نصب و مدیریت داده‌ها',exact:true}).click();
+ await page.waitForURL(url=>url.pathname==='/about'&&url.hash==='#app-and-data');
+ await page.getByRole('heading',{name:'درباره‌ی دوره',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).waitFor();
+ assert.equal(await page.getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
  await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
- console.log('PASS empty dashboard exposes import/export');
+ console.log('PASS progress links to About with install, data controls and contact email');
  await page.goto(base+'/workbook/W-03-10');
  await page.locator('table :is(input, textarea)').first().waitFor();
  const tables=page.locator('table');
@@ -75,9 +85,9 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await page.locator('table :is(input, textarea)').nth(1).fill('backup-answer');await page.getByText('ذخیره شد ✓',{exact:true}).waitFor();
  await page.getByRole('button',{name:'علامت‌گذاری به عنوان تکمیل‌شده',exact:true}).click();
  await page.getByRole('status').filter({hasText:'این تمرین را تکمیل‌شده علامت زده‌اید'}).waitFor();
- await page.goto(base+'/my-learning');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'خروجی JSON',exact:true}).click();
+ await page.goto(base+'/about#data-management');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'خروجی JSON',exact:true}).click();
  const dl=await downloadEvent;const json=fs.readFileSync(await dl.path(),'utf8');assert.ok(json.includes('backup-answer'));
- page.once('dialog',d=>d.accept());await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه داده‌ها',exact:true}).click()]);
+ page.once('dialog',d=>d.accept());await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه‌ی داده‌ها',exact:true}).click()]);
  await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
  await Promise.all([page.waitForEvent('load'), page.locator('input[type=file]').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(json)})]);
  await page.goto(base+'/workbook/W-01-01');await page.locator('table :is(input, textarea)').first().waitFor();
@@ -104,7 +114,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  console.log('PASS paginated exercises and exact glossary search destinations');
  await testWorkbookExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
  // A restored backup supersedes a newer browser-only reading location.
- await page.goto(base+'/my-learning');
+ await page.goto(base+'/about#data-management');
  const readingDownloadEvent=page.waitForEvent('download');
  await page.getByRole('button',{name:'خروجی JSON',exact:true}).click();
  const readingDownload=await readingDownloadEvent;
@@ -115,7 +125,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await Promise.all([page.waitForEvent('load'),page.locator('input[type=file]').setInputFiles({name:'reading-backup.json',mimeType:'application/json',buffer:Buffer.from(readingBackup)})]);
  assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:1')),importedProgress.lastSectionId);
  page.once('dialog',d=>d.accept());
- await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه داده‌ها',exact:true}).click()]);
+ await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه‌ی داده‌ها',exact:true}).click()]);
  assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:1')),null);
  await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
  await Promise.all([page.waitForEvent('load'),page.locator('input[type=file]').setInputFiles({name:'reading-backup.json',mimeType:'application/json',buffer:Buffer.from(readingBackup)})]);

@@ -104,7 +104,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
-    assert.equal(await page.locator('.site-navigation a').count(), 5);
+    assert.equal(await page.locator('.site-navigation a').count(), 6);
     await assertNoOverflow('Desktop home');
     await snapshot('home-desktop');
 
@@ -126,6 +126,7 @@ async function testReadingExperience(page, base, screenshotDir) {
       { pathname: '/library', label: 'کتابخانه' },
       { pathname: '/my-learning', label: 'پیشرفت من' },
       { pathname: '/memorial', label: 'یادبود' },
+      { pathname: '/about', label: 'درباره' },
     ];
     for (const { pathname, label } of destinations) {
       const link = mainNav.getByRole('link', { name: new RegExp(`^${label}`) });

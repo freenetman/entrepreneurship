@@ -44,7 +44,7 @@ export default function HomePage() {
       </section>
 
       <section className="discovery-route-section" aria-labelledby="route-title">
-        <div className="discovery-section-heading"><div><p className="discovery-eyebrow">نقشهٔ مسیر</p><h2 id="route-title">شانزده فصل، چهار ایستگاه</h2></div><Link href="/course" className="discovery-text-link">همهٔ فصل‌ها</Link></div>
+        <div className="discovery-section-heading"><div><p className="discovery-eyebrow">نقشه‌ی مسیر</p><h2 id="route-title">شانزده فصل، چهار ایستگاه</h2></div><Link href="/course" className="discovery-text-link">همه‌ی فصل‌ها</Link></div>
         <div className="discovery-route-map">
           {learningRoutes.map((route) => <Link key={route.id} href={`/course#${route.id}`} className="discovery-route" data-tone={route.tone}>
             <div className="discovery-route-top"><span className="discovery-route-icon"><DiscoveryIcon name={route.icon} /></span><span>فصل‌های {route.range}</span></div>
@@ -63,7 +63,7 @@ export default function HomePage() {
           </Link>
           <Link href="/workbook" className="discovery-tool" data-tone="teal">
             <span className="discovery-tool-icon"><DiscoveryIcon name="practice" /></span>
-            <span><strong>تمرین و به‌کارگیری</strong><span>آموخته‌ها را روی ایده و مسئلهٔ خودتان اجرا کنید</span></span>
+            <span><strong>تمرین و به‌کارگیری</strong><span>آموخته‌ها را روی ایده و مسئله‌ی خودتان اجرا کنید</span></span>
             <span className="discovery-tool-label">تمرین</span>
           </Link>
         </div>

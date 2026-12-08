@@ -93,7 +93,7 @@ export function OfflineDownload() {
       const available = await fetchOfflineManifest();
       setManifest(available);
       if (saved.active?.complete && saved.active.manifest.version === available.version) {
-        setNotice('نسخهٔ آفلاین شما به‌روز و کامل است.');
+        setNotice('نسخه‌ی آفلاین شما به‌روز و کامل است.');
       }
     } catch (error) { setError(offlineErrorMessage(error)); }
     finally { setBusy(null); }
@@ -118,7 +118,7 @@ export function OfflineDownload() {
       });
       if (mounted.current) {
         setStatus(saved);
-        setNotice('آماده‌سازی کامل شد. همهٔ بخش‌ها در همین مرورگر یا برنامه، بدون اینترنت در دسترس‌اند.');
+        setNotice('آماده‌سازی کامل شد. همه‌ی بخش‌ها در همین مرورگر یا برنامه، بدون اینترنت در دسترس‌اند.');
       }
     } catch (error) {
       if (mounted.current) {
@@ -148,9 +148,9 @@ export function OfflineDownload() {
   return <section className="pwa-offline-download" aria-labelledby="offline-download-title" data-offline-state={state}>
     <h3 id="offline-download-title">آماده‌سازی آفلاین</h3>
     <p>محتوای دوره را یک‌جا ذخیره کنید؛ نیازی به بازکردن صفحه‌ها نیست.</p>
-    {supported === false ? <p className="pwa-notice">آماده‌سازی آفلاین در این مرورگر یا نشانی فعال نیست. نسخهٔ اصلی سایت را با HTTPS در مرورگر به‌روز باز کنید.</p> : <>
-      {ready && <p className="pwa-offline-ready" role="status">✓ همهٔ بخش‌ها آفلاین آماده‌اند.{newer ? ' نسخهٔ تازه‌ای برای دریافت موجود است.' : ''}</p>}
-      {!ready && partial && <p className="pwa-notice">آماده‌سازی هنوز کامل نیست. برای دسترسی به همهٔ صفحات، دریافت باقی‌مانده را ادامه دهید.</p>}
+    {supported === false ? <p className="pwa-notice">آماده‌سازی آفلاین در این مرورگر یا نشانی فعال نیست. نسخه‌ی اصلی سایت را با HTTPS در مرورگر به‌روز باز کنید.</p> : <>
+      {ready && <p className="pwa-offline-ready" role="status">✓ همه‌ی بخش‌ها آفلاین آماده‌اند.{newer ? ' نسخه‌ی تازه‌ای برای دریافت موجود است.' : ''}</p>}
+      {!ready && partial && <p className="pwa-notice">آماده‌سازی هنوز کامل نیست. برای دسترسی به همه‌ی صفحات، دریافت باقی‌مانده را ادامه دهید.</p>}
       {current && <p className="pwa-offline-size">حدود {megabytes(current.estimatedTransferBytes)} مگابایت دانلود و {megabytes(current.totalBytes)} مگابایت فضای دستگاه.</p>}
       {busy === 'downloading' && <div className="pwa-offline-progress">
         <progress value={progress?.completedBytes ?? 0} max={progress?.totalBytes ?? 1} aria-label="آماده‌سازی برای آفلاین" />
@@ -163,7 +163,7 @@ export function OfflineDownload() {
           : ready && !newer && !partial
             ? <Button variant="outline" disabled={Boolean(busy) || !online} onClick={checkForUpdate}>بررسی به‌روزرسانی</Button>
             : <Button disabled={Boolean(busy) || !supported || !online} onClick={start}>
-              {busy === 'checking' ? 'در حال بررسی…' : newer ? 'به‌روزرسانی آفلاین' : partial ? 'ادامهٔ آماده‌سازی' : 'آماده‌سازی آفلاین'}
+              {busy === 'checking' ? 'در حال بررسی…' : newer ? 'به‌روزرسانی آفلاین' : partial ? 'ادامه‌ی آماده‌سازی' : 'آماده‌سازی آفلاین'}
             </Button>}
         {(status.active || status.draft) && <Button variant="ghost" disabled={Boolean(busy)} onClick={remove}>حذف محتوای آفلاین</Button>}
       </div>
