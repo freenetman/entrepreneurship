@@ -134,7 +134,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
       window.__offlinePrepareDelayMs = 150;
       window.__offlinePrepareRequests = [];
       const button = Array.from(document.querySelectorAll('button')).find(item => item.textContent?.includes('آماده‌سازی آفلاین'));
-      assert.ok(button, 'The initial prepare button must exist');
+      if (!button) throw new Error('The initial prepare button must exist');
       // Dispatch twice in one task to exercise the synchronous guard before React
       // has a chance to render the disabled/progress state.
       button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
