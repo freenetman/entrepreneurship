@@ -146,7 +146,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
       return progress && progress.value > 0 && progress.value < progress.max;
     });
     const manifestRequests = await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url === '/offline-manifest.json').length);
-    assert.equal(manifestRequests, 1, 'Rapid repeated clicks must start only one manifest/package operation');
+    assert.equal(manifestRequests, 0, 'Resume/start must reuse the already-loaded manifest instead of fetching it again');
     await card.getByRole('button', { name: 'توقف دانلود' }).waitFor();
     await snapshotCard(page, screenshotDir, 'downloading');
     await card.getByRole('button', { name: 'توقف دانلود', exact: true }).click();
