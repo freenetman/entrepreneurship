@@ -185,6 +185,21 @@ serwist = new Serwist({
       }),
     },
     {
+      // PDF downloads are explicit network requests, not app-shell pages or
+      // resources in the offline course package. Never return HTML as a PDF.
+      matcher: ({ url }) => url.origin === self.location.origin && /^\/downloads\/(?:book|workbook)\.pdf$/.test(url.pathname),
+      handler: async ({ request }) => {
+        try {
+          return await fetch(request);
+        } catch {
+          return new Response('برای دانلود فایل PDF به اینترنت متصل شوید.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+          });
+        }
+      },
+    },
+    {
       matcher: /\/search-index\.json$/,
       handler: new StaleWhileRevalidate({
         cacheName: 'search-index',

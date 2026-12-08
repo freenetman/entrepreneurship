@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 const links = [
   { href: '/course', label: 'مسیر دوره', description: 'فصل‌ها و درس‌ها' },
   { href: '/workbook', label: 'دفتر تمرین', description: 'از خواندن به عمل' },
-  { href: '/library', label: 'کتابخانه', description: 'منابع و واژه‌نامه' },
+  { href: '/library', label: 'کتابخانه', description: 'دانلود کتاب و دفتر تمرین، منابع و واژه‌نامه' },
   { href: '/my-learning', label: 'پیشرفت من', description: 'ادامه مسیر یادگیری' },
   { href: '/memorial/', label: 'یادبود', description: 'یادداشت یادبود' },
   { href: '/about', label: 'درباره', description: 'راهنما و امکانات دوره' },
@@ -67,7 +67,7 @@ export function SiteNavigation() {
             const normalizedHref = link.href.replace(/\/$/, '');
             const active = pathname === normalizedHref || pathname === link.href || pathname.startsWith(`${normalizedHref}/`);
             return <Link key={link.href} href={link.href} aria-current={active ? 'page' : undefined}
-              className="site-navigation-link" onClick={() => setExpanded(false)}>
+              className={`site-navigation-link${link.href === '/memorial/' ? ' site-navigation-link-memorial' : ''}`} onClick={() => setExpanded(false)}>
               <span>{link.label}</span><small>{link.description}</small>
             </Link>;
           })}
