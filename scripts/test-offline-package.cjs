@@ -120,6 +120,15 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.ok(pages.some(entry => entry.route === '/offline'), 'The downloadable package must include the fallback');
     assert.equal(manifest.pageCount, pages.filter(entry => entry.route !== '/offline').length);
     assert.ok(publicRoutes.every(route => pages.some(entry => entry.route === route && entry.url.startsWith('/offline-data/'))), 'Every page must use an immutable build-owned payload URL rather than the live route URL');
+    assert.ok(pages.every(entry => entry.url.endsWith('.html.txt')), 'HTML page payloads must use a non-HTML transport extension to prevent CDN HTML rewriting');
+    const aboutPagePayload = pages.find(entry => entry.route === '/about');
+    const aboutPayloadResponse = await page.evaluate(async url => {
+      const response = await fetch(url, { headers: { 'X-Offline-Prepare': '1' }, cache: 'no-store' });
+      return { status: response.status, contentType: response.headers.get('content-type'), bytes: (await response.arrayBuffer()).byteLength };
+    }, aboutPagePayload.url);
+    assert.equal(aboutPayloadResponse.status, 200);
+    assert.match(aboutPayloadResponse.contentType || '', /text\\/plain/i, 'Immutable HTML payload must be served as plain text, not transformed HTML');
+    assert.equal(aboutPayloadResponse.bytes, aboutPagePayload.bytes, 'Immutable page payload byte count must match the build manifest');
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));
     assert.ok(manifest.entries.some(entry => /\.woff2$/.test(entry.url)));
@@ -233,6 +242,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     const home = await page.goto(base + '/');
     assert.equal(home?.status(), 200);
     assert.equal(home?.fromServiceWorker(), true);
+    assert.match(home?.headers()['content-type'] || '', /text\\/html/i, 'Service Worker must restore the HTML content type for offline document navigation');
     await page.locator('#home-title').waitFor();
     await page.waitForFunction(() => {
       const image = document.querySelector('header .site-brand-mark img');

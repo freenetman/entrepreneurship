@@ -73,7 +73,7 @@ for (const route of routes) {
   // text/x-component when serving the unchanged, hash-validated flight bytes.
   // Serve immutable build-owned HTML bytes instead of hashing the live route response.
   // CDN/proxy HTML rewriting can otherwise make an otherwise healthy page fail SHA-256.
-  const pageFilename = `${Buffer.from(route).toString('base64url')}.html`;
+  const pageFilename = `${Buffer.from(route).toString('base64url')}.html.txt`;
   await writeFile(path.join(dataDirectory, pageFilename), html);
   const rscFilename = `${Buffer.from(route).toString('base64url')}.rsc.txt`;
   await writeFile(path.join(dataDirectory, rscFilename), rsc);
