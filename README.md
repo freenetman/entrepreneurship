@@ -117,13 +117,13 @@ PDFهای عمومیِ کتاب و دفتر تمرین پس از دریافت و
 
 ## ساخت و استقرار روی دامنهٔ عمومی
 
-قبل از ساخت، `NEXT_PUBLIC_SITE_URL` را روی نشانی HTTPS همان دامنهٔ انتشار تنظیم کنید. مثال برای استقرار فعلی روی زیردامنهٔ آرتمیس:
+Docker و Docker Compose به‌طور پیش‌فرض برای `https://ka.artemisclinics.com` می‌سازند. برای استقرار روی همین دامنه:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://ka.artemisclinics.com docker compose up --build -d
+docker compose up --build -d
 ```
 
-برای ساخت مستقیم با npm یا در پنل هاست، همین متغیر را به محیط اجرای `npm run build` بدهید. آدرس‌های canonical، `sitemap.xml`، `robots.txt` و تصویر اشتراک‌گذاری از همین مقدار ساخته می‌شوند. پس از تغییر دامنه، دوباره build بگیرید. ساخت بدون مقدار صریح متوقف می‌شود. برای build محلی، مقدار `http://localhost:3000` را وارد کنید.
+برای دامنه‌ای دیگر، متغیر `NEXT_PUBLIC_SITE_URL` را هنگام اجرای Compose یا از طریق `--build-arg` در Docker تنظیم کنید. در ساخت مستقیم با `npm run build` یا پنل هاست، تعیین این متغیر الزامی است. آدرس‌های canonical، `sitemap.xml`، `robots.txt` و تصویر اشتراک‌گذاری از همین مقدار ساخته می‌شوند. پس از تغییر دامنه، دوباره build بگیرید. برای build محلی، مقدار `http://localhost:3000` را وارد کنید.
 
 برنامه با دریافت `X-Forwarded-Proto: http` از پروکسی، درخواست را با پاسخ `308` و با حفظ مسیر و query به دامنهٔ HTTPS که هنگام build تعیین شده هدایت می‌کند. اگر Nginx مستقیماً درخواست عمومی را دریافت می‌کند، در بلوک `location` متصل به Next.js از `proxy_set_header X-Forwarded-Proto $scheme;` استفاده کنید. اگر Cloudflare قبل از Nginx قرار دارد، پروکسی باید پروتکل عمومی فرستاده‌شده از ورودی مورداعتماد را به برنامه برساند. هدایت مختص همان hostname در Cloudflare یا در ورودی Nginx نیز می‌تواند پیش از رسیدن درخواست به برنامه انجام شود.
 

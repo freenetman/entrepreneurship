@@ -1,4 +1,5 @@
 # syntax=docker/dockerfile:1
+ARG NEXT_PUBLIC_SITE_URL=https://ka.artemisclinics.com
 FROM node:22-alpine AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
