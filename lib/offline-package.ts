@@ -49,11 +49,11 @@ function readManifest(value: unknown): OfflineManifest {
     manifest.entries.some(entry => !safeLocalUrl(entry.url) ||
       !/^[a-f0-9]{64}$/.test(entry.revision) || !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 ||
       !['page', 'rsc', 'asset'].includes(entry.kind) || (entry.kind === 'rsc' && !safeLocalUrl(entry.route)))) {
-    throw new Error('فهرست نسخهٔ آفلاین معتبر نیست. صفحه را تازه کنید و دوباره تلاش کنید.');
+    throw new Error('فهرست نسخه‌ی آفلاین معتبر نیست. صفحه را تازه کنید و دوباره تلاش کنید.');
   }
   if (new Set(manifest.entries.map(entry => entry.url)).size !== manifest.entries.length ||
     manifest.entries.reduce((sum, entry) => sum + entry.bytes, 0) !== manifest.totalBytes) {
-    throw new Error('فهرست نسخهٔ آفلاین کامل نیست. دوباره تلاش کنید.');
+    throw new Error('فهرست نسخه‌ی آفلاین کامل نیست. دوباره تلاش کنید.');
   }
   return manifest;
 }
@@ -123,7 +123,7 @@ function notifyWorker() {
 async function withDownloadLock<T>(task: () => Promise<T>): Promise<T> {
   if (!navigator.locks) return task();
   return navigator.locks.request(DOWNLOAD_LOCK, { ifAvailable: true }, lock => {
-    if (!lock) throw new Error('آماده‌سازی در یک زبانهٔ دیگر در حال انجام است. از همان زبانه ادامه دهید.');
+    if (!lock) throw new Error('آماده‌سازی در یک زبانه‌ی دیگر در حال انجام است. از همان زبانه ادامه دهید.');
     return task();
   });
 }
@@ -174,7 +174,7 @@ export async function prepareOfflinePackage(
     const remainingBytes = manifest.entries.filter(entry => !existing.has(entry.url)).reduce((sum, entry) => sum + entry.bytes, 0);
     const estimate = await navigator.storage?.estimate?.().catch(() => undefined);
     if (estimate?.quota && estimate.usage !== undefined && estimate.quota - estimate.usage < remainingBytes * 1.15) {
-      throw new Error('فضای کافی برای نسخهٔ آفلاین وجود ندارد. کمی از فضای دستگاه را آزاد کنید و دوباره ادامه دهید.');
+      throw new Error('فضای کافی برای نسخه‌ی آفلاین وجود ندارد. کمی از فضای دستگاه را آزاد کنید و دوباره ادامه دهید.');
     }
     // Best effort only: denial does not make an otherwise complete package fail.
     void navigator.storage?.persist?.().catch(() => false);
@@ -251,7 +251,7 @@ export async function removeOfflinePackage(): Promise<void> {
 
 export function offlineErrorMessage(error: unknown): string {
   if (error instanceof DOMException && error.name === 'QuotaExceededError') {
-    return 'فضای ذخیره‌سازی کافی نیست. مقداری فضا آزاد کنید و آماده‌سازی را ادامه دهید؛ پاسخ‌ها و نسخهٔ آفلاین قبلی حفظ شده‌اند.';
+    return 'فضای ذخیره‌سازی کافی نیست. مقداری فضا آزاد کنید و آماده‌سازی را ادامه دهید؛ پاسخ‌ها و نسخه‌ی آفلاین قبلی حفظ شده‌اند.';
   }
   if (error instanceof TypeError || (error instanceof DOMException && error.name === 'AbortError')) {
     return 'دریافت متوقف شد. اتصال را بررسی کنید و ادامه را بزنید؛ بخش‌های دریافت‌شده حفظ شده‌اند.';

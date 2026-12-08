@@ -191,7 +191,7 @@ function WorksheetAnswers({ worksheet }: { worksheet: Worksheet }) {
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <p className="text-base font-semibold text-foreground">پیشرفت پاسخ‌ها</p>
           <p className="text-sm text-muted-foreground" data-answer-count data-answered={progress.answered} data-total={progress.total}>
-            {fa(progress.answered)} از {fa(progress.total)} خانهٔ پاسخ
+            {fa(progress.answered)} از {fa(progress.total)} خانه‌ی پاسخ
           </p>
         </div>
         <div
@@ -200,7 +200,7 @@ function WorksheetAnswers({ worksheet }: { worksheet: Worksheet }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress.percent}
-          aria-valuetext={`${fa(progress.answered)} از ${fa(progress.total)} خانهٔ پاسخ`}
+          aria-valuetext={`${fa(progress.answered)} از ${fa(progress.total)} خانه‌ی پاسخ`}
           className="my-3 h-2 overflow-hidden rounded-full bg-border"
         >
           <div className="h-full rounded-full bg-primary" style={{ width: `${progress.percent}%` }} />

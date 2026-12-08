@@ -14,7 +14,7 @@ const prerender = JSON.parse(await readFile(path.join(root, '.next/prerender-man
 assert.equal(prerender.routes['/sw.js']?.initialRevalidateSeconds, false,
   'The service worker must be included in the prerendered Next.js deployment output.');
 const routes = [
-  '/', '/course', '/workbook', '/library', '/search', '/my-learning', '/memorial',
+  '/', '/course', '/workbook', '/library', '/search', '/my-learning', '/memorial', '/about',
   ...content.chapters.map(chapter => {
     assert.match(chapter.slug, /^chapter-(?:0[1-9]|1[0-6])$/);
     return `/course/${chapter.slug}`;

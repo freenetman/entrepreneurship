@@ -26,7 +26,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     });
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
-    await page.getByRole('heading', { name: 'نسخهٔ PDF به‌زودی در دسترس خواهد بود' }).waitFor();
+    await page.getByRole('heading', { name: 'نسخه‌ی PDF به‌زودی در دسترس خواهد بود' }).waitFor();
 
     for (const pathname of [
       '/downloads/book.docx',

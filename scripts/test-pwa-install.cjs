@@ -2,11 +2,11 @@ const assert = require('node:assert/strict');
 
 const seenKey = 'entrepreneurship:install-prompt-seen:v1';
 
-async function preparePage(context, base, path = '/my-learning') {
+async function preparePage(context, base, path = '/about') {
   const page = await context.newPage();
   await page.clock.install();
   await page.goto(base + path);
-  if (path === '/my-learning') await page.locator('[data-pwa-ready="true"]').waitFor();
+  if (path === '/about') await page.locator('[data-pwa-ready="true"]').waitFor();
   else await page.waitForLoadState('networkidle');
   return page;
 }
@@ -47,7 +47,7 @@ async function testPwaInstall(browser, base) {
     await suggestion.waitFor({ state: 'visible' });
     assert.equal(await page.evaluate(key => localStorage.getItem(key), seenKey), '1');
     await page.keyboard.press('Shift+Tab');
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/my-learning#app-and-data');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/about#app-and-data');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'بستن پیشنهاد نصب');
     await page.keyboard.press('Escape');
@@ -60,7 +60,7 @@ async function testPwaInstall(browser, base) {
     page.once('dialog', dialog => dialog.accept());
     await Promise.all([
       page.waitForEvent('load'),
-      page.getByRole('button', { name: 'پاک کردن همه داده‌ها', exact: true }).click(),
+      page.getByRole('button', { name: 'پاک کردن همه‌ی داده‌ها', exact: true }).click(),
     ]);
     await page.locator('[data-pwa-ready="true"]').waitFor();
     await page.clock.fastForward(5500);
@@ -81,7 +81,7 @@ async function testPwaInstall(browser, base) {
 
     await installCandidate(page, 'error');
     await page.getByRole('button', { name: 'نصب', exact: true }).click();
-    await page.getByRole('status').filter({ hasText: 'پنجرهٔ نصب باز نشد' }).waitFor();
+    await page.getByRole('status').filter({ hasText: 'پنجره‌ی نصب باز نشد' }).waitFor();
     assert.equal(await page.evaluate(() => window.__pwaPromptCalls), 1);
 
     await installCandidate(page);
@@ -105,13 +105,13 @@ async function testPwaInstall(browser, base) {
     await iosPage.clock.fastForward(6000);
     assert.equal(await iosPage.locator('.pwa-install-dialog').isVisible(), false);
     assert.equal(await iosPage.evaluate(key => localStorage.getItem(key), seenKey), null, 'Memorial must not consume the one-time suggestion.');
-    await iosPage.goto(base + '/my-learning');
+    await iosPage.goto(base + '/about');
     await iosPage.locator('[data-pwa-ready="true"]').waitFor();
     await iosPage.clock.fastForward(5500);
     await iosPage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
     await iosPage.locator('.pwa-install-dialog').getByRole('button', { name: 'راهنما', exact: true }).click();
     await iosPage.locator('.pwa-install-dialog').getByRole('heading', { name: 'نصب روی آیفون و آیپد', exact: true }).waitFor();
-    assert.ok((await iosPage.locator('.pwa-install-dialog').innerText()).includes('افزودن به صفحهٔ اصلی'));
+    assert.ok((await iosPage.locator('.pwa-install-dialog').innerText()).includes('افزودن به صفحه‌ی اصلی'));
     await iosPage.keyboard.press('Escape');
     const helpButton = iosPage.getByRole('button', { name: 'راهنما', exact: true });
     assert.equal(await helpButton.getAttribute('aria-expanded'), 'false');

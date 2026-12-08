@@ -138,7 +138,7 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
     pendingEvent.current = null;
     setCanInstall(false);
     setPrompting(true);
-    setNotice('درخواست نصب را در پنجرهٔ مرورگر بررسی کنید.');
+    setNotice('درخواست نصب را در پنجره‌ی مرورگر بررسی کنید.');
     acknowledge();
     dialog.current?.close();
     try {
@@ -149,7 +149,7 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
         ? 'درخواست نصب تأیید شد؛ مرورگر نصب را تکمیل می‌کند. پس از پایان، نشان برنامه را در دستگاه پیدا کنید.'
         : 'نصب انجام نشد. هر زمان خواستید از همین بخش دوباره اقدام کنید یا راهنما را بخوانید.');
     } catch {
-      if (!installationConfirmed.current) setNotice('پنجرهٔ نصب باز نشد. از راهنمای نصب و منوی مرورگر استفاده کنید.');
+      if (!installationConfirmed.current) setNotice('پنجره‌ی نصب باز نشد. از راهنمای نصب و منوی مرورگر استفاده کنید.');
     } finally {
       promptInFlight.current = false;
       setPrompting(false);
@@ -175,16 +175,16 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
         <button type="button" className="pwa-close" aria-label="بستن پیشنهاد نصب" onClick={() => dialog.current?.close()}>×</button>
       </div>
       <h2 id="pwa-dialog-title">یادگیری، همیشه دم دست</h2>
-      <p id="pwa-dialog-description">«دانشی برای ساختن» را به صفحهٔ اصلی دستگاه اضافه کنید تا از نشان آن وارد دوره شوید.</p>
+      <p id="pwa-dialog-description">«دانشی برای ساختن» را به صفحه‌ی اصلی دستگاه اضافه کنید تا از نشان آن وارد دوره شوید.</p>
       {mode === 'guide'
         ? <InstallInstructions platform={platform} installed={installed} secure={secure} />
-        : <p className="pwa-dialog-offline">برای مطالعهٔ بدون اینترنت، در «پیشرفت من» یک‌بار همهٔ محتوا را آماده کنید. نصب به‌تنهایی دانلود را شروع نمی‌کند.</p>}
+        : <p className="pwa-dialog-offline">برای مطالعه‌ی بدون اینترنت، در صفحه‌ی «درباره» یک‌بار همه‌ی محتوا را آماده کنید. نصب به‌تنهایی دانلود را شروع نمی‌کند.</p>}
       <div className="pwa-dialog-actions">
         {canInstall && <Button onClick={install} disabled={prompting}>نصب</Button>}
         {mode === 'intro' && <Button variant={canInstall ? 'outline' : 'default'} onClick={() => setMode('guide')}>راهنما</Button>}
         <Button variant="ghost" onClick={() => dialog.current?.close()}>{mode === 'intro' ? 'فعلاً نه' : 'متوجه شدم'}</Button>
       </div>
-      <p className="pwa-dialog-later">نصب و راهنما در <Link href="/my-learning#app-and-data" onClick={() => dialog.current?.close()}>پیشرفت من</Link> در دسترس است.</p>
+      <p className="pwa-dialog-later">نصب و راهنما در صفحه‌ی <Link href="/about#app-and-data" onClick={() => dialog.current?.close()}>درباره</Link> در دسترس است.</p>
     </dialog>
   </InstallContext.Provider>;
 }
