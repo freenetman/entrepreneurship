@@ -2,6 +2,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
+const { parse } = require('node-html-parser');
 const { testReadingExperience } = require('./test-reading-experience.cjs');
 const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
 const { testPwaInstall } = require('./test-pwa-install.cjs');
@@ -14,10 +15,34 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await context.addInitScript(() => localStorage.setItem('entrepreneurship:install-prompt-seen:v1', '1'));
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.TEST_BASE_URL || 'http://localhost:3102';
+ const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').origin;
  for (let attempt = 0; ; attempt++) {
-   try { const response = await fetch(base); if (!response.ok) throw new Error('Site not ready'); break; }
+   try { const response = await fetch(base, { redirect: 'manual' }); if (!response.ok) throw new Error('Site not ready'); break; }
    catch (error) { if (attempt >= 30) throw error; await new Promise(resolve => setTimeout(resolve, 1000)); }
  }
+ if (siteOrigin.startsWith('https://')) {
+   const route = '/course/chapter-01?source=redirect-check';
+   const redirect = await fetch(base + route, {
+     redirect: 'manual', headers: { 'X-Forwarded-Proto': 'http', 'X-Forwarded-Host': 'unexpected.example' },
+   });
+   assert.equal(redirect.status, 308);
+   assert.equal(redirect.headers.get('location'), siteOrigin + route);
+ }
+ const secureHome = await fetch(base, { redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' } });
+ assert.equal(secureHome.status, 200);
+ const home = parse(await secureHome.text());
+ const canonical = home.querySelector('link[rel="canonical"]')?.getAttribute('href');
+ assert.ok(canonical, 'The homepage must declare a canonical URL');
+ assert.equal(new URL(canonical).href, siteOrigin + '/');
+ const robots = await fetch(`${base}/robots.txt`);
+ assert.equal(robots.status, 200);
+ assert.ok((await robots.text()).includes(`Sitemap: ${siteOrigin}/sitemap.xml`));
+ const sitemap = await fetch(`${base}/sitemap.xml`);
+ assert.equal(sitemap.status, 200);
+ const entries = Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]));
+ assert.ok(entries.some(url => url.pathname === '/course/chapter-01'));
+ assert.ok(entries.every(url => url.origin === siteOrigin));
+ console.log('PASS deployment origin in canonical URLs and sitemap, and HTTPS handling');
  const fallback = await fetch(`${base}/offline`, { redirect: 'manual' });
  assert.equal(fallback.status, 200, 'The precached fallback must be directly reachable on the hosting origin');
  assert.match(await fallback.text(), /بدون اتصال اینترنت/);
@@ -94,7 +119,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await testPwaInstall(browser, base);
  await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  const offlinePackage = await prepareOfflinePackageContext(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
- await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')+'/course/chapter-01');
+ await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),siteOrigin+'/course/chapter-01');
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
  await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
  // Wait for the controlled page to settle and the offline fallback to be cached.
