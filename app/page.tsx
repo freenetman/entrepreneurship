@@ -1,5 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DiscoveryIcon, MemorialBanner } from '@/components/site';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const learningRoutes = [
   { id: 'discover', range: '۱ تا ۴', title: 'شناخت و طراحی', description: 'مسیر خودتان، فرصت و مدل کسب‌وکار', icon: 'discover' as const, tone: 'blue' },

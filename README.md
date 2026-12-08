@@ -39,7 +39,7 @@ npm run dev
 ## اجرای Preview با Docker
 
 ```bash
-docker compose up --build -d
+NEXT_PUBLIC_SITE_URL=http://localhost:3000 docker compose up --build -d
 ```
 
 سایت روی `http://127.0.0.1:3000` در همان سرور در دسترس است. برای دسترسی از بیرون، آن را پشت Nginx و HTTPS قرار دهید؛ پورت برنامه عمداً فقط روی localhost منتشر شده است.
@@ -110,23 +110,26 @@ PDFهای عمومیِ کتاب و دفتر تمرین پس از دریافت و
 
 ## Learning platform checks
 
-- `npm ci`, `npm run test:content`, `npm run typecheck`, `npm run build` validate the committed content and production build. CI runs these checks without private source documents.
+- `npm ci`, `npm run test:content`, `npm run typecheck`, and `NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run build` validate the committed content and a local production build. CI runs these checks without private source documents.
 - To regenerate content locally, place only the public book and workbook source DOCX files at the project root, then run `npm run extract` and `npm run build:search`. The private knowledge base is never an extraction input.
 - The source has 280 numbered worksheets (226 core, 38 advanced, 16 optional). Continuation headings remain inside their worksheets. Chapter projects and integrated reviews are retained under the workbook's source guide; the library includes the book's shared glossary, bibliography, and appendices.
 - Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, installation lifecycle, memorial layout, retired downloads, source-file isolation, complete offline preparation, and the service-worker offline fallback. CI stops its own isolated origin before verifying cold launch, unseen routes, internal navigation and local learning operations offline.
-- `NEXT_PUBLIC_SITE_URL` must be set to the site's actual origin when building for hosting. No hosting or deployment is performed by these checks.
+
+## ساخت و استقرار روی دامنهٔ عمومی
+
+قبل از ساخت، `NEXT_PUBLIC_SITE_URL` را روی نشانی HTTPS همان دامنهٔ انتشار تنظیم کنید. مثال برای استقرار فعلی روی زیردامنهٔ آرتمیس:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://ka.artemisclinics.com docker compose up --build -d
+```
+
+برای ساخت مستقیم با npm یا در پنل هاست، همین متغیر را به محیط اجرای `npm run build` بدهید. آدرس‌های canonical، `sitemap.xml`، `robots.txt` و تصویر اشتراک‌گذاری از همین مقدار ساخته می‌شوند. پس از تغییر دامنه، دوباره build بگیرید. ساخت بدون مقدار صریح متوقف می‌شود. برای build محلی، مقدار `http://localhost:3000` را وارد کنید.
+
+برنامه با دریافت `X-Forwarded-Proto: http` از پروکسی، درخواست را با پاسخ `308` و با حفظ مسیر و query به دامنهٔ HTTPS که هنگام build تعیین شده هدایت می‌کند. اگر Nginx مستقیماً درخواست عمومی را دریافت می‌کند، در بلوک `location` متصل به Next.js از `proxy_set_header X-Forwarded-Proto $scheme;` استفاده کنید. اگر Cloudflare قبل از Nginx قرار دارد، پروکسی باید پروتکل عمومی فرستاده‌شده از ورودی مورداعتماد را به برنامه برساند. هدایت مختص همان hostname در Cloudflare یا در ورودی Nginx نیز می‌تواند پیش از رسیدن درخواست به برنامه انجام شود.
 
 ## هویت بصری وب‌سایت
 
 نشان تأییدشدهٔ «کارآفرینی و امید» در سربرگ، فوتر، فاوآیکون، آیکون نصب و تصویر اشتراک‌گذاری پیوندها استفاده می‌شود. فایل اصلی برداری، خروجی‌های PNG و WebP، اندازه‌ها و روش بازتولید در [راهنمای دارایی‌های برند](docs/brand-assets.md) آمده‌اند.
-
-نشانی تصویر اشتراک‌گذاری هنگام build ساخته می‌شود. Docker Compose مقدار `NEXT_PUBLIC_SITE_URL` را هم به مرحلهٔ build و هم به برنامهٔ اجراشده می‌رساند. برای ساخت تصویر با دامنهٔ سایت:
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://entrepreneurship.artemisclinics.com docker compose build
-```
-
-تغییر این مقدار پس از build به‌تنهایی متادیتای صفحات ازپیش‌ساخته‌شده را تغییر نمی‌دهد؛ تصویر برنامه باید دوباره ساخته شود.
 
 ## نسخه محتوای آموزشی
 
