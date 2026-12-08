@@ -24,7 +24,7 @@ mkdirSync('public/downloads', { recursive: true });
 
 for (const release of releases) {
   const directory = join('content', 'release-pdf-parts', release.id);
-  const names = readdirSync(directory).filter(name => /^\\d{3}\\.bin$/.test(name)).sort();
+  const names = readdirSync(directory).filter(name => /^\d{3}\.bin$/.test(name)).sort();
   assert.equal(names.length, release.chunks, `Unexpected chunk count for ${release.filename}`);
   assert.deepEqual(names, Array.from({ length: release.chunks }, (_, index) => `${String(index).padStart(3, '0')}.bin`));
 
