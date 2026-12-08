@@ -31,6 +31,7 @@ export interface OfflineProgress {
 const REVISION_HEADER = 'X-Offline-Revision';
 const DOWNLOAD_LOCK = 'entrepreneurship-offline-download';
 const REQUEST_ATTEMPTS = 3;
+const DOWNLOAD_CONCURRENCY = 6;
 
 class OfflineRequestError extends Error {
   constructor(message: string, readonly retryable: boolean) {
@@ -283,6 +284,13 @@ export async function prepareOfflinePackage(
             }
             if (downloads.signal.aborted) return;
             await cache.put(entry.url, response);
+            // Verify the persisted copy, not only the network response, before progress advances.
+            const stored = await verifiedResponse(await cache.match(entry.url, { ignoreVary: true }), entry);
+            if (!stored) {
+              await cache.delete(entry.url);
+              throw new Error('محتوای ذخیره‌شده با نسخه‌ی مورد انتظار مطابقت ندارد: ' + entry.url);
+            }
+            response = stored;
           }
           progress.completed++;
           progress.completedBytes += entry.bytes;
@@ -302,8 +310,9 @@ export async function prepareOfflinePackage(
     }
 
     try {
-      // Two requests at a time keep preparation from saturating normal browsing.
-      await Promise.all([download(), download()]);
+      // Six concurrent requests use HTTP/2 multiplexing more efficiently while
+      // keeping a conservative per-origin ceiling for normal browsing.
+      await Promise.all(Array.from({ length: DOWNLOAD_CONCURRENCY }, () => download()));
     } finally {
       signal.removeEventListener('abort', pause);
     }

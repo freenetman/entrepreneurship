@@ -117,9 +117,9 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];
     const pages = manifest.entries.filter(entry => entry.kind === 'page');
-    assert.ok(pages.some(entry => entry.url === '/offline'), 'The downloadable package must include the fallback');
-    assert.equal(manifest.pageCount, pages.filter(entry => entry.url !== '/offline').length);
-    assert.ok(publicRoutes.every(route => pages.some(entry => entry.url === route)), 'The package must contain every public route, including every chapter and worksheet');
+    assert.ok(pages.some(entry => entry.route === '/offline'), 'The downloadable package must include the fallback');
+    assert.equal(manifest.pageCount, pages.filter(entry => entry.route !== '/offline').length);
+    assert.ok(publicRoutes.every(route => pages.some(entry => entry.route === route && entry.url.startsWith('/offline-data/'))), 'Every page must use an immutable build-owned payload URL rather than the live route URL');
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));
     assert.ok(manifest.entries.some(entry => /\.woff2$/.test(entry.url)));
@@ -127,6 +127,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.deepEqual(await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url !== '/offline-manifest.json')), [], 'Ordinary browsing must not trigger full content preparation');
     assert.equal(await page.evaluate(prefix => caches.keys().then(keys => keys.some(key => key.startsWith(prefix))), CACHE_PREFIX), false);
     assert.equal(await page.evaluate(route => caches.match(route).then(Boolean), lateWorksheetPath), false, 'An unopened late worksheet must not have been bulk-cached before consent');
+    assert.ok(pages.every(entry => entry.url !== entry.route), 'No page payload should be downloaded from a mutable Next route URL');
     await snapshotCard(page, screenshotDir, 'initial');
     console.log('PASS offline inventory covers every route while ordinary browsing performs no bulk preparation');
 
@@ -145,7 +146,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
       return progress && progress.value > 0 && progress.value < progress.max;
     });
     const manifestRequests = await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url === '/offline-manifest.json').length);
-    assert.equal(manifestRequests, 1, 'Rapid repeated clicks must start only one manifest/package operation');
+    assert.equal(manifestRequests, 0, 'Resume/start must reuse the already-loaded manifest instead of fetching it again');
     await card.getByRole('button', { name: 'توقف دانلود' }).waitFor();
     await snapshotCard(page, screenshotDir, 'downloading');
     await card.getByRole('button', { name: 'توقف دانلود', exact: true }).click();
@@ -159,19 +160,23 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     await page.reload();
     await page.locator('[data-offline-state="partial"]').waitFor();
 
-    // A successful HTTP response with incorrect bytes must not count as a page.
-    assert.equal(await page.evaluate(route => caches.match(route).then(Boolean), lateWorksheetPath), false);
+    // Page bodies are now downloaded from immutable build-owned payload URLs;
+    // inject failures at those actual manifest request paths, not the canonical route.
+    const corruptEntry = manifest.entries.find(entry => entry.kind === 'page' && entry.route === lateWorksheetPath);
+    const transientEntry = manifest.entries.find(entry => entry.kind === 'page' && entry.route === lateChapterPath);
+    assert.ok(corruptEntry && transientEntry, 'The manifest must map immutable page payloads to their canonical routes');
+    assert.equal(await page.evaluate(url => caches.match(url).then(Boolean), corruptEntry.url), false);
     await page.evaluate(({ corruptRoute, transientRoute }) => {
       window.__offlineCorruptUrl = corruptRoute;
       window.__offlineFailUrl = transientRoute;
       window.__offlineFailCount = 1;
-    }, { corruptRoute: lateWorksheetPath, transientRoute: lateChapterPath });
+    }, { corruptRoute: new URL(corruptEntry.url, base).pathname, transientRoute: new URL(transientEntry.url, base).pathname });
     await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await card.getByRole('alert').waitFor({ timeout: 180000 });
     await page.locator('[data-offline-state="partial"]').waitFor();
     assert.equal(await page.evaluate(() => window.__offlineCorrupted), true, 'The fixture must exercise response validation rather than an unrelated failure');
     assert.equal(await page.evaluate(() => window.__offlineFailRequests.length), 1, 'The transient failure fixture must be exercised exactly once');
-    const requestsAfterFailure = await page.evaluate(({ route }) => window.__offlinePrepareRequests.filter(url => url === route).length, { route: lateChapterPath });
+    const requestsAfterFailure = await page.evaluate(({ route }) => window.__offlinePrepareRequests.filter(url => url === route).length, { route: new URL(transientEntry.url, base).pathname });
     assert.equal(requestsAfterFailure, 2, 'A transient HTTP 503 must be retried automatically for that resource');
     const retainedAfterFailure = await page.evaluate(async ({ controlName, draftKey }) => {
       const draft = await (await (await caches.open(controlName)).match(draftKey)).json();
@@ -187,7 +192,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async ({ controlName, draftKey }) => Boolean(await (await caches.open(controlName)).match(draftKey)), { controlName: CONTROL_CACHE, draftKey: DRAFT_KEY }), false);
     console.log('PASS pause/reload/resume and corrupt-response rejection without false ready status');
 
-    await page.evaluate(async ({ cacheName, route }) => { await (await caches.open(cacheName)).delete(route); }, { cacheName: active.cacheName, route: lateChapterPath });
+    await page.evaluate(async ({ cacheName, route }) => { await (await caches.open(cacheName)).delete(route); }, { cacheName: active.cacheName, route: manifest.entries.find(entry => entry.kind === 'page' && entry.route === lateChapterPath).url });
     await page.reload();
     await page.locator('[data-offline-state="partial"]').waitFor();
     assert.equal(await card.locator('.pwa-offline-ready').count(), 0, 'Evicted content must revoke the ready claim');
