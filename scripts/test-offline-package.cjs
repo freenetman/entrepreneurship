@@ -122,13 +122,14 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.ok(publicRoutes.every(route => pages.some(entry => entry.route === route && entry.url.startsWith('/offline-data/'))), 'Every page must use an immutable build-owned payload URL rather than the live route URL');
     assert.ok(pages.every(entry => entry.url.endsWith('.html.txt')), 'HTML page payloads must use a non-HTML transport extension to prevent CDN HTML rewriting');
     const aboutPagePayload = pages.find(entry => entry.route === '/about');
-    const aboutPayloadResponse = await page.evaluate(async url => {
-      const response = await fetch(url, { headers: { 'X-Offline-Prepare': '1' }, cache: 'no-store' });
-      return { status: response.status, contentType: response.headers.get('content-type'), bytes: (await response.arrayBuffer()).byteLength };
-    }, aboutPagePayload.url);
+    // Probe the origin directly so the browser tracks only its own preparation requests.
+    const aboutPayloadResponse = await fetch(new URL(aboutPagePayload.url, base), {
+      headers: { 'X-Offline-Prepare': '1' },
+      cache: 'no-store',
+    });
     assert.equal(aboutPayloadResponse.status, 200);
-    assert.match(aboutPayloadResponse.contentType || '', /text\/plain/i, 'Immutable HTML payload must be served as plain text, not transformed HTML');
-    assert.equal(aboutPayloadResponse.bytes, aboutPagePayload.bytes, 'Immutable page payload byte count must match the build manifest');
+    assert.match(aboutPayloadResponse.headers.get('content-type') || '', /text\/plain/i, 'Immutable HTML payload must be served as plain text, not transformed HTML');
+    assert.equal((await aboutPayloadResponse.arrayBuffer()).byteLength, aboutPagePayload.bytes, 'Immutable page payload byte count must match the build manifest');
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));
     assert.ok(manifest.entries.some(entry => /\.woff2$/.test(entry.url)));
