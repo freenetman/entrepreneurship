@@ -12,16 +12,19 @@ import type { OfflineManifest } from '@/lib/offline-shared';
 const emptyStatus: OfflineStatus = { active: null, draft: null };
 const megabytes = (bytes: number) => (bytes / 1_000_000).toLocaleString('fa-IR', { maximumFractionDigits: 1 });
 
+type Operation = 'checking' | 'downloading' | 'removing';
+
 export function OfflineDownload() {
   const [supported, setSupported] = useState<boolean | null>(null);
   const [online, setOnline] = useState(true);
   const [status, setStatus] = useState<OfflineStatus>(emptyStatus);
   const [manifest, setManifest] = useState<OfflineManifest | null>(null);
   const [progress, setProgress] = useState<OfflineProgress | null>(null);
-  const [busy, setBusy] = useState<'checking' | 'downloading' | 'removing' | null>('checking');
+  const [busy, setBusy] = useState<Operation | null>('checking');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const download = useRef<AbortController | null>(null);
+  const operation = useRef<Operation | null>('checking');
   const mounted = useRef(false);
 
   useEffect(() => {
@@ -43,13 +46,19 @@ export function OfflineDownload() {
         if (saved.status === 'fulfilled') setStatus(saved.value);
         else setError(offlineErrorMessage(saved.reason));
         if (available.status === 'fulfilled') setManifest(available.value);
-        setBusy(null);
+      }).finally(() => {
+        if (operation.current === 'checking') operation.current = null;
+        if (mounted.current) setBusy(null);
       });
-    } else setBusy(null);
+    } else {
+      operation.current = null;
+      setBusy(null);
+    }
     return () => {
       mounted.current = false;
       controller.abort();
       download.current?.abort();
+      operation.current = null;
       window.removeEventListener('online', updateConnection);
       window.removeEventListener('offline', updateConnection);
     };
@@ -84,6 +93,8 @@ export function OfflineDownload() {
   const state = busy === 'downloading' ? 'downloading' : busy === 'checking' ? 'checking' : ready ? 'ready' : partial ? 'partial' : 'empty';
 
   async function checkForUpdate() {
+    if (operation.current || busy) return;
+    operation.current = 'checking';
     setBusy('checking');
     setError('');
     setNotice('');
@@ -96,11 +107,16 @@ export function OfflineDownload() {
         setNotice('نسخه‌ی آفلاین شما به‌روز و کامل است.');
       }
     } catch (error) { setError(offlineErrorMessage(error)); }
-    finally { setBusy(null); }
+    finally {
+      if (operation.current === 'checking') operation.current = null;
+      if (mounted.current) setBusy(null);
+    }
   }
 
   async function start() {
-    if (busy) return;
+    // A ref is updated synchronously; React state alone is not a double-click lock.
+    if (operation.current || busy) return;
+    operation.current = 'downloading';
     const controller = new AbortController();
     download.current = controller;
     setBusy('downloading');
@@ -108,10 +124,10 @@ export function OfflineDownload() {
     setNotice('');
     setProgress(null);
     try {
-      // Refresh the inventory on a deliberate retry/update, so a failed deployment
-      // version does not leave the user retrying an obsolete file list forever.
+      // Fetch one fresh inventory for this user-initiated run. Repeated clicks
+      // are coalesced by the synchronous operation guard above.
       const available = await fetchOfflineManifest(controller.signal);
-      if (!mounted.current) return;
+      if (!mounted.current || controller.signal.aborted) return;
       setManifest(available);
       const saved = await prepareOfflinePackage(available, controller.signal, value => {
         if (mounted.current) setProgress(value);
@@ -127,22 +143,31 @@ export function OfflineDownload() {
         try { setStatus(await getOfflineStatus()); } catch { /* The original error explains unavailable storage. */ }
       }
     } finally {
+      if (download.current === controller) download.current = null;
+      if (operation.current === 'downloading') operation.current = null;
       if (mounted.current) setBusy(null);
-      download.current = null;
     }
   }
 
   async function remove() {
+    if (operation.current || busy) return;
+    operation.current = 'removing';
     setBusy('removing');
     setError('');
     setNotice('');
     try {
       await removeOfflinePackage();
-      setStatus(emptyStatus);
-      setProgress(null);
-      setNotice('محتوای آفلاین حذف شد. پاسخ‌ها و پیشرفت شما محفوظ‌اند.');
-    } catch (error) { setError(offlineErrorMessage(error)); }
-    finally { setBusy(null); }
+      if (mounted.current) {
+        setStatus(emptyStatus);
+        setProgress(null);
+        setNotice('محتوای آفلاین حذف شد. پاسخ‌ها و پیشرفت شما محفوظ‌اند.');
+      }
+    } catch (error) {
+      if (mounted.current) setError(offlineErrorMessage(error));
+    } finally {
+      if (operation.current === 'removing') operation.current = null;
+      if (mounted.current) setBusy(null);
+    }
   }
 
   return <section className="pwa-offline-download" aria-labelledby="offline-download-title" data-offline-state={state}>
@@ -154,7 +179,7 @@ export function OfflineDownload() {
       {current && <p className="pwa-offline-size">حدود {megabytes(current.estimatedTransferBytes)} مگابایت دانلود و {megabytes(current.totalBytes)} مگابایت فضای دستگاه.</p>}
       {busy === 'downloading' && <div className="pwa-offline-progress">
         <progress value={progress?.completedBytes ?? 0} max={progress?.totalBytes ?? 1} aria-label="آماده‌سازی برای آفلاین" />
-        <p role="status">{progress ? `${percent.toLocaleString('fa-IR')}٪ آماده شد` : 'در حال بررسی…'}</p>
+        <p role="status">{progress ? percent.toLocaleString('fa-IR') + '٪ آماده شد' : 'در حال بررسی…'}</p>
         <p>تا پایان، صفحه را باز نگه دارید. دانلود را بعداً می‌توانید ادامه دهید.</p>
       </div>}
       <div className="pwa-card-actions">

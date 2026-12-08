@@ -30,6 +30,14 @@ export interface OfflineProgress {
 
 const REVISION_HEADER = 'X-Offline-Revision';
 const DOWNLOAD_LOCK = 'entrepreneurship-offline-download';
+const REQUEST_ATTEMPTS = 3;
+
+class OfflineRequestError extends Error {
+  constructor(message: string, readonly retryable: boolean) {
+    super(message);
+    this.name = 'OfflineRequestError';
+  }
+}
 
 export function supportsOfflinePackage() {
   return process.env.NODE_ENV === 'production' && window.isSecureContext &&
@@ -58,20 +66,85 @@ function readManifest(value: unknown): OfflineManifest {
   return manifest;
 }
 
+function abortError() {
+  return new DOMException('Download paused', 'AbortError');
+}
+
+function waitBeforeRetry(milliseconds: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(abortError());
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, milliseconds);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(abortError());
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+async function withRequestRetry<T>(operation: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  for (let attempt = 0; attempt < REQUEST_ATTEMPTS; attempt++) {
+    if (signal?.aborted) throw abortError();
+    try {
+      return await operation();
+    } catch (error) {
+      if (signal?.aborted) throw abortError();
+      if (!(error instanceof OfflineRequestError) || !error.retryable || attempt === REQUEST_ATTEMPTS - 1) {
+        throw error;
+      }
+      await waitBeforeRetry(300 * (attempt + 1), signal);
+    }
+  }
+  throw new Error('دریافت فایل پس از چند تلاش ناموفق بود.');
+}
+
 async function fetchWithTimeout(url: string, signal?: AbortSignal): Promise<Response> {
   const controller = new AbortController();
   const abort = () => controller.abort();
+  let timedOut = false;
   if (signal?.aborted) controller.abort();
   signal?.addEventListener('abort', abort, { once: true });
-  const timeout = setTimeout(abort, 30000);
+  const timeout = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, 30000);
   try {
-    const response = await fetch(url, {
-      cache: 'no-store', credentials: 'same-origin', signal: controller.signal,
-      headers: { 'X-Offline-Prepare': '1' },
-    });
-    if (!response.ok) throw new Error('یکی از فایل‌های این نسخه در دسترس نیست. اتصال را بررسی و دوباره تلاش کنید.');
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        cache: 'no-store', credentials: 'same-origin', signal: controller.signal,
+        headers: { 'X-Offline-Prepare': '1' },
+      });
+    } catch (error) {
+      if (signal?.aborted) throw abortError();
+      if (timedOut) throw new OfflineRequestError('زمان دریافت یکی از فایل‌ها به پایان رسید؛ دوباره تلاش می‌کنیم.', true);
+      if (error instanceof TypeError) throw new OfflineRequestError('دریافت یکی از فایل‌ها موقتاً ناموفق بود؛ دوباره تلاش می‌کنیم.', true);
+      throw error;
+    }
+    if (!response.ok) {
+      const retryable = response.status === 408 || response.status === 425 ||
+        response.status === 429 || response.status >= 500;
+      throw new OfflineRequestError(
+        'دریافت یکی از فایل‌های این نسخه ناموفق بود (HTTP ' + response.status + ').',
+        retryable,
+      );
+    }
     // Keep timeout and cancellation attached until the body has actually arrived.
-    const body = await response.arrayBuffer();
+    let body: ArrayBuffer;
+    try {
+      body = await response.arrayBuffer();
+    } catch (error) {
+      if (signal?.aborted) throw abortError();
+      if (timedOut) throw new OfflineRequestError('زمان دریافت محتوای یکی از فایل‌ها به پایان رسید؛ دوباره تلاش می‌کنیم.', true);
+      if (error instanceof TypeError) throw new OfflineRequestError('دریافت محتوای یکی از فایل‌ها ناقص بود؛ دوباره تلاش می‌کنیم.', true);
+      throw error;
+    }
     const headers = new Headers(response.headers);
     headers.delete('content-encoding');
     headers.delete('content-length');
@@ -83,8 +156,7 @@ async function fetchWithTimeout(url: string, signal?: AbortSignal): Promise<Resp
 }
 
 export async function fetchOfflineManifest(signal?: AbortSignal): Promise<OfflineManifest> {
-  const response = await fetchWithTimeout(OFFLINE_MANIFEST_URL, signal);
-  if (!response.ok) throw new Error('فهرست دانلود در دسترس نیست. اتصال را بررسی و دوباره تلاش کنید.');
+  const response = await withRequestRetry(() => fetchWithTimeout(OFFLINE_MANIFEST_URL, signal), signal);
   return readManifest(await response.json());
 }
 
@@ -153,7 +225,7 @@ export async function prepareOfflinePackage(
   onProgress: (progress: OfflineProgress) => void,
 ): Promise<OfflineStatus> {
   return withDownloadLock(async () => {
-    if (signal.aborted) throw new DOMException('Download paused', 'AbortError');
+    if (signal.aborted) throw abortError();
     if (!navigator.serviceWorker.controller) {
       throw new Error('آماده‌سازی مرورگر هنوز کامل نشده است. چند لحظه بعد دوباره تلاش کنید یا صفحه را تازه کنید.');
     }
@@ -182,11 +254,13 @@ export async function prepareOfflinePackage(
     const progress: OfflineProgress = { completed: 0, total: manifest.entries.length, completedBytes: 0, totalBytes: manifest.totalBytes };
     onProgress({ ...progress });
     let index = 0;
-    let firstError: unknown;
+    const failures: Array<{ entry: OfflineEntry; error: unknown }> = [];
+    let fatalError: unknown = null;
     const downloads = new AbortController();
     const pause = () => downloads.abort();
     signal.addEventListener('abort', pause, { once: true });
     if (signal.aborted) downloads.abort();
+
     async function download() {
       while (index < manifest.entries.length && !downloads.signal.aborted) {
         const entry = manifest.entries[index++];
@@ -197,28 +271,52 @@ export async function prepareOfflinePackage(
             response = await verifiedResponse(await caches.match(entry.url, {
               ignoreVary: true, ignoreSearch: entry.kind === 'asset',
             }), entry);
-            if (!response) response = await verifiedResponse(await fetchWithTimeout(entry.url, downloads.signal), entry);
-            if (!response) throw new Error('یکی از فایل‌ها کامل دریافت نشد یا سایت به‌روز شده است. دوباره ادامه دهید.');
-            if (downloads.signal.aborted) break;
+            if (!response) {
+              // Retry transient request/timeout errors for this entry only. A single
+              // failed URL must not cancel the other worker or discard its progress.
+              response = await withRequestRetry(async () => {
+                const fetched = await fetchWithTimeout(entry.url, downloads.signal);
+                const verified = await verifiedResponse(fetched, entry);
+                if (!verified) throw new Error('محتوای دریافت‌شده با نسخه‌ی مورد انتظار مطابقت ندارد: ' + entry.url);
+                return verified;
+              }, downloads.signal);
+            }
+            if (downloads.signal.aborted) return;
             await cache.put(entry.url, response);
           }
           progress.completed++;
           progress.completedBytes += entry.bytes;
           onProgress({ ...progress });
         } catch (error) {
-          if (!signal.aborted && !firstError) firstError = error;
-          downloads.abort();
+          if (signal.aborted || downloads.signal.aborted) return;
+          if (error instanceof DOMException && error.name === 'QuotaExceededError') {
+            fatalError = error;
+            downloads.abort();
+            return;
+          }
+          failures.push({ entry, error });
+          // Continue with the remaining URLs. A later retry can resume only the
+          // entries that are still absent; verified cache entries are preserved.
         }
       }
     }
+
     try {
       // Two requests at a time keep preparation from saturating normal browsing.
       await Promise.all([download(), download()]);
     } finally {
       signal.removeEventListener('abort', pause);
     }
-    if (signal.aborted) throw new DOMException('Download paused', 'AbortError');
-    if (firstError) throw firstError;
+    if (signal.aborted) throw abortError();
+    if (fatalError) throw fatalError;
+    if (failures.length) {
+      const first = failures[0];
+      const reason = first.error instanceof Error ? first.error.message : 'خطای نامشخص';
+      throw new Error(
+        'دریافت ' + failures.length + ' مورد کامل نشد. فایل‌های دریافت‌شده حفظ شده‌اند؛ «ادامه‌ی آماده‌سازی» را بزنید. نخستین مورد: ' +
+        first.entry.url + ' — ' + reason,
+      );
+    }
     const keys = new Set((await cache.keys()).map(request => new URL(request.url).pathname));
     if (progress.completed !== manifest.entries.length || manifest.entries.some(entry => !keys.has(entry.url))) {
       throw new Error('آماده‌سازی کامل نشد. برای دریافت بخش‌های باقی‌مانده، ادامه را بزنید.');

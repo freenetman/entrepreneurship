@@ -68,6 +68,9 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     window.__offlinePrepareDelayMs = 0;
     window.__offlineCorruptUrl = null;
     window.__offlineCorrupted = false;
+    window.__offlineFailUrl = null;
+    window.__offlineFailCount = 0;
+    window.__offlineFailRequests = [];
     const originalFetch = window.fetch.bind(window);
     // Intercept the caller, before its request reaches a real service worker.
     // Browser routing alone cannot intercept requests handled by a worker.
@@ -85,6 +88,11 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
             const abort = () => { clearTimeout(timer); reject(new DOMException('Test preparation paused', 'AbortError')); };
             signal?.addEventListener('abort', abort, { once: true });
           });
+          if (requestUrl.pathname === window.__offlineFailUrl && window.__offlineFailCount > 0) {
+            window.__offlineFailCount--;
+            window.__offlineFailRequests.push(requestUrl.pathname);
+            return new Response('Synthetic temporary server error', { status: 503 });
+          }
           if (requestUrl.pathname === window.__offlineCorruptUrl) {
             window.__offlineCorruptUrl = null;
             window.__offlineCorrupted = true;
@@ -122,12 +130,23 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     await snapshotCard(page, screenshotDir, 'initial');
     console.log('PASS offline inventory covers every route while ordinary browsing performs no bulk preparation');
 
-    await page.evaluate(() => { window.__offlinePrepareDelayMs = 150; });
-    await card.getByRole('button', { name: 'آماده‌سازی آفلاین', exact: true }).click();
+    await page.evaluate(() => {
+      window.__offlinePrepareDelayMs = 150;
+      window.__offlinePrepareRequests = [];
+      const button = Array.from(document.querySelectorAll('button')).find(item => item.textContent?.includes('آماده‌سازی آفلاین'));
+      assert.ok(button, 'The initial prepare button must exist');
+      // Dispatch twice in one task to exercise the synchronous guard before React
+      // has a chance to render the disabled/progress state.
+      button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
     await page.waitForFunction(() => {
       const progress = document.querySelector('progress[aria-label="آماده‌سازی برای آفلاین"]');
       return progress && progress.value > 0 && progress.value < progress.max;
     });
+    const manifestRequests = await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url === '/offline-manifest.json').length);
+    assert.equal(manifestRequests, 1, 'Rapid repeated clicks must start only one manifest/package operation');
+    await card.getByRole('button', { name: 'توقف دانلود' }).waitFor();
     await snapshotCard(page, screenshotDir, 'downloading');
     await card.getByRole('button', { name: 'توقف دانلود', exact: true }).click();
     await page.locator('[data-offline-state="partial"]').waitFor();
@@ -142,11 +161,23 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
 
     // A successful HTTP response with incorrect bytes must not count as a page.
     assert.equal(await page.evaluate(route => caches.match(route).then(Boolean), lateWorksheetPath), false);
-    await page.evaluate(route => { window.__offlineCorruptUrl = route; }, lateWorksheetPath);
+    await page.evaluate(({ corruptRoute, transientRoute }) => {
+      window.__offlineCorruptUrl = corruptRoute;
+      window.__offlineFailUrl = transientRoute;
+      window.__offlineFailCount = 1;
+    }, { corruptRoute: lateWorksheetPath, transientRoute: lateChapterPath });
     await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await card.getByRole('alert').waitFor({ timeout: 180000 });
     await page.locator('[data-offline-state="partial"]').waitFor();
     assert.equal(await page.evaluate(() => window.__offlineCorrupted), true, 'The fixture must exercise response validation rather than an unrelated failure');
+    assert.equal(await page.evaluate(() => window.__offlineFailRequests.length), 1, 'The transient failure fixture must be exercised exactly once');
+    const requestsAfterFailure = await page.evaluate(({ route }) => window.__offlinePrepareRequests.filter(url => url === route).length, { route: lateChapterPath });
+    assert.equal(requestsAfterFailure, 2, 'A transient HTTP 503 must be retried automatically for that resource');
+    const retainedAfterFailure = await page.evaluate(async ({ controlName, draftKey }) => {
+      const draft = await (await (await caches.open(controlName)).match(draftKey)).json();
+      return (await (await caches.open(draft.cacheName)).keys()).map(request => new URL(request.url).pathname);
+    }, { controlName: CONTROL_CACHE, draftKey: DRAFT_KEY });
+    assert.equal(retainedAfterFailure.length, manifest.entries.length, 'One corrupt resource must not cancel the other downloads; every other resource should remain cached');
     assert.equal(await activePackage(page), null, 'A bad response must never produce a ready package');
     await card.getByRole('button', { name: 'ادامه‌ی آماده‌سازی', exact: true }).click();
     await page.locator('[data-offline-state="ready"]').waitFor({ timeout: 180000 });
