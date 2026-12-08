@@ -262,3 +262,144 @@
   .course-map-groups { grid-template-columns: 1fr; }
   .course-map-group { break-inside: avoid; }
 }
+
+
+/* Memorial identity: a restrained burgundy accent, warm paper tones and charcoal. */
+:root {
+  --memorial-accent: #8f414b;
+  --memorial-accent-soft: #f7edef;
+  --memorial-gold: #d9c19e;
+}
+:root[data-theme="dark"] {
+  --memorial-accent: #e0a1a6;
+  --memorial-accent-soft: #382a30;
+  --memorial-gold: #e0c5a1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --memorial-accent: #e0a1a6;
+    --memorial-accent-soft: #382a30;
+    --memorial-gold: #e0c5a1;
+  }
+}
+
+/* The memorial link remains part of the main navigation, but has its own quiet visual cue. */
+.site-navigation-link-memorial {
+  border: 1px solid color-mix(in srgb, var(--memorial-accent) 28%, var(--border));
+  background: var(--memorial-accent-soft);
+  color: var(--memorial-accent);
+  font-weight: 700;
+}
+.site-navigation-link-memorial:hover,
+.site-navigation-link-memorial[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--memorial-accent) 52%, var(--border));
+  background: color-mix(in srgb, var(--memorial-accent) 17%, var(--card));
+  color: var(--memorial-accent);
+}
+
+/* About page: the course audience and the "why now" message are distinct, readable sections. */
+.about-intro { padding-bottom: 2.2rem; border-bottom: 1px solid var(--border); }
+.about-intro-main { max-width: 57rem; }
+.about-intro-eyebrow { color: var(--primary); font-size: .875rem; font-weight: 700; line-height: 1.8; }
+.about-intro-main h1 { margin-top: .25rem; color: var(--foreground); font-size: clamp(1.9rem, 3.2vw, 2.45rem); font-weight: 850; line-height: 1.55; letter-spacing: -.025em; }
+.about-intro-main > p:last-child { margin-top: .8rem; max-width: 55rem; color: var(--muted-foreground); font-size: 1rem; line-height: 2.15; }
+.about-guide-link { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: .24em; white-space: nowrap; }
+.about-intro-panels { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 1rem; align-items: stretch; margin-top: 1.5rem; }
+.about-intro-panel { min-width: 0; padding: 1.2rem 1.3rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); }
+.about-intro-panel h2 { margin-bottom: .45rem; color: var(--foreground); font-size: 1.08rem; font-weight: 750; line-height: 1.8; }
+.about-intro-panel p { color: var(--muted-foreground); font-size: .9375rem; line-height: 2.05; }
+.about-audience { border-inline-start: 3px solid var(--primary); }
+.about-why { border-color: color-mix(in srgb, var(--memorial-accent) 30%, var(--border)); border-inline-start: 3px solid var(--memorial-accent); background: var(--memorial-accent-soft); }
+.about-why h2 { color: var(--memorial-accent); }
+.about-why p { color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground)); }
+
+/* Homepage memorial banner and the full memorial page share one visual language. */
+.memorial-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: flex-start;
+  border: 1px solid color-mix(in srgb, var(--memorial-accent) 42%, #3f4b50);
+  border-inline-start: 4px solid var(--memorial-accent);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #252629 0%, #34272c 100%);
+  color: #f6f3ec;
+  padding: 1.35rem 1.5rem;
+}
+.memorial-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -4rem;
+  inset-block-start: -8rem;
+  width: 19rem;
+  height: 19rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(143 65 75 / 38%), transparent 70%);
+  pointer-events: none;
+}
+.memorial-banner-symbol { border-color: #80575d; background: rgb(143 65 75 / 17%); color: #e5b8b2; }
+.memorial-banner-copy { position: relative; z-index: 1; }
+.memorial-banner-eyebrow { color: #dfb5ae; font-size: .78rem; font-weight: 700; letter-spacing: .01em; }
+.memorial-banner-copy h2 { margin-top: .1rem; font-size: 1.08rem; font-weight: 750; line-height: 1.8; }
+.memorial-banner-copy > p:last-child { max-width: 58rem; margin-top: .45rem; color: #e2d7d2; font-size: .9375rem; line-height: 2.05; }
+.memorial-banner-link {
+  position: relative;
+  z-index: 1;
+  margin-inline-start: auto;
+  border-color: #9a6b70;
+  background: rgb(255 255 255 / 4%);
+  color: #f6f3ec;
+}
+.memorial-banner-link:hover { border-color: #c28a8d; background: rgb(143 65 75 / 25%); }
+
+.memorial-page-shell { width: min(100% - 2rem, 52rem); margin-inline: auto; padding-block: 3rem 1rem; }
+.memorial-page-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2.5rem clamp(1.2rem, 5vw, 3rem);
+  border: 1px solid #704b50;
+  border-radius: 1.45rem;
+  background: linear-gradient(140deg, #252629 0%, #33272b 68%, #3a292e 100%);
+  box-shadow: 0 18px 46px rgb(34 24 28 / 12%);
+  color: #f6f3ec;
+}
+.memorial-page-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -7rem;
+  inset-block-start: -9rem;
+  width: 23rem;
+  height: 23rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(143 65 75 / 38%), transparent 70%);
+}
+.memorial-page-kicker { display: flex; align-items: center; justify-content: center; gap: 1rem; color: var(--memorial-gold); font-size: .95rem; font-weight: 650; }
+.memorial-page-kicker img { display: block; }
+.memorial-page-title { margin-top: .75rem; color: #fbf7f1; text-align: center; font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.75; }
+.memorial-page-divider { width: 5.5rem; height: 1px; margin: 1.55rem auto 1.4rem; background: linear-gradient(90deg, transparent, #c18b8d, transparent); }
+.memorial-page-lead { max-width: 39rem; margin-inline: auto; color: #eee5e1; text-align: justify; text-align-last: center; font-size: 1rem; line-height: 2.2; }
+.memorial-page-reflection { max-width: 43rem; margin: 1.7rem auto 0; padding: 1.15rem 1.35rem; border: 1px solid color-mix(in srgb, var(--memorial-accent) 24%, var(--border)); border-inline-start: 3px solid var(--memorial-accent); border-radius: .9rem; background: color-mix(in srgb, var(--memorial-accent-soft) 78%, var(--card)); color: var(--muted-foreground); text-align: justify; text-align-last: center; font-size: .98rem; line-height: 2.1; }
+.memorial-page-postscript { max-width: 43rem; margin: 2.7rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; }
+.memorial-page-postscript-label { color: var(--memorial-accent); font-size: .875rem; font-weight: 650; }
+.memorial-page-postscript h2 { margin-top: .2rem; color: var(--foreground); font-size: 1.55rem; font-weight: 800; line-height: 1.8; }
+.memorial-page-postscript-copy { display: grid; gap: 1.25rem; margin-top: 1.35rem; color: var(--muted-foreground); text-align: justify; text-align-last: center; font-size: .97rem; line-height: 2.15; }
+.memorial-page-closing { padding: 1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--memorial-accent) 28%, var(--border)); border-radius: .9rem; background: var(--memorial-accent-soft); color: var(--memorial-accent); text-align: center; font-weight: 750; }
+.memorial-page-back { display: flex; justify-content: center; margin-top: 2rem; }
+
+@media (max-width: 679px) {
+  .about-intro-panels { grid-template-columns: 1fr; gap: .75rem; margin-top: 1.1rem; }
+  .about-intro-panel { padding: 1rem 1.05rem; }
+  .memorial-banner { gap: .8rem; padding: 1.05rem 1rem; }
+  .memorial-banner-link { margin-inline-start: 0; }
+  .memorial-page-shell { width: min(100% - 1.5rem, 52rem); padding-top: 1.5rem; }
+  .memorial-page-card { padding: 1.8rem 1.15rem; border-radius: 1.1rem; }
+  .memorial-page-title { margin-top: .55rem; }
+  .memorial-page-divider { margin-block: 1.2rem; }
+  .memorial-page-lead { font-size: .95rem; line-height: 2.15; }
+  .memorial-page-reflection { margin-top: 1rem; padding: 1rem; font-size: .93rem; }
+  .memorial-page-postscript { margin-top: 2.1rem; padding-top: 1.5rem; }
+  .memorial-page-postscript-copy { gap: 1rem; font-size: .93rem; line-height: 2.1; }
+}

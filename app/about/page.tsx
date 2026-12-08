@@ -34,18 +34,31 @@ const learningSteps = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 pt-8 sm:space-y-10 sm:px-6 sm:pt-12">
-      <header className="grid gap-5 border-b border-border pb-7 sm:gap-8 sm:pb-9 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
-        <div>
-          <h1 className="text-3xl leading-snug font-extrabold text-foreground sm:text-4xl">درباره‌ی دوره</h1>
-          <p className="mt-3 max-w-xl leading-8 text-muted-foreground">
-            «دانشی برای ساختن» یک مجموعه‌ی آموزشی مستقل و رایگان درباره‌ی کارآفرینی است. در شانزده فصل، از شناخت فرصت و سنجش ایده تا برنامه‌ریزی و اداره‌ی کسب‌وکار پیش می‌روید. مطالعه و انجام تمرین‌ها به ثبت‌نام نیاز ندارد.
+      <header className="about-intro">
+        <div className="about-intro-main">
+          <p className="about-intro-eyebrow">دانشی برای ساختن</p>
+          <h1>درباره‌ی دوره</h1>
+          <p>
+            «دانشی برای ساختن» مجموعه‌ای آموزشی مستقل و رایگان است؛ بدون نیاز به ثبت‌نام، قابل نصب به‌صورت اپلیکیشن وب (PWA) و قابل استفاده حتی بدون اینترنت.{' '}
+            (<Link href="#app-and-data" className="about-guide-link">راهنما</Link>)
+            {' '}در چهار ایستگاه و شانزده فصل، از شناخت فرصت و سنجش ایده تا برنامه‌ریزی و اداره‌ی کسب‌وکار، در مسیر کارآفرینی پیش می‌روید.
           </p>
         </div>
-        <div className="border-s-2 border-primary/30 ps-4 sm:ps-5">
-          <h2 className="font-bold text-foreground">برای چه کسانی؟</h2>
-          <p className="mt-1.5 leading-8 text-muted-foreground">
-            برای کسانی که می‌خواهند ایده‌ای را بسنجند، کار مستقلی را شروع کنند، کسب‌وکار کوچکی دارند یا در یک سازمان روی محصول یا خدمت تازه‌ای کار می‌کنند.
-          </p>
+
+        <div className="about-intro-panels">
+          <section className="about-intro-panel about-audience" aria-labelledby="about-audience-title">
+            <h2 id="about-audience-title">برای چه کسانی؟</h2>
+            <p>
+              این مجموعه برای کسانی است که می‌خواهند ایده‌ای را بسنجند، کار مستقلی را آغاز کنند، کسب‌وکار کوچک یا متوسطی دارند یا در یک سازمان روی محصول یا خدمتی تازه کار می‌کنند. مخاطب آن، فرد یا تیمی است که می‌خواهد درباره‌ی آغاز، اصلاح، اداره یا رشد یک کسب‌وکار، با منطق و تعهدی متناسب تصمیم بگیرد؛ شکل کسب‌وکار می‌تواند خدماتی، تولیدی، محلی یا دیجیتال باشد. و البته، برای همه‌ی کسانی که علاقه دارند یاد بگیرند تا بسازند.
+            </p>
+          </section>
+
+          <section className="about-intro-panel about-why" aria-labelledby="about-why-title">
+            <h2 id="about-why-title">چرا الان؟</h2>
+            <p>
+              کارآفرین، باغچه‌بان است! آنان بذر امید کاشتند؛ جوانه زده است. آری، خیلی زود سپیده خواهد دمید. بوی صبحِ پیش از طلوع می‌آید؛ صدای پرندگانی که تازه بیدار شده‌اند. بخوانید و یاد بگیرید؛ با هم خواهیم ساخت، کارآفرینان فردای روشن.
+            </p>
+          </section>
         </div>
       </header>
 
@@ -72,7 +85,7 @@ export default function AboutPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-4">
-        <p className="font-bold text-foreground">حرفی داری؟</p>
+        <p className="font-bold text-foreground">سخنی دارید؟</p>
         <a href="mailto:salam@iran-karafarin.com" dir="ltr" className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
           salam@iran-karafarin.com
         </a>

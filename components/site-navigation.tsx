@@ -67,7 +67,7 @@ export function SiteNavigation() {
             const normalizedHref = link.href.replace(/\/$/, '');
             const active = pathname === normalizedHref || pathname === link.href || pathname.startsWith(`${normalizedHref}/`);
             return <Link key={link.href} href={link.href} aria-current={active ? 'page' : undefined}
-              className="site-navigation-link" onClick={() => setExpanded(false)}>
+              className={`site-navigation-link${link.href === '/memorial/' ? ' site-navigation-link-memorial' : ''}`} onClick={() => setExpanded(false)}>
               <span>{link.label}</span><small>{link.description}</small>
             </Link>;
           })}

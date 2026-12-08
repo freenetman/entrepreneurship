@@ -91,7 +91,52 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.deepEqual(layout.flags, [width < 640 ? 42 : 49]);
       if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `memorial-${width}-${theme}.png`), fullPage: true });
     }
+    // Home, navigation and About copy must use the same memorial identity and current wording.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${base}/`);
+    const homeMemorial = page.locator('.memorial-banner');
+    assert.equal(await homeMemorial.count(), 1);
+    assert.match(await homeMemorial.innerText(), /بذر امید کاشتند/);
+    assert.doesNotMatch(await homeMemorial.innerText(), /دانه‌های امید کاشتند/);
+    const desktopMemorialLink = page.locator('.site-navigation-link-memorial');
+    const desktopMemorialStyle = await desktopMemorialLink.evaluate(element => {
+      const style = getComputedStyle(element);
+      return { background: style.backgroundColor, borderStyle: style.borderStyle, color: style.color };
+    });
+    const courseLinkColor = await page.locator('.site-navigation-link[href="/course"]').evaluate(element => getComputedStyle(element).color);
+    assert.notEqual(desktopMemorialStyle.background, 'rgba(0, 0, 0, 0)');
+    assert.equal(desktopMemorialStyle.borderStyle, 'solid');
+    assert.notEqual(desktopMemorialStyle.color, courseLinkColor);
+
+    await page.goto(`${base}/memorial/`);
+    const memorialText = await page.locator('main').innerText();
+    assert.match(memorialText, /بذر امید کاشتند/);
+    assert.doesNotMatch(memorialText, /دانه‌های امید کاشتند/);
+    assert.equal(await page.locator('.memorial-page-card').count(), 1);
+    assert.equal(await page.locator('.memorial-page-reflection').count(), 1);
+
+    await page.goto(`${base}/about`);
+    const aboutText = await page.locator('main').innerText();
+    for (const heading of ['درباره‌ی دوره', 'برای چه کسانی؟', 'چرا الان؟', 'چطور از دوره استفاده کنیم؟', 'نصب و استفاده‌ی آفلاین', 'مدیریت داده‌ها', 'سخنی دارید؟']) {
+      assert.ok(aboutText.includes(heading), `Missing About section: ${heading}`);
+    }
+    assert.ok(aboutText.includes('قابل نصب به‌صورت اپلیکیشن وب (PWA)'));
+    assert.ok(aboutText.includes('چهار ایستگاه و شانزده فصل'));
+    assert.ok(aboutText.includes('یاد بگیرند تا بسازند'));
+    assert.ok(!aboutText.includes('حرفی داری؟'));
+    assert.equal(await page.locator('.about-guide-link[href="#app-and-data"]').count(), 1);
+    assert.equal(await page.locator('#app-and-data #pwa-card-title').count(), 1);
+    assert.equal(await page.locator('#app-and-data #data-management-title').count(), 1);
+
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`${base}/`);
+    await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
+    const mobileMemorialLink = page.locator('.site-navigation-link-memorial');
+    await mobileMemorialLink.waitFor({ state: 'visible' });
+    const mobileMemorialStyle = await mobileMemorialLink.evaluate(element => getComputedStyle(element).backgroundColor);
+    assert.notEqual(mobileMemorialStyle, 'rgba(0, 0, 0, 0)');
     assert.deepEqual(errors, []);
+    console.log('PASS memorial visual consistency, About copy and preserved offline/data sections');
     console.log('PASS memorial flags, centered justification and responsive layout');
   } finally {
     await context.close();
