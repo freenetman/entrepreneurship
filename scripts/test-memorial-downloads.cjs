@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 
 async function testMemorialAndDownloads(browser, base, screenshotDir) {
@@ -26,7 +27,27 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     });
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
-    await page.getByRole('heading', { name: 'نسخه‌ی PDF به‌زودی در دسترس خواهد بود' }).waitFor();
+    assert.equal(await page.locator('#downloads a[download]').count(), 2);
+    for (const [name, size, hash] of [
+      ['book.pdf', 5611063, '73bf759c8f6be4ef79e054b771bda6916955a2aaaea1f8b75e8b728f9a0c2e7b'],
+      ['workbook.pdf', 5074282, '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c'],
+    ]) {
+      const href = '/downloads/' + name;
+      const response = await context.request.get(base + href);
+      assert.equal(response.status(), 200);
+      assert.match(response.headers()['content-type'], /^application\/pdf\b/i);
+      const bytes = await response.body();
+      assert.equal(bytes.length, size);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+      const link = page.locator(`#downloads a[download][href="${href}"]`);
+      await link.waitFor();
+      const pending = page.waitForEvent('download');
+      await link.click();
+      const download = await pending;
+      assert.equal(download.suggestedFilename(), name);
+      assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), hash);
+    }
+    console.log('PASS both library PDF links deliver exact owner-approved bytes');
 
     for (const pathname of [
       '/downloads/book.docx',
@@ -40,6 +61,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/book.docx')).status), 410);
     await context.setOffline(true);
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/workbook.docx?download=1')).status), 410);
+    for (const name of ['book.pdf', 'workbook.pdf']) {
+      assert.equal(await page.evaluate(async name => (await fetch('/downloads/' + name)).status, name), 503);
+    }
     await context.setOffline(false);
     console.log('PASS retired Word downloads removed online/offline, targeted cache migration and source PDFs inaccessible');
 

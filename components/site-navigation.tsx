@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 const links = [
   { href: '/course', label: 'مسیر دوره', description: 'فصل‌ها و درس‌ها' },
   { href: '/workbook', label: 'دفتر تمرین', description: 'از خواندن به عمل' },
-  { href: '/library', label: 'کتابخانه', description: 'منابع و واژه‌نامه' },
+  { href: '/library', label: 'کتابخانه', description: 'دانلود کتاب و دفتر تمرین، منابع و واژه‌نامه' },
   { href: '/my-learning', label: 'پیشرفت من', description: 'ادامه مسیر یادگیری' },
   { href: '/memorial/', label: 'یادبود', description: 'یادداشت یادبود' },
   { href: '/about', label: 'درباره', description: 'راهنما و امکانات دوره' },
