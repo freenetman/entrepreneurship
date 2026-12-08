@@ -109,7 +109,8 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];
     const pages = manifest.entries.filter(entry => entry.kind === 'page');
-    assert.equal(manifest.pageCount, pages.filter(entry => entry.url !== '/~offline').length);
+    assert.ok(pages.some(entry => entry.url === '/offline'), 'The downloadable package must include the fallback');
+    assert.equal(manifest.pageCount, pages.filter(entry => entry.url !== '/offline').length);
     assert.ok(publicRoutes.every(route => pages.some(entry => entry.url === route)), 'The package must contain every public route, including every chapter and worksheet');
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));

@@ -21,7 +21,7 @@ const routes = [
     assert.match(worksheet.id, /^W-(?:0[1-9]|1[0-6])-\d{2}$/);
     return `/workbook/${worksheet.id}`;
   }),
-  '/~offline',
+  '/offline',
 ];
 assert.equal(new Set(routes).size, routes.length, 'Offline page routes must be unique.');
 // Fail visibly when a new public page is introduced without adding it to the
@@ -60,9 +60,12 @@ for (const route of routes) {
   assert.equal(payload.b, buildId, `RSC build mismatch: ${route}`);
   assert.equal(payload.S, true, `RSC page is not prerendered: ${route}`);
   assert.equal(payload.i, false, `Intercepted routes need a separate offline contract: ${route}`);
-  assert.ok(Array.isArray(payload.f) && payload.f.length === 1 && payload.f[0].length === 4,
-    `Expected one full root FlightDataPath: ${route}`);
-  assert.ok(payload.f[0][1] !== null, `Missing full RSC seed data: ${route}`);
+  assert.equal(payload.c?.join('/'), route, `RSC route mismatch: ${route}`);
+  assert.equal(payload.q, '', `Expected the canonical RSC response without a query: ${route}`);
+  const { t: tree, h: head } = payload.t ?? {};
+  assert.equal(tree?.s, '', `Expected a root-anchored RSC tree: ${route}`);
+  assert.ok(tree.d?.r && tree.d.p === false && head?.r && head.p === false,
+    `Expected complete RSC root and metadata: ${route}`);
   // Base64url avoids encoded slash handling and keeps names collision-free.
   // .txt gives Next's static server a compressible MIME type. The worker restores
   // text/x-component when serving the unchanged, hash-validated flight bytes.

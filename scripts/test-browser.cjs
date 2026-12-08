@@ -18,6 +18,9 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
    try { const response = await fetch(base); if (!response.ok) throw new Error('Site not ready'); break; }
    catch (error) { if (attempt >= 30) throw error; await new Promise(resolve => setTimeout(resolve, 1000)); }
  }
+ const fallback = await fetch(`${base}/offline`, { redirect: 'manual' });
+ assert.equal(fallback.status, 200, 'The precached fallback must be directly reachable on the hosting origin');
+ assert.match(await fallback.text(), /بدون اتصال اینترنت/);
  await page.goto(base+'/my-learning');
  await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
  console.log('PASS empty dashboard exposes import/export');
@@ -96,7 +99,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
  // Wait for the controlled page to settle and the offline fallback to be cached.
  await page.waitForLoadState('networkidle');
- await page.waitForFunction(async () => Boolean(await caches.match('/~offline', { ignoreSearch: true })));
+ await page.waitForFunction(async () => Boolean(await caches.match('/offline', { ignoreSearch: true })));
  // CI supplies the PID of its own isolated server process group. Stopping it
  // makes the origin unavailable even if browser offline emulation misses a worker.
  if (process.env.TEST_SERVER_PID) {
@@ -122,6 +125,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  const offlineResponse = await offlinePage.goto(base+'/unvisited-offline-test');
  assert.ok(offlineResponse, 'Offline navigation must produce a document response');
  assert.equal(offlineResponse.status(), 200);
+ assert.equal(offlineResponse.fromServiceWorker(), true, 'An unvisited route must be served by the offline fallback');
  console.log('Offline navigation diagnostics', JSON.stringify({
    url: offlinePage.url(), status: offlineResponse?.status(),
    responseIsFallback: offlineResponse ? (await offlineResponse.text()).includes('بدون اتصال اینترنت') : null,

@@ -1,4 +1,5 @@
 export const OFFLINE_MANIFEST_URL = '/offline-manifest.json';
+export const OFFLINE_FALLBACK_PATH = '/offline';
 export const OFFLINE_CONTROL_CACHE = 'entrepreneurship-offline-control-v1';
 export const OFFLINE_CACHE_PREFIX = 'entrepreneurship-offline-v1-';
 export const OFFLINE_ACTIVE_KEY = '/__offline__/active';

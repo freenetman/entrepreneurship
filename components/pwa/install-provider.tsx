@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui';
 import { trapDialogTab } from '@/lib/dialog-focus';
+import { OFFLINE_FALLBACK_PATH } from '@/lib/offline-shared';
 import {
   getInstallPlatform, hasSeenInstallPrompt, INSTALL_PROMPT_SEEN_KEY, isStandalone, rememberInstallPrompt,
   type InstallPlatform, type InstallPromptEvent,
@@ -105,7 +106,7 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
 
   // Wait until the first visit settles; never cover writing, another dialog, or the memorial.
   useEffect(() => {
-    if (!ready || !secure || installed || seen || pathname === '/memorial' || pathname === '/~offline') return;
+    if (!ready || !secure || installed || seen || pathname === '/memorial' || pathname === OFFLINE_FALLBACK_PATH) return;
     let timer: ReturnType<typeof setTimeout>;
     const suggest = () => {
       if (hasSeenInstallPrompt() || installationConfirmed.current || !dialog.current) return;
