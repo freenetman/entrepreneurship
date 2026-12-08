@@ -3,12 +3,11 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "@/components/site";
 import { brandSocialImage } from "@/lib/brand";
+import { getSiteOrigin } from "@/lib/site-origin";
 import { PwaInstallProvider } from "@/components/pwa/install-provider";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(getSiteOrigin()),
   title: { default: "دانشی برای ساختن | دوره جامع کارآفرینی", template: "%s | دانشی برای ساختن" },
   description: " مجموعه آموزشی مستقل و رایگان کارآفرینی؛ از شناخت فرصت تا طراحی و اداره یک کسب‌وکار پایدار.",
   applicationName: "دوره جامع کارآفرینی",

@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { getAllChapterMetas, getAllWorksheetMetas } from '@/lib/content';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { getSiteOrigin } from '@/lib/site-origin';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = getSiteOrigin();
   const chapters = getAllChapterMetas();
   const worksheets = getAllWorksheetMetas();
 
   return [
-    { url: siteUrl, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
+    { url: `${siteUrl}/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
     { url: `${siteUrl}/course`, changeFrequency: 'monthly', priority: 0.9 },
     ...chapters.map((ch) => ({
       url: `${siteUrl}/course/${ch.slug}`,

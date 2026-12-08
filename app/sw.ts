@@ -2,7 +2,7 @@
 import { defaultCache } from '@serwist/next/worker';
 import { Serwist, StaleWhileRevalidate, ExpirationPlugin, NetworkFirst, Strategy, type SerwistPlugin } from 'serwist';
 import {
-  OFFLINE_ACTIVE_KEY, OFFLINE_CACHE_PREFIX, OFFLINE_CONTROL_CACHE, OFFLINE_MANIFEST_URL,
+  OFFLINE_ACTIVE_KEY, OFFLINE_CACHE_PREFIX, OFFLINE_CONTROL_CACHE, OFFLINE_FALLBACK_PATH, OFFLINE_MANIFEST_URL,
   OFFLINE_SAVED_MANIFEST_KEY, type OfflineEntry, type OfflineManifest, type OfflinePointer,
 } from '../lib/offline-shared';
 
@@ -137,8 +137,8 @@ let serwist: Serwist;
 async function offlineDocument(request: Request): Promise<Response | undefined> {
   if (request.destination !== 'document' && request.mode !== 'navigate') return;
   const { active } = await getPreparedSnapshots();
-  const response = await active?.cache.match('/~offline', { ignoreVary: true });
-  return response?.ok ? snapshotResponse(response, new URL(request.url)) : await serwist.matchPrecache('/~offline');
+  const response = await active?.cache.match(OFFLINE_FALLBACK_PATH, { ignoreVary: true });
+  return response?.ok ? snapshotResponse(response, new URL(request.url)) : await serwist.matchPrecache(OFFLINE_FALLBACK_PATH);
 }
 const snapshotPlugin: SerwistPlugin = {
   // Keep the normal cache's current resources while online. The package supplies
@@ -172,7 +172,7 @@ const buildEntries = self.__SW_MANIFEST;
 const fallbackRevision = buildEntries.find(entry => /\/_buildManifest\.js$/.test(entry.url))?.url ?? 'offline-shell-v2';
 
 serwist = new Serwist({
-  precacheEntries: [...buildEntries, { url: '/~offline', revision: fallbackRevision }],
+  precacheEntries: [...buildEntries, { url: OFFLINE_FALLBACK_PATH, revision: fallbackRevision }],
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: false,
@@ -193,7 +193,7 @@ serwist = new Serwist({
     },
     ...snapshotRuntime,
   ],
-  fallbacks: { entries: [{ url: '/~offline', matcher: ({ request }) => request.destination === 'document' }] },
+  fallbacks: { entries: [{ url: OFFLINE_FALLBACK_PATH, matcher: ({ request }) => request.destination === 'document' }] },
 });
 
 // Precached URLs match before runtime routes. A complete package remains usable

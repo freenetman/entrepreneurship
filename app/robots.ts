@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { OFFLINE_FALLBACK_PATH } from '@/lib/offline-shared';
+import { getSiteOrigin } from '@/lib/site-origin';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/~offline'],
+      disallow: ['/api/', OFFLINE_FALLBACK_PATH],
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${getSiteOrigin()}/sitemap.xml`,
   };
 }

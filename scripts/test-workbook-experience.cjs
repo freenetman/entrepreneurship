@@ -157,8 +157,11 @@ async function testWorkbookExperience(page, base, screenshotDir) {
     await page.waitForFunction(() => document.querySelector('[data-workbook-card]')?.getAttribute('href') === '/workbook/W-03-10');
     await assertNoOverflow('Mobile workbook filters');
     await snapshot('workbook-index-mobile');
-    await page.getByRole('button', { name: /پاک کردن فیلتر|حذف فیلتر|بازنشانی فیلتر/ }).click();
+    const resetFilters = page.getByRole('button', { name: /پاک کردن فیلتر|حذف فیلتر|بازنشانی فیلتر/ });
+    await resetFilters.click();
     await page.waitForURL((url) => !url.searchParams.has('q') && !url.searchParams.has('chapter') && !url.searchParams.has('category'));
+    // The address bar updates before App Router renders the cleared filters.
+    await resetFilters.waitFor({ state: 'hidden' });
     assert.equal(await search.inputValue(), '');
     assert.equal(await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).inputValue(), '');
     console.log('PASS human exercise labels, previous/next navigation, chapter return, fast typing, URL/Back synchronization and Persian/Arabic digit search');

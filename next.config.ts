@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import withSerwistInit from "@serwist/next";
+import { getSiteOrigin } from "./lib/site-origin";
 
 const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
@@ -24,6 +26,23 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   compress: true,
+  async redirects() {
+    const origin = getSiteOrigin();
+    if (!origin.startsWith('https://')) return [];
+
+    return [{
+      source: '/:path*',
+      has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
+      destination: `${origin}/:path*`,
+      permanent: true,
+    }];
+  },
 };
 
-export default withSerwist(nextConfig);
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.NEXT_PUBLIC_SITE_URL?.trim()) {
+    throw new Error('Set NEXT_PUBLIC_SITE_URL to the deployment origin before building. Use http://localhost:3000 for a local build.');
+  }
+
+  return withSerwist(nextConfig);
+}
