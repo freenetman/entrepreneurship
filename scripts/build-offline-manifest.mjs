@@ -11,6 +11,8 @@ const buildId = (await readFile(path.join(root, '.next/BUILD_ID'), 'utf8')).trim
 assert.match(buildId, /^[A-Za-z0-9_-]+$/, 'The offline package requires a safe Next build ID.');
 const content = JSON.parse(await readFile(path.join(root, 'content/manifest.json'), 'utf8'));
 const prerender = JSON.parse(await readFile(path.join(root, '.next/prerender-manifest.json'), 'utf8'));
+assert.equal(prerender.routes['/sw.js']?.initialRevalidateSeconds, false,
+  'The service worker must be included in the prerendered Next.js deployment output.');
 const routes = [
   '/', '/course', '/workbook', '/library', '/search', '/my-learning', '/memorial',
   ...content.chapters.map(chapter => {
@@ -25,8 +27,8 @@ const routes = [
 ];
 assert.equal(new Set(routes).size, routes.length, 'Offline page routes must be unique.');
 // Fail visibly when a new public page is introduced without adding it to the
-// package. Metadata endpoints and Next's internal error pages are not app pages.
-const excludedRoutes = new Set(['/_global-error', '/_not-found', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml']);
+// package. The worker script, metadata endpoints and internal errors are not app pages.
+const excludedRoutes = new Set(['/_global-error', '/_not-found', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml', '/sw.js']);
 const includedRoutes = new Set(routes);
 for (const route of Object.keys(prerender.routes)) {
   assert.ok(includedRoutes.has(route) || excludedRoutes.has(route), `Public page is missing from the offline package: ${route}`);
