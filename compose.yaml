@@ -10,6 +10,7 @@ services:
     restart: unless-stopped
     init: true
     environment:
+      GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
     ports:
