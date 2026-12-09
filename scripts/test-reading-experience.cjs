@@ -147,6 +147,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     const textContext = await page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
     try {
       const textPage = await textContext.newPage();
+      await textPage.bringToFront();
       await textPage.goto(chapterUrl);
       const article = textPage.locator('.reader-article');
       assert.equal(await article.locator('[data-reading-unit][hidden]').count(), 0, 'Every lesson unit must be readable before JavaScript runs');
@@ -165,7 +166,12 @@ async function testReadingExperience(page, base, screenshotDir) {
       await textPage.locator('.learning-home-card#grow a').click();
       await textPage.waitForURL(url => url.pathname.replace(/\/$/, '') === '/course' && url.hash === '#grow');
       const linkedPanel = textPage.locator('.learning-atlas #grow');
-      if (!(await linkedPanel.evaluate(element => element.open))) await linkedPanel.locator('summary').click();
+      assert.equal(await textPage.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior), 'auto', 'Stage fragment navigation must not animate the document scroll');
+      await textPage.evaluate(() => document.fonts.ready);
+      const linkedSummary = linkedPanel.locator('summary');
+      await linkedSummary.scrollIntoViewIfNeeded();
+      if (!(await linkedPanel.evaluate(element => element.open))) await linkedSummary.click();
+      assert.equal(await linkedPanel.evaluate(element => element.open), true, 'Native disclosure must open on a normal click without JavaScript');
       assert.ok(await linkedPanel.locator('a').first().isVisible(), 'The linked stage must be reachable without JavaScript');
       await textPage.goto(origin + '/course');
       await assertCoursePanels(textPage, 'No-JavaScript course');
@@ -181,6 +187,7 @@ async function testReadingExperience(page, base, screenshotDir) {
       await textPage.getByRole('heading', { level: 1 }).waitFor();
     } finally {
       await textContext.close();
+      await page.bringToFront();
     }
     console.log('PASS server-rendered lessons, chapter panels and navigation without JavaScript');
 

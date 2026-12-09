@@ -1,4 +1,7 @@
 .learning-atlas { min-width: 0; }
+/* A station fragment is a destination, not an animated in-page tour. Avoid
+   competing native and hydrated scrolls when arriving from the home cards. */
+html:has(.learning-atlas--course .learning-stage:target) { scroll-behavior: auto; }
 .learning-stages { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
 .learning-stages > li { min-width: 0; }
 .learning-stage { border-bottom: 1px solid var(--border); scroll-margin-top: .5rem; }
