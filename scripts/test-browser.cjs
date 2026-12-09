@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const net = require('node:net');
 const fs = require('fs');
 const path = require('path');
 const { parse } = require('node-html-parser');
@@ -8,6 +9,40 @@ const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
 const { testPwaInstall } = require('./test-pwa-install.cjs');
 const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
 const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-offline-package.cjs');
+async function stopTestOrigin(base, serverPid) {
+  assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
+  const origin = new URL(base);
+  const host = origin.hostname.replace(/^\[|\]$/g, '');
+  assert.ok(['localhost', '127.0.0.1', '::1'].includes(host), 'Only an isolated loopback test origin may be stopped');
+  const port = Number(origin.port || (origin.protocol === 'https:' ? 443 : 80));
+  const signalGroup = signal => {
+    try { process.kill(-serverPid, signal); }
+    catch (error) { if (error.code !== 'ESRCH') throw error; }
+  };
+  const connectionRefused = () => new Promise(resolve => {
+    // Use a new TCP connection, never a pooled HTTP connection. A timeout is not proof of shutdown.
+    const socket = net.createConnection({ host, port, autoSelectFamily: true });
+    const finish = refused => { socket.destroy(); resolve(refused); };
+    socket.setTimeout(1000, () => finish(false));
+    socket.once('connect', () => finish(false));
+    socket.once('error', error => finish(error.code === 'ECONNREFUSED' &&
+      (!error.errors || error.errors.every(item => item.code === 'ECONNREFUSED'))));
+  });
+  const waitForRefusal = async () => {
+    const deadline = Date.now() + 5000;
+    do {
+      if (await connectionRefused()) return true;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    } while (Date.now() < deadline);
+    return false;
+  };
+  signalGroup('SIGTERM');
+  if (await waitForRefusal()) return;
+  console.log('Test origin still listening after SIGTERM; stopping its isolated process group with SIGKILL');
+  signalGroup('SIGKILL');
+  assert.ok(await waitForRefusal(), 'The test origin must be stopped before offline navigation');
+}
+
 (async () => {
  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}),args:['--no-sandbox']});
  const context=await browser.newContext();
@@ -211,15 +246,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  // makes the origin unavailable even if browser offline emulation misses a worker.
  if (process.env.TEST_SERVER_PID) {
    const serverPid = Number(process.env.TEST_SERVER_PID);
-   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
-   process.kill(-serverPid, 'SIGTERM');
-   let originStopped = false;
-   for (let attempt = 0; attempt < 50; attempt++) {
-     try { await fetch(base, { signal: AbortSignal.timeout(1000) }); }
-     catch { originStopped = true; break; }
-     await new Promise(resolve => setTimeout(resolve, 100));
-   }
-   assert.ok(originStopped, 'The test origin must be stopped before offline navigation');
+   await stopTestOrigin(base, serverPid);
  }
  await context.setOffline(true);
  const offlinePage = await context.newPage();
