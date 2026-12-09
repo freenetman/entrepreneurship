@@ -128,6 +128,21 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.locator('#app-and-data #pwa-card-title').count(), 1);
     assert.equal(await page.locator('#app-and-data #data-management-title').count(), 1);
 
+    // Review the real About layout alongside the existing memorial screenshots.
+    for (const { width, theme } of [
+      { width: 1440, theme: 'light' }, { width: 768, theme: 'light' },
+      { width: 390, theme: 'light' }, { width: 320, theme: 'light' },
+      { width: 390, theme: 'dark' }, { width: 1440, theme: 'dark' },
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(async theme => {
+        document.documentElement.setAttribute('data-theme', theme);
+        await document.fonts.ready;
+      }, theme);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `About overflow at ${width}px`);
+      if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `about-${width}-${theme}.png`), fullPage: true });
+    }
+
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(`${base}/`);
     await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
