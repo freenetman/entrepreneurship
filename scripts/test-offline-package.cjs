@@ -281,13 +281,15 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.locator('a[href^="/library?term="]').filter({ hasText: lateTerm }).first().click();
     const glossarySearch = page.getByRole('searchbox', { name: 'جستجو در واژه‌نامه', exact: true });
     await glossarySearch.waitFor();
+    await page.waitForFunction(term => document.querySelector('input[aria-label="جستجو در واژه‌نامه"]')?.value === term, lateTerm);
     assert.equal(await glossarySearch.inputValue(), lateTerm);
-    await page.locator('#glossary p').filter({ hasText: lateTerm }).first().waitFor();
+    await page.locator('#glossary dt').filter({ hasText: lateTerm }).first().waitFor();
     await glossarySearch.fill('');
-    await page.getByRole('button', { name: 'نمایش واژه‌های بیشتر', exact: true }).click();
-    await page.waitForFunction(() => document.querySelectorAll('#glossary a[href^="/course/"]').length === 24);
+    await page.waitForFunction(count => document.querySelectorAll('#glossary dt').length === count, glossary.length);
+    assert.equal(await page.locator('#glossary dd').count(), glossary.length);
+    assert.equal(await page.locator('#glossary a[href^="/course/"]').count(), glossary.length);
     assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package');
-    console.log('PASS offline search typing, query history, glossary deep links and glossary pagination');
+    console.log('PASS offline search typing, query history, glossary deep links and all glossary definitions');
 
     await page.goto(base + '/workbook');
     const worksheetLinks = page.locator('a[data-workbook-card]');

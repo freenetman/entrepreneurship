@@ -1,8 +1,13 @@
+import { pageMetadata, SITE_DESCRIPTION } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DiscoveryIcon, MemorialBanner } from '@/components/site';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = pageMetadata({
+  path: '/',
+  title: 'آموزش رایگان کارآفرینی؛ دوره جامع فارسی',
+  description: SITE_DESCRIPTION,
+});
 
 const learningRoutes = [
   { id: 'discover', range: '۱ تا ۴', title: 'شناخت و طراحی', description: 'مسیر خودتان، فرصت و مدل کسب‌وکار', icon: 'discover' as const, tone: 'blue' },
@@ -16,24 +21,22 @@ export default function HomePage() {
     <div className="discovery-page">
       <section className="discovery-hero" aria-labelledby="home-title">
         <div className="discovery-hero-copy">
-          <p className="discovery-eyebrow">دوره آموزشی کارآفرینی، از شناخت تا عمل</p>
-          <h1
-            id="home-title"
-            aria-label="از سؤال شروع کنید. به تصمیم برسید. از مشکل شروع کنید. به راه‌حل برسید."
-          >
-            <span className="discovery-hero-title-line">
+          <h1 id="home-title" className="discovery-eyebrow">آموزش رایگان کارآفرینی؛ دوره‌ی جامع فارسی</h1>
+          <p className="discovery-hero-slogan">
+            <span className="sr-only">از سؤال شروع کنید. به تصمیم برسید. از مشکل شروع کنید. به راه‌حل برسید.</span>
+            <span className="discovery-hero-title-line" aria-hidden="true">
               از <span className="discovery-rotating-word" aria-hidden="true">
                 <span className="discovery-word-first">سؤال</span>
                 <span className="discovery-word-second">مشکل</span>
               </span> شروع کنید.
             </span>
-            <span className="discovery-hero-title-line discovery-hero-title-accent">
+            <span className="discovery-hero-title-line discovery-hero-title-accent" aria-hidden="true">
               به <span className="discovery-rotating-word" aria-hidden="true">
                 <span className="discovery-word-first">تصمیم</span>
                 <span className="discovery-word-second">راه‌حل</span>
               </span> برسید.
             </span>
-          </h1>
+          </p>
           <p className="discovery-intro">فرصت را بشناسید، فرض‌هایتان را بیازمایید و برای کسب‌وکارتان تصمیم بگیرید. خودآموز فارسی و کاربردی؛ با درس، مثال و تمرین.</p>
           <div className="discovery-actions">
             <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول</Link>

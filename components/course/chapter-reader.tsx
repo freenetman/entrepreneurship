@@ -238,7 +238,8 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
           const anchor = decodeAnchor(target.hash), index = findReadingUnit(units, anchor);
           if (index >= 0) { event.preventDefault(); navigate(index, anchor); }
         }}>
-          {units.map((item, index) => <div key={item.id} data-reading-unit={item.id} hidden={!showAll && index !== active}>
+          {/* The complete lesson remains readable until the interactive reader is ready. */}
+          {units.map((item, index) => <div key={item.id} data-reading-unit={item.id} hidden={ready && !showAll && index !== active}>
             {item.sections.map(renderSection)}
           </div>)}
         </article>

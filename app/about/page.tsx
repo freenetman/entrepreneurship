@@ -1,14 +1,15 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LearningDataCard } from '@/components/about/learning-data-card';
 import { PwaInstallCard } from '@/components/pwa/install-card';
 import { DiscoveryIcon } from '@/components/site';
 
-export const metadata: Metadata = {
-  title: 'درباره‌ی دوره',
-  description: 'آشنایی با دوره‌ی رایگان کارآفرینی، روش مطالعه و تمرین، نصب برنامه و مدیریت داده‌های یادگیری.',
-  alternates: { canonical: '/about' },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "درباره‌ی دوره",
+  description: "آشنایی با مجموعه‌ی مستقل و رایگان کارآفرینی، روش تدوین و منابع، شیوه‌ی مطالعه و تمرین، نصب برنامه و مدیریت داده‌های یادگیری.",
+});
 
 const learningSteps = [
   {
@@ -79,6 +80,24 @@ export default function AboutPage() {
         </ol>
       </section>
 
+      <section aria-labelledby="about-editorial-title" className="space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+        <h2 id="about-editorial-title" className="text-lg font-bold text-foreground">این مجموعه چگونه تدوین شده است؟</h2>
+        <div className="space-y-3 text-sm leading-8 text-muted-foreground">
+          <p>
+            کتاب‌های کارآفرینی KOSGEB، از جمله <span lang="tr" dir="ltr">KOSGEB Girişimcilik El Kitabı</span> و <span lang="tr" dir="ltr">KOSGEB İleri Girişimcilik El Kitabı</span>، در کنار اسناد راهبری و منابع دیگر، نقطه‌ی شروع مطالعه و استخراج دانش این دوره بوده‌اند. مطالب پس از بررسی، انتخاب و بازآرایی، در قالب یک اثر مستقل فارسی تنظیم شده‌اند؛ این مجموعه ترجمه یا تطبیق فصل‌به‌فصل آن کتاب‌ها نیست.
+          </p>
+          <p>
+            متن بر مفاهیم ماندگار، زبان روشن، مثال و تمرین کاربردی تمرکز دارد تا خواننده بتواند انگیزه‌ها، امکانات و محدودیت‌های خود را بسنجد و برای گام بعدی تصمیم بگیرد. اطلاعات وابسته به کشور یا زمان، مانند قوانین و حمایت‌های مالی، برای هر تصمیم واقعی به بررسی منبع معتبر و شرایط روز نیاز دارند.
+          </p>
+          <p>
+            این پروژه‌ی آموزشی رایگان به KOSGEB وابسته نیست، از سوی آن نهاد تأیید یا نمایندگی نمی‌شود و گواهی رسمی KOSGEB صادر نمی‌کند. نام منابع برای روشن‌بودن مسیر مطالعه و تألیف آمده است.
+          </p>
+          <p>
+            نسخه‌ی محتوای آموزشی: <strong className="font-bold text-foreground">۲.۱</strong>. ارجاعات هر درس در متن آن آمده‌اند و <Link href="/library#references" className="about-guide-link">فهرست منابع دوره</Link> در کتابخانه در دسترس است.
+          </p>
+        </div>
+      </section>
+
       <div id="app-and-data" className="grid scroll-mt-24 items-start gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
         <PwaInstallCard />
         <LearningDataCard />
@@ -89,6 +108,7 @@ export default function AboutPage() {
         <a href="mailto:salam@iran-karafarin.com" dir="ltr" className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
           salam@iran-karafarin.com
         </a>
+        <p className="basis-full text-sm leading-7 text-muted-foreground">اگر خطا یا ابهامی در محتوا دیدید، نشانی صفحه و توضیح مورد را به همین ایمیل بفرستید تا امکان بررسی و اصلاح فراهم شود.</p>
       </div>
     </div>
   );

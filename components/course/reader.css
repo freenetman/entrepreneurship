@@ -12,6 +12,7 @@
 .chapter-outcome p { margin-block: .65rem 1rem; font-size: 1rem; line-height: 1.8; font-weight: 600; }
 .chapter-outcome a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--border); padding: .45rem .8rem; border-radius: .6rem; color: var(--primary); font-size: .875rem; }
 .chapter-reader { padding-bottom: 1.5rem; }
+.chapter-reader[data-reading-ready="false"] :is(.reader-toolbar, .reader-unit-heading, .reader-completion, .reader-dock) { display: none; }
 .reader-toolbar { position: sticky; top: 4.5rem; z-index: 20; display: flex; align-items: center; gap: .8rem; background: var(--card); border: 1px solid var(--border); border-radius: .85rem; min-height: 4rem; padding: .5rem 1rem .65rem; margin-bottom: 1.4rem; box-shadow: 0 4px 16px #172b4506; }
 .reader-position { display: flex; min-width: 0; flex: 1; align-items: center; gap: .9rem; font-size: .875rem; color: var(--muted-foreground); }
 .reader-position > span:first-child { white-space: nowrap; color: var(--primary); font-weight: 700; }

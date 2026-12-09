@@ -9,3 +9,10 @@ export function getSiteOrigin(): string {
 
   return url.origin;
 }
+
+export const PUBLIC_SITE_ORIGIN = 'https://iran-karafarin.com';
+
+/** Preview builds (including ka) must never be indexed as the public course. */
+export function isPublicSearchSite(origin = getSiteOrigin()): boolean {
+  return origin === PUBLIC_SITE_ORIGIN;
+}

@@ -16,7 +16,7 @@
 
 ## وضعیت فعلی
 
-این مخزن شامل پلتفرم یادگیری فارسی کارآفرینی با ۱۶ فصل، ۲۸۰ برگه تمرین، پروژه‌های فصلی، مرورهای تلفیقی، واژه‌نامه، منابع و مسیر یادگیری محلی است. نسخه توسعه در حال بازبینی صاحب پروژه است؛ استقرار تولید یا انتشار نهایی از طریق این مخزن انجام نمی‌شود.
+این مخزن شامل پلتفرم یادگیری فارسی کارآفرینی با ۱۶ فصل، ۲۸۰ برگه تمرین، پروژه‌های فصلی، مرورهای تلفیقی، واژه‌نامه، منابع و مسیر یادگیری محلی است. دامنه‌ی عمومی دوره `iran-karafarin.com` است. زیردامنه‌ی `ka.artemisclinics.com` فقط برای استقرار و آزمون برنچ `dev` به کار می‌رود. تغییرات ابتدا در یک PR به `dev` بررسی می‌شوند و سپس از مسیر انتشار `dev` به `main` می‌رسند.
 
 ## فناوری‌ها
 
@@ -110,20 +110,30 @@ PDFهای تأییدشده‌ی کتاب (۲۵۴ صفحه) و دفتر تمری�
 
 ## Learning platform checks
 
-- `npm ci`, `npm run test:content`, `npm run typecheck`, and `NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run build` validate the committed content and a local production build. CI runs these checks without private source documents.
+- `npm ci`, `npm run test:content`, `npm run test:presentation`, `npm run test:seo`, `npm run typecheck`, and `NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run build` validate the committed content and a local production build. CI runs these checks without private source documents.
 - To regenerate content locally, place only the public book and workbook source DOCX files at the project root, then run `npm run extract` and `npm run build:search`. The private knowledge base is never an extraction input.
 - The source has 280 numbered worksheets (226 core, 38 advanced, 16 optional). Continuation headings remain inside their worksheets. Chapter projects and integrated reviews are retained under the workbook's source guide; the library includes the book's shared glossary, bibliography, and appendices.
 - Browser regressions: `npx playwright install chromium`; start the production build with `npm run start -- --port 3102`, then run `npm run test:browser`. Override `TEST_BASE_URL` and `NEXT_PUBLIC_SITE_URL` if needed. These checks cover multi-field persistence, clearing, backup restore, search, canonical URLs, installation lifecycle, memorial layout, retired downloads, source-file isolation, complete offline preparation, and the service-worker offline fallback. CI stops its own isolated origin before verifying cold launch, unseen routes, internal navigation and local learning operations offline.
 
 ## ساخت و استقرار روی دامنه‌ی عمومی
 
-قبل از ساخت، `NEXT_PUBLIC_SITE_URL` را روی نشانی HTTPS همان دامنه‌ی انتشار تنظیم کنید. مثال برای استقرار فعلی روی زیردامنه‌ی آرتمیس:
+قبل از ساخت، `NEXT_PUBLIC_SITE_URL` را روی نشانی HTTPS همان محیط تنظیم کنید. برای نسخه‌ی عمومی برنچ `main`:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://iran-karafarin.com docker compose up --build -d
+```
+
+برای محیط آزمون برنچ `dev`:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://ka.artemisclinics.com docker compose up --build -d
 ```
 
+فقط build با مبدأ `https://iran-karafarin.com` اجازه‌ی ایندکس محتوای عمومی را می‌دهد. محیط `dev` و هر مبدأ دیگری، هدر `X-Robots-Tag: noindex, follow` و متای `noindex` دارند و sitemap آن‌ها خالی است؛ دسترسی ربات‌ها باز می‌ماند تا این دستور را بخوانند. زیردامنه‌ی آزمون به دامنه‌ی اصلی هدایت نمی‌شود. در نسخه‌ی عمومی، صفحات جستجو، پیشرفت شخصی و راهنمای آفلاین `noindex` هستند و در sitemap قرار نمی‌گیرند. sitemap عمومی ۳۰۲ نشانی محتوایی دارد و برای صفحات بدون تاریخ ویرایش واقعی، تاریخ ساخت را به‌عنوان `lastmod` اعلام نمی‌کند.
+
 برای ساخت مستقیم با npm یا در پنل هاست، همین متغیر را به محیط اجرای `npm run build` بدهید. آدرس‌های canonical، `sitemap.xml`، `robots.txt` و تصویر اشتراک‌گذاری از همین مقدار ساخته می‌شوند. پس از تغییر دامنه، دوباره build بگیرید. ساخت بدون مقدار صریح متوقف می‌شود. برای build محلی، مقدار `http://localhost:3000` را وارد کنید.
+
+در build عمومی، درخواست با میزبان `www.iran-karafarin.com` با پاسخ `308` و حفظ مسیر و query به دامنه‌ی بدون `www` هدایت می‌شود.
 
 برنامه با دریافت `X-Forwarded-Proto: http` از پروکسی، درخواست را با پاسخ `308` و با حفظ مسیر و query به دامنه‌ی HTTPS که هنگام build تعیین شده هدایت می‌کند. اگر Nginx مستقیماً درخواست عمومی را دریافت می‌کند، در بلوک `location` متصل به Next.js از `proxy_set_header X-Forwarded-Proto $scheme;` استفاده کنید. اگر Cloudflare قبل از Nginx قرار دارد، پروکسی باید پروتکل عمومی فرستاده‌شده از ورودی مورداعتماد را به برنامه برساند. هدایت مختص همان hostname در Cloudflare یا در ورودی Nginx نیز می‌تواند پیش از رسیدن درخواست به برنامه انجام شود.
 

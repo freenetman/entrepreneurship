@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Worksheet, WorksheetField } from '@/lib/types';
 import { FieldRenderer, isSourceCell, type FieldValue } from './field-renderers';
+import { WorksheetPrompts } from './worksheet-prompts';
 
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 const fa = (value: number) => value.toLocaleString('fa-IR');
@@ -175,7 +176,7 @@ function WorksheetAnswers({ worksheet }: { worksheet: Worksheet }) {
     }
   };
 
-  if (loading) return <p role="status" className="py-6 text-base text-muted-foreground">در حال بارگذاری پاسخ‌ها...</p>;
+  if (loading) return <WorksheetPrompts worksheet={worksheet} />;
   if (loadError) return (
     <div className="rounded-xl border border-border bg-secondary/40 p-4">
       <p role="alert" className="text-base leading-8 text-foreground">پاسخ‌های ذخیره‌شده باز نشدند. برای ادامه، بارگذاری را دوباره امتحان کنید.</p>

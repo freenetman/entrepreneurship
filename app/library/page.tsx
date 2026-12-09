@@ -1,3 +1,5 @@
+import { absoluteUrl, pageMetadata } from '@/lib/seo';
+import { StructuredData } from '@/components/structured-data';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getGlossary, getReferences, getBookGuide, getManifest } from '@/lib/content';
@@ -6,11 +8,11 @@ import { SourcesList } from '@/components/course/reference-text';
 import { LibraryPageClient } from './page-client';
 import { DownloadCard } from '@/components/library/download-card';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/library' },
-  title: 'کتابخانه',
-  description: 'کتاب و دفتر تمرین، واژه‌نامه و منابع مطالعاتی دوره جامع کارآفرینی.',
-};
+export const metadata: Metadata = pageMetadata({
+  path: '/library',
+  title: 'دانلود کتاب کارآفرینی و دفتر تمرین فارسی PDF',
+  description: 'دانلود رایگان کتاب جامع کارآفرینی و دفتر تمرین نسخه‌ی ۲.۱؛ همراه با واژه‌نامه‌ی اصطلاحات، منابع و راهنمای مطالعه‌ی دوره‌ی فارسی.',
+});
 
 export default function LibraryPage() {
   const version = getManifest().contentVersion.replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
@@ -20,6 +22,19 @@ export default function LibraryPage() {
 
   return (
     <div className="library-page mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': absoluteUrl('/library#library'),
+        url: absoluteUrl('/library'),
+        name: 'کتابخانه‌ی دوره‌ی کارآفرینی',
+        inLanguage: 'fa',
+        isPartOf: { '@id': absoluteUrl('/#website') },
+        hasPart: [
+          { '@type': 'Book', name: 'کتاب جامع کارآفرینی فارسی', inLanguage: 'fa', bookEdition: getManifest().contentVersion, numberOfPages: 254, isAccessibleForFree: true, url: absoluteUrl('/downloads/book.pdf'), encoding: { '@type': 'MediaObject', contentUrl: absoluteUrl('/downloads/book.pdf'), encodingFormat: 'application/pdf' } },
+          { '@type': 'Book', name: 'دفتر تمرین جامع کارآفرینی', inLanguage: 'fa', bookEdition: getManifest().contentVersion, numberOfPages: 226, isAccessibleForFree: true, url: absoluteUrl('/downloads/workbook.pdf'), encoding: { '@type': 'MediaObject', contentUrl: absoluteUrl('/downloads/workbook.pdf'), encodingFormat: 'application/pdf' } },
+        ],
+      }} />
       <header className="library-heading">
         <p className="text-sm font-semibold text-primary">همراه مطالعه و اجرا</p>
         <h1 className="mt-2 text-3xl font-bold text-foreground">کتابخانه دوره</h1>
@@ -46,14 +61,14 @@ export default function LibraryPage() {
 
       <section id="guides" className="library-section" aria-labelledby="guides-heading">
         <details className="library-collection">
-          <summary><span><span id="guides-heading" className="library-collection-title">راهنما و پیوست‌های کتاب</span><span className="library-collection-description">روش استفاده، پرونده پیوسته، نقشه‌ها و نمودارهای آموزشی</span></span><span className="library-collection-action">مشاهده</span></summary>
-          <div className="library-collection-content"><SourceGuide sections={bookGuide} /></div>
+          <summary><h2 className="flex w-full items-center justify-between gap-4" aria-labelledby="guides-heading"><span><span id="guides-heading" className="library-collection-title">راهنما و پیوست‌های کتاب</span><span className="library-collection-description">روش استفاده، پرونده پیوسته، نقشه‌ها و نمودارهای آموزشی</span></span><span className="library-collection-action">مشاهده</span></h2></summary>
+          <div className="library-collection-content"><SourceGuide sections={bookGuide} headingLevel={3} /></div>
         </details>
       </section>
 
       <section id="references" className="library-section" aria-labelledby="refs-heading">
         <details className="library-collection">
-          <summary><span><span id="refs-heading" className="library-collection-title">منابع و مطالعه بیشتر</span><span className="library-collection-description">فهرست مشترک دوره | {references.length.toLocaleString('fa-IR')} منبع</span></span><span className="library-collection-action">مشاهده</span></summary>
+          <summary><h2 className="flex w-full items-center justify-between gap-4" aria-labelledby="refs-heading"><span><span id="refs-heading" className="library-collection-title">منابع و مطالعه بیشتر</span><span className="library-collection-description">فهرست مشترک دوره | {references.length.toLocaleString('fa-IR')} منبع</span></span><span className="library-collection-action">مشاهده</span></h2></summary>
           <div className="library-collection-content"><p className="mb-2 text-sm leading-7 text-muted-foreground">این منابع پشتوانه بخش‌های مختلف دوره‌اند. در متن هر درس، نشان «منبع» شما را به مراجع همان مطلب می‌رساند.</p><SourcesList references={references} /></div>
         </details>
       </section>

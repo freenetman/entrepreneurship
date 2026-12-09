@@ -90,6 +90,26 @@ async function testReadingExperience(page, base, screenshotDir) {
   }
 
   try {
+    const textContext = await page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
+    try {
+      const textPage = await textContext.newPage();
+      await textPage.goto(chapterUrl);
+      const article = textPage.locator('.reader-article');
+      assert.equal(await article.locator('[data-reading-unit][hidden]').count(), 0, 'Every lesson unit must be readable before JavaScript runs');
+      for (const section of chapter.sections) {
+        assert.ok(await article.locator(`#${section.id}`).isVisible(), `${section.id} must be accessible without JavaScript`);
+      }
+      const lastLink = textPage.locator('.reader-desktop-outline .reader-outline-link').last();
+      const lastAnchor = await lastLink.getAttribute('href');
+      await lastLink.click();
+      assert.equal(new URL(textPage.url()).hash, lastAnchor, 'The static table of contents must navigate to real lesson sections');
+      assert.ok(await article.locator(lastAnchor).isVisible());
+      assert.equal(await textPage.locator('.reader-dock').isVisible(), false, 'Interactive-only navigation must not obscure the static lesson');
+    } finally {
+      await textContext.close();
+    }
+    console.log('PASS complete server-rendered lesson and anchor navigation without JavaScript');
+
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(`${origin}/`);
