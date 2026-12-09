@@ -162,7 +162,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(mobileStyles.memorial.separator, mobileStyles.about.separator);
     }
     await mobileMemorialLink.click();
-    await page.waitForURL(url => url.pathname.replace(/\\/$/, '') === '/memorial');
+    await page.waitForURL(url => ['/memorial', '/memorial/'].includes(url.pathname));
     await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
     await mobileMemorialLink.waitFor({ state: 'visible' });
     assert.equal(await mobileMemorialLink.getAttribute('aria-current'), 'page');
