@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { DiscoveryIcon, MemorialBanner } from '@/components/site';
 import { LearningAtlas } from '@/components/course/learning-atlas';
 import { AtlasLandscape } from '@/components/course/atlas-landscape';
-import { AtlasLessonPreview } from '@/components/course/atlas-lesson-preview';
 import './atlas-home.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -48,8 +47,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-
-      <AtlasLessonPreview />
 
       <section className="atlas-learning-tools" aria-label="ابزارهای یادگیری">
         <Link href="/course" className="atlas-learning-tool">
