@@ -57,3 +57,72 @@
   .learning-stage::details-content { content-visibility: visible; }
   .learning-stage-toggle, .learning-chapter-arrow { display: none; }
 }
+
+/* Home is a compact, server-rendered overview, not a second course index. */
+.learning-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.learning-home-card {
+  --stage-tint: var(--teal-soft);
+  --stage-accent: var(--teal);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--card);
+  scroll-margin-top: .5rem;
+}
+.learning-home-card:nth-child(2) { --stage-tint: var(--amber-soft); --stage-accent: var(--amber); }
+.learning-home-card:nth-child(3) { --stage-tint: var(--violet-soft); --stage-accent: var(--violet); }
+.learning-home-card:nth-child(4) { --stage-tint: var(--secondary); --stage-accent: var(--primary); }
+.learning-home-header {
+  padding: .85rem 1.15rem .9rem;
+  border-block-end: 1px solid var(--border);
+  border-start-start-radius: .6rem;
+  border-start-end-radius: .6rem;
+  background: var(--stage-tint);
+}
+.learning-home-step { margin: 0; color: var(--stage-accent); font-size: .8125rem; font-weight: 650; line-height: 1.8; }
+.learning-home-title { margin: .15rem 0 0; font-size: 1.125rem; font-weight: 750; line-height: 1.75; overflow-wrap: anywhere; }
+.learning-home-question { margin: .2rem 0 0; color: var(--muted-foreground); font-size: .875rem; line-height: 1.9; }
+.learning-home-chapters { display: flex; flex-direction: column; flex: 1; list-style: none; margin: 0; padding: .15rem 1.15rem; }
+.learning-home-chapters > li { display: flex; gap: .75rem; align-items: baseline; flex: 1; padding-block: .65rem; }
+.learning-home-chapters > li + li { border-block-start: 1px solid var(--border); }
+.learning-home-number { flex: 0 0 3rem; color: var(--muted-foreground); font-size: .8125rem; line-height: 1.8; }
+.learning-home-chapter-title { min-width: 0; font-size: .9375rem; font-weight: 600; line-height: 1.85; overflow-wrap: anywhere; }
+.learning-home-stage-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin: 0 .55rem .4rem;
+  padding: .4rem .6rem;
+  border-radius: .35rem;
+  color: var(--primary);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.8;
+}
+.learning-home-stage-link:hover { background: var(--secondary); text-decoration: underline; }
+.learning-home-stage-link svg { flex-shrink: 0; width: 1.1rem; height: 1.1rem; }
+
+@media (max-width: 719px) {
+  .learning-home-grid { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .learning-home-header { padding: .75rem .85rem; }
+  .learning-home-title { font-size: 1rem; }
+  .learning-home-chapters { padding-inline: .85rem; }
+  .learning-home-chapters > li { gap: .5rem; }
+  .learning-home-stage-link { margin-inline: .25rem; }
+}
+
+@media print {
+  .learning-home-card { break-inside: avoid; }
+  .learning-home-stage-link { display: none; }
+}
