@@ -60,6 +60,29 @@ async function testWorkbookExperience(page, base, screenshotDir) {
   }
 
   try {
+    const textContext = await page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    try {
+      const textPage = await textContext.newPage();
+      await textPage.goto(worksheetUrl);
+      const prompts = textPage.locator('[data-worksheet-prompts]');
+      await prompts.waitFor();
+      assert.equal(await prompts.locator('table').count(), worksheet.fields.length, 'All source tables must be available without JavaScript');
+      assert.equal(await prompts.locator('input, textarea, button').count(), 0, 'A static worksheet must not offer controls that cannot save answers');
+      for (const [index, field] of worksheet.fields.entries()) {
+        const table = prompts.locator('table').nth(index);
+        assert.deepEqual(await table.locator('th').allTextContents(), field.columns.map((column) => column.label));
+        const sourceText = await table.innerText();
+        for (const row of field.initialRows) {
+          for (const cell of Object.values(row).filter(Boolean)) assert.ok(sourceText.includes(String(cell)), `Source prompt ${cell} must be readable without JavaScript`);
+        }
+      }
+      const widths = await textPage.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+      assert.ok(widths.document <= widths.viewport + 1, 'The static worksheet must fit a mobile viewport');
+    } finally {
+      await textContext.close();
+    }
+    console.log('PASS server-rendered worksheet questions, headings and source prompts without JavaScript');
+
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(worksheetUrl);
     await waitForm();
@@ -125,16 +148,16 @@ async function testWorkbookExperience(page, base, screenshotDir) {
     await waitForm();
     await page.locator('.worksheet-page a[href="/workbook?chapter=3"]').first().click();
     await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/workbook' && url.searchParams.get('chapter') === '3');
-    await page.locator('a[href^="/workbook/W-"]').first().waitFor();
+    await page.locator('a[data-workbook-card]').first().waitFor();
     assert.equal(await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).inputValue(), '3');
-    assert.ok((await page.locator('a[href^="/workbook/W-"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).every((href) => href.startsWith('/workbook/W-03-')), 'Return to exercises must retain the current chapter');
+    assert.ok((await page.locator('a[data-workbook-card]').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).every((href) => href.startsWith('/workbook/W-03-')), 'Return to exercises must retain the current chapter');
 
     const search = page.getByRole('searchbox');
     for (const query of ['تمرین ۱۰', 'تمرین ١٠', 'تمرین 10']) {
       await search.fill(query);
       await page.waitForURL((url) => url.searchParams.get('q') === query);
-      await page.waitForFunction(() => document.querySelectorAll('a[href^="/workbook/W-"]').length === 1);
-      assert.equal(await page.locator('a[href^="/workbook/W-"]').getAttribute('href'), '/workbook/W-03-10');
+      await page.waitForFunction(() => document.querySelectorAll('a[data-workbook-card]').length === 1);
+      assert.equal(await page.locator('a[data-workbook-card]').getAttribute('href'), '/workbook/W-03-10');
     }
     // Unlike fill(), sequential key events exercise controlled input rendering
     // while App Router is still applying the previous URL transition.
@@ -142,8 +165,8 @@ async function testWorkbookExperience(page, base, screenshotDir) {
     await search.pressSequentially('تمرین ۱۰', { delay: 0 });
     assert.equal(await search.inputValue(), 'تمرین ۱۰', 'Fast typing must retain every character');
     await page.waitForURL((url) => url.searchParams.get('q') === 'تمرین ۱۰');
-    await page.waitForFunction(() => document.querySelectorAll('a[href^="/workbook/W-"]').length === 1);
-    assert.equal(await page.locator('a[href^="/workbook/W-"]').getAttribute('href'), '/workbook/W-03-10');
+    await page.waitForFunction(() => document.querySelectorAll('a[data-workbook-card]').length === 1);
+    assert.equal(await page.locator('a[data-workbook-card]').getAttribute('href'), '/workbook/W-03-10');
     // External URL navigation and browser Back must also update the local input.
     await page.evaluate(() => {
       const params = new URLSearchParams(location.search);

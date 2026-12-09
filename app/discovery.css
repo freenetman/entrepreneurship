@@ -69,7 +69,7 @@
 }
 .discovery-eyebrow { font-size: .875rem; font-weight: 650; color: var(--primary); line-height: 1.8; }
 .discovery-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; max-width: 62rem; margin-inline: auto; padding: 3.5rem 0 2.75rem; }
-.discovery-hero h1 { margin-top: .8rem; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.65; font-weight: 800; letter-spacing: -.03em; }
+.discovery-hero-slogan { margin-top: .8rem; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.65; font-weight: 800; letter-spacing: -.03em; }
 .discovery-hero-title-line { display: block; }
 .discovery-hero-title-accent { color: var(--primary); }
 .discovery-rotating-word { display: inline-grid; min-width: max-content; vertical-align: baseline; }
@@ -209,7 +209,7 @@
 @media (max-width: 679px) {
   .discovery-page { padding-inline: 1rem; }
   .discovery-hero { grid-template-columns: 1fr; gap: 1.65rem; padding: 2rem 0 1.75rem; }
-  .discovery-hero h1 { line-height: 1.6; }
+  .discovery-hero-slogan { line-height: 1.6; }
   .discovery-workshop { border-radius: 1rem; }
   .discovery-workshop > img { max-height: 240px; object-position: center 55%; }
   .discovery-workshop figcaption { padding: .75rem 1rem; }
@@ -403,3 +403,8 @@
   .memorial-page-postscript { margin-top: 2.1rem; padding-top: 1.5rem; }
   .memorial-page-postscript-copy { gap: 1rem; font-size: .93rem; line-height: 2.1; }
 }
+
+.chapter-summary { max-width: 72rem; margin: 0 auto 1.5rem; padding: 1.1rem 1.3rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--card); }
+.chapter-summary h2 { font-size: .95rem; font-weight: 750; color: var(--primary); }
+.chapter-summary p { margin-top: .5rem; line-height: 2; color: var(--muted-foreground); }
+.chapter-summary > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--primary); font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; }

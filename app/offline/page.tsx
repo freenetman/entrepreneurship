@@ -1,9 +1,13 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'بدون اتصال',
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/offline",
+  title: "بدون اتصال",
+  description: "راهنمای دسترسی به محتوای ذخیره‌شده‌ی دوره بدون اتصال اینترنت.",
+  index: false,
+});
 
 export default function OfflinePage() {
   return (

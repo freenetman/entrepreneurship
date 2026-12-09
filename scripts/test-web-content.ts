@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import type { Chapter, ContentBlock, Reference, Section } from '../lib/types';
+import type { Chapter, ContentBlock, GlossaryTerm, Reference, Section } from '../lib/types';
 import { buildReadingUnits, decodeAnchor, findReadingUnit, isAnswerTitle, sectionKind, toPersianNumber } from '../lib/reading-units';
 import { extractSourceIds, isSafeSourceUrl, parseLearningText, plainText, prepareContentBlocks, resolveLearningLink, resolveSourceReferences, splitCalloutText } from '../lib/content-presentation';
 import { matchesWorksheetQuery, normalizeWorkbookQuery, worksheetLabel } from '../lib/workbook-presentation';
+import { filterGlossaryTerms, glossaryAnchor } from '../lib/glossary-presentation';
+import { prepareSourceGuide } from '../lib/source-guide-presentation';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const references: Reference[] = read('content/references.json');
@@ -42,10 +44,63 @@ for (const meta of manifest.chapters) {
   assert.ok(projectSection && /پروژه/.test(projectSection.title), `Project link must point at actual project: ${project.href}`);
 }
 
+function guideImages(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(guideImages);
+  if (!value || typeof value !== 'object') return [];
+  const record = value as Record<string, unknown>;
+  return [
+    ...(record.type === 'image' && typeof record.src === 'string' ? [record.src] : []),
+    ...Object.values(record).flatMap(guideImages),
+  ];
+}
+
+function guideVisibleText(value: unknown): string[] {
+  if (typeof value === 'string') return [plainText(value)];
+  if (Array.isArray(value)) return value.flatMap(guideVisibleText);
+  if (!value || typeof value !== 'object') return [];
+  return Object.entries(value).filter(([key]) => !['id', 'src'].includes(key)).flatMap(([, item]) => guideVisibleText(item));
+}
+
+let guideImageCount = 0, guideProjectCount = 0;
 for (const path of ['content/book-guide.json', 'content/workbook-guide.json']) {
   const guide: Section[] = read(path);
   assert.deepEqual(resolveSourceReferences(extractSourceIds(JSON.stringify(guide)), references).unresolvedIds, []);
+  const sourceSnapshot = JSON.stringify(guide);
+  const presented = prepareSourceGuide(guide);
+  assert.equal(JSON.stringify(guide), sourceSnapshot, `${path}: web adaptation must not mutate source content`);
+  assert.deepEqual(guideImages(presented), guideImages(guide), `${path}: retain every instructional diagram in order`);
+  guideImageCount += guideImages(presented).length;
+
+  const projects = guide.filter(section => /^P\d{2}\b/.test(section.title));
+  assert.ok(projects.every(project => presented.some(section => section.id === project.id)), `${path}: preserve every chapter project`);
+  guideProjectCount += projects.length;
+  assert.ok(presented.every(section => !['فهرست فصل‌ها و بخش‌ها', 'واژه‌نامه مشترک دوره'].includes(section.title)), `${path}: use live navigation and the canonical glossary`);
+  assert.ok(!presented.flatMap(section => [section, ...section.subsections]).flatMap(section => section.content).some(block =>
+    block.type === 'table' && !block.headers?.length && (block.rows?.length ?? 0) >= 16
+    && block.rows!.every(row => row.length === 2 && /^[۰-۹0-9]+$/.test(row[1]))
+  ), `${path}: no stale printed page-number table of contents`);
+  const visibleGuide = guideVisibleText(presented).join('\n');
+  assert.ok(!/هسته دانشی|ویرایش متن در Word|به‌روزرسانی فیلد|شناسه‌های W|CASE-01|\b[DIK]-?\d{2}/.test(visibleGuide), `${path}: keep internal and print-production instructions out of public guides`);
 }
+assert.equal(guideImageCount, 11, 'Both guides retain their 11 diagram occurrences');
+assert.equal(guideProjectCount, 16, 'Every chapter retains its project');
+
+const glossary: GlossaryTerm[] = read('content/glossary.json');
+const bookGuide: Section[] = read('content/book-guide.json');
+const legacyGlossaryRows = bookGuide.find(section => section.title === 'واژه‌نامه مشترک دوره')!.content.find(block => block.type === 'table')!.rows!;
+assert.equal(glossary.length, 107);
+assert.equal(legacyGlossaryRows.length, glossary.length);
+assert.ok(legacyGlossaryRows.every(([term, definition]) => glossary.some(entry => entry.term === term && entry.definition === definition)), 'Removing the duplicate print glossary must retain every original term and complete definition');
+assert.equal(new Set(glossary.map(glossaryAnchor)).size, glossary.length, 'Every glossary entry has a unique anchor');
+assert.deepEqual([...glossary].reverse().map(glossaryAnchor).reverse(), glossary.map(glossaryAnchor), 'Glossary identities cannot depend on list order');
+assert.deepEqual(filterGlossaryTerms(glossary, '', null), glossary, 'All definitions are available before filtering, without a pagination gate');
+for (const [first, second] of [['ارزش پيشنهادي', 'ارزش پیشنهادی'], ['decision AUTHORITY', 'Decision authority'], ['امکان‌پذیری', 'امکان پذیری']]) {
+  const matches = filterGlossaryTerms(glossary, first, null);
+  assert.ok(matches.length > 0);
+  assert.deepEqual(matches, filterGlossaryTerms(glossary, second, null), 'Equivalent Persian/Arabic characters, word spacing and English case preserve search results');
+}
+const letter = glossary[0].term.charAt(0);
+assert.deepEqual(filterGlossaryTerms(glossary, '', letter), glossary.filter(term => term.term.startsWith(letter)), 'Alphabet filtering must not silently paginate matching definitions');
 for (const worksheet of manifest.worksheets) {
   const link = resolveLearningLink(worksheet.id);
   assert.equal(link?.href, `/workbook/${worksheet.id}`);
@@ -76,4 +131,4 @@ assert.equal(sectionKind('۱۹. پروژه عملی: انتخاب منبع ما�
 assert.equal(isAnswerTitle('پاسخ‌نامه تشریحی'), true);
 assert.equal(splitCalloutText('تعریف کاری فصل کارآفرینی فرایندی است.')?.text, 'کارآفرینی فرایندی است.');
 assert.ok(!/\[S\d{3}\]/.test(JSON.stringify(read('public/search-index.json'))), 'Search snippets must not expose source codes');
-console.log(`Web presentation passed: ${sections} sections preserved, ${anchors} subsection routes, ${citations} chapter-source mappings, 280 stable worksheet links/labels and exact numeric searches, placeholders and unresolved-source handling.`);
+console.log(`Web presentation passed: ${sections} sections preserved, ${anchors} subsection routes, ${citations} chapter-source mappings, 280 stable worksheet links/labels and exact numeric searches, 107 complete glossary definitions/anchors, ${guideImageCount} guide diagrams and ${guideProjectCount} projects, source immutability, public-guide cleanup, placeholders and unresolved-source handling.`);

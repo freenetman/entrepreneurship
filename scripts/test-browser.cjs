@@ -16,34 +16,89 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.TEST_BASE_URL || 'http://localhost:3102';
  const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').origin;
+ const publicSearchSite = siteOrigin === 'https://iran-karafarin.com';
+ const contentManifest = require('../content/manifest.json');
+ const publicPaths = [
+   '/', '/course', '/workbook', '/library', '/about', '/memorial',
+   ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
+   ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
+ ];
+ function assertRedirectLocation(response, route) {
+   assert.equal(response.status, 308);
+   const destination = new URL(response.headers.get('location'));
+   const requested = new URL(route, siteOrigin);
+   assert.equal(destination.origin, siteOrigin, 'Redirects must retain the build origin, including DEV');
+   assert.equal(destination.pathname, requested.pathname);
+   assert.deepEqual([...destination.searchParams], [...requested.searchParams], 'Redirects must retain the complete query');
+ }
+ function assertSearchMetadata(response, html, pathname, indexable) {
+   assert.equal(response.status, 200);
+   const canonical = html.querySelector('link[rel="canonical"]')?.getAttribute('href');
+   assert.ok(canonical, `${pathname} must declare a canonical URL`);
+   assert.equal(new URL(canonical).href, new URL(pathname, siteOrigin).href, `${pathname} must use its build origin and canonical path`);
+   const directives = (html.querySelector('meta[name="robots"]')?.getAttribute('content') || '').toLowerCase().split(/[,\s]+/);
+   assert.ok(directives.includes(indexable ? 'index' : 'noindex'), `${pathname} must declare the intended index policy`);
+   assert.equal(directives.includes('noindex'), !indexable, `${pathname} must not inherit the opposite index policy`);
+   assert.ok(directives.includes('follow'), `${pathname} must retain link discovery`);
+   if (!publicSearchSite) assert.match(response.headers.get('x-robots-tag') || '', /\bnoindex\b/, 'Preview responses need noindex headers as well as HTML metadata');
+   if (indexable) assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /\bnoindex\b/, 'Public content must not carry a preview noindex header');
+ }
  for (let attempt = 0; ; attempt++) {
    try { const response = await fetch(base, { redirect: 'manual' }); if (!response.ok) throw new Error('Site not ready'); break; }
    catch (error) { if (attempt >= 30) throw error; await new Promise(resolve => setTimeout(resolve, 1000)); }
  }
  if (siteOrigin.startsWith('https://')) {
-   const route = '/course/chapter-01?source=redirect-check';
+   const route = '/course/chapter-01?source=redirect-check&term=flow%20%26%20value';
    const redirect = await fetch(base + route, {
      redirect: 'manual', headers: { 'X-Forwarded-Proto': 'http', 'X-Forwarded-Host': 'unexpected.example' },
    });
-   assert.equal(redirect.status, 308);
-   assert.equal(redirect.headers.get('location'), siteOrigin + route);
+   assertRedirectLocation(redirect, route);
+ }
+ if (publicSearchSite) {
+   const route = '/workbook/W-03-10?source=www-check&term=flow%20%26%20value';
+   // Node fetch may discard a Host override; send the actual host header over HTTP.
+   const transport = require(new URL(base).protocol === 'https:' ? 'node:https' : 'node:http');
+   const redirect = await new Promise((resolve, reject) => {
+     const request = transport.get(base + route, {
+       headers: { Host: 'www.iran-karafarin.com', 'X-Forwarded-Proto': 'https' },
+     }, response => {
+       response.resume();
+       resolve({ status: response.statusCode, headers: { get: name => response.headers[name.toLowerCase()] ?? null } });
+     });
+     request.on('error', reject);
+     request.setTimeout(10000, () => request.destroy(new Error('Hostname redirect check timed out')));
+   });
+   assertRedirectLocation(redirect, route);
  }
  const secureHome = await fetch(base, { redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' } });
- assert.equal(secureHome.status, 200);
  const home = parse(await secureHome.text());
- const canonical = home.querySelector('link[rel="canonical"]')?.getAttribute('href');
- assert.ok(canonical, 'The homepage must declare a canonical URL');
- assert.equal(new URL(canonical).href, siteOrigin + '/');
+ assertSearchMetadata(secureHome, home, '/', publicSearchSite);
  const robots = await fetch(`${base}/robots.txt`);
  assert.equal(robots.status, 200);
- assert.ok((await robots.text()).includes(`Sitemap: ${siteOrigin}/sitemap.xml`));
+ const robotRules = await robots.text();
+ if (publicSearchSite) assert.ok(robotRules.includes(`Sitemap: ${siteOrigin}/sitemap.xml`));
+ else assert.doesNotMatch(robotRules, /^Sitemap:/mi, 'Preview robots must not advertise a sitemap');
+ assert.doesNotMatch(robotRules, /^Disallow:\s*\/$/mi, 'Crawlers must be able to read page-level noindex directives');
  const sitemap = await fetch(`${base}/sitemap.xml`);
  assert.equal(sitemap.status, 200);
  const entries = Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]));
- assert.ok(entries.some(url => url.pathname === '/course/chapter-01'));
- assert.ok(entries.some(url => url.pathname === '/about'));
- assert.ok(entries.every(url => url.origin === siteOrigin));
- console.log('PASS deployment origin in canonical URLs and sitemap, and HTTPS handling');
+ if (publicSearchSite) {
+   assert.deepEqual(entries.map(url => url.pathname).sort(), [...publicPaths].sort(), 'The production sitemap must include each public lesson/exercise once and exclude utilities');
+   assert.ok(entries.every(url => url.origin === siteOrigin && !url.search && !url.hash));
+ } else {
+   assert.equal(entries.length, 0, 'Preview deployments must publish no indexable sitemap URLs');
+ }
+ await Promise.all([
+   { path: '/course/chapter-01', indexable: publicSearchSite },
+   { path: '/workbook/W-03-10', indexable: publicSearchSite },
+   { path: '/search', indexable: false },
+   { path: '/my-learning', indexable: false },
+   { path: '/offline', indexable: false },
+ ].map(async ({ path, indexable }) => {
+   const response = await fetch(base + path, { redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' } });
+   assertSearchMetadata(response, parse(await response.text()), path, indexable);
+ }));
+ console.log(`PASS search policy, canonical URLs and redirects (${publicSearchSite ? entries.length + ' public sitemap URLs' : 'preview noindex with an empty sitemap'})`);
  const worker = await fetch(`${base}/sw.js`, { redirect: 'manual' });
  assert.equal(worker.status, 200, 'The deployment must serve the service worker at /sw.js');
  assert.match(worker.headers.get('content-type') || '', /\bjavascript\b/);
@@ -96,22 +151,28 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await page.goto(base+'/search?q='+encodeURIComponent('خلق ارزش'));await page.locator('a[href^="/library?term="]').first().waitFor();
  await page.getByRole('button',{name:'واژه‌نامه',exact:true}).click();await page.locator('a[href^="/library?term="]').first().waitFor();console.log('PASS glossary search and type filter');
  await testReadingExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
- // A late glossary entry must be reachable even though the library initially shows twelve terms.
- const lateTerm = require('../content/glossary.json').at(-1).term;
+ // Search links focus an exact entry; clearing the filter exposes the complete glossary.
+ const glossaryTerms = require('../content/glossary.json');
+ const lateTerm = glossaryTerms.at(-1).term;
  await page.goto(base+'/search?q='+encodeURIComponent(lateTerm));
  await page.locator('a[href^="/library?term="]').first().waitFor();
  await page.locator('a[href^="/library?term="]').filter({hasText:lateTerm}).first().click();
  await page.getByRole('searchbox',{name:'جستجو در واژه‌نامه',exact:true}).waitFor();
+ await page.waitForFunction(term=>document.querySelector('input[aria-label="جستجو در واژه‌نامه"]')?.value===term,lateTerm);
  assert.equal(await page.getByRole('searchbox',{name:'جستجو در واژه‌نامه',exact:true}).inputValue(),lateTerm);
- await page.locator('#glossary p').filter({hasText:lateTerm}).first().waitFor();
+ await page.locator('#glossary dt').filter({hasText:lateTerm}).first().waitFor();
+ await page.getByRole('searchbox',{name:'جستجو در واژه‌نامه',exact:true}).fill('');
+ await page.waitForFunction(count=>document.querySelectorAll('#glossary dt').length===count,glossaryTerms.length);
+ assert.equal(await page.locator('#glossary dd').count(),glossaryTerms.length);
+ assert.equal(await page.getByRole('button',{name:'نمایش واژه‌های بیشتر',exact:true}).count(),0);
  await page.goto(base+'/workbook');
- await page.locator('a[href^="/workbook/W-"]').first().waitFor();
- assert.equal(await page.locator('a[href^="/workbook/W-"]').count(),12);
+ await page.locator('a[data-workbook-card]').first().waitFor();
+ assert.equal(await page.locator('a[data-workbook-card]').count(),12);
  await page.getByRole('button',{name:'صفحه بعدی',exact:true}).click();
  await page.waitForURL(url=>url.searchParams.get('page')==='2');
  await page.getByRole('combobox',{name:'فیلتر فصل',exact:true}).selectOption('1');
  await page.waitForURL(url=>url.searchParams.get('chapter')==='1'&&!url.searchParams.has('page'));
- await page.waitForFunction(()=>document.querySelectorAll('a[href^="/workbook/W-"]').length===9);
+ await page.waitForFunction(()=>document.querySelectorAll('a[data-workbook-card]').length===9);
  console.log('PASS paginated exercises and exact glossary search destinations');
  await testWorkbookExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
  // A restored backup supersedes a newer browser-only reading location.

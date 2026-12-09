@@ -1,11 +1,13 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SearchPageClient } from './page-client';
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/search" },
-  title: 'جستجو',
-  description: 'جستجو در تمام محتوای دوره، برگه‌های تمرین و واژه‌نامه.',
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/search",
+  title: "جستجو",
+  description: "جستجو در تمام محتوای دوره، برگه‌های تمرین و واژه‌نامه.",
+  index: false,
+});
 
 export default function SearchPage() {
   return (

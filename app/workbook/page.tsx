@@ -1,17 +1,16 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas, getAllWorksheetMetas, getWorkbookGuide } from '@/lib/content';
 import { SourceGuide } from '@/components/course/source-guide';
 import { toPersianNumber } from '@/lib/reading-units';
 import { WorkbookPageClient } from './page-client';
-import { brandSocialImage } from '@/lib/brand';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/workbook' },
-  title: 'دفتر تمرین',
-  description: '۲۸۰ تمرین تعاملی برای تبدیل یادگیری به خروجی عملی. شامل تمرین‌های ضروری، تکمیلی و اختیاری.',
-  openGraph: { title: 'دفتر تمرین | دانش برای ساختن', description: '۲۸۰ تمرین تعاملی برای تبدیل یادگیری به خروجی عملی.', images: [brandSocialImage] },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/workbook",
+  title: "دفتر تمرین کارآفرینی؛ ۲۸۰ تمرین کاربردی",
+  description: "۲۸۰ تمرین تعاملی کارآفرینی در ۱۶ فصل؛ برای سنجش ایده، طراحی مدل کسب‌وکار، بازاریابی، مالی و تصمیم‌گیری، با ذخیره‌ی پاسخ روی دستگاه شما.",
+});
 
 export default function WorkbookPage() {
   const worksheets = getAllWorksheetMetas();
@@ -20,7 +19,7 @@ export default function WorkbookPage() {
     <header className="workbook-intro">
       <div>
         <p className="workbook-eyebrow">{toPersianNumber(worksheets.length)} تمرین برای {toPersianNumber(chapters.length)} فصل</p>
-        <h1>دفتر تمرین</h1>
+        <h1>دفتر تمرین کارآفرینی</h1>
         <p>یک فصل و یک تمرین انتخاب کنید؛ پاسخ‌هایتان را قدم‌به‌قدم بنویسید و هر زمان خواستید ادامه دهید.</p>
       </div>
       <div className="workbook-storage-note">

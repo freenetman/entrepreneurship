@@ -31,6 +31,8 @@ jobs:
         run: npm run test:content
       - name: Validate web content and reading routes
         run: npm run test:presentation
+      - name: Validate public and preview search policies
+        run: npm run test:seo
       - name: Type check
         run: npm run typecheck
       - name: Production build

@@ -6,11 +6,14 @@ import { SiteHeader, SiteFooter } from "@/components/site";
 import { brandSocialImage } from "@/lib/brand";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { PwaInstallProvider } from "@/components/pwa/install-provider";
+import { StructuredData } from "@/components/structured-data";
+import { absoluteUrl, searchRobots, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteOrigin()),
-  title: { default: "دانشی برای ساختن | دوره جامع کارآفرینی", template: "%s | دانشی برای ساختن" },
-  description: " مجموعه آموزشی مستقل و رایگان کارآفرینی؛ از شناخت فرصت تا طراحی و اداره یک کسب‌وکار پایدار.",
+  title: { default: "آموزش رایگان کارآفرینی | دانشی برای ساختن", template: "%s | دانشی برای ساختن" },
+  description: SITE_DESCRIPTION,
+  robots: searchRobots(),
   applicationName: "دوره جامع کارآفرینی",
   icons: {
     icon: [
@@ -26,9 +29,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    siteName: "دوره جامع کارآفرینی",
-    title: "دانشی برای ساختن",
-    description: "دانش آزاد، یادگیری و امکان ساختن آینده‌.",
+    siteName: SITE_NAME,
+    title: "آموزش رایگان کارآفرینی | دانشی برای ساختن",
+    description: SITE_DESCRIPTION,
     images: [brandSocialImage],
   },
   twitter: { card: "summary_large_image", images: [brandSocialImage] },
@@ -54,6 +57,16 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         }}
       />
       <body className="font-sans">
+        <StructuredData data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': absoluteUrl('/#website'),
+          url: absoluteUrl('/'),
+          name: SITE_NAME,
+          description: SITE_DESCRIPTION,
+          inLanguage: 'fa',
+          isAccessibleForFree: true,
+        }} />
         <SerwistProvider
           swUrl="/sw.js"
           disable={process.env.NODE_ENV === "development"}

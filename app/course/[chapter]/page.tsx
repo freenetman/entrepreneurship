@@ -8,7 +8,9 @@ import { SourcesList } from '@/components/course/reference-text';
 import { extractSourceIds } from '@/lib/content-presentation';
 import { buildReadingUnits, readableTitle, toPersianNumber } from '@/lib/reading-units';
 import { worksheetLabel } from '@/lib/workbook-presentation';
-import { brandSocialImage } from '@/lib/brand';
+import { absoluteUrl, breadcrumbData, pageMetadata } from '@/lib/seo';
+import { getChapterSeo } from '@/lib/seo-copy';
+import { StructuredData } from '@/components/structured-data';
 
 interface Props { params: Promise<{ chapter: string }>; }
 
@@ -20,11 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chapter: slug } = await params;
   const chapter = getChapter(slug);
   if (!chapter) return { title: 'فصل یافت نشد' };
-  return {
-    alternates: { canonical: `/course/${chapter.slug}` },
-    title: chapter.title, description: chapter.description,
-    openGraph: { title: `${chapter.title} | دانش برای ساختن`, description: chapter.description, images: [brandSocialImage] },
-  };
+  const seo = getChapterSeo(chapter);
+  return pageMetadata({ path: '/course/' + chapter.slug, title: seo.title, description: seo.description });
 }
 
 export default async function ChapterPage({ params }: Props) {
@@ -36,18 +35,45 @@ export default async function ChapterPage({ params }: Props) {
   const sourceIds = new Set(extractSourceIds(JSON.stringify(chapter.sections)));
   const sources = references.filter(reference => sourceIds.has(reference.id));
   const units = buildReadingUnits(chapter.sections);
+  const seo = getChapterSeo(chapter);
   const outcome = chapter.sections[0]?.content.find(block => block.text?.startsWith('خروجی عملی'))?.text?.replace(/^خروجی عملی\s*/, '');
 
   return <div className="chapter-page">
+    <StructuredData data={breadcrumbData([
+      { name: 'خانه', path: '/' },
+      { name: 'دوره‌ی کارآفرینی', path: '/course' },
+      { name: seo.title, path: '/course/' + chapter.slug },
+    ])} />
+    <StructuredData data={{
+      '@context': 'https://schema.org',
+      '@type': ['Article', 'LearningResource'],
+      '@id': absoluteUrl('/course/' + chapter.slug + '#lesson'),
+      mainEntityOfPage: absoluteUrl('/course/' + chapter.slug),
+      headline: seo.title,
+      name: seo.title,
+      description: seo.description,
+      abstract: seo.summary,
+      inLanguage: 'fa',
+      isAccessibleForFree: true,
+      learningResourceType: 'درس',
+      isPartOf: { '@id': absoluteUrl('/course#course') },
+      citation: sources.map(source => ({ '@type': 'CreativeWork', name: source.title, ...(source.url ? { url: source.url } : {}) })),
+    }} />
     <nav aria-label="مسیر" className="chapter-breadcrumb"><Link href="/">خانه</Link><span aria-hidden="true">/</span><Link href="/course">مسیر دوره</Link><span aria-hidden="true">/</span><span aria-current="page">فصل {toPersianNumber(chapter.id)}</span></nav>
     <header className="chapter-hero">
       <div>
         <div className="chapter-eyebrow"><span>فصل {toPersianNumber(chapter.id)}</span><span>{toPersianNumber(units.length)} بخش کوتاه</span><span>حدود {toPersianNumber(units.reduce((sum, unit) => sum + unit.minutes, 0))} دقیقه مطالعه</span></div>
-        <h1>{readableTitle(chapter.title)}</h1>
-        <p className="chapter-hero-description">{chapter.description}</p>
+        <h1>{seo.title}</h1>
+        <p className="chapter-hero-description">{readableTitle(chapter.title)}</p>
       </div>
       <div className="chapter-outcome"><span className="chapter-outcome-label">چیزی که می‌سازید</span><p>{outcome || 'یک تصمیم روشن و یک گام عملی برای کسب‌وکار خودتان'}</p><Link href={`/workbook?chapter=${chapter.id}`}>{toPersianNumber(chapter.worksheets.length)} تمرین همراه فصل</Link></div>
     </header>
+
+    <section className="chapter-summary" aria-labelledby="chapter-summary-title">
+      <h2 id="chapter-summary-title">در یک نگاه</h2>
+      <p>{seo.summary}</p>
+      <Link href="/about#about-editorial-title">روش تدوین و منابع دوره</Link>
+    </section>
 
     <ChapterReader key={chapter.id} chapterId={chapter.id} sections={chapter.sections} references={references} nextChapterSlug={chapter.nextChapterSlug} />
 
