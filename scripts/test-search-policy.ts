@@ -4,7 +4,7 @@ import { absoluteUrl, pageMetadata, searchRobots, worksheetDescription } from '.
 import { getSiteOrigin, isPublicSearchSite } from '../lib/site-origin';
 import robots from '../app/robots';
 import sitemap from '../app/sitemap';
-import config from '../next.config';
+import { siteNextConfig } from '../lib/next-site-config';
 
 const publicOrigin = 'https://iran-karafarin.com';
 const manifest = getManifest();
@@ -51,8 +51,9 @@ async function main() {
         assert.equal(entries.length, 0);
       }
 
-      // Read the actual Next configuration without building or removing generated files.
-      const settings = config('phase-production-server');
+      // Read the same typed policy object used by Next, without depending on
+      // the root export being a function (some hosting adapters use objects).
+      const settings = siteNextConfig;
       const headers = await settings.headers?.() ?? [];
       const blanketNoindex = headers.some(rule => rule.source === '/:path*' && rule.headers.some(header =>
         header.key.toLowerCase() === 'x-robots-tag' && /\bnoindex\b/i.test(header.value)));
