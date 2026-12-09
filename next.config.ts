@@ -1,34 +1,10 @@
 import { rmSync } from "node:fs";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
-import withSerwistInit from "@serwist/next";
-import { SERVICE_WORKER_BUILD_PATH } from "./lib/offline-shared";
 import { getSiteOrigin } from "./lib/site-origin";
-
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: SERVICE_WORKER_BUILD_PATH,
-  reloadOnOnline: false,
-  // Full-course preparation is opt-in. Never add generated packages or PDFs to
-  // the normal service-worker install/download performed for ordinary visitors.
-  // Serwist adds files from its public scan after applying manifest transforms.
-  globPublicPatterns: [
-    "!(offline-data|downloads|offline-manifest.json|*.pdf|*.docx|*.map)",
-    "!(offline-data|downloads)/**/!(*.pdf|*.docx|*.map)",
-  ],
-  manifestTransforms: [async (entries) => ({
-    manifest: entries.filter(({ url }) => !/^\/(?:offline-data|downloads)(?:\/|$)/.test(url)
-      && url !== '/offline-manifest.json' && !/\.(?:pdf|docx|map)(?:\?|$)/i.test(url)),
-    warnings: [],
-  })],
-  disable: process.env.NODE_ENV === "development",
-});
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  outputFileTracingIncludes: {
-    "/sw.js": [SERVICE_WORKER_BUILD_PATH],
-  },
   poweredByHeader: false,
   compress: true,
   async redirects() {
@@ -54,5 +30,5 @@ export default function config(phase: string): NextConfig {
     rmSync('public/sw.js.map', { force: true });
   }
 
-  return withSerwist(nextConfig);
+  return nextConfig;
 }

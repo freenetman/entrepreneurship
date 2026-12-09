@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { build } from 'esbuild';
 
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
@@ -12,8 +14,6 @@ assert.match(buildId, /^[A-Za-z0-9_-]+$/, 'The offline package requires a safe N
 const content = JSON.parse(await readFile(path.join(root, 'content/manifest.json'), 'utf8'));
 const prerender = JSON.parse(await readFile(path.join(root, '.next/prerender-manifest.json'), 'utf8'));
 assert.equal(prerender.routes['/sw.js'], undefined, 'The service worker route must run at request time.');
-const worker = await stat(path.join(root, '.next/standalone/.next/serwist/sw.js'));
-assert.ok(worker.size > 0, 'The standalone deployment must contain the compiled service worker.');
 const routes = [
   '/', '/course', '/workbook', '/library', '/search', '/my-learning', '/memorial', '/about',
   ...content.chapters.map(chapter => {
@@ -115,5 +115,36 @@ const manifest = {
   totalBytes: entries.reduce((sum, entry) => sum + entry.bytes, 0),
   estimatedTransferBytes,
 };
+
+// Reuse the asset inventory for the worker's automatic precache. Full-course
+// page payloads and download files are fetched only on demand.
+const precacheEntries = entries
+  .filter(entry => entry.kind === 'asset' && entry.url !== '/manifest.webmanifest')
+  .map(({ url, revision }) => ({ url, revision }));
+const workerPath = '.next/serwist/sw.js';
+await build({
+  entryPoints: ['app/sw.ts'],
+  outfile: workerPath,
+  bundle: true,
+  minify: true,
+  platform: 'browser',
+  format: 'iife',
+  target: 'es2017',
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+    'self.__SW_MANIFEST': JSON.stringify(precacheEntries),
+  },
+});
+console.log(`Service worker: bundled with ${precacheEntries.length} precache assets.`);
+
+// Next has already assembled the standalone server by this point.
+const standaloneDir = path.join(root, '.next/standalone');
+if (existsSync(path.join(standaloneDir, 'server.js'))) {
+  const standaloneWorker = path.join(standaloneDir, workerPath);
+  await mkdir(path.dirname(standaloneWorker), { recursive: true });
+  await copyFile(workerPath, standaloneWorker);
+  console.log('Service worker: copied to standalone output.');
+}
+
 await writeFile(path.join(publicDir, 'offline-manifest.json'), JSON.stringify(manifest));
 console.log(`Offline package: ${manifest.pageCount} pages, ${entries.length} resources, ${manifest.totalBytes} decoded bytes (${estimatedTransferBytes} estimated transfer bytes).`);
