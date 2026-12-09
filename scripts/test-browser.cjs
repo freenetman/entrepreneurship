@@ -166,13 +166,13 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  assert.equal(await page.locator('#glossary dd').count(),glossaryTerms.length);
  assert.equal(await page.getByRole('button',{name:'نمایش واژه‌های بیشتر',exact:true}).count(),0);
  await page.goto(base+'/workbook');
- await page.locator('a[href^="/workbook/W-"]').first().waitFor();
- assert.equal(await page.locator('a[href^="/workbook/W-"]').count(),12);
+ await page.locator('a[data-workbook-card]').first().waitFor();
+ assert.equal(await page.locator('a[data-workbook-card]').count(),12);
  await page.getByRole('button',{name:'صفحه بعدی',exact:true}).click();
  await page.waitForURL(url=>url.searchParams.get('page')==='2');
  await page.getByRole('combobox',{name:'فیلتر فصل',exact:true}).selectOption('1');
  await page.waitForURL(url=>url.searchParams.get('chapter')==='1'&&!url.searchParams.has('page'));
- await page.waitForFunction(()=>document.querySelectorAll('a[href^="/workbook/W-"]').length===9);
+ await page.waitForFunction(()=>document.querySelectorAll('a[data-workbook-card]').length===9);
  console.log('PASS paginated exercises and exact glossary search destinations');
  await testWorkbookExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
  // A restored backup supersedes a newer browser-only reading location.
