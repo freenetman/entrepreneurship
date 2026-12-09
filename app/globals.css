@@ -18,19 +18,21 @@
 }
 :root {
   color-scheme: light;
-  --background: #f5f8fc;
-  --foreground: #172b45;
+  --atlas-gold: #f0a537;
+  --atlas-line: var(--primary);
+  --background: #fbfcfb;
+  --foreground: #193c37;
   --card: #ffffff;
-  --card-foreground: #172b45;
-  --primary: #245b91;
+  --card-foreground: #193c37;
+  --primary: #106a64;
   --primary-foreground: #ffffff;
-  --secondary: #e8eff7;
-  --secondary-foreground: #24425f;
-  --muted: #edf2f8;
-  --muted-foreground: #586a80;
-  --border: #d8e2ef;
-  --ring: #245b91;
-  --teal: #1b756b;
+  --secondary: #edf4f1;
+  --secondary-foreground: #204b43;
+  --muted: #f2f6f4;
+  --muted-foreground: #536d67;
+  --border: #d5e0dc;
+  --ring: #106a64;
+  --teal: #106a64;
   --teal-soft: #eaf5f1;
   --amber: #945018;
   --amber-soft: #fff3df;
@@ -45,18 +47,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #101c2b;
-  --foreground: #e7edf7;
-  --card: #17283b;
-  --card-foreground: #e7edf7;
-  --primary: #9ac8f5;
-  --primary-foreground: #101c2b;
-  --secondary: #21374f;
-  --secondary-foreground: #d4e3f4;
-  --muted: #1b2c40;
-  --muted-foreground: #b1c1d5;
-  --border: #344b63;
-  --ring: #9ac8f5;
+  --background: #101f21;
+  --foreground: #e7f1ed;
+  --card: #182c2d;
+  --card-foreground: #e7f1ed;
+  --primary: #8edbcf;
+  --primary-foreground: #101f21;
+  --secondary: #203a39;
+  --secondary-foreground: #d9ece6;
+  --muted: #1b3030;
+  --muted-foreground: #aec8c1;
+  --border: #36534e;
+  --ring: #8edbcf;
   --teal: #8dd8c8;
   --teal-soft: #183b39;
   --amber: #edc18e;
@@ -71,18 +73,18 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: #101c2b;
-    --foreground: #e7edf7;
-    --card: #17283b;
-    --card-foreground: #e7edf7;
-    --primary: #9ac8f5;
-    --primary-foreground: #101c2b;
-    --secondary: #21374f;
-    --secondary-foreground: #d4e3f4;
-    --muted: #1b2c40;
-    --muted-foreground: #b1c1d5;
-    --border: #344b63;
-    --ring: #9ac8f5;
+    --background: #101f21;
+    --foreground: #e7f1ed;
+    --card: #182c2d;
+    --card-foreground: #e7f1ed;
+    --primary: #8edbcf;
+    --primary-foreground: #101f21;
+    --secondary: #203a39;
+    --secondary-foreground: #d9ece6;
+    --muted: #1b3030;
+    --muted-foreground: #aec8c1;
+    --border: #36534e;
+    --ring: #8edbcf;
   --teal: #8dd8c8;
   --teal-soft: #183b39;
   --amber: #edc18e;
@@ -102,7 +104,7 @@ body {
   font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, sans-serif;
   font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
 }
-::selection { background: #245b91; color: white; }
+::selection { background: #106a64; color: white; }
 a { text-underline-offset: 0.22em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

@@ -1,0 +1,62 @@
+.atlas-home { max-width: 76rem; }
+.atlas-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; padding-block: 4rem 2.5rem; }
+.atlas-hero-copy { position: relative; z-index: 1; }
+.atlas-hero-title { margin-top: 1rem; font-size: clamp(2rem, 4.1vw, 3.5rem); font-weight: 850; line-height: 1.55; }
+.atlas-hero-title > span { display: block; }
+.atlas-hero-title > span:last-child { color: var(--primary); }
+.atlas-hero .discovery-intro { max-width: 36rem; margin-top: 1rem; }
+.atlas-hero .discovery-actions { gap: 1.5rem; margin-top: 1.5rem; }
+.atlas-hero .discovery-button { border-radius: .45rem; padding-inline: 1.4rem; }
+.atlas-access-note { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; color: var(--muted-foreground); font-size: .875rem; line-height: 1.9; }
+.atlas-access-note > span { color: var(--border); }
+.atlas-hero-art { align-self: end; margin-bottom: 1rem; }
+.atlas-home-route { padding-block: 1.2rem 0; }
+.atlas-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; margin-bottom: .6rem; }
+.atlas-section-heading h2 { font-size: 1.1rem; line-height: 1.8; font-weight: 700; }
+.atlas-section-heading p { max-width: 32rem; font-size: .875rem; line-height: 1.9; color: var(--muted-foreground); }
+.atlas-first-step { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 2rem 2.25rem; margin-block: 1rem 2.25rem; border-inline-start: 3px solid var(--atlas-gold); background: var(--secondary); }
+.atlas-first-step-intro h2 { max-width: 26rem; font-size: 1.3rem; line-height: 1.8; font-weight: 750; margin-top: .5rem; }
+.atlas-first-step-intro > p:last-child { margin-top: .65rem; color: var(--muted-foreground); font-size: .9375rem; line-height: 1.95; }
+.atlas-exercise-preview { padding-inline-start: 2rem; border-inline-start: 1px solid var(--border); }
+.atlas-exercise-preview > p { font-size: 1.2rem; line-height: 1.9; font-weight: 650; color: var(--foreground); }
+.atlas-writing-line { display: block; height: 2.5rem; border-bottom: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border)); margin-bottom: .65rem; }
+.atlas-exercise-preview .discovery-text-link { font-size: .875rem; flex-shrink: 1; }
+.atlas-learning-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border); margin-bottom: 2rem; }
+.atlas-learning-tool { display: flex; align-items: start; gap: .85rem; padding: 1.4rem 1rem; border-radius: .2rem; }
+.atlas-learning-tool + .atlas-learning-tool { border-inline-start: 1px solid var(--border); }
+.atlas-learning-tool > svg { width: 1.6rem; height: 1.6rem; flex-shrink: 0; color: var(--primary); margin-top: .2rem; }
+.atlas-learning-tool strong { display: block; font-size: 1rem; font-weight: 700; line-height: 1.8; }
+.atlas-learning-tool span > span { display: block; font-size: .875rem; line-height: 1.9; margin-top: .35rem; color: var(--muted-foreground); }
+.atlas-learning-tool:hover { background: var(--secondary); }
+
+@media (max-width: 899px) {
+  .atlas-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .5rem; padding-block: 2.5rem 2rem; }
+  .atlas-hero-title { font-size: clamp(2rem, 4.3vw, 3rem); }
+  .atlas-hero-art { margin-bottom: 2rem; }
+  .atlas-section-heading { display: block; margin-bottom: 1.5rem; }
+  .atlas-section-heading p { margin-top: .4rem; }
+  .atlas-first-step { padding: 1.5rem; gap: 1.5rem; margin-top: 2rem; }
+  .atlas-exercise-preview { padding-inline-start: 1.5rem; }
+  .atlas-learning-tools { grid-template-columns: 1fr; }
+  .atlas-learning-tool { padding: 1rem .5rem; }
+  .atlas-learning-tool + .atlas-learning-tool { border-inline-start: 0; border-top: 1px solid var(--border); }
+}
+@media (max-width: 599px) {
+  .atlas-hero { display: block; padding-block: 2rem 0; }
+  .atlas-hero-title { font-size: clamp(1.85rem, 7.8vw, 2.7rem); line-height: 1.65; }
+  .atlas-hero .discovery-intro { font-size: .9375rem; }
+  .atlas-hero .discovery-actions { gap: .7rem 1.1rem; }
+  .atlas-hero-art { width: min(76%, 23rem); margin: .35rem auto -.35rem 0; }
+  .atlas-home-route { padding-top: 0; }
+  .atlas-section-heading { padding-top: 1.25rem; }
+  .atlas-first-step { grid-template-columns: 1fr; padding: 1.2rem; gap: 1.25rem; }
+  .atlas-first-step-intro h2 { font-size: 1.2rem; }
+  .atlas-exercise-preview { padding: 1rem 0 0; border-inline-start: 0; border-top: 1px solid var(--border); }
+  .atlas-exercise-preview > p { font-size: 1.1rem; }
+  .atlas-access-note { gap: .4rem; font-size: .8125rem; }
+}
+@media print {
+  .atlas-hero { display: block; padding-top: 1rem; }
+  .atlas-hero-art, .atlas-learning-tools { display: none; }
+  .atlas-first-step { break-inside: avoid; }
+}
