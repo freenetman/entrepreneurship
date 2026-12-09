@@ -250,9 +250,19 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       return image?.complete && image.naturalWidth > 0;
     });
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
-    await page.getByRole('link', { name: 'دیدن مسیر دوره', exact: true }).click();
+    const mainNavigation = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });
+    if (!(await mainNavigation.isVisible())) {
+      await page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true }).click();
+    }
+    await mainNavigation.getByRole('link', { name: /^مسیر دوره/ }).click();
     await page.waitForURL(url => url.pathname === '/course');
-    await page.locator(`.course-map-chapter[href="${lateChapterPath}"]`).click();
+    const chapterLink = page.locator(`.learning-chapter-link[href="${lateChapterPath}"]`);
+    const chapterPanel = page.locator('.learning-atlas details').filter({ has: chapterLink });
+    await chapterPanel.locator('summary').waitFor();
+    if (!(await chapterPanel.evaluate(element => element.open))) {
+      await chapterPanel.locator('summary').click();
+    }
+    await chapterLink.click();
     await page.waitForURL(url => url.pathname === lateChapterPath);
     await page.locator('.chapter-reader[data-reading-ready="true"]').waitFor();
     assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package', 'Packaged RSC must support real internal navigation without full reloads');

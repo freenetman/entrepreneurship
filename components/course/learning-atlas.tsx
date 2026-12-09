@@ -1,43 +1,59 @@
-import { useId, type CSSProperties } from 'react';
+import { useId } from 'react';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
 import { learningStations } from '@/lib/learning-route';
 import { getChapterSeo } from '@/lib/seo-copy';
+import { LearningAtlasNavigation } from './learning-atlas-navigation';
 import './learning-atlas.css';
 
 const fa = (number: number) => String(number).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
-const stationHeights = [45, 72, 50, 22];
+const steps = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'];
 
-/** Server-rendered navigation; the route is decorative and never gates a chapter. */
-export function LearningAtlas({ anchorBase = '/course', className = '' }: { anchorBase?: string; className?: string }) {
+/** One server-rendered chapter index; native disclosures also work without JavaScript. */
+export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 'home' | 'course'; className?: string }) {
   const chapters = getAllChapterMetas();
-  const routeId = useId();
+  const groupName = `learning-atlas-${useId()}`;
+  const Heading = variant === 'course' ? 'h2' : 'h3';
+  const ChapterHeading = variant === 'course' ? 'h3' : 'h4';
+
   return (
-    <nav className={`learning-atlas ${className}`} aria-label="ایستگاه‌های مسیر یادگیری">
-      <svg className="atlas-route-line" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
-        <defs><linearGradient id={routeId} x1="0" y1="0" x2="1" y2="0"><stop stopColor="currentColor" stopOpacity="0" /><stop offset=".12" stopColor="currentColor" /><stop offset="1" stopColor="currentColor" /></linearGradient></defs>
-        <path d="M875 45C787 45 710 72 625 72S451 50 375 50 205 6 125 22 45 50 0 62" stroke={`url(#${routeId})`} vectorEffect="non-scaling-stroke" />
-      </svg>
-      <ol className="atlas-stations">
+    <nav className={`learning-atlas learning-atlas--${variant} ${className}`} aria-label="فصل‌های دوره به ترتیب یادگیری">
+      <LearningAtlasNavigation />
+      <ol className="learning-stages">
         {learningStations.map((station, index) => (
-          <li className="atlas-station" key={station.id} style={{ '--station-height': `${stationHeights[index]}%`, '--station-rise': `${(100 - stationHeights[index]) * .06}rem` } as CSSProperties}>
-            <div className="atlas-station-copy">
-              <Link className="atlas-station-link" href={`${anchorBase}#${station.id}`} prefetch={false}>
-                <span className="atlas-station-range">فصل‌های {fa(station.first)} تا {fa(station.last)}</span>
-                <span className="atlas-station-title">{station.title}</span>
-              </Link>
-              <p className="atlas-station-question">{station.question}</p>
-              <ol className="atlas-chapter-links" aria-label={`فصل‌های ${station.title}`}>
-                {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
-                  <li key={chapter.id}>
-                    <Link href={`/course/${chapter.slug}`} prefetch={false} aria-label={`فصل ${fa(chapter.id)}: ${getChapterSeo(chapter).title}`} title={getChapterSeo(chapter).title}>
-                      {fa(chapter.id)}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <span className="atlas-station-stop" aria-hidden="true"><span /></span>
+          <li key={station.id}>
+            <details id={station.id} name={groupName} className="learning-stage" open={variant === 'course' && index === 0}>
+              <summary className="learning-stage-summary">
+                <Heading className="learning-stage-heading">
+                  <span className="learning-stage-step">{steps[index]}</span>
+                  <span className="learning-stage-title">{station.title}</span>
+                </Heading>
+                <span className="learning-stage-question">{station.question}</span>
+                <span className="learning-stage-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </summary>
+              <div className="learning-stage-content">
+                <p className="learning-stage-description">{station.description}</p>
+                <ol className="learning-stage-chapters" start={station.first} aria-label={`فصل‌های ${station.title}`}>
+                  {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
+                    <li key={chapter.id}>
+                      <Link href={`/course/${chapter.slug}`} className="learning-chapter-link" prefetch={false}>
+                        <span className="learning-chapter-number">فصل {fa(chapter.id)}</span>
+                        <div className="learning-chapter-copy">
+                          <ChapterHeading>{getChapterSeo(chapter).title}</ChapterHeading>
+                          <span className="learning-chapter-meta">
+                            {chapter.estimatedReadMinutes ? <span>{fa(chapter.estimatedReadMinutes)} دقیقه مطالعه</span> : null}
+                            <span>{fa(chapter.worksheetCount)} برگه‌ی تمرین</span>
+                          </span>
+                        </div>
+                        <svg className="learning-chapter-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </details>
           </li>
         ))}
       </ol>
