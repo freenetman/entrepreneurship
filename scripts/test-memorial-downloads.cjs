@@ -133,8 +133,40 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
     const mobileMemorialLink = page.locator('.site-navigation-link-memorial');
     await mobileMemorialLink.waitFor({ state: 'visible' });
-    const mobileMemorialStyle = await mobileMemorialLink.evaluate(element => getComputedStyle(element).backgroundColor);
-    assert.notEqual(mobileMemorialStyle, 'rgba(0, 0, 0, 0)');
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const mobileStyles = await page.locator('.site-navigation').evaluate(nav => {
+        const measure = link => {
+          const style = getComputedStyle(link);
+          const title = link.querySelector('span').getBoundingClientRect();
+          const description = link.querySelector('small').getBoundingClientRect();
+          return {
+            background: style.backgroundColor,
+            border: style.borderInlineStartWidth,
+            color: style.color,
+            titleRight: title.right,
+            descriptionLeft: description.left,
+            separator: getComputedStyle(link, '::before').insetInlineStart,
+          };
+        };
+        return {
+          memorial: measure(nav.querySelector('.site-navigation-link-memorial')),
+          about: measure(nav.querySelector('a[href="/about"]')),
+        };
+      });
+      assert.equal(mobileStyles.memorial.background, 'rgba(0, 0, 0, 0)', 'Inactive mobile memorial row must not have a filled card');
+      assert.equal(mobileStyles.memorial.border, mobileStyles.about.border);
+      assert.notEqual(mobileStyles.memorial.color, mobileStyles.about.color);
+      assert.ok(Math.abs(mobileStyles.memorial.titleRight - mobileStyles.about.titleRight) <= 1, 'Mobile memorial title must align with other rows');
+      assert.ok(Math.abs(mobileStyles.memorial.descriptionLeft - mobileStyles.about.descriptionLeft) <= 1, 'Mobile memorial description must align with other rows');
+      assert.equal(mobileStyles.memorial.separator, mobileStyles.about.separator);
+    }
+    await mobileMemorialLink.click();
+    await page.waitForURL(url => url.pathname.replace(/\\/$/, '') === '/memorial');
+    await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
+    await mobileMemorialLink.waitFor({ state: 'visible' });
+    assert.equal(await mobileMemorialLink.getAttribute('aria-current'), 'page');
+    assert.notEqual(await mobileMemorialLink.evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0)', 'Active memorial destination must remain highlighted');
     assert.deepEqual(errors, []);
     console.log('PASS memorial visual consistency, About copy and preserved offline/data sections');
     console.log('PASS memorial flags, centered justification and responsive layout');

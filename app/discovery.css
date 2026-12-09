@@ -297,6 +297,11 @@
   color: var(--memorial-accent);
 }
 
+/* Keep the mobile menu's memorial row aligned with all other destinations. */
+@media (max-width: 959px) {
+  .site-navigation-link-memorial { border: 0; background: transparent; }
+}
+
 /* About page: the course audience and the "why now" message are distinct, readable sections. */
 .about-intro { padding-bottom: 2.2rem; border-bottom: 1px solid var(--border); }
 .about-intro-main { max-width: 57rem; }
