@@ -26,6 +26,9 @@ const withSerwist = withSerwistInit({
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  outputFileTracingIncludes: {
+    "/sw.js": [SERVICE_WORKER_BUILD_PATH],
+  },
   poweredByHeader: false,
   compress: true,
   async redirects() {

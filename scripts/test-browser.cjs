@@ -48,6 +48,7 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  assert.equal(worker.status, 200, 'The deployment must serve the service worker at /sw.js');
  assert.match(worker.headers.get('content-type') || '', /\bjavascript\b/);
  assert.match(worker.headers.get('cache-control') || '', /\bno-cache\b/);
+ assert.equal(worker.headers.get('service-worker-allowed'), '/');
  const fallback = await fetch(`${base}/offline`, { redirect: 'manual' });
  assert.equal(fallback.status, 200, 'The precached fallback must be directly reachable on the hosting origin');
  assert.match(await fallback.text(), /بدون اتصال اینترنت/);
@@ -134,7 +135,13 @@ const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-off
  await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  const offlinePackage = await prepareOfflinePackageContext(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),siteOrigin+'/course/chapter-01');
- await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();
+ const registration = await page.evaluate(async () => {
+   const ready = await navigator.serviceWorker.ready;
+   return { scope: ready.scope, scriptURL: ready.active?.scriptURL };
+ });
+ assert.equal(registration.scope, new URL('/', base).href);
+ assert.equal(registration.scriptURL, new URL('/sw.js', base).href);
+ await page.reload();
  await page.waitForFunction(()=>navigator.serviceWorker.controller?.state === 'activated');
  // Wait for the controlled page to settle and the offline fallback to be cached.
  await page.waitForLoadState('networkidle');
