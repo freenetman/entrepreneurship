@@ -363,6 +363,90 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.getByRole('button', { name: 'تغییر به حالت روشن', exact: true }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
     console.log('PASS mobile/desktop overflow checks, responsive outline and persistent dark mode');
+
+    // Chapter 2 reproduces the reported mobile layout in both reading modes and themes.
+    async function assertMobileReaderGeometry(label) {
+      await page.evaluate(async () => { await document.fonts.ready; });
+      const geometry = await page.evaluate(() => {
+        const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+        const card = rect('.reader-content-column');
+        const article = rect('.reader-article');
+        const heading = rect('.reader-unit-heading');
+        const header = rect('.site-header');
+        const toolbar = rect('.reader-toolbar');
+        const dock = rect('.reader-dock');
+        const controls = Array.from(document.querySelectorAll('.reader-toolbar button, .reader-dock button, .reader-dock a')).map(element => {
+          const box = element.getBoundingClientRect();
+          return { left: box.left, right: box.right, height: box.height, width: box.width };
+        });
+        return {
+          leftGutter: article.left - card.left, rightGutter: card.right - article.right,
+          headingLeftGutter: heading.left - card.left, headingRightGutter: card.right - heading.right,
+          headerBottom: header.bottom, toolbarTop: toolbar.top, toolbarBottom: toolbar.bottom,
+          dockTop: dock.top, dockBottom: dock.bottom, dockLeft: dock.left, dockRight: dock.right,
+          viewportWidth: innerWidth, viewportHeight: innerHeight, controls,
+          dockPosition: getComputedStyle(document.querySelector('.reader-dock')).position,
+        };
+      });
+      const message = label + ': ' + JSON.stringify(geometry);
+      for (const gutter of [geometry.leftGutter, geometry.rightGutter, geometry.headingLeftGutter, geometry.headingRightGutter]) {
+        assert.ok(gutter >= 11.5, 'Reader must have comfortable inline padding: ' + message);
+      }
+      assert.ok(geometry.toolbarTop >= geometry.headerBottom - 1, 'Toolbar must not overlap the site header: ' + message);
+      assert.ok(geometry.dockTop > geometry.toolbarBottom, 'Reader controls must leave a reading area: ' + message);
+      assert.equal(geometry.dockPosition, 'sticky', 'Mobile dock must be scoped to the reader');
+      assert.ok(Math.abs(geometry.dockBottom - geometry.viewportHeight) <= 1, 'Dock must remain reachable during reading: ' + message);
+      assert.ok(geometry.dockLeft >= -1 && geometry.dockRight <= geometry.viewportWidth + 1, 'Dock must fit the screen: ' + message);
+      assert.ok(geometry.controls.every(box => box.height >= 44 && box.width >= 44 && box.left >= -1 && box.right <= geometry.viewportWidth + 1), 'Navigation controls must fit and remain touchable: ' + message);
+      await assertNoOverflow(label);
+    }
+    async function assertChapterExtraReachable(selector) {
+      const control = page.locator(selector);
+      await control.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      assert.ok(await control.evaluate(element => {
+        const box = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return hit === element || element.contains(hit);
+      }), selector + ' must not be obscured by reader navigation');
+    }
+
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(value => {
+        localStorage.setItem('theme', value);
+        document.documentElement.setAttribute('data-theme', value);
+      }, theme);
+      for (const viewport of [{ width: 320, height: 640 }, { width: 360, height: 800 }, { width: 390, height: 844 }]) {
+        await page.setViewportSize(viewport);
+        await page.goto(origin + '/course/chapter-02#ch02-s10');
+        await waitReader('ch02-s10');
+        const anchor = page.locator('#ch02-s10');
+        await assertFocused(anchor, 'Chapter 2 deep link');
+        await anchor.evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        await assertMobileReaderGeometry(theme + ' ' + viewport.width + 'px section mode');
+        assert.ok(await anchor.evaluate(element => element.getBoundingClientRect().top >= document.querySelector('.reader-toolbar').getBoundingClientRect().bottom - 1), 'Deep link must not be hidden behind the toolbar');
+
+        await page.getByRole('button', { name: 'نمایش کل فصل', exact: true }).click();
+        await page.waitForURL(url => url.searchParams.get('view') === 'all');
+        await page.waitForFunction(() => document.querySelectorAll('.reader-article [data-reading-unit][hidden]').length === 0);
+        await anchor.evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        await assertMobileReaderGeometry(theme + ' ' + viewport.width + 'px whole chapter');
+        await page.getByRole('button', { name: 'مطالعه بخش‌به‌بخش', exact: true }).click();
+        await page.waitForURL(url => !url.searchParams.has('view'));
+        await page.waitForFunction(() => document.querySelectorAll('.reader-article [data-reading-unit]:not([hidden])').length === 1);
+
+        for (const id of ['chapter-worksheets', 'chapter-sources']) {
+          const summary = page.locator('#' + id + ' > summary');
+          await assertChapterExtraReachable('#' + id + ' > summary');
+          await summary.click();
+          assert.equal(await page.locator('#' + id).evaluate(element => element.open), true, id + ' must open');
+          await summary.click();
+        }
+        await assertChapterExtraReachable('.chapter-page > nav[aria-label="ناوبری فصل‌ها"] > a:first-of-type');
+      }
+    }
+    await page.evaluate(() => { localStorage.setItem('theme', 'light'); document.documentElement.setAttribute('data-theme', 'light'); });
+    console.log('PASS inset mobile chapter layout, scoped sticky navigation, both themes and chapter extras at 320/360/390px');
+
   } catch (error) {
     if (screenshotDir) {
       await page.screenshot({ path: path.join(screenshotDir, 'reading-failure.png'), fullPage: true }).catch(() => {});

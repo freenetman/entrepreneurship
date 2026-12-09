@@ -147,27 +147,36 @@
   .chapter-outcome p { font-size: .9375rem; margin-block: .4rem .2rem; }
   .chapter-page .chapter-summary { display: block; padding-block: 1.2rem; margin-bottom: 1.3rem; }
   .chapter-page .chapter-summary p { margin-top: .5rem; font-size: .9375rem; }
-  .reader-toolbar { top: 4.1rem; gap: .35rem; padding: .35rem 0 .55rem; margin-bottom: 1.2rem; }
-  .reader-mode-toggle, .reader-outline-toggle { font-size: .8125rem; }
+  .reader-toolbar { top: 4.1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; padding: .35rem .5rem .55rem; margin-bottom: 1.2rem; }
+  .reader-mode-toggle, .reader-outline-toggle { min-width: 0; padding: .35rem .25rem; font-size: .8125rem; text-align: center; white-space: normal; overflow-wrap: anywhere; }
   .reader-outline-toggle { gap: .3rem; }
-  .reader-outline-toggle svg { width: 17px; }
-  .reader-position { font-size: .75rem; }
-  .reader-mode-toggle { padding: .35rem .45rem; }
-  .reader-content-column { padding: 0 0 1rem; }
+  .reader-outline-toggle svg { width: 17px; flex-shrink: 0; }
+  .reader-position { font-size: .75rem; text-align: center; }
+  .reader-position > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+  /* Keep the reading surface inset on both sides, including its heading and completion controls. */
+  .reader-content-column { padding: 0 clamp(.75rem, 3.5vw, 1rem) 1rem; }
   .reader-unit-heading { padding-block: .85rem; gap: .7rem; }
+  .reader-unit-heading > div { min-width: 0; overflow-wrap: anywhere; }
   .reader-unit-heading p { font-size: 1rem; line-height: 1.8; }
   .reader-unit-duration { font-size: .8125rem; }
   .reader-article { padding-block: .1rem 1rem; }
   .reader-article .prose-farsi { font-size: 1.0625rem; line-height: 2; }
   .reader-section > h2 { font-size: 1.2rem; }
-  .reader-section, .reader-subsection, .reader-answer { scroll-margin-top: 9.5rem; }
+  /* The root already reserves 9.5rem for sticky navigation; avoid applying that offset twice. */
+  .reader-section, .reader-subsection, .reader-answer { scroll-margin-top: .5rem; }
   .reader-completion { flex-direction: column; align-items: stretch; }
   .reader-completion p { font-size: 1rem; }
   .reader-complete-button { width: 100%; }
-  .reader-dock { gap: .5rem; justify-content: space-between; padding-inline: .8rem; }
-  .reader-dock > button, .reader-dock > a { min-width: 5.6rem; padding: .5rem .7rem; font-size: .8125rem; }
-  .reader-dock > span { font-size: .75rem; text-align: center; max-width: 8rem; }
-  .chapter-worksheet-links { grid-template-columns: 1fr; }
+  /* The bottom navigation stays reachable while reading, but leaves with its reader
+     instead of covering the chapter's exercises, sources, chapter links and footer. */
+  .reader-dock { position: sticky; inset-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding-inline: .8rem; margin: .75rem -1rem 0; }
+  .reader-dock > button, .reader-dock > a { min-width: 0; padding: .5rem .3rem; font-size: .8125rem; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+  .reader-dock > span { min-width: 0; font-size: .75rem; text-align: center; overflow-wrap: anywhere; }
+  .chapter-extras { margin-top: .5rem; padding-block: .5rem; }
+  .chapter-extras > summary { line-height: 1.8; padding-block: .35rem; overflow-wrap: anywhere; }
+  .chapter-worksheet-links { grid-template-columns: minmax(0, 1fr); }
+  .chapter-worksheet-links a { min-width: 0; overflow-wrap: anywhere; }
+  .chapter-page > nav[aria-label="ناوبری فصل‌ها"] { margin-top: 1.5rem; padding-top: .75rem; }
 }
 @media print {
   .reader-article [hidden] { display: block !important; }
