@@ -228,7 +228,7 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
       <aside className="reader-desktop-outline">{lessonOutline()}</aside>
       <div className="reader-content-column">
         <div className={`reader-unit-heading reader-unit-heading--${unit.kind}`}>
-          <div><span>{readingKindLabels[unit.kind]}</span><p>{showAll ? 'همهٔ بخش‌های فصل در یک صفحه' : plainText(unit.title)}</p></div>
+          <div><span>{readingKindLabels[unit.kind]}</span><p>{showAll ? 'همه‌ی بخش‌های فصل در یک صفحه' : plainText(unit.title)}</p></div>
           <span className="reader-unit-duration">{toPersianNumber(showAll ? units.reduce((sum, item) => sum + item.minutes, 0) : unit.minutes)} دقیقه</span>
         </div>
         <article className="reader-article" aria-label="متن آموزشی فصل" onClickCapture={event => {
@@ -243,7 +243,7 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
           </div>)}
         </article>
         <div className="reader-completion">
-          <div><p>{currentComplete ? (showAll ? 'مطالعهٔ این فصل را ثبت کرده‌اید.' : 'این بخش را خوانده‌اید.') : 'آمادهٔ قدم بعدی هستید؟'}</p><span>پیشرفت با تأیید شما روی همین مرورگر ثبت می‌شود.</span></div>
+          <div><p>{currentComplete ? (showAll ? 'مطالعه‌ی این فصل را ثبت کرده‌اید.' : 'این بخش را خوانده‌اید.') : 'آماده‌ی قدم بعدی هستید؟'}</p><span>پیشرفت با تأیید شما روی همین مرورگر ثبت می‌شود.</span></div>
           <button type="button" onClick={markRead} disabled={saving || (showAll && currentComplete)} className="reader-complete-button">{saving ? 'در حال ثبت…' : showAll ? (currentComplete ? 'مطالعه ثبت شد' : 'کل فصل را خواندم') : currentComplete ? 'مرور شد؛ ادامه' : active === units.length - 1 ? 'این بخش را خواندم' : 'خواندم؛ ادامه می‌دهم'}</button>
         </div>
         {storageNotice && <p className="reader-storage-notice" role="status">{storageNotice}</p>}

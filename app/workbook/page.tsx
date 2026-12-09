@@ -25,8 +25,8 @@ export default function WorkbookPage() {
       </div>
       <div className="workbook-storage-note">
         <strong>پاسخ‌ها روی همین مرورگر می‌مانند.</strong>
-        <p>برای انتقال به دستگاه دیگر یا نگهداری یک نسخه از پاسخ‌ها، از بخش یادگیری من خروجی بگیرید.</p>
-        <Link href="/my-learning">یادگیری من و پشتیبان‌گیری</Link>
+        <p>برای انتقال به دستگاه دیگر یا نگهداری نسخه‌ی پشتیبان، از پاسخ‌ها خروجی بگیرید.</p>
+        <Link href="/about#data-management">مدیریت داده‌ها و پشتیبان‌گیری</Link>
       </div>
     </header>
     <WorkbookPageClient worksheets={worksheets} chapters={chapters} />
@@ -34,6 +34,6 @@ export default function WorkbookPage() {
       <summary>راهنما، پروژه‌های فصل و مرورهای تلفیقی</summary>
       <SourceGuide sections={getWorkbookGuide()} />
     </details>
-    <div className="workbook-download-note"><p>نوشتن روی کاغذ را ترجیح می‌دهید؟</p><Link href="/library#downloads">وضعیت نسخهٔ PDF دفتر تمرین</Link></div>
+    <div className="workbook-download-note"><p>نوشتن روی کاغذ را ترجیح می‌دهید؟</p><Link href="/library#downloads">دانلود نسخه‌ی PDF دفتر تمرین</Link></div>
   </div>;
 }

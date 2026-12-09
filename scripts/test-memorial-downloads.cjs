@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 
 async function testMemorialAndDownloads(browser, base, screenshotDir) {
@@ -26,7 +27,27 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     });
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
-    await page.getByRole('heading', { name: 'نسخهٔ PDF به‌زودی در دسترس خواهد بود' }).waitFor();
+    assert.equal(await page.locator('#downloads a[download]').count(), 2);
+    for (const [name, size, hash] of [
+      ['book.pdf', 5611063, '73bf759c8f6be4ef79e054b771bda6916955a2aaaea1f8b75e8b728f9a0c2e7b'],
+      ['workbook.pdf', 5074282, '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c'],
+    ]) {
+      const href = '/downloads/' + name;
+      const response = await context.request.get(base + href);
+      assert.equal(response.status(), 200);
+      assert.match(response.headers()['content-type'], /^application\/pdf\b/i);
+      const bytes = await response.body();
+      assert.equal(bytes.length, size);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+      const link = page.locator(`#downloads a[download][href="${href}"]`);
+      await link.waitFor();
+      const pending = page.waitForEvent('download');
+      await link.click();
+      const download = await pending;
+      assert.equal(download.suggestedFilename(), name);
+      assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), hash);
+    }
+    console.log('PASS both library PDF links deliver exact owner-approved bytes');
 
     for (const pathname of [
       '/downloads/book.docx',
@@ -40,6 +61,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/book.docx')).status), 410);
     await context.setOffline(true);
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/workbook.docx?download=1')).status), 410);
+    for (const name of ['book.pdf', 'workbook.pdf']) {
+      assert.equal(await page.evaluate(async name => (await fetch('/downloads/' + name)).status, name), 503);
+    }
     await context.setOffline(false);
     console.log('PASS retired Word downloads removed online/offline, targeted cache migration and source PDFs inaccessible');
 
@@ -67,7 +91,52 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.deepEqual(layout.flags, [width < 640 ? 42 : 49]);
       if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `memorial-${width}-${theme}.png`), fullPage: true });
     }
+    // Home, navigation and About copy must use the same memorial identity and current wording.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${base}/`);
+    const homeMemorial = page.locator('.memorial-banner');
+    assert.equal(await homeMemorial.count(), 1);
+    assert.match(await homeMemorial.innerText(), /بذر امید کاشتند/);
+    assert.doesNotMatch(await homeMemorial.innerText(), /دانه‌های امید کاشتند/);
+    const desktopMemorialLink = page.locator('.site-navigation-link-memorial');
+    const desktopMemorialStyle = await desktopMemorialLink.evaluate(element => {
+      const style = getComputedStyle(element);
+      return { background: style.backgroundColor, borderStyle: style.borderStyle, color: style.color };
+    });
+    const courseLinkColor = await page.locator('.site-navigation-link[href="/course"]').evaluate(element => getComputedStyle(element).color);
+    assert.notEqual(desktopMemorialStyle.background, 'rgba(0, 0, 0, 0)');
+    assert.equal(desktopMemorialStyle.borderStyle, 'solid');
+    assert.notEqual(desktopMemorialStyle.color, courseLinkColor);
+
+    await page.goto(`${base}/memorial/`);
+    const memorialText = await page.locator('main').innerText();
+    assert.match(memorialText, /بذر امید کاشتند/);
+    assert.doesNotMatch(memorialText, /دانه‌های امید کاشتند/);
+    assert.equal(await page.locator('.memorial-page-card').count(), 1);
+    assert.equal(await page.locator('.memorial-page-reflection').count(), 1);
+
+    await page.goto(`${base}/about`);
+    const aboutText = await page.locator('main').innerText();
+    for (const heading of ['درباره‌ی دوره', 'برای چه کسانی؟', 'چرا الان؟', 'چطور از دوره استفاده کنیم؟', 'نصب و استفاده‌ی آفلاین', 'مدیریت داده‌ها', 'سخنی دارید؟']) {
+      assert.ok(aboutText.includes(heading), `Missing About section: ${heading}`);
+    }
+    assert.ok(aboutText.includes('قابل نصب به‌صورت اپلیکیشن وب (PWA)'));
+    assert.ok(aboutText.includes('چهار ایستگاه و شانزده فصل'));
+    assert.ok(aboutText.includes('یاد بگیرند تا بسازند'));
+    assert.ok(!aboutText.includes('حرفی داری؟'));
+    assert.equal(await page.locator('.about-guide-link[href="#app-and-data"]').count(), 1);
+    assert.equal(await page.locator('#app-and-data #pwa-card-title').count(), 1);
+    assert.equal(await page.locator('#app-and-data #data-management-title').count(), 1);
+
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`${base}/`);
+    await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
+    const mobileMemorialLink = page.locator('.site-navigation-link-memorial');
+    await mobileMemorialLink.waitFor({ state: 'visible' });
+    const mobileMemorialStyle = await mobileMemorialLink.evaluate(element => getComputedStyle(element).backgroundColor);
+    assert.notEqual(mobileMemorialStyle, 'rgba(0, 0, 0, 0)');
     assert.deepEqual(errors, []);
+    console.log('PASS memorial visual consistency, About copy and preserved offline/data sections');
     console.log('PASS memorial flags, centered justification and responsive layout');
   } finally {
     await context.close();

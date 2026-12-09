@@ -48,12 +48,18 @@ for (let i = 1; i <= 16; i++) assert.ok(guide.includes(`P${String(i).padStart(2,
 assert.ok(!JSON.stringify(manifest).includes('W-00-'));
 for (const size of [192,512]) assert.equal(readFileSync(`public/icons/icon-${size}.png`).subarray(0,8).toString('hex'), '89504e470d0a1a0a');
 
-// Word files are no longer public. Owner-supplied PDFs will be enabled separately;
-// an empty download directory is valid while those final files are pending.
+// Only the two owner-approved release PDFs may be published. Verify the exact bytes.
+const approvedDownloads = new Map([
+  ['book.pdf', { bytes: 5611063, sha256: '73bf759c8f6be4ef79e054b771bda6916955a2aaaea1f8b75e8b728f9a0c2e7b' }],
+  ['workbook.pdf', { bytes: 5074282, sha256: '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c' }],
+]);
 const downloads = existsSync('public/downloads') ? readdirSync('public/downloads') : [];
-for (const file of downloads) {
-  assert.ok(['book.pdf', 'workbook.pdf'].includes(file), `Unapproved public download: ${file}`);
-  assert.equal(readFileSync(`public/downloads/${file}`).subarray(0, 5).toString(), '%PDF-', `Invalid PDF: ${file}`);
+assert.deepEqual(downloads.sort(), [...approvedDownloads.keys()].sort(), 'Both approved release PDFs must be present, with no extra downloads.');
+for (const [file, expected] of approvedDownloads) {
+  const bytes = readFileSync(`public/downloads/${file}`);
+  assert.equal(bytes.subarray(0, 5).toString(), '%PDF-', `Invalid PDF: ${file}`);
+  assert.equal(bytes.length, expected.bytes, `Unexpected PDF size: ${file}`);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), expected.sha256, `Unapproved PDF bytes: ${file}`);
 }
 const sourceHashes = new Map([
   ['KOSGEB_Girisimcilik_Ders_Kitabi_2020.pdf', '96cfb9d4508911a94476dcf0dbc931ded06dc31c5ed72f4bac72181ae3b16bb9'],

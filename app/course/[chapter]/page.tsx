@@ -56,7 +56,7 @@ export default async function ChapterPage({ params }: Props) {
       <div className="chapter-worksheet-links">{chapter.worksheets.map(worksheet => <Link key={worksheet.id} href={`/workbook/${worksheet.id}`}><span>{worksheet.category === 'core' ? 'ضروری' : worksheet.category === 'advanced' ? 'تکمیلی' : 'اختیاری'}</span>{worksheetLabel(worksheet.id)}: {worksheet.title}</Link>)}</div>
     </details>}
     {sources.length > 0 && <details className="chapter-extras" id="chapter-sources">
-      <summary>منابع و مطالعهٔ بیشتر | {toPersianNumber(sources.length)} منبع</summary>
+      <summary>منابع و مطالعه‌ی بیشتر | {toPersianNumber(sources.length)} منبع</summary>
       <SourcesList references={sources} />
     </details>}
     <ChapterNav prevSlug={chapter.prevChapterSlug} nextSlug={chapter.nextChapterSlug} prevTitle={metas.find(item => item.slug === chapter.prevChapterSlug)?.title} nextTitle={metas.find(item => item.slug === chapter.nextChapterSlug)?.title} />
