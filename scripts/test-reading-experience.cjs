@@ -125,6 +125,10 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
     assert.equal(await page.locator('.site-navigation a').count(), 6);
+    const homepageExercise = page.locator('.atlas-route-exercise');
+    assert.equal(await homepageExercise.count(), 1);
+    assert.ok(await homepageExercise.isVisible(), 'The first-chapter exercise must remain visible on desktop');
+    assert.equal(await homepageExercise.locator('a').getAttribute('href'), '/workbook/W-01-01');
     await assertNoOverflow('Desktop home');
     await snapshot('home-desktop');
 
@@ -133,6 +137,8 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
+    assert.equal(await homepageExercise.isVisible(), false, 'The first-chapter exercise must be hidden on mobile');
+    assert.equal(await homepageExercise.evaluate(element => getComputedStyle(element).display), 'none', 'The hidden exercise must not reserve layout space');
     await snapshot('home-mobile');
     const menu = page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true });
     const mainNav = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });
