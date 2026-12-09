@@ -386,7 +386,11 @@
 .memorial-page-postscript-label { color: var(--memorial-accent); font-size: .875rem; font-weight: 650; }
 .memorial-page-postscript h2 { margin-top: .2rem; color: var(--foreground); font-size: 1.55rem; font-weight: 800; line-height: 1.8; }
 .memorial-page-postscript-copy { display: grid; gap: 1.25rem; margin-top: 1.35rem; color: var(--muted-foreground); text-align: justify; text-align-last: center; font-size: .97rem; line-height: 2.15; }
-.memorial-page-closing { padding: 1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--memorial-accent) 28%, var(--border)); border-radius: .9rem; background: var(--memorial-accent-soft); color: var(--memorial-accent); text-align: center; font-weight: 750; }
+.memorial-page-closing { --hope-color: #326b40; --hope-background: #eaf5e9; padding: 1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--hope-color) 28%, var(--border)); border-radius: .9rem; background: var(--hope-background); color: var(--hope-color); text-align: center; font-weight: 750; }
+:root[data-theme="dark"] .memorial-page-closing { --hope-color: #a8dca0; --hope-background: #20382b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .memorial-page-closing { --hope-color: #a8dca0; --hope-background: #20382b; }
+}
 .memorial-page-back { display: flex; justify-content: center; margin-top: 2rem; }
 
 @media (max-width: 679px) {
