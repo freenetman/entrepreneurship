@@ -4,7 +4,6 @@ import { getChapterSeo } from '@/lib/seo-copy';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
-import { learningStations } from '@/lib/learning-route';
 import { LearningAtlas } from '@/components/course/learning-atlas';
 import './atlas-course.css';
 
@@ -42,11 +41,9 @@ export default function CoursePage() {
         <div className="atlas-course-intro">
           <p className="discovery-eyebrow">{fa(chapters.length)} فصل برای شناختن، آزمودن و ساختن</p>
           <h1>سرفصل‌های دوره‌ی کارآفرینی</h1>
-          <p className="discovery-intro">از ابتدا پیش بروید یا سراغ مسئله‌ای بروید که امروز با آن روبه‌رو هستید. هر فصل با مطالعه و تمرین همراه است.</p>
+          <p className="discovery-intro">هر گام را باز کنید و فصل موردنیازتان را انتخاب کنید. اگر تازه شروع می‌کنید، از فصل اولِ گام نخست پیش بروید.</p>
           <div className="discovery-actions">
-            <Link href="/course/chapter-01" className="discovery-button">شروع از فصل اول</Link>
             <Link href="/my-learning" className="discovery-text-link">ادامه‌ی یادگیری من</Link>
-            <Link href="/library#downloads" className="discovery-text-link">دانلود کتاب PDF</Link>
           </div>
         </div>
         <form action="/search" method="get" className="course-map-search" role="search" aria-label="جستجو در محتوای دوره">
@@ -61,37 +58,8 @@ export default function CoursePage() {
         </form>
       </header>
 
-      <LearningAtlas anchorBase="" className="course-map-jumps" />
+      <LearningAtlas variant="course" />
 
-      <div className="course-map-groups">
-        {learningStations.map((station, index) => (
-          <section key={station.id} id={station.id} className="course-map-group" aria-labelledby={`${station.id}-title`}>
-            <div className="course-map-group-header">
-              <p className="atlas-station-position">ایستگاه {fa(index + 1)} <span aria-hidden="true">/</span> فصل‌های {fa(station.first)} تا {fa(station.last)}</p>
-              <h2 id={`${station.id}-title`}>{station.title}</h2>
-              <p className="atlas-station-question">{station.question}</p>
-              <p className="course-map-group-description">{station.description}</p>
-            </div>
-            <ol className="course-map-chapters" start={station.first}>
-              {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
-                <li key={chapter.id}>
-                  <Link href={`/course/${chapter.slug}`} className="course-map-chapter">
-                    <span className="course-map-chapter-number" aria-label={`فصل ${fa(chapter.id)}`}>{fa(chapter.id)}</span>
-                    <span className="course-map-chapter-copy">
-                      <h3>{getChapterSeo(chapter).title}</h3>
-                      <span className="course-map-chapter-meta">
-                        {chapter.estimatedReadMinutes ? <span>حدود {fa(chapter.estimatedReadMinutes)} دقیقه مطالعه</span> : null}
-                        <span>{fa(chapter.worksheetCount)} برگه تمرین</span>
-                      </span>
-                    </span>
-                    <span className="course-map-chapter-open">مطالعه</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
-      </div>
       <aside className="course-map-practice">
         <div>
           <h2>هر درس را روی مسئله‌ی خودتان امتحان کنید.</h2>

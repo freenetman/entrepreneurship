@@ -1,7 +1,7 @@
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DiscoveryIcon, MemorialBanner } from '@/components/site';
+import { MemorialBanner } from '@/components/site';
 import { LearningAtlas } from '@/components/course/learning-atlas';
 import { AtlasLandscape } from '@/components/course/atlas-landscape';
 import './atlas-home.css';
@@ -21,46 +21,23 @@ export default function HomePage() {
     <div className="discovery-page atlas-home">
       <section className="atlas-hero" aria-labelledby="home-title">
         <div className="atlas-hero-copy">
-          <h1 id="home-title" className="discovery-eyebrow">آموزش رایگان کارآفرینی؛ دوره‌ی جامع فارسی</h1>
-          <p className="atlas-hero-title"><span>از سؤال شروع کنید.</span><span>به تصمیم برسید.</span></p>
-          <p className="discovery-intro">فرصت را بشناسید، فرض‌هایتان را بیازمایید و برای کسب‌وکارتان تصمیم بگیرید.</p>
+          <p className="discovery-eyebrow">دوره‌ی جامع و رایگان فارسی</p>
+          <h1 id="home-title" className="atlas-hero-title"><span>کارآفرینی را</span><span>قدم‌به‌قدم یاد بگیرید.</span></h1>
+          <p className="discovery-intro">برای شناخت فرصت، آزمودن ایده و تصمیم‌گیری درباره‌ی کسب‌وکارتان؛ همراه با مثال و تمرین.</p>
           <div className="discovery-actions">
             <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول<PathArrow /></Link>
-            <Link className="discovery-text-link" href="/course">دیدن مسیر دوره<PathArrow /></Link>
           </div>
-          <p className="atlas-access-note">رایگان و بدون ثبت‌نام <span aria-hidden="true">|</span> با سرعت خودتان</p>
+          <p className="atlas-access-note">بدون ثبت‌نام، با سرعت خودتان</p>
         </div>
         <div className="atlas-hero-art"><AtlasLandscape /></div>
       </section>
 
       <section className="atlas-home-route" aria-labelledby="route-title">
         <div className="atlas-section-heading">
-          <h2 id="route-title">شانزده فصل، چهار ایستگاه</h2>
-          <p>از ابتدا پیش بروید یا فصلِ مرتبط با مسئله‌ی امروزتان را پیدا کنید.</p>
+          <h2 id="route-title">مسیر یادگیری</h2>
+          <p>هر گام را باز کنید و فصل موردنیازتان را انتخاب کنید.</p>
         </div>
-        <LearningAtlas />
-        <div className="atlas-route-exercise">
-          <svg className="atlas-exercise-connector" viewBox="0 0 140 80" fill="none" aria-hidden="true" focusable="false"><path d="M140 0C140 34 50 42 50 80" /></svg>
-          <Link className="atlas-first-step" href="/workbook/W-01-01" prefetch={false}>
-            <span><span className="atlas-first-step-label">یک تمرین از فصل اول</span><strong>کارآفرینی از نظر من یعنی…</strong></span>
-            <DiscoveryIcon name="practice" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="atlas-learning-tools" aria-label="ابزارهای یادگیری">
-        <Link href="/course" className="atlas-learning-tool">
-          <DiscoveryIcon name="book" />
-          <span><strong>مطالعه و یادگیری</strong><span>درس‌ها، مثال‌ها و جمع‌بندی هر فصل</span></span>
-        </Link>
-        <Link href="/workbook" className="atlas-learning-tool">
-          <DiscoveryIcon name="practice" />
-          <span><strong>تمرین و به‌کارگیری</strong><span>آموخته‌ها را روی مسئله‌ی خودتان امتحان کنید</span></span>
-        </Link>
-        <Link href="/my-learning" className="atlas-learning-tool">
-          <DiscoveryIcon name="progress" />
-          <span><strong>ادامه‌ی مسیر من</strong><span>بازگشت به مطالعه و مرور پیشرفت</span></span>
-        </Link>
+        <LearningAtlas variant="home" />
       </section>
 
       <div className="discovery-memorial"><MemorialBanner /></div>

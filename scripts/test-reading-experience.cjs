@@ -42,9 +42,23 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.waitForFunction((target) => document.activeElement === target, element);
   }
   async function assertNoOverflow(label) {
-    await page.evaluate(async () => { await document.fonts.ready; });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
     const widths = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
     assert.ok(widths.document <= widths.viewport + 1, `${label} overflows horizontally: ${JSON.stringify(widths)}`);
+  }
+  async function assertCoursePanels(targetPage, label) {
+    const panels = targetPage.locator('.learning-atlas');
+    assert.equal(await panels.count(), 1, `${label} must have one course outline`);
+    assert.equal(await panels.locator('details').count(), 4, `${label} must group the course into four sequential panels`);
+    const links = panels.locator('a[href^="/course/chapter-"]');
+    assert.equal(await links.count(), 16, `${label} must retain all chapter destinations`);
+    assert.equal(new Set(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).size, 16, `${label} must list each chapter only once`);
+    assert.ok((await links.allTextContents()).every(text => /[آ-ی]/.test(text)), `${label} links need meaningful chapter names, not number-only chips`);
+    const defaultOpen = new URL(targetPage.url()).pathname.replace(/\/$/, '') === '/course' ? 1 : 0;
+    assert.equal(await panels.locator('details[open]').count(), defaultOpen, `${label} should use the intended initial outline: a compact home and an expanded first course stage`);
   }
   async function waitReader(anchor) {
     await page.locator('.chapter-reader[data-reading-ready="true"]').waitFor();
@@ -105,10 +119,25 @@ async function testReadingExperience(page, base, screenshotDir) {
       assert.equal(new URL(textPage.url()).hash, lastAnchor, 'The static table of contents must navigate to real lesson sections');
       assert.ok(await article.locator(lastAnchor).isVisible());
       assert.equal(await textPage.locator('.reader-dock').isVisible(), false, 'Interactive-only navigation must not obscure the static lesson');
+
+      for (const route of ['/', '/course']) {
+        await textPage.goto(origin + route);
+        await assertCoursePanels(textPage, `No-JavaScript ${route}`);
+        for (const stage of ['discover', 'market', 'resources', 'grow']) {
+          const panel = textPage.locator(`.learning-atlas #${stage}`);
+          if (!(await panel.evaluate(element => element.open))) await panel.locator('summary').click();
+          const links = panel.locator('a[href^="/course/chapter-"]');
+          assert.equal(await links.count(), 4);
+          for (const link of await links.all()) assert.ok(await link.isVisible(), 'Chapter links must be reachable through native disclosures without JavaScript');
+        }
+        await textPage.locator('.learning-atlas #grow a[href="/course/chapter-16"]').click();
+        await textPage.waitForURL(url => url.pathname === '/course/chapter-16');
+        await textPage.getByRole('heading', { level: 1 }).waitFor();
+      }
     } finally {
       await textContext.close();
     }
-    console.log('PASS complete server-rendered lesson and anchor navigation without JavaScript');
+    console.log('PASS server-rendered lessons, chapter panels and navigation without JavaScript');
 
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -125,10 +154,17 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
     assert.equal(await page.locator('.site-navigation a').count(), 6);
-    const homepageExercise = page.locator('.atlas-route-exercise');
-    assert.equal(await homepageExercise.count(), 1);
-    assert.ok(await homepageExercise.isVisible(), 'The first-chapter exercise must remain visible on desktop');
-    assert.equal(await homepageExercise.locator('a').getAttribute('href'), '/workbook/W-01-01');
+    assert.equal(await page.locator('.atlas-route-exercise').count(), 0, 'The removed first exercise must not remain in the page');
+    assert.equal(await page.locator('main a[href="/workbook/W-01-01"]').count(), 0);
+    assert.equal(await page.locator('.atlas-learning-tools').count(), 0, 'The duplicate course navigation block must be removed');
+    assert.equal(await page.locator('main a[href="/course"]').count(), 0, 'Home must not repeat links to the course page alongside its chapter panels');
+    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 1, 'The hero must have one clear primary action');
+    assert.equal(await page.locator('.site-navigation a[aria-current="page"]').count(), 1);
+    assert.equal(await page.locator('.site-navigation a[href="/"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('.site-navigation a[href="/course"]').getAttribute('aria-current'), null, 'Home must not be presented as the course page');
+    assert.equal(await page.locator('.site-navigation a[href="/about"]').count(), 0);
+    assert.equal(await page.locator('.site-footer a[href="/about"]').count(), 1, 'About remains reachable in the footer');
+    await assertCoursePanels(page, 'Desktop home');
     await assertNoOverflow('Desktop home');
     await snapshot('home-desktop');
 
@@ -137,8 +173,8 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
-    assert.equal(await homepageExercise.isVisible(), false, 'The first-chapter exercise must be hidden on mobile');
-    assert.equal(await homepageExercise.evaluate(element => getComputedStyle(element).display), 'none', 'The hidden exercise must not reserve layout space');
+    assert.equal(await page.locator('.atlas-route-exercise').count(), 0, 'The first exercise must be removed on mobile as well');
+    await assertCoursePanels(page, 'Mobile home');
     await snapshot('home-mobile');
     const menu = page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true });
     const mainNav = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });
@@ -147,12 +183,12 @@ async function testReadingExperience(page, base, screenshotDir) {
     await mainNav.waitFor({ state: 'visible' });
     await assertFocused(mainNav.locator('a').first(), 'The first mobile navigation link');
     const destinations = [
+      { pathname: '/', label: 'خانه' },
       { pathname: '/course', label: 'مسیر دوره' },
       { pathname: '/workbook', label: 'دفتر تمرین' },
       { pathname: '/library', label: 'کتابخانه' },
       { pathname: '/my-learning', label: 'پیشرفت من' },
       { pathname: '/memorial', label: 'یادبود' },
-      { pathname: '/about', label: 'درباره' },
     ];
     for (const { pathname, label } of destinations) {
       const link = mainNav.getByRole('link', { name: new RegExp(`^${label}`) });
@@ -177,24 +213,38 @@ async function testReadingExperience(page, base, screenshotDir) {
     const courseLink = mainNav.getByRole('link', { name: /^مسیر دوره/ });
     await courseLink.click();
     await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/course');
-    await page.locator('.course-map-group').first().waitFor();
+    await page.locator('.learning-atlas details').first().waitFor();
     await mainNav.waitFor({ state: 'hidden' });
     await menu.click();
     await mainNav.waitFor({ state: 'visible' });
     assert.equal(await courseLink.getAttribute('aria-current'), 'page');
+    assert.equal(await mainNav.locator('a[href="/"]').getAttribute('aria-current'), null, 'Home must not stay active on other pages');
+    assert.equal(await mainNav.locator('a[aria-current="page"]').count(), 1);
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.course-map-chapter').count(), 16, 'All chapters must remain discoverable');
-    assert.equal(new Set(await page.locator('.course-map-chapter').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).size, 16);
-    await page.locator('.course-map-jumps a[href="#grow"]').click();
-    await page.waitForURL((url) => url.hash === '#grow');
+    await assertCoursePanels(page, 'Mobile course');
+    assert.equal(await page.locator('.course-map-groups, .atlas-chapter-links').count(), 0, 'The old repeated map and chapter listing must not remain');
+    const marketPanel = page.locator('.learning-atlas #market');
+    await marketPanel.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.querySelector('.learning-atlas #market').open);
+    assert.equal(await page.locator('.learning-atlas #discover').evaluate(element => element.open), false, 'Opening another stage should keep the outline compact');
+    assert.ok(await marketPanel.locator('a').first().isVisible());
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => !document.querySelector('.learning-atlas #market').open);
+
+    await page.goto(`${origin}/course#grow`);
+    await page.waitForFunction(() => document.querySelector('.learning-atlas #grow')?.open);
     assert.ok(await page.locator('#grow').evaluate((element) => {
       const bounds = element.getBoundingClientRect();
       return bounds.top < innerHeight && bounds.bottom > 64;
-    }), 'Course jump links must bring the selected stage into view');
+    }), 'An existing course deep link must open and reveal its stage');
+    await page.evaluate(() => { location.hash = 'resources'; });
+    await page.waitForFunction(() => document.querySelector('.learning-atlas #resources')?.open);
+    assert.ok(await page.locator('#resources a').first().isVisible(), 'Hash changes must reveal chapter links in a collapsed stage');
     await page.evaluate(() => window.scrollTo(0, 0));
     await assertNoOverflow('Mobile course map');
     await snapshot('course-mobile');
-    console.log('PASS responsive navigation, keyboard dismissal, active course link and chapter discovery');
+    console.log('PASS clear navigation, keyboard disclosures, preserved stage deep links and chapter discovery');
 
     await page.locator('#course-search').fill('خلق ارزش');
     await page.getByRole('button', { name: 'جستجو در محتوای دوره', exact: true }).click();
@@ -336,14 +386,34 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.ok(Number(await page.getByRole('progressbar', { name: 'بخش‌های خوانده‌شده', exact: true }).getAttribute('aria-valuenow')) >= 1);
     console.log('PASS whole-chapter access, intentional completion and IndexedDB persistence');
 
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(value => localStorage.setItem('theme', value), theme);
+      for (const route of ['/', '/course']) {
+        await page.goto(`${origin}${route}`);
+        await page.getByRole('heading', { level: 1 }).waitFor();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+        await assertCoursePanels(page, `${theme} ${route}`);
+        await page.locator('.learning-atlas #grow > summary').click();
+        assert.ok(await page.locator('.learning-atlas #grow a').first().isVisible());
+        for (const width of [320, 390, 768, 1440]) {
+          await page.setViewportSize({ width, height: 900 });
+          await assertNoOverflow(`${theme} ${width}px ${route}`);
+          for (const control of await page.locator('.learning-atlas summary, .learning-atlas details[open] a').all()) {
+            const bounds = await control.boundingBox();
+            assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, 'Stage summaries and chapter links must retain usable touch targets');
+          }
+          if (width === 320 || width === 1440) await snapshot(`${route === '/' ? 'home' : 'course'}-${width}-${theme}`);
+        }
+      }
+    }
+    await page.evaluate(() => { localStorage.setItem('theme', 'light'); document.documentElement.setAttribute('data-theme', 'light'); });
+    console.log('PASS home and course panels at 320/390/768/1440px in both themes');
+
     for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }, { width: 1440, height: 1000 }]) {
       await page.setViewportSize(viewport);
-      for (const route of ['/', '/course', '/course/chapter-01#ch01-s6']) {
-        await page.goto(`${origin}${route}`);
-        if (route.includes('chapter-01')) await waitReader('ch01-s6');
-        else await page.getByRole('heading', { level: 1 }).waitFor();
-        await assertNoOverflow(`${viewport.width}px ${route}`);
-      }
+      await page.goto(`${chapterUrl}#ch01-s6`);
+      await waitReader('ch01-s6');
+      await assertNoOverflow(`${viewport.width}px chapter`);
     }
     await snapshot('chapter-desktop', false);
     assert.ok(await page.getByRole('navigation', { name: 'بخش‌های مطالعه', exact: true }).isVisible());
@@ -401,8 +471,13 @@ async function testReadingExperience(page, base, screenshotDir) {
       await assertNoOverflow(label);
     }
     async function assertChapterExtraReachable(selector) {
+      // Let the reader finish its scheduled mode-change anchor scroll first.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const control = page.locator(selector);
-      await control.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await control.evaluate(async element => {
+        element.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
       assert.ok(await control.evaluate(element => {
         const box = element.getBoundingClientRect();
         const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);

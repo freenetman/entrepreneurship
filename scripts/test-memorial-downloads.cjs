@@ -166,15 +166,15 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
         };
         return {
           memorial: measure(nav.querySelector('.site-navigation-link-memorial')),
-          about: measure(nav.querySelector('a[href="/about"]')),
+          course: measure(nav.querySelector('a[href="/course"]')),
         };
       });
       assert.equal(mobileStyles.memorial.background, 'rgba(0, 0, 0, 0)', 'Inactive mobile memorial row must not have a filled card');
-      assert.equal(mobileStyles.memorial.border, mobileStyles.about.border);
-      assert.notEqual(mobileStyles.memorial.color, mobileStyles.about.color);
-      assert.ok(Math.abs(mobileStyles.memorial.titleRight - mobileStyles.about.titleRight) <= 1, 'Mobile memorial title must align with other rows');
-      assert.ok(Math.abs(mobileStyles.memorial.descriptionLeft - mobileStyles.about.descriptionLeft) <= 1, 'Mobile memorial description must align with other rows');
-      assert.equal(mobileStyles.memorial.separator, mobileStyles.about.separator);
+      assert.equal(mobileStyles.memorial.border, mobileStyles.course.border);
+      assert.notEqual(mobileStyles.memorial.color, mobileStyles.course.color);
+      assert.ok(Math.abs(mobileStyles.memorial.titleRight - mobileStyles.course.titleRight) <= 1, 'Mobile memorial title must align with other rows');
+      assert.ok(Math.abs(mobileStyles.memorial.descriptionLeft - mobileStyles.course.descriptionLeft) <= 1, 'Mobile memorial description must align with other rows');
+      assert.equal(mobileStyles.memorial.separator, mobileStyles.course.separator);
     }
     await mobileMemorialLink.click();
     await page.waitForURL(url => ['/memorial', '/memorial/'].includes(url.pathname));
