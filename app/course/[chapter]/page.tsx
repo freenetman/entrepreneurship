@@ -11,6 +11,7 @@ import { worksheetLabel } from '@/lib/workbook-presentation';
 import { absoluteUrl, breadcrumbData, pageMetadata } from '@/lib/seo';
 import { getChapterSeo } from '@/lib/seo-copy';
 import { StructuredData } from '@/components/structured-data';
+import { getLearningStation } from '@/lib/learning-route';
 
 interface Props { params: Promise<{ chapter: string }>; }
 
@@ -31,6 +32,8 @@ export default async function ChapterPage({ params }: Props) {
   const chapter = getChapter(slug);
   if (!chapter) notFound();
   const metas = getAllChapterMetas();
+  const station = getLearningStation(chapter.id);
+  const stationChapters = metas.filter(item => item.id >= station.first && item.id <= station.last);
   const references = getReferences();
   const sourceIds = new Set(extractSourceIds(JSON.stringify(chapter.sections)));
   const sources = references.filter(reference => sourceIds.has(reference.id));
@@ -60,6 +63,20 @@ export default async function ChapterPage({ params }: Props) {
       citation: sources.map(source => ({ '@type': 'CreativeWork', name: source.title, ...(source.url ? { url: source.url } : {}) })),
     }} />
     <nav aria-label="مسیر" className="chapter-breadcrumb"><Link href="/">خانه</Link><span aria-hidden="true">/</span><Link href="/course">مسیر دوره</Link><span aria-hidden="true">/</span><span aria-current="page">فصل {toPersianNumber(chapter.id)}</span></nav>
+    <nav className="chapter-route" aria-label="جای این فصل در مسیر یادگیری">
+      <div className="chapter-route-context">
+        <span>فصل {toPersianNumber(chapter.id)} از {toPersianNumber(metas.length)}</span>
+        <Link href={`/course#${station.id}`} prefetch={false}>{station.title}</Link>
+      </div>
+      <ol className="chapter-route-list">
+        {stationChapters.map(item => <li key={item.id}>
+          <Link className="chapter-route-link" href={`/course/${item.slug}`} prefetch={false} aria-current={item.id === chapter.id ? 'page' : undefined} aria-label={`فصل ${toPersianNumber(item.id)}: ${readableTitle(item.title)}`} title={readableTitle(item.title)}>
+            <span className="chapter-route-number" aria-hidden="true">{toPersianNumber(item.id)}</span>
+            <span className="chapter-route-title" aria-hidden="true">{readableTitle(item.title)}</span>
+          </Link>
+        </li>)}
+      </ol>
+    </nav>
     <header className="chapter-hero">
       <div>
         <div className="chapter-eyebrow"><span>فصل {toPersianNumber(chapter.id)}</span><span>{toPersianNumber(units.length)} بخش کوتاه</span><span>حدود {toPersianNumber(units.reduce((sum, unit) => sum + unit.minutes, 0))} دقیقه مطالعه</span></div>
