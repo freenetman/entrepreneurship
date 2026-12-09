@@ -35,6 +35,14 @@ jobs:
         run: npm run test:seo
       - name: Type check
         run: npm run typecheck
+      - name: Hosting config export compatibility
+        run: |
+          # Simulate a host normalizing the root config to a typed object.
+          # Keep the canonical config intact for the actual production build.
+          cp next.config.ts "$RUNNER_TEMP/next-config-original.ts"
+          trap 'cp "$RUNNER_TEMP/next-config-original.ts" next.config.ts' EXIT
+          printf '%s\n' 'import type { NextConfig } from "next";' 'import { siteNextConfig } from "./lib/next-site-config";' 'const config: NextConfig = siteNextConfig;' 'export default config;' > next.config.ts
+          npm run typecheck -- --incremental false
       - name: Production build
         run: npm run build
       - name: Install browser for regression checks
