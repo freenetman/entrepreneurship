@@ -1,13 +1,15 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
 import { MyLearningPageClient } from './page-client';
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/my-learning" },
-  title: 'پیشرفت من',
-  description: 'مشاهده پیشرفت یادگیری، برگه‌های تکمیل‌شده و فصل‌های خوانده‌شده.',
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/my-learning",
+  title: "پیشرفت من",
+  description: "مشاهده‌ی پیشرفت یادگیری، برگه‌های تکمیل‌شده و فصل‌های خوانده‌شده.",
+  index: false,
+});
 
 export default function MyLearningPage() {
   const chapters = getAllChapterMetas();

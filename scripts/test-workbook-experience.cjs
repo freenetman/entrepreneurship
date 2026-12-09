@@ -60,6 +60,29 @@ async function testWorkbookExperience(page, base, screenshotDir) {
   }
 
   try {
+    const textContext = await page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    try {
+      const textPage = await textContext.newPage();
+      await textPage.goto(worksheetUrl);
+      const prompts = textPage.locator('[data-worksheet-prompts]');
+      await prompts.waitFor();
+      assert.equal(await prompts.locator('table').count(), worksheet.fields.length, 'All source tables must be available without JavaScript');
+      assert.equal(await prompts.locator('input, textarea, button').count(), 0, 'A static worksheet must not offer controls that cannot save answers');
+      for (const [index, field] of worksheet.fields.entries()) {
+        const table = prompts.locator('table').nth(index);
+        assert.deepEqual(await table.locator('th').allTextContents(), field.columns.map((column) => column.label));
+        const sourceText = await table.innerText();
+        for (const row of field.initialRows) {
+          for (const cell of Object.values(row).filter(Boolean)) assert.ok(sourceText.includes(String(cell)), `Source prompt ${cell} must be readable without JavaScript`);
+        }
+      }
+      const widths = await textPage.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+      assert.ok(widths.document <= widths.viewport + 1, 'The static worksheet must fit a mobile viewport');
+    } finally {
+      await textContext.close();
+    }
+    console.log('PASS server-rendered worksheet questions, headings and source prompts without JavaScript');
+
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(worksheetUrl);
     await waitForm();

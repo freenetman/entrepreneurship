@@ -1,12 +1,14 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/memorial",
   title: "به یاد جانفدایان راه آزادی",
   description: "برای حفظ یاد و مهر انسان‌های آزاده‌ی ایران و پیوند دادن آن یاد با مسئولیت ما در برابر آینده.",
-};
+});
 
 export default function MemorialPage() {
   return (

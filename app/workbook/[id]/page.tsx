@@ -1,3 +1,5 @@
+import { absoluteUrl, breadcrumbData, pageMetadata, worksheetDescription } from '@/lib/seo';
+import { StructuredData } from '@/components/structured-data';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -18,11 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const worksheet = getWorksheet(id);
   if (!worksheet) return { title: 'تمرین یافت نشد' };
-  return {
-    alternates: { canonical: '/workbook/' + worksheet.id },
-    title: worksheetLabel(worksheet.id) + ': ' + worksheet.title,
-    description: plainText(worksheet.description ?? worksheet.objective ?? (worksheetLabel(worksheet.id) + ' از فصل ' + toPersianNumber(worksheet.chapterId) + ' دوره جامع کارآفرینی')),
-  };
+  return pageMetadata({
+    path: '/workbook/' + worksheet.id,
+    title: worksheet.title + '؛ ' + worksheetLabel(worksheet.id) + ' فصل ' + toPersianNumber(worksheet.chapterId),
+    description: worksheetDescription(worksheet),
+  });
 }
 
 export default async function WorksheetPage({ params }: Props) {
@@ -37,6 +39,23 @@ export default async function WorksheetPage({ params }: Props) {
   const label = worksheetLabel(worksheet.id);
 
   return <article className="worksheet-page">
+    <StructuredData data={breadcrumbData([
+      { name: 'خانه', path: '/' },
+      { name: 'دفتر تمرین کارآفرینی', path: '/workbook' },
+      { name: worksheet.title, path: '/workbook/' + worksheet.id },
+    ])} />
+    <StructuredData data={{
+      '@context': 'https://schema.org',
+      '@type': ['CreativeWork', 'LearningResource'],
+      '@id': absoluteUrl('/workbook/' + worksheet.id + '#exercise'),
+      url: absoluteUrl('/workbook/' + worksheet.id),
+      name: worksheet.title,
+      description: worksheetDescription(worksheet),
+      inLanguage: 'fa',
+      isAccessibleForFree: true,
+      learningResourceType: 'تمرین',
+      isPartOf: { '@id': absoluteUrl('/course/' + chapter.slug + '#lesson') },
+    }} />
     <nav aria-label="مسیر" className="worksheet-breadcrumb">
       <Link href="/workbook">دفتر تمرین</Link><span aria-hidden="true">/</span>
       <Link href={'/workbook?chapter=' + worksheet.chapterId}>فصل {toPersianNumber(worksheet.chapterId)}</Link><span aria-hidden="true">/</span>
