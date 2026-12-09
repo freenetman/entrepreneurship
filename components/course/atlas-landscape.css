@@ -1,0 +1,33 @@
+.atlas-landscape--refined {
+  --atlas-art-far: #c9e4e8;
+  --atlas-art-mid: #61b1b2;
+  --atlas-art-near: #2d9697;
+  --atlas-art-low: #a7d2d3;
+  --atlas-art-sun: #ffce70;
+  --atlas-art-sun-edge: #f3b348;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .atlas-landscape--refined {
+  --atlas-art-far: #29494b;
+  --atlas-art-mid: #3a7f7d;
+  --atlas-art-near: #419d95;
+  --atlas-art-low: #305352;
+  --atlas-art-sun: #e2b569;
+  --atlas-art-sun-edge: #b67a36;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .atlas-landscape--refined {
+    --atlas-art-far: #29494b;
+    --atlas-art-mid: #3a7f7d;
+    --atlas-art-near: #419d95;
+    --atlas-art-low: #305352;
+    --atlas-art-sun: #e2b569;
+    --atlas-art-sun-edge: #b67a36;
+  }
+}

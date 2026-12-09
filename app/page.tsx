@@ -2,7 +2,9 @@ import { pageMetadata, SITE_DESCRIPTION } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DiscoveryIcon, MemorialBanner } from '@/components/site';
-import { AtlasLandscape, LearningAtlas } from '@/components/course/learning-atlas';
+import { LearningAtlas } from '@/components/course/learning-atlas';
+import { AtlasLandscape } from '@/components/course/atlas-landscape';
+import { AtlasLessonPreview } from '@/components/course/atlas-lesson-preview';
 import './atlas-home.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +13,10 @@ export const metadata: Metadata = pageMetadata({
   description: SITE_DESCRIPTION,
 });
 
+function PathArrow() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" /></svg>;
+}
+
 export default function HomePage() {
   return (
     <div className="discovery-page atlas-home">
@@ -18,10 +24,10 @@ export default function HomePage() {
         <div className="atlas-hero-copy">
           <h1 id="home-title" className="discovery-eyebrow">آموزش رایگان کارآفرینی؛ دوره‌ی جامع فارسی</h1>
           <p className="atlas-hero-title"><span>از سؤال شروع کنید.</span><span>به تصمیم برسید.</span></p>
-          <p className="discovery-intro">فرصت را بشناسید، فرض‌هایتان را بیازمایید و برای کسب‌وکارتان تصمیم بگیرید. خودآموز فارسی و کاربردی؛ با درس، مثال و تمرین.</p>
+          <p className="discovery-intro">فرصت را بشناسید، فرض‌هایتان را بیازمایید و برای کسب‌وکارتان تصمیم بگیرید.</p>
           <div className="discovery-actions">
-            <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول</Link>
-            <Link className="discovery-text-link" href="/course">دیدن مسیر دوره</Link>
+            <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول<PathArrow /></Link>
+            <Link className="discovery-text-link" href="/course">دیدن مسیر دوره<PathArrow /></Link>
           </div>
           <p className="atlas-access-note">رایگان و بدون ثبت‌نام <span aria-hidden="true">|</span> با سرعت خودتان</p>
         </div>
@@ -34,20 +40,16 @@ export default function HomePage() {
           <p>از ابتدا پیش بروید یا فصلِ مرتبط با مسئله‌ی امروزتان را پیدا کنید.</p>
         </div>
         <LearningAtlas />
+        <div className="atlas-route-exercise">
+          <svg className="atlas-exercise-connector" viewBox="0 0 140 80" fill="none" aria-hidden="true" focusable="false"><path d="M140 0C140 34 50 42 50 80" /></svg>
+          <Link className="atlas-first-step" href="/workbook/W-01-01" prefetch={false}>
+            <span><span className="atlas-first-step-label">یک تمرین از فصل اول</span><strong>کارآفرینی از نظر من یعنی…</strong></span>
+            <DiscoveryIcon name="practice" />
+          </Link>
+        </div>
       </section>
 
-      <section className="atlas-first-step" aria-labelledby="first-step-title">
-        <div className="atlas-first-step-intro">
-          <p className="discovery-eyebrow">یک تمرین از فصل اول</p>
-          <h2 id="first-step-title">پیش از شروع، تعریف خودتان را بنویسید.</h2>
-          <p>بعد از مطالعه، به همین تعریف برگردید. چه چیزی در نگاهتان تغییر کرده است؟</p>
-        </div>
-        <div className="atlas-exercise-preview">
-          <p>کارآفرینی از نظر من یعنی…</p>
-          <span className="atlas-writing-line" aria-hidden="true" />
-          <Link className="discovery-text-link" href="/workbook/W-01-01" prefetch={false}>باز کردن تمرین «تعریف اولیه و نهایی»</Link>
-        </div>
-      </section>
+      <AtlasLessonPreview />
 
       <section className="atlas-learning-tools" aria-label="ابزارهای یادگیری">
         <Link href="/course" className="atlas-learning-tool">
