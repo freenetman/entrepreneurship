@@ -250,12 +250,8 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       return image?.complete && image.naturalWidth > 0;
     });
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
-    const mainNavigation = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });
-    if (!(await mainNavigation.isVisible())) {
-      await page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true }).click();
-    }
-    await mainNavigation.getByRole('link', { name: /^مسیر دوره/ }).click();
-    await page.waitForURL(url => url.pathname === '/course');
+    await page.locator('.learning-home-card#grow .learning-home-stage-link').click();
+    await page.waitForURL(url => url.pathname === '/course' && url.hash === '#grow');
     const chapterLink = page.locator(`.learning-chapter-link[href="${lateChapterPath}"]`);
     const chapterPanel = page.locator('.learning-atlas details').filter({ has: chapterLink });
     await chapterPanel.locator('summary').waitFor();

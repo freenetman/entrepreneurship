@@ -35,7 +35,7 @@ export default function HomePage() {
       <section className="atlas-home-route" aria-labelledby="route-title">
         <div className="atlas-section-heading">
           <h2 id="route-title">مسیر یادگیری</h2>
-          <p>هر گام را باز کنید و فصل موردنیازتان را انتخاب کنید.</p>
+          <p>چهار گام مسیر یادگیری را مرور کنید و برای مطالعه، وارد گام موردنیازتان شوید.</p>
         </div>
         <LearningAtlas variant="home" />
       </section>
