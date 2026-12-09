@@ -45,10 +45,18 @@ No raster image was added. The new landscape and route are inline SVG rendered o
 
 The visual fixtures used actual built pages with scripts removed. They verify layout only, not hydration, menus, theme switching, reader interactions or offline behavior.
 
-## Remaining gate
+## Local environment limitation
 
-**Full interactive browser regression is not verified.** The existing browser test could not launch because the Playwright Chromium binary was unavailable. The system Chromium wrapper also lacked its executable. Installation from Playwright's official download endpoint returned HTTP 403. No test assertion ran, and this result must not be reported as a passing browser suite.
+The full interactive browser regression could not run locally. The existing browser test could not launch because the Playwright Chromium binary was unavailable. The system Chromium wrapper also lacked its executable. Installation from Playwright's official download endpoint returned HTTP 403. No test assertion ran, and this result must not be reported as a passing browser suite.
 
 The managed preview launcher also passed Vite-only arguments to Next's development command. Application scripts were not changed to accommodate that infrastructure issue. The static visual fixture was used only for the limited layout review described above.
 
-Keep the pull request in draft until the existing browser suite can run successfully in a supported environment and the visual direction is reviewed. This change does not merge or deploy the design.
+## GitHub CI verification
+
+The existing complete validation workflow, including **Browser regressions**, subsequently passed in GitHub Actions for implementation commit `d67ecffbd135607c9e85b4f1e4241ef4f9774619`:
+
+https://github.com/freenetman/entrepreneurship/actions/runs/48301926682
+
+The workflow also passed content, presentation, SEO, type checks, hosting configuration compatibility and the production build, and saved its visual review screenshots. This resolves the automated browser-verification gate despite the local environment limitation. The follow-up change records this result without modifying application code.
+
+Keep the pull request in draft for review of the selected visual direction. This change does not merge or deploy the design.
