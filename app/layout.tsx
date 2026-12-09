@@ -6,6 +6,7 @@ import { SiteHeader, SiteFooter } from "@/components/site";
 import { brandSocialImage } from "@/lib/brand";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { PwaInstallProvider } from "@/components/pwa/install-provider";
+import { Analytics } from "@/components/analytics";
 import { StructuredData } from "@/components/structured-data";
 import { absoluteUrl, searchRobots, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <SiteHeader />
             <main id="main-content">{children}</main>
             <SiteFooter />
+            <Analytics />
           </PwaInstallProvider>
         </SerwistProvider>
       </body>

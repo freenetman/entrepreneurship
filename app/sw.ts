@@ -179,6 +179,11 @@ serwist = new Serwist({
   navigationPreload: false,
   runtimeCaching: [
     {
+      // Analytics configuration and Google tags are never part of offline caches.
+      matcher: ({ url }) => (url.origin === self.location.origin && url.pathname === '/api/analytics-config') || /(?:^|\.)(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net)$/.test(url.hostname),
+      handler: async ({ request }) => fetch(request, { cache: 'no-store' }),
+    },
+    {
       matcher: ({ url }) => isRetiredDownload(url),
       handler: async () => new Response('این فایل دیگر برای دانلود در دسترس نیست.', {
         status: 410,
