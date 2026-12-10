@@ -10,7 +10,7 @@ const links = [
   { href: '/workbook', label: 'دفتر تمرین', description: 'از خواندن به عمل' },
   { href: '/library', label: 'کتابخانه', description: 'واژه نامه، منابع و دانلودها' },
   { href: '/my-learning', label: 'پیشرفت من', description: 'ادامه مسیر یادگیری' },
-  { href: '/memorial/', label: 'یادبود', description: 'یادداشت یادبود' },
+  { href: '/about', label: 'درباره', description: 'درباره‌ی مجموعه و راهنمای استفاده' },
 ];
 
 export function SiteNavigation() {
@@ -68,7 +68,7 @@ export function SiteNavigation() {
             const active = pathname === normalizedHref || pathname === link.href
               || (normalizedHref !== '/' && pathname.startsWith(`${normalizedHref}/`));
             return <Link key={link.href} href={link.href} aria-current={active ? 'page' : undefined}
-              className={`site-navigation-link${link.href === '/memorial/' ? ' site-navigation-link-memorial' : ''}`} onClick={() => setExpanded(false)}>
+              className="site-navigation-link" onClick={() => setExpanded(false)}>
               <span>{link.label}</span><small>{link.description}</small>
             </Link>;
           })}

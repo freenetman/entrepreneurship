@@ -52,7 +52,6 @@ export function SiteFooter() {
         </div>
         <nav aria-label="پیوندهای پایانی" className="site-footer-links">
           <Link href="/library">کتابخانه</Link>
-          <Link href="/library#glossary">واژه‌نامه</Link>
           <Link href="/about">درباره</Link>
           <Link href="/memorial/">یادبود</Link>
           <a href="https://github.com/freenetman/entrepreneurship" rel="noreferrer">مخزن پروژه</a>

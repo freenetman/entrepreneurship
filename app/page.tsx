@@ -30,7 +30,6 @@ export default function HomePage() {
           <div className="atlas-hero-start">
             <div className="discovery-actions">
               <Link className="discovery-button" href="/course/chapter-01">شروع کن!<PathArrow /></Link>
-              <Link className="discovery-button discovery-button-secondary" href="/my-learning">ادامه بده!</Link>
             </div>
           </div>
         </div>

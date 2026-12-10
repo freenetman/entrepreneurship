@@ -89,7 +89,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       }));
       assert.equal(layout.overflow, false, `Memorial overflow at ${width}px`);
       assert.ok(layout.paragraphs.length >= 4);
-      assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === (p.reflection ? 'start' : 'center')));
+      assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === 'center'));
       assert.equal(layout.reflection.background, 'rgba(0, 0, 0, 0)', 'The second memorial paragraph should read as plain prose');
       assert.ok(layout.reflection.borders.every(width => width === '0px'), 'The second memorial paragraph should have no decorative frame');
       assert.deepEqual(layout.flags, [width < 640 ? 42 : 49]);
@@ -102,15 +102,11 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await homeMemorial.count(), 1);
     assert.match(await homeMemorial.innerText(), /بذر امید کاشتند/);
     assert.doesNotMatch(await homeMemorial.innerText(), /دانه‌های امید کاشتند/);
-    const desktopMemorialLink = page.locator('.site-navigation-link-memorial');
-    const desktopMemorialStyle = await desktopMemorialLink.evaluate(element => {
-      const style = getComputedStyle(element);
-      return { background: style.backgroundColor, borderStyle: style.borderStyle, color: style.color };
-    });
-    const courseLinkColor = await page.locator('.site-navigation-link[href="/course"]').evaluate(element => getComputedStyle(element).color);
-    assert.notEqual(desktopMemorialStyle.background, 'rgba(0, 0, 0, 0)');
-    assert.equal(desktopMemorialStyle.borderStyle, 'solid');
-    assert.notEqual(desktopMemorialStyle.color, courseLinkColor);
+    assert.equal(await page.locator('.site-navigation a[href="/about"]').count(), 1);
+    assert.equal(await page.locator('.site-navigation a[href^="/memorial"]').count(), 0);
+    assert.equal(await page.locator('.site-footer a[href^="/memorial"]').count(), 1);
+    assert.equal(await page.locator('.site-footer a[href="/library#glossary"]').count(), 0);
+    assert.equal(await homeMemorial.locator('a[href^="/memorial"]').count(), 1);
 
     await page.goto(`${base}/memorial/`);
     const memorialText = await page.locator('main').innerText();
@@ -150,8 +146,8 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(`${base}/`);
     await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
-    const mobileMemorialLink = page.locator('.site-navigation-link-memorial');
-    await mobileMemorialLink.waitFor({ state: 'visible' });
+    const mobileAboutLink = page.locator('a.site-navigation-link[href="/about"]');
+    await mobileAboutLink.waitFor({ state: 'visible' });
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       const mobileStyles = await page.locator('.site-navigation').evaluate(nav => {
@@ -169,23 +165,23 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
           };
         };
         return {
-          memorial: measure(nav.querySelector('.site-navigation-link-memorial')),
+          about: measure(nav.querySelector('a.site-navigation-link[href="/about"]')),
           course: measure(nav.querySelector('a[href="/course"]')),
         };
       });
-      assert.equal(mobileStyles.memorial.background, 'rgba(0, 0, 0, 0)', 'Inactive mobile memorial row must not have a filled card');
-      assert.equal(mobileStyles.memorial.border, mobileStyles.course.border);
-      assert.notEqual(mobileStyles.memorial.color, mobileStyles.course.color);
-      assert.ok(Math.abs(mobileStyles.memorial.titleRight - mobileStyles.course.titleRight) <= 1, 'Mobile memorial title must align with other rows');
-      assert.ok(Math.abs(mobileStyles.memorial.descriptionLeft - mobileStyles.course.descriptionLeft) <= 1, 'Mobile memorial description must align with other rows');
-      assert.equal(mobileStyles.memorial.separator, mobileStyles.course.separator);
+      assert.equal(mobileStyles.about.background, 'rgba(0, 0, 0, 0)', 'Inactive mobile About row must not have a filled card');
+      assert.equal(mobileStyles.about.border, mobileStyles.course.border);
+      assert.equal(mobileStyles.about.color, mobileStyles.course.color);
+      assert.ok(Math.abs(mobileStyles.about.titleRight - mobileStyles.course.titleRight) <= 1, 'Mobile About title must align with other rows');
+      assert.ok(Math.abs(mobileStyles.about.descriptionLeft - mobileStyles.course.descriptionLeft) <= 1, 'Mobile About description must align with other rows');
+      assert.equal(mobileStyles.about.separator, mobileStyles.course.separator);
     }
-    await mobileMemorialLink.click();
-    await page.waitForURL(url => ['/memorial', '/memorial/'].includes(url.pathname));
+    await mobileAboutLink.click();
+    await page.waitForURL(url => url.pathname === '/about');
     await page.getByRole('button', { name: 'باز کردن منوی اصلی' }).click();
-    await mobileMemorialLink.waitFor({ state: 'visible' });
-    assert.equal(await mobileMemorialLink.getAttribute('aria-current'), 'page');
-    assert.notEqual(await mobileMemorialLink.evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0)', 'Active memorial destination must remain highlighted');
+    await mobileAboutLink.waitFor({ state: 'visible' });
+    assert.equal(await mobileAboutLink.getAttribute('aria-current'), 'page');
+    assert.notEqual(await mobileAboutLink.evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0)', 'Active About destination must remain highlighted');
     assert.deepEqual(errors, []);
     console.log('PASS memorial visual consistency, About copy and preserved offline/data sections');
     console.log('PASS memorial flags, centered justification and responsive layout');

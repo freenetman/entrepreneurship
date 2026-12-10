@@ -245,16 +245,19 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await page.locator('main a[href="/workbook/W-01-01"]').count(), 0);
     assert.equal(await page.locator('.atlas-learning-tools').count(), 0, 'The duplicate course navigation block must be removed');
     assert.equal(await page.locator('main a[href="/course"]').count(), 1, 'Home must have one shared course-details action');
-    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 2, 'The hero must offer start and continue actions');
+    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 1, 'The hero must offer only the start action');
     assert.equal(await page.getByRole('link', { name: 'شروع کن!', exact: true }).getAttribute('href'), '/course/chapter-01');
-    assert.equal(await page.getByRole('link', { name: 'ادامه بده!', exact: true }).getAttribute('href'), '/my-learning');
+    assert.equal(await page.locator('.atlas-hero a[href="/my-learning"]').count(), 0, 'The hero must not duplicate the progress navigation');
     assert.match(await page.locator('.atlas-hero .discovery-intro').innerText(), /همراه با مثال و تمرین\. بدون نیاز به ثبت‌نام\.$/);
     assert.equal(await page.locator('.atlas-access-note').count(), 0);
     assert.equal(await page.locator('#route-title').innerText(), 'مسیر یادگیری با ۴ گام در ۱۶ فصل!');
     assert.equal(await page.locator('.site-navigation a[aria-current="page"]').count(), 1);
     assert.equal(await page.locator('.site-navigation a[href="/"]').getAttribute('aria-current'), 'page');
     assert.equal(await page.locator('.site-navigation a[href="/course"]').getAttribute('aria-current'), null, 'Home must not be presented as the course page');
-    assert.equal(await page.locator('.site-navigation a[href="/about"]').count(), 0);
+    assert.equal(await page.locator('.site-navigation a[href="/about"]').count(), 1);
+    assert.equal(await page.locator('.site-navigation a[href^="/memorial"]').count(), 0);
+    assert.equal(await page.locator('.site-footer a[href="/library#glossary"]').count(), 0);
+    assert.equal(await page.locator('.site-footer a[href^="/memorial"]').count(), 1);
     assert.equal(await page.locator('.site-footer a[href="/about"]').count(), 1, 'About remains reachable in the footer');
     await assertHomeCards(page, 'Desktop home');
     await assertHomeGrid(page, 1440, 'Desktop home');
@@ -291,7 +294,7 @@ async function testReadingExperience(page, base, screenshotDir) {
       { pathname: '/workbook', label: 'دفتر تمرین' },
       { pathname: '/library', label: 'کتابخانه' },
       { pathname: '/my-learning', label: 'پیشرفت من' },
-      { pathname: '/memorial', label: 'یادبود' },
+      { pathname: '/about', label: 'درباره' },
     ];
     for (const { pathname, label } of destinations) {
       const link = mainNav.getByRole('link', { name: new RegExp(`^${label}`) });

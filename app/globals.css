@@ -129,3 +129,7 @@ a { text-underline-offset: 0.22em; }
 
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 button, summary, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+
+.analytics-consent-dialog { position: fixed; inset: 0; margin: auto; width: min(32rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.4rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--card); color: var(--foreground); }
+.analytics-consent-dialog::backdrop { background: rgb(0 0 0 / .48); }
+.analytics-consent-dialog:not([open]) { display: none; }
