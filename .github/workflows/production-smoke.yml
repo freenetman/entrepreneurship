@@ -1,0 +1,29 @@
+name: Production deployment smoke
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment-smoke
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    # Successful production deployments only; manual Hostinger releases can
+    # run this workflow explicitly after the panel reports success.
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment_status.environment_url == 'https://iran-karafarin.com')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify live production
+        run: node scripts/check-production-deployment.mjs
