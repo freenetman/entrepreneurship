@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { trapDialogTab } from '@/lib/dialog-focus';
 import { PUBLIC_SITE_ORIGIN } from '@/lib/site-origin';
 import { ANALYTICS_CONFIG_PATH, ANALYTICS_CONSENT_KEY, analyticsPath, analyticsReferrer, measurementId } from '@/lib/analytics-policy';
 
@@ -38,6 +39,10 @@ export function Analytics() {
   const [consent, setConsent] = useState<Consent>(null);
   const [online, setOnline] = useState(false);
   const [settings, setSettings] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const footerTrigger = useRef<HTMLButtonElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const prompted = useRef(false);
   const initialized = useRef(false);
   const lastPath = useRef<string | null>(null);
   const previousPath = useRef<string | null>(null);
@@ -144,6 +149,30 @@ export function Analytics() {
     };
   }, [id, path, online, consent]);
 
+  // Ask only on eligible, configured production pages, and never stack modals.
+  useEffect(() => {
+    if (!id || !path || !online || consent !== null || prompted.current) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const suggest = () => {
+      if (readConsent() !== null || prompted.current || !dialog.current) return;
+      if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') ||
+          document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) {
+        timer = setTimeout(suggest, 1000);
+        return;
+      }
+      if (typeof dialog.current.showModal !== 'function') return;
+      previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      dialog.current.showModal();
+      prompted.current = true;
+    };
+    timer = setTimeout(suggest, 600);
+    return () => clearTimeout(timer);
+  }, [id, path, online, consent]);
+
+  useEffect(() => {
+    if (!path || consent !== null) dialog.current?.close();
+  }, [path, consent]);
+
   function choose(next: Exclude<Consent, null>) {
     if (next === 'denied' && id) {
       disable(id);
@@ -152,17 +181,37 @@ export function Analytics() {
     try { localStorage.setItem(ANALYTICS_CONSENT_KEY, next); } catch { /* No persistent storage available. */ }
     setConsent(next);
     setSettings(false);
+    dialog.current?.close();
   }
 
   if (!id || !path) return null;
   const showChoice = consent === null || settings;
+  const explanation = 'با اجازه‌ی شما، Google Analytics برای سنجش استفاده از دوره فعال می‌شود و ممکن است کوکی و اطلاعات مرورگر و بازدید را پردازش کند. پاسخ تمرین‌ها، یادداشت‌ها و داده‌های شخصی یادگیری ارسال نمی‌شوند. رد کردن هیچ محدودیتی در استفاده از دوره ایجاد نمی‌کند.';
   return (
     <section aria-label="تنظیمات آمار بازدید" className="mx-auto max-w-5xl px-4 py-2 sm:px-6">
+      <dialog ref={dialog} className="analytics-consent-dialog" aria-labelledby="analytics-consent-title" aria-describedby="analytics-consent-description"
+        onKeyDown={trapDialogTab}
+        onCancel={event => { event.preventDefault(); choose('denied'); }}
+        onClose={() => {
+          if (document.querySelector('dialog[open]')) return;
+          const target = previousFocus.current;
+          if (target?.isConnected && target !== document.body && target.getClientRects().length) target.focus({ preventScroll: true });
+          else footerTrigger.current?.focus({ preventScroll: true });
+          previousFocus.current = null;
+        }}>
+        <h2 id="analytics-consent-title" className="text-lg font-bold">آمار بازدید (اختیاری)</h2>
+        <p id="analytics-consent-description" className="mt-3 text-sm leading-7 text-muted-foreground">{explanation}</p>
+        <a href="https://policies.google.com/technologies/partner-sites?hl=fa" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-primary underline">نحوه‌ی استفاده‌ی گوگل از داده‌ها</a>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <button type="button" className="min-h-11 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-secondary" onClick={() => choose('denied')}>رد کردن</button>
+          <button type="button" className="min-h-11 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-secondary" onClick={() => choose('granted')}>موافقت با آمار بازدید</button>
+        </div>
+      </dialog>
       {showChoice ? (
         <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 text-sm sm:flex-row sm:items-center">
           <div className="flex-1 space-y-1">
             <p className="font-bold text-foreground">آمار بازدید (اختیاری)</p>
-            <p className="leading-7 text-muted-foreground">با اجازه‌ی شما، Google Analytics برای سنجش استفاده از دوره فعال می‌شود و ممکن است کوکی و اطلاعات مرورگر و بازدید را پردازش کند. پاسخ تمرین‌ها، یادداشت‌ها و داده‌های شخصی یادگیری ارسال نمی‌شوند. رد کردن هیچ محدودیتی در استفاده از دوره ایجاد نمی‌کند.</p>
+            <p className="leading-7 text-muted-foreground">{explanation}</p>
             <a href="https://policies.google.com/technologies/partner-sites?hl=fa" target="_blank" rel="noopener noreferrer" className="text-primary underline">نحوه‌ی استفاده‌ی گوگل از داده‌ها</a>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -170,7 +219,7 @@ export function Analytics() {
             <button type="button" className="min-h-11 rounded-lg border border-border px-4 font-medium text-foreground hover:bg-secondary" onClick={() => choose('granted')}>موافقت با آمار بازدید</button>
           </div>
         </div>
-      ) : <button type="button" className="min-h-11 text-sm text-muted-foreground underline underline-offset-4" onClick={() => setSettings(true)}>تنظیمات حریم خصوصی و آمار بازدید</button>}
+      ) : <button ref={footerTrigger} type="button" className="min-h-11 text-sm text-muted-foreground underline underline-offset-4" onClick={() => setSettings(true)}>تنظیمات حریم خصوصی و آمار بازدید</button>}
     </section>
   );
 }
