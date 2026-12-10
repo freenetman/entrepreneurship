@@ -64,7 +64,7 @@ export function LearningDashboard({ chapters }: { chapters: LearningChapterMeta[
       <p>خواندن داده‌های یادگیری در این مرورگر ممکن نشد. مطالعه‌ی دوره همچنان در دسترس است.</p>
       <div className="learning-error-actions">
         <button type="button" className="learning-action learning-action-primary" onClick={() => { setLoading(true); setAttempt(value => value + 1); }}>دوباره تلاش کن</button>
-        <Link href="/course" className="learning-action">رفتن به درس‌ها</Link>
+        <Link href="/#learning-path" className="learning-action">رفتن به درس‌ها</Link>
       </div>
       <LearningDataNotice />
     </div>
@@ -83,7 +83,7 @@ export function LearningDashboard({ chapters }: { chapters: LearningChapterMeta[
           <p>{resume ? `${resume.hasHistory ? 'ادامه از' : 'شروع با'}: ${resume.unitTitle}` : exercises.remaining ? `${fa(exercises.remaining)} تمرین باقی مانده؛ آموخته‌هایتان را به کار ببندید.` : 'می‌توانید درس‌ها و پاسخ تمرین‌ها را مرور کنید.'}</p>
         </div>
         <div className="learning-resume-actions">
-          <Link className="learning-action learning-action-primary learning-resume-link" href={resume?.href ?? '/course'}>{resume ? resume.hasHistory ? 'ادامه بده!' : 'شروع کن!' : 'مرور درس‌ها'}<span aria-hidden="true">←</span></Link>
+          <Link className="learning-action learning-action-primary learning-resume-link" href={resume?.href ?? '/#learning-path'}>{resume ? resume.hasHistory ? 'ادامه بده!' : 'شروع کن!' : 'مرور درس‌ها'}<span aria-hidden="true">←</span></Link>
           {practice && <Link className="learning-action learning-resume-practice" href={practice.href}>{exercises.inProgress > 0 ? 'ادامه‌ی تمرین' : 'برو سراغ تمرین'}<span aria-hidden="true">←</span></Link>}
         </div>
       </section>

@@ -14,10 +14,10 @@ export const metadata: Metadata = pageMetadata({
 
 const learningSteps = [
   {
-    href: '/course',
+    href: '/#learning-path',
     number: '۱',
     action: 'بخوانید',
-    label: 'مسیر دوره',
+    label: 'فصل‌های دوره',
     icon: 'book',
     description: 'از فصل اول شروع کنید یا فصلی را انتخاب کنید که به مسئله‌ی امروزتان مربوط است.',
   },
@@ -33,7 +33,7 @@ const learningSteps = [
     href: '/my-learning',
     number: '۳',
     action: 'ادامه دهید',
-    label: 'پیشرفت من',
+    label: 'مسیر من',
     icon: 'progress',
     description: 'بخش‌های خوانده‌شده و تمرین‌های تکمیل‌شده را ببینید و یادگیری را ادامه دهید.',
   },

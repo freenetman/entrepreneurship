@@ -9,7 +9,7 @@ import { siteNextConfig } from '../lib/next-site-config';
 const publicOrigin = 'https://iran-karafarin.com';
 const manifest = getManifest();
 const publicPaths = [
-  '/', '/course', '/workbook', '/library', '/about', '/memorial',
+  '/', '/workbook', '/library', '/about', '/memorial',
   ...manifest.chapters.map(chapter => '/course/' + chapter.slug),
   ...manifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
 ];
@@ -59,9 +59,12 @@ async function main() {
         header.key.toLowerCase() === 'x-robots-tag' && /\bnoindex\b/i.test(header.value)));
       assert.equal(blanketNoindex, !isPublic, 'Production HTML/assets must not inherit the preview-wide noindex header');
       const redirects = await settings.redirects?.() ?? [];
-      assert.ok(redirects.every(rule => new URL(rule.destination).origin === origin), 'No build may redirect visitors to a different environment');
+      assert.ok(redirects.every(rule => new URL(rule.destination, origin).origin === origin), 'No build may redirect visitors to a different environment');
+      const courseRedirect = redirects.find(rule => rule.source === '/course');
+      assert.ok(courseRedirect?.permanent, 'The removed course landing needs a permanent redirect');
+      assert.equal(new URL(courseRedirect.destination, origin).pathname, '/', 'Old course links must reach the home timeline');
       if (origin.startsWith('http:')) {
-        assert.equal(redirects.length, 0, 'Local development must not be forced onto another origin');
+        assert.deepEqual(redirects, [courseRedirect], 'Local development must retain only the same-origin course redirect');
       } else {
         assert.ok(redirects.some(rule => rule.permanent && rule.source === '/:path*' && rule.destination === origin + '/:path*'
           && rule.has?.some(condition => condition.type === 'header' && condition.key === 'x-forwarded-proto' && condition.value === 'http')));

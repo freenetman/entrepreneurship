@@ -1,7 +1,7 @@
 .learning-atlas { min-width: 0; }
 /* A station fragment is a destination, not an animated in-page tour. Avoid
-   competing native and hydrated scrolls when arriving from the home cards. */
-html:has(.learning-atlas--course .learning-stage:target) { scroll-behavior: auto; }
+   competing native and hydrated scrolls when arriving from a chapter link. */
+html:has(.learning-atlas--timeline .learning-stage:target) { scroll-behavior: auto; }
 .learning-stages { --timeline-gutter: 4rem; --timeline-marker: 2.75rem; --timeline-center: 2.75rem; list-style: none; margin: 0; padding: 0; padding-inline-start: var(--timeline-gutter); }
 .learning-stage-item { position: relative; min-width: 0; padding-bottom: 1rem; }
 .learning-stage-item:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: calc(var(--timeline-gutter) * -1 + var(--timeline-marker) / 2 - 1px); inset-block-start: var(--timeline-center); bottom: calc(var(--timeline-center) * -1); width: 2px; background: var(--border); pointer-events: none; }
@@ -67,59 +67,4 @@ html:has(.learning-atlas--course .learning-stage:target) { scroll-behavior: auto
   .learning-stage-content { display: block !important; }
   .learning-stage::details-content { content-visibility: visible; }
   .learning-stage-toggle, .learning-chapter-arrow { display: none; }
-}
-
-/* Home is a compact, server-rendered overview, not a second course index. */
-.learning-home-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.learning-home-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: .65rem;
-  background: var(--card);
-  scroll-margin-top: .5rem;
-}
-.learning-home-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  align-items: start;
-  gap: .2rem .75rem;
-  padding: .85rem 1.15rem;
-  border-block-end: 1px solid var(--border);
-  border-start-start-radius: .6rem;
-  border-start-end-radius: .6rem;
-  background: var(--stage-tint);
-}
-.learning-home-step { display: inline-flex; align-items: center; justify-self: end; gap: .4rem; margin: .2rem 0 0; color: var(--stage-accent); font-size: .8125rem; font-weight: 650; line-height: 1.8; white-space: nowrap; }
-.learning-home-step svg { flex-shrink: 0; width: 1.25rem; height: 1.25rem; }
-.learning-home-title { min-width: 0; margin: 0; font-size: 1.125rem; font-weight: 750; line-height: 1.75; overflow-wrap: anywhere; }
-.learning-home-question { grid-column: 1 / -1; margin: 0; color: var(--muted-foreground); font-size: .875rem; line-height: 1.9; }
-.learning-home-chapters { display: flex; flex-direction: column; flex: 1; list-style: none; margin: 0; padding: .15rem 1.15rem .4rem; }
-.learning-home-chapters > li { flex: 1; }
-.learning-home-chapters > li + li { border-block-start: 1px solid var(--border); }
-.learning-home-chapter-link { display: flex; gap: .75rem; align-items: baseline; min-height: 44px; height: 100%; padding-block: .65rem; border-radius: .2rem; }
-.learning-home-number { flex: 0 0 3rem; color: var(--muted-foreground); font-size: .8125rem; line-height: 1.8; }
-.learning-home-chapter-title { min-width: 0; font-size: .9375rem; font-weight: 600; line-height: 1.85; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--stage-border); text-underline-offset: .25em; border-radius: .2rem; }
-.learning-home-chapter-link:hover .learning-home-chapter-title { color: var(--stage-accent); text-decoration-color: currentColor; }
-
-@media (max-width: 719px) {
-  .learning-home-grid { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
-  .learning-home-header { padding: .75rem .85rem; }
-  .learning-home-title { font-size: 1rem; }
-  .learning-home-step { margin-top: .15rem; gap: .3rem; font-size: .75rem; }
-  .learning-home-step svg { width: 1.125rem; height: 1.125rem; }
-  .learning-home-chapters { padding-inline: .85rem; }
-  .learning-home-chapter-link { gap: .5rem; }
-}
-
-@media print {
-  .learning-home-card { break-inside: avoid; }
 }

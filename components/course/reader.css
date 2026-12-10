@@ -106,7 +106,9 @@
 .reader-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: .8rem; margin-bottom: 1rem; }
 .reader-dialog-heading h2 { font-size: 1.1rem; font-weight: 700; }
 .reader-dialog-heading button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; background: var(--secondary); border-radius: .35rem; }
-.reader-dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 2.5rem; padding: .65rem 1rem max(.65rem, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); }
+/* Stay within the lesson on every screen size. The reader ends before the
+   workbook, sources and footer, so these controls leave the viewport with it. */
+.reader-dock { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 2.5rem; padding: .65rem 1rem max(.65rem, env(safe-area-inset-bottom)); margin-top: .75rem; background: var(--card); border-top: 1px solid var(--border); }
 .reader-dock > button, .reader-dock > a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 7.5rem; border: 1px solid var(--border); border-radius: .35rem; padding: .5rem 1rem; cursor: pointer; font-size: .875rem; }
 .reader-dock > button:disabled { opacity: .4; cursor: default; }
 .reader-dock > span { font-size: .875rem; color: var(--muted-foreground); }
@@ -167,9 +169,7 @@
   .reader-completion { flex-direction: column; align-items: stretch; }
   .reader-completion p { font-size: 1rem; }
   .reader-complete-button { width: 100%; }
-  /* The bottom navigation stays reachable while reading, but leaves with its reader
-     instead of covering the chapter's exercises, sources, chapter links and footer. */
-  .reader-dock { position: sticky; inset-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding-inline: .8rem; margin: .75rem -1rem 0; }
+  .reader-dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding-inline: .8rem; margin: .75rem -1rem 0; }
   .reader-dock > button, .reader-dock > a { min-width: 0; padding: .5rem .3rem; font-size: .8125rem; text-align: center; white-space: normal; overflow-wrap: anywhere; }
   .reader-dock > span { min-width: 0; font-size: .75rem; text-align: center; overflow-wrap: anywhere; }
   .chapter-extras { margin-top: .5rem; padding-block: .5rem; }

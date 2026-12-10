@@ -15,7 +15,8 @@ export const siteNextConfig: NextConfig = {
   },
   async redirects() {
     const origin = getSiteOrigin();
-    if (!origin.startsWith('https://')) return [];
+    const courseIndexRedirect = { source: '/course', destination: '/', permanent: true };
+    if (!origin.startsWith('https://')) return [courseIndexRedirect];
 
     return [...(isPublicSearchSite(origin) ? [{
       source: '/:path*',
@@ -27,6 +28,6 @@ export const siteNextConfig: NextConfig = {
       has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
       destination: `${origin}/:path*`,
       permanent: true,
-    }];
+    }, courseIndexRedirect];
   },
 };

@@ -22,7 +22,7 @@ function Block({ block, caption, references, chapterId }: BlockProps) {
       return <figure className="content-figure"><img src={block.src} alt={alt} loading="lazy" /><figcaption>{caption && <span>{text(caption)}</span>}<FigureZoom src={block.src} alt={alt} /></figcaption></figure>;
     }
     case 'paragraph': {
-      if (block.text?.trim() === 'بازگشت به فهرست') return <Link className="content-back-link" href="/course">فهرست فصل‌های دوره</Link>;
+      if (block.text?.trim() === 'بازگشت به فهرست') return <Link className="content-back-link" href="/#learning-path">فهرست فصل‌های دوره</Link>;
       const callout = splitCalloutText(block.text ?? '');
       if (callout) return <aside className={`learning-callout callout-${callout.tone}`}><p className="callout-label"><CalloutIcon tone={callout.tone} />{callout.label}</p><p>{text(callout.text)}</p></aside>;
       return <p>{text(block.text)}</p>;

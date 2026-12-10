@@ -54,7 +54,6 @@ export function SiteFooter() {
           <Link href="/library">کتابخانه</Link>
           <Link href="/about">درباره</Link>
           <Link href="/memorial/">یادبود</Link>
-          <a href="https://github.com/freenetman/entrepreneurship" rel="noreferrer">مخزن پروژه</a>
         </nav>
       </div>
     </footer>

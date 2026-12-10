@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { trapDialogTab } from '@/lib/dialog-focus';
 import { PUBLIC_SITE_ORIGIN } from '@/lib/site-origin';
 import { ANALYTICS_CONFIG_PATH, ANALYTICS_CONSENT_KEY, analyticsPath, analyticsReferrer, measurementId } from '@/lib/analytics-policy';
+import { setAnalyticsPromptPending } from '@/lib/prompt-priority';
 
 type Consent = 'granted' | 'denied' | null;
 type GoogleWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void } & Record<string, unknown>;
@@ -36,6 +37,7 @@ export function Analytics() {
   const pathname = usePathname();
   const path = analyticsPath(pathname ?? '');
   const [id, setId] = useState<string | null>(null);
+  const [configResolved, setConfigResolved] = useState(false);
   const [consent, setConsent] = useState<Consent>(null);
   const [online, setOnline] = useState(false);
   const [settings, setSettings] = useState(false);
@@ -75,6 +77,7 @@ export function Analytics() {
   useEffect(() => {
     if (!online || location.origin !== PUBLIC_SITE_ORIGIN || id) return;
     const controller = new AbortController();
+    setConfigResolved(false);
     fetch(ANALYTICS_CONFIG_PATH, { cache: 'no-store', signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
       .then(config => {
@@ -82,9 +85,16 @@ export function Analytics() {
         const valid = measurementId(typeof config?.measurementId === 'string' ? config.measurementId : undefined, location.origin);
         if (valid) { currentId.current = valid; disable(valid); setId(valid); }
       })
-      .catch(() => { /* Measurement must not affect learning or offline use. */ });
+      .catch(() => { /* Measurement must not affect learning or offline use. */ })
+      .finally(() => { if (!controller.signal.aborted) setConfigResolved(true); });
     return () => controller.abort();
   }, [online, id]);
+
+  useEffect(() => {
+    setAnalyticsPromptPending(location.origin === PUBLIC_SITE_ORIGIN && Boolean(path) && online
+      && consent === null && (!configResolved || Boolean(id)));
+    return () => setAnalyticsPromptPending(false);
+  }, [path, online, consent, id, configResolved]);
 
   useEffect(() => {
     if (!id) return;
@@ -152,7 +162,7 @@ export function Analytics() {
   // Ask only on eligible, configured production pages, and never stack modals.
   useEffect(() => {
     if (!id || !path || !online || consent !== null || prompted.current) return;
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const suggest = () => {
       if (readConsent() !== null || prompted.current || !dialog.current) return;
       if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') ||
@@ -165,7 +175,7 @@ export function Analytics() {
       dialog.current.showModal();
       prompted.current = true;
     };
-    timer = setTimeout(suggest, 600);
+    suggest();
     return () => clearTimeout(timer);
   }, [id, path, online, consent]);
 

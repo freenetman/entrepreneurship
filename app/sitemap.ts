@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: `${siteUrl}/`, changeFrequency: 'monthly', priority: 1 },
-    { url: `${siteUrl}/course`, changeFrequency: 'monthly', priority: 0.9 },
     ...chapters.map((ch) => ({
       url: `${siteUrl}/course/${ch.slug}`,
       changeFrequency: 'monthly' as const,
