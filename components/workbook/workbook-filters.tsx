@@ -5,22 +5,32 @@ import { useEffect, useState } from 'react';
 import type { ChapterMeta } from '@/lib/types';
 import { readableTitle, toPersianNumber } from '@/lib/reading-units';
 import { learningStations } from '@/lib/learning-route';
-import { normalizeWorkbookStatusFilter } from '@/lib/workbook-summary';
+import { normalizeWorkbookStatusFilter, type WorkbookSummary } from '@/lib/workbook-summary';
+import { DiscoveryIcon } from '@/components/site';
+
+const steps = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'];
 
 interface Props {
   chapters: ChapterMeta[];
+  summary: WorkbookSummary;
+  onStageChange: (stage: string) => void;
   total: number;
   filtered: number | null;
   progressReady: boolean;
 }
 
-export function WorkbookFilters({ chapters, total, filtered, progressReady }: Props) {
+export function WorkbookFilters({ chapters, total, filtered, progressReady, summary, onStageChange }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const category = searchParams.get('category') ?? '';
   const stage = learningStations.find(item => item.id === searchParams.get('stage'));
   const selectedChapter = chapters.find(item => String(item.id) === searchParams.get('chapter') && (!stage || item.id >= stage.first && item.id <= stage.last));
   const chapter = selectedChapter ? String(selectedChapter.id) : '';
+  const activeStage = stage?.id ?? '';
+  const ready = progressReady;
+  const fa = toPersianNumber;
+  const count = (value: number) => ready ? fa(value) : '—';
+  const selectionLabel = selectedChapter ? `فصل ${fa(selectedChapter.id)}` : stage ? steps[learningStations.indexOf(stage)] : 'همه‌ی گام‌ها و فصل‌ها';
   const q = searchParams.get('q') ?? '';
   const status = normalizeWorkbookStatusFilter(searchParams.get('status'));
   const [searchInput, setSearchInput] = useState(q);
@@ -72,6 +82,19 @@ export function WorkbookFilters({ chapters, total, filtered, progressReady }: Pr
 
   return (
     <section className="workbook-filter-panel" aria-label="انتخاب تمرین">
+      <details className="workbook-scope-details">
+        <summary><span className="workbook-search-summary-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>انتخاب گام و فصل</span><span className="workbook-search-summary-state"><span>{selectionLabel}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 7.5 5 5 5-5" strokeWidth="1.5" /></svg></span></summary>
+        <div className="workbook-search-content workbook-scope-content">
+    <div className="workbook-stages-heading"><h2>تمرین‌های کدام گام؟</h2><button type="button" onClick={() => onStageChange('')} aria-pressed={!activeStage}>همه‌ی گام‌ها</button></div>
+    <div className="workbook-stage-grid" role="group" aria-label="انتخاب گام یادگیری">
+      {summary.stages.map(({ station: item, totals: stageTotals }, index) => <button key={item.id} type="button" className="workbook-stage-button" data-learning-stage={item.id} aria-pressed={activeStage === item.id} onClick={() => onStageChange(activeStage === item.id ? '' : item.id)}>
+        <span className="workbook-stage-top"><span>{steps[index]}</span><DiscoveryIcon name={item.id} /></span>
+        <span className="workbook-stage-title">{item.title}</span>
+        <span className="workbook-stage-range">فصل {fa(item.first)} تا {fa(item.last)}</span>
+        <span className="workbook-stage-progress"><span data-workbook-stage-complete>{count(stageTotals.completed)}</span> از <span data-workbook-stage-total>{fa(stageTotals.total)}</span> تمرین تکمیل‌شده</span>
+        <span className="workbook-stage-track" aria-hidden="true"><span style={{ width: `${ready && stageTotals.total ? stageTotals.completed / stageTotals.total * 100 : 0}%` }} /></span>
+      </button>)}
+    </div>
       <div className="workbook-chapter-selector" aria-labelledby="workbook-chapter-selector-title">
         <div className="workbook-chapter-selector-heading">
           <div><h2 id="workbook-chapter-selector-title">فصل موردنظرتان را انتخاب کنید</h2><p aria-live="polite">{selectedChapter ? `فصل ${toPersianNumber(selectedChapter.id)} | ${readableTitle(selectedChapter.title)}` : stage ? `همه‌ی فصل‌های ${stage.title}` : 'تمرین‌های همه‌ی فصل‌ها نمایش داده می‌شوند.'}</p></div>
@@ -90,6 +113,8 @@ export function WorkbookFilters({ chapters, total, filtered, progressReady }: Pr
           })}
         </div>
       </div>
+        </div>
+      </details>
       <details className="workbook-search-details" open={filtersOpen} onToggle={event => setFiltersOpen(event.currentTarget.open)}>
         <summary><span className="workbook-search-summary-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2" fill="var(--card)" /><circle cx="15" cy="17" r="2" fill="var(--card)" /></svg>جستجو و فیلترهای بیشتر</span><span className="workbook-search-summary-state">{activeExtraFilters > 0 && <span>{toPersianNumber(activeExtraFilters)} فیلتر فعال</span>}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 7.5 5 5 5-5" strokeWidth="1.5" /></svg></span></summary>
         <div className="workbook-search-content">

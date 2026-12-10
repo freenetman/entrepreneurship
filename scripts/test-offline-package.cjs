@@ -322,6 +322,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.waitForFunction(first => document.querySelector('a[data-workbook-card]')?.getAttribute('href') === first, firstWorksheet);
     await page.goForward();
     await page.waitForURL(url => url.searchParams.get('page') === '2');
+    await page.locator('.workbook-scope-details > summary').click();
     await page.locator(`[data-workbook-chapter="${lateWorksheet.chapterId}"]`).click();
     await page.waitForURL(url => url.searchParams.get('chapter') === String(lateWorksheet.chapterId) && !url.searchParams.has('page'));
     await page.waitForFunction(chapterId => {

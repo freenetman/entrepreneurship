@@ -209,6 +209,7 @@ async function stopTestOrigin(base, serverPid) {
  assert.equal(await page.locator('a[data-workbook-card]').count(),12);
  await page.getByRole('button',{name:'صفحه بعدی',exact:true}).click();
  await page.waitForURL(url=>url.searchParams.get('page')==='2');
+ await page.locator('.workbook-scope-details > summary').click();
  await page.locator('[data-workbook-chapter="1"]').click();
  await page.waitForURL(url=>url.searchParams.get('chapter')==='1'&&!url.searchParams.has('page'));
  await page.waitForFunction(()=>document.querySelectorAll('a[data-workbook-card]').length===9);
