@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 
 const tabs = [
   { id: 'glossary', label: 'واژه‌نامه' },
@@ -50,6 +50,10 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
     const sync = () => {
       const next = requestedTab();
       rememberOutgoingFocus(next);
+      // Move focus out of the outgoing panel before React hides it. Native
+      // history restoration can otherwise leave focus inside a hidden section
+      // until the next animation frame (and briefly break keyboard navigation).
+      if (restoreTabFocus.current === next) tabRefs.current[next]?.focus({ preventScroll: true });
       scrollFromLocation.current = true;
       setActive(next);
       setEnhanced(true);
@@ -61,13 +65,17 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
     return () => { window.removeEventListener('popstate', sync); window.removeEventListener('hashchange', sync); };
   }, []);
 
+  useLayoutEffect(() => {
+    if (!enhanced) return;
+    if (restoreTabFocus.current === active) {
+      tabRefs.current[active]?.focus({ preventScroll: true });
+      restoreTabFocus.current = null;
+    }
+  }, [enhanced, locationRevision, active]);
+
   useEffect(() => {
     if (!enhanced) return;
     const frame = requestAnimationFrame(() => {
-      if (restoreTabFocus.current === active) {
-        tabRefs.current[active]?.focus({ preventScroll: true });
-        restoreTabFocus.current = null;
-      }
       // Location links may point into a panel that was hidden before this render.
       let anchor = window.location.hash.slice(1);
       try { anchor = decodeURIComponent(anchor); } catch { return; }
