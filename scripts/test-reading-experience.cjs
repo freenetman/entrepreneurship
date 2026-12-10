@@ -245,9 +245,9 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await page.locator('main a[href="/workbook/W-01-01"]').count(), 0);
     assert.equal(await page.locator('.atlas-learning-tools').count(), 0, 'The duplicate course navigation block must be removed');
     assert.equal(await page.locator('main a[href="/course"]').count(), 1, 'Home must have one shared course-details action');
-    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 2, 'The hero must offer start and continue actions');
+    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 1, 'The hero must offer only the start action');
     assert.equal(await page.getByRole('link', { name: 'شروع کن!', exact: true }).getAttribute('href'), '/course/chapter-01');
-    assert.equal(await page.getByRole('link', { name: 'ادامه بده!', exact: true }).getAttribute('href'), '/my-learning');
+    assert.equal(await page.locator('.atlas-hero a[href="/my-learning"]').count(), 0, 'The hero must not duplicate the progress navigation');
     assert.match(await page.locator('.atlas-hero .discovery-intro').innerText(), /همراه با مثال و تمرین\. بدون نیاز به ثبت‌نام\.$/);
     assert.equal(await page.locator('.atlas-access-note').count(), 0);
     assert.equal(await page.locator('#route-title').innerText(), 'مسیر یادگیری با ۴ گام در ۱۶ فصل!');
