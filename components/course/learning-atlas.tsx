@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import Link from 'next/link';
+import { DiscoveryIcon } from '@/components/site';
 import { getAllChapterMetas } from '@/lib/content';
 import { learningStations } from '@/lib/learning-route';
 import { getChapterSeo } from '@/lib/seo-copy';
@@ -18,13 +19,13 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
 
   if (variant === 'home') {
     return (
-      <nav className={`learning-atlas learning-atlas--home ${className}`} aria-label="فصل‌های دوره به ترتیب یادگیری">
+      <div className={`learning-atlas learning-atlas--home ${className}`}>
         <ol className="learning-home-grid">
           {learningStations.map((station, index) => (
-            <li key={station.id} id={station.id} className="learning-home-card">
+            <li key={station.id} id={station.id} className="learning-home-card" data-learning-stage={station.id}>
               <header className="learning-home-header">
-                <p className="learning-home-step">{steps[index]}</p>
                 <h3 className="learning-home-title">{station.title}</h3>
+                <p className="learning-home-step"><DiscoveryIcon name={station.id} /><span>{steps[index]}</span></p>
                 <p className="learning-home-question">{station.question}</p>
               </header>
               <ol className="learning-home-chapters" start={station.first} aria-label={`فصل‌های ${station.title}`}>
@@ -35,19 +36,10 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
                   </li>
                 ))}
               </ol>
-              <Link
-                href={`/course#${station.id}`}
-                className="learning-home-stage-link"
-                aria-label={`مشاهده‌ی فصل‌های این گام: ${station.title}`}
-                prefetch={false}
-              >
-                <span>مشاهده‌ی فصل‌های این گام</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-              </Link>
             </li>
           ))}
         </ol>
-      </nav>
+      </div>
     );
   }
 
@@ -56,9 +48,10 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
       <LearningAtlasNavigation />
       <ol className="learning-stages">
         {learningStations.map((station, index) => (
-          <li key={station.id}>
-            <details id={station.id} name={groupName} className="learning-stage" open={variant === 'course' && index === 0}>
+          <li key={station.id} className="learning-stage-item">
+            <details id={station.id} name={groupName} className="learning-stage" data-learning-stage={station.id} open={variant === 'course' && index === 0}>
               <summary className="learning-stage-summary">
+                <span className="learning-stage-milestone" aria-hidden="true"><DiscoveryIcon name={station.id} /></span>
                 <Heading className="learning-stage-heading">
                   <span className="learning-stage-step">{steps[index]}</span>
                   <span className="learning-stage-title">{station.title}</span>
@@ -74,7 +67,7 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
                   {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
                     <li key={chapter.id}>
                       <Link href={`/course/${chapter.slug}`} className="learning-chapter-link" prefetch={false}>
-                        <span className="learning-chapter-number">فصل {fa(chapter.id)}</span>
+                        <span className="learning-chapter-number"><span className="sr-only">فصل </span>{fa(chapter.id)}</span>
                         <div className="learning-chapter-copy">
                           <ChapterHeading>{getChapterSeo(chapter).title}</ChapterHeading>
                           <span className="learning-chapter-meta">

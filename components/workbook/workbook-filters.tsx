@@ -4,20 +4,33 @@ import { useSearchParams, usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { ChapterMeta } from '@/lib/types';
 import { readableTitle, toPersianNumber } from '@/lib/reading-units';
+import { learningStations } from '@/lib/learning-route';
+import { normalizeWorkbookStatusFilter } from '@/lib/workbook-summary';
 
 interface Props {
   chapters: ChapterMeta[];
   total: number;
-  filtered: number;
+  filtered: number | null;
+  progressReady: boolean;
 }
 
-export function WorkbookFilters({ chapters, total, filtered }: Props) {
+export function WorkbookFilters({ chapters, total, filtered, progressReady }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const category = searchParams.get('category') ?? '';
-  const chapter = searchParams.get('chapter') ?? '';
+  const stage = learningStations.find(item => item.id === searchParams.get('stage'));
+  const selectedChapter = chapters.find(item => String(item.id) === searchParams.get('chapter') && (!stage || item.id >= stage.first && item.id <= stage.last));
+  const chapter = selectedChapter ? String(selectedChapter.id) : '';
   const q = searchParams.get('q') ?? '';
+  const status = normalizeWorkbookStatusFilter(searchParams.get('status'));
   const [searchInput, setSearchInput] = useState(q);
+  const activeExtraFilters = Number(Boolean(q)) + Number(Boolean(category)) + Number(status !== 'all');
+  const [filtersOpen, setFiltersOpen] = useState(activeExtraFilters > 0);
+
+  useEffect(() => {
+    // A linked search or browser-history restoration must expose its active controls.
+    if (q || category || status !== 'all') setFiltersOpen(true);
+  }, [q, category, status]);
 
   useEffect(() => {
     // App Router updates searchParams in a transition. An older URL render must
@@ -36,6 +49,8 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
   function update(key: string, value: string) {
     // Keep filters in the URL without requesting a server render per keystroke.
     const params = new URLSearchParams(window.location.search);
+    const currentStage = learningStations.find(item => item.id === params.get('stage'));
+    if (key === 'chapter' && value && currentStage && (Number(value) < currentStage.first || Number(value) > currentStage.last)) return;
     params.delete('page');
     if (value) params.set(key, value); else params.delete(key);
     const suffix = params.toString();
@@ -44,6 +59,7 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
 
   function resetFilters() {
     setSearchInput('');
+    setFiltersOpen(false);
     window.history.replaceState(null, '', pathname);
   }
 
@@ -56,31 +72,51 @@ export function WorkbookFilters({ chapters, total, filtered }: Props) {
 
   return (
     <section className="workbook-filter-panel" aria-label="انتخاب تمرین">
-      <div className="workbook-controls">
-        <label className="workbook-control">
-          <span>فصل موردنظر</span>
-          <span className="workbook-select">
-            <select value={chapter} onChange={event => update('chapter', event.target.value)} aria-label="فیلتر فصل">
-              <option value="">همه فصل‌ها</option>
-              {chapters.map(item => <option key={item.id} value={item.id}>فصل {toPersianNumber(item.id)} | {readableTitle(item.title)}</option>)}
-            </select>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 7.5 5 5 5-5" strokeWidth="1.5" /></svg>
-          </span>
-        </label>
-        <label className="workbook-control">
+      <div className="workbook-chapter-selector" aria-labelledby="workbook-chapter-selector-title">
+        <div className="workbook-chapter-selector-heading">
+          <div><h2 id="workbook-chapter-selector-title">فصل موردنظرتان را انتخاب کنید</h2><p aria-live="polite">{selectedChapter ? `فصل ${toPersianNumber(selectedChapter.id)} | ${readableTitle(selectedChapter.title)}` : stage ? `همه‌ی فصل‌های ${stage.title}` : 'تمرین‌های همه‌ی فصل‌ها نمایش داده می‌شوند.'}</p></div>
+          <button type="button" className="workbook-all-chapters" data-workbook-all-chapters aria-pressed={!chapter} onClick={() => update('chapter', '')}>همه فصل‌ها</button>
+        </div>
+        <div className="workbook-chapter-grid" role="group" aria-label="انتخاب فصل">
+          {learningStations.map((item, index) => {
+            const disabled = Boolean(stage && stage.id !== item.id);
+            const step = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'][index];
+            return <div key={item.id} className="workbook-chapter-cluster" role="group" aria-label={`فصل‌های ${step}`} data-learning-stage={item.id} data-disabled={disabled || undefined}>
+              <span className="workbook-chapter-group-label">{step}</span>
+              <div className="workbook-chapter-numbers">
+                {chapters.filter(value => value.id >= item.first && value.id <= item.last).map(value => <button key={value.id} type="button" className="workbook-chapter-number" data-workbook-chapter={value.id} aria-label={`فصل ${toPersianNumber(value.id)} | ${readableTitle(value.title)}`} title={readableTitle(value.title)} aria-pressed={chapter === String(value.id)} disabled={disabled} onClick={() => update('chapter', String(value.id))}>{toPersianNumber(value.id)}</button>)}
+              </div>
+            </div>;
+          })}
+        </div>
+      </div>
+      <details className="workbook-search-details" open={filtersOpen} onToggle={event => setFiltersOpen(event.currentTarget.open)}>
+        <summary><span className="workbook-search-summary-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2" fill="var(--card)" /><circle cx="15" cy="17" r="2" fill="var(--card)" /></svg>جستجو و فیلترهای بیشتر</span><span className="workbook-search-summary-state">{activeExtraFilters > 0 && <span>{toPersianNumber(activeExtraFilters)} فیلتر فعال</span>}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 7.5 5 5 5-5" strokeWidth="1.5" /></svg></span></summary>
+        <div className="workbook-search-content">
+          <div className="workbook-controls">
+        <label className="workbook-control workbook-search-control">
           <span>جستجو در تمرین‌ها</span>
           <input type="search" value={searchInput} onChange={event => {
             setSearchInput(event.target.value);
             update('q', event.target.value);
           }} placeholder="نام تمرین یا مثلاً تمرین ۱" aria-label="جستجو" />
         </label>
+        <label className="workbook-control">
+          <span>وضعیت تمرین</span>
+          <span className="workbook-select"><select value={status === 'all' ? '' : status} onChange={event => update('status', event.target.value)} aria-label="فیلتر وضعیت" disabled={!progressReady}>
+            <option value="">همه وضعیت‌ها</option><option value="new">شروع‌نشده</option><option value="started">در حال انجام</option><option value="complete">تکمیل‌شده</option>
+          </select><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 7.5 5 5 5-5" strokeWidth="1.5" /></svg></span>
+        </label>
       </div>
-      <div className="workbook-category-filters" role="group" aria-label="فیلتر دسته‌بندی">
+          <div className="workbook-category-filters" role="group" aria-label="فیلتر دسته‌بندی">
+        <span className="workbook-filter-label">نوع تمرین</span>
         {categories.map(item => <button key={item.value} type="button" aria-pressed={category === item.value} onClick={() => update('category', item.value)}>{item.label}</button>)}
-      </div>
+          </div>
+        </div>
+      </details>
       <div className="workbook-filter-summary">
-        <p role="status">{toPersianNumber(filtered)} از {toPersianNumber(total)} تمرین</p>
-        {(category || chapter || searchInput) && <button type="button" onClick={resetFilters}>پاک کردن فیلترها</button>}
+        <p role="status">{filtered === null ? 'در انتظار وضعیت ذخیره‌شده' : `${toPersianNumber(filtered)} از ${toPersianNumber(total)} تمرین`}</p>
+        {(category || chapter || searchInput || stage || status !== 'all') && <button type="button" onClick={resetFilters}>پاک کردن فیلترها</button>}
       </div>
     </section>
   );

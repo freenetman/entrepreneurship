@@ -250,8 +250,8 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       return image?.complete && image.naturalWidth > 0;
     });
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
-    await page.locator('.learning-home-card#grow .learning-home-stage-link').click();
-    await page.waitForURL(url => url.pathname === '/course' && url.hash === '#grow');
+    await page.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true }).click();
+    await page.waitForURL(url => url.pathname === '/course' && !url.hash);
     const chapterLink = page.locator(`.learning-chapter-link[href="${lateChapterPath}"]`);
     const chapterPanel = page.locator('.learning-atlas details').filter({ has: chapterLink });
     await chapterPanel.locator('summary').waitFor();
@@ -297,6 +297,19 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package');
     console.log('PASS offline search typing, query history, glossary deep links and all glossary definitions');
 
+    // The full library is part of the installed package, including its tab shell.
+    await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
+    await page.locator('#downloads #data-management').waitFor({ state: 'visible' });
+    await page.getByRole('tab', { name: 'راهنما و پیوست', exact: true }).click();
+    await page.locator('#guides .source-guide').waitFor({ state: 'visible' });
+    await page.getByRole('tab', { name: 'منابع', exact: true }).click();
+    await page.locator('#references .source-list').waitFor({ state: 'visible' });
+    await page.getByRole('tab', { name: 'واژه‌نامه', exact: true }).click();
+    await glossarySearch.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#glossary dd').count(), glossary.length);
+    assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package');
+    console.log('PASS all library tabs and data controls remain available during cold offline use');
+
     await page.goto(base + '/workbook');
     const worksheetLinks = page.locator('a[data-workbook-card]');
     await worksheetLinks.first().waitFor();
@@ -309,7 +322,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.waitForFunction(first => document.querySelector('a[data-workbook-card]')?.getAttribute('href') === first, firstWorksheet);
     await page.goForward();
     await page.waitForURL(url => url.searchParams.get('page') === '2');
-    await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).selectOption(String(lateWorksheet.chapterId));
+    await page.locator(`[data-workbook-chapter="${lateWorksheet.chapterId}"]`).click();
     await page.waitForURL(url => url.searchParams.get('chapter') === String(lateWorksheet.chapterId) && !url.searchParams.has('page'));
     await page.waitForFunction(chapterId => {
       const links = Array.from(document.querySelectorAll('a[data-workbook-card]'));
@@ -331,6 +344,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     console.log('PASS offline workbook pagination/history, unseen late worksheet and persisted completion/answers');
 
     await page.goto(base + '/my-learning');
+    await page.getByRole('button', { name: 'متوجه شدم', exact: true }).click();
     await page.getByRole('heading', { name: 'پیشرفت فصل‌ها', exact: true }).waitFor();
     await page.getByRole('link', { name: 'نصب و مدیریت داده‌ها', exact: true }).click();
     await page.waitForURL(url => url.pathname === '/about' && url.hash === '#app-and-data');

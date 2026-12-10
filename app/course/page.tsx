@@ -5,12 +5,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
 import { LearningAtlas } from '@/components/course/learning-atlas';
+import { PageTitle } from '@/components/page-title';
 import './atlas-course.css';
 
 export const metadata: Metadata = pageMetadata({
   path: "/course",
   title: "سرفصل‌های آموزش کارآفرینی؛ از ایده تا کسب‌وکار",
-  description: "دوره‌ی رایگان کارآفرینی فارسی در ۱۶ فصل؛ شناخت فرصت، مدل کسب‌وکار، بازاریابی، مالی، حقوق و نوشتن برنامه‌ی کسب‌وکار، همراه با تمرین.",
+  description: "دوره‌ی رایگان کارآفرینی در ۱۶ فصل؛ شناخت فرصت، مدل کسب‌وکار، بازاریابی، مالی، حقوق و نوشتن برنامه‌ی کسب‌وکار، همراه با تمرین.",
 });
 
 const fa = (number: number) => String(number).replace(/[0-9]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
@@ -24,7 +25,7 @@ export default function CoursePage() {
         '@type': 'CollectionPage',
         '@id': absoluteUrl('/course#course'),
         url: absoluteUrl('/course'),
-        name: 'دوره‌ی جامع کارآفرینی فارسی',
+        name: 'دوره‌ی جامع کارآفرینی',
         inLanguage: 'fa',
         isAccessibleForFree: true,
         isPartOf: { '@id': absoluteUrl('/#website') },
@@ -40,7 +41,7 @@ export default function CoursePage() {
       <header className="course-map-header">
         <div className="atlas-course-intro">
           <p className="discovery-eyebrow">{fa(chapters.length)} فصل برای شناختن، آزمودن و ساختن</p>
-          <h1>سرفصل‌های دوره‌ی کارآفرینی</h1>
+          <PageTitle icon="discover">سرفصل‌های دوره‌ی کارآفرینی</PageTitle>
           <p className="discovery-intro">هر گام را باز کنید و فصل موردنیازتان را انتخاب کنید. اگر تازه شروع می‌کنید، از فصل اولِ گام نخست پیش بروید.</p>
           <div className="discovery-actions">
             <Link href="/my-learning" className="discovery-text-link">ادامه‌ی یادگیری من</Link>

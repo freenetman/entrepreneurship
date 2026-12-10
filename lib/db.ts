@@ -1,6 +1,7 @@
 'use client';
 
 import { openDB, type IDBPDatabase } from 'idb';
+import { RECENT_READING_LOCATION_KEY, saveReadingLocation } from './reading-location';
 
 const DB_NAME = 'entrepreneurship-v1';
 const DB_VERSION = 1;
@@ -38,7 +39,7 @@ let dbPromise: Promise<IDBPDatabase> | null = null;
 function clearReadingLocations(): void {
   try {
     for (const key of Object.keys(localStorage)) {
-      if (/^learning-location:(?:[1-9]|1[0-6])$/.test(key)) localStorage.removeItem(key);
+      if (key === RECENT_READING_LOCATION_KEY || /^learning-location:(?:[1-9]|1[0-6])$/.test(key)) localStorage.removeItem(key);
     }
   } catch { /* Local reading is available even when browser storage is restricted. */ }
 }
@@ -73,7 +74,14 @@ export async function saveAnswer(
 ): Promise<void> {
   const db = await getDB();
   const key = `${worksheetId}::${fieldId}`;
-  await db.put('worksheet-answers', { key, worksheetId, fieldId, value, updatedAt: Date.now() });
+  const updatedAt = Date.now();
+  const tx = db.transaction(['worksheet-answers', 'worksheet-status'], 'readwrite');
+  await tx.objectStore('worksheet-answers').put({ key, worksheetId, fieldId, value, updatedAt });
+  const status = await tx.objectStore('worksheet-status').get(worksheetId) as WorksheetStatus | undefined;
+  await tx.objectStore('worksheet-status').put(status ? { ...status, lastUpdatedAt: updatedAt } : {
+    worksheetId, isComplete: false, percentFilled: 0, startedAt: updatedAt, lastUpdatedAt: updatedAt,
+  });
+  await tx.done;
 }
 
 export async function getWorksheetAnswers(worksheetId: string): Promise<Map<string, WorksheetAnswer>> {
@@ -97,9 +105,10 @@ export async function markWorksheetComplete(worksheetId: string, percentFilled: 
 
 export async function markWorksheetStarted(worksheetId: string): Promise<void> {
   const db = await getDB();
-  const existing = await db.get('worksheet-status', worksheetId) as WorksheetStatus | undefined;
-  if (!existing) {
-    await db.put('worksheet-status', {
+  const tx = db.transaction('worksheet-status', 'readwrite');
+  const existing = await tx.store.get(worksheetId) as WorksheetStatus | undefined;
+  if (!existing || !existing.isComplete) {
+    await tx.store.put(existing ? { ...existing, lastUpdatedAt: Date.now() } : {
       worksheetId,
       isComplete: false,
       percentFilled: 0,
@@ -107,6 +116,7 @@ export async function markWorksheetStarted(worksheetId: string): Promise<void> {
       lastUpdatedAt: Date.now(),
     });
   }
+  await tx.done;
 }
 
 export async function getWorksheetStatus(worksheetId: string): Promise<WorksheetStatus | null> {
@@ -199,6 +209,8 @@ export async function importData(json: string): Promise<void> {
   clearReadingLocations();
   try {
     for (const progress of data.progress) localStorage.setItem(`learning-location:${progress.chapterId}`, progress.lastSectionId);
+    const recent = [...data.progress].sort((a, b) => b.lastVisitedAt - a.lastVisitedAt)[0];
+    if (recent) saveReadingLocation(recent.chapterId, recent.lastSectionId, recent.lastVisitedAt);
   } catch { /* The imported IndexedDB progress remains the fallback. */ }
 }
 

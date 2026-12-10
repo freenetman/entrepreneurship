@@ -1,29 +1,44 @@
 import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { getAllChapterMetas } from '@/lib/content';
+import { getAllChapterMetas, getChapter } from '@/lib/content';
+import { buildReadingUnits } from '@/lib/reading-units';
+import { getChapterSeo } from '@/lib/seo-copy';
+import { plainText } from '@/lib/content-presentation';
+import type { LearningChapterMeta } from '@/lib/learning-summary';
 import { MyLearningPageClient } from './page-client';
+import '@/components/my-learning/learning-dashboard.css';
 
 export const metadata: Metadata = pageMetadata({
   path: "/my-learning",
   title: "پیشرفت من",
-  description: "مشاهده‌ی پیشرفت یادگیری، برگه‌های تکمیل‌شده و فصل‌های خوانده‌شده.",
+  description: "مشاهده‌ی جداگانه‌ی پیشرفت مطالعه و تمرین، بخش‌های باقی‌مانده و ادامه‌ی یادگیری از جای قبلی.",
   index: false,
 });
 
 export default function MyLearningPage() {
-  const chapters = getAllChapterMetas();
+  const chapters: LearningChapterMeta[] = getAllChapterMetas().map(meta => {
+    const chapter = getChapter(meta.slug);
+    if (!chapter) throw new Error(`Missing chapter: ${meta.slug}`);
+    return {
+      ...meta,
+      title: getChapterSeo(meta).title,
+      readingUnits: buildReadingUnits(chapter.sections).map(unit => ({
+        id: unit.id,
+        title: plainText(unit.title),
+        sectionIds: unit.sections.map(section => section.id),
+        anchorIds: unit.sections.flatMap(section => [section.id, ...section.subsections.map(subsection => subsection.id)]),
+      })),
+      worksheetIds: chapter.worksheets.map(worksheet => worksheet.id),
+    };
+  });
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold text-foreground">پیشرفت من</h1>
-        <p className="text-muted-foreground">مسیر یادگیری و پیشرفت شما در دوره.</p>
-        <div id="app-and-data" className="mt-3 flex scroll-mt-24 flex-wrap items-center justify-between gap-x-4 rounded-lg bg-secondary/40 px-4 py-2 text-sm leading-7 text-muted-foreground">
-          <p>داده‌های یادگیری فقط روی همین مرورگر و دستگاه ذخیره می‌شوند.</p>
-          <Link href="/about#app-and-data" className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">نصب و مدیریت داده‌ها</Link>
-        </div>
-      </div>
+    <div className="learning-progress-page">
+      <header className="learning-progress-heading">
+        <p className="discovery-eyebrow">هر بار، یک گام جلوتر</p>
+        <h1>پیشرفت من</h1>
+        <p>چه خوانده‌اید، چه تمرین کرده‌اید و از کجا ادامه بدهید.</p>
+      </header>
       <MyLearningPageClient chapters={chapters} />
     </div>
   );

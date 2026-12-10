@@ -8,7 +8,7 @@ const links = [
   { href: '/', label: 'خانه', description: 'آشنایی با دوره و شروع یادگیری' },
   { href: '/course', label: 'مسیر دوره', description: 'فصل‌ها و درس‌ها' },
   { href: '/workbook', label: 'دفتر تمرین', description: 'از خواندن به عمل' },
-  { href: '/library', label: 'کتابخانه', description: 'دانلود کتاب و دفتر تمرین، منابع و واژه‌نامه' },
+  { href: '/library', label: 'کتابخانه', description: 'واژه نامه، منابع و دانلودها' },
   { href: '/my-learning', label: 'پیشرفت من', description: 'ادامه مسیر یادگیری' },
   { href: '/memorial/', label: 'یادبود', description: 'یادداشت یادبود' },
 ];

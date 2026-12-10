@@ -52,7 +52,6 @@ export default function AboutPage() {
           </p>
           <ul className="about-access" aria-label="شیوه‌ی دسترسی به دوره">
             <li>بدون نیاز به ثبت‌نام</li>
-            <li>با سرعت خودتان</li>
             <li>قابل استفاده‌ی آفلاین</li>
           </ul>
         </div>
@@ -119,11 +118,11 @@ export default function AboutPage() {
       <section id="about-editorial" className="about-section about-split" aria-labelledby="about-editorial-title">
         <div className="about-section-heading">
           <h2 id="about-editorial-title">این مجموعه چگونه تدوین شده است؟</h2>
-          <p>از مطالعه‌ی منابع تا یک اثر مستقل فارسی.</p>
+          <p>از مطالعه‌ی منابع تا یک اثر مستقل.</p>
         </div>
         <div className="about-prose about-editorial-copy">
           <p>
-            کتاب‌های کارآفرینی KOSGEB، از جمله <span lang="tr" dir="ltr">KOSGEB Girişimcilik El Kitabı</span> و <span lang="tr" dir="ltr">KOSGEB İleri Girişimcilik El Kitabı</span>، در کنار اسناد راهبری و منابع دیگر، نقطه‌ی شروع مطالعه و استخراج دانش این دوره بوده‌اند. مطالب پس از بررسی، انتخاب و بازآرایی، در قالب یک اثر مستقل فارسی تنظیم شده‌اند؛ این مجموعه ترجمه یا تطبیق فصل‌به‌فصل آن کتاب‌ها نیست.
+            کتاب‌های کارآفرینی KOSGEB، از جمله <span lang="tr" dir="ltr">KOSGEB Girişimcilik El Kitabı</span> و <span lang="tr" dir="ltr">KOSGEB İleri Girişimcilik El Kitabı</span>، در کنار اسناد راهبری و منابع دیگر، نقطه‌ی شروع مطالعه و استخراج دانش این دوره بوده‌اند. مطالب پس از بررسی، انتخاب و بازآرایی، در قالب یک اثر مستقل تنظیم شده‌اند؛ این مجموعه ترجمه یا تطبیق فصل‌به‌فصل آن کتاب‌ها نیست.
           </p>
           <p>
             متن بر مفاهیم ماندگار، زبان روشن، مثال و تمرین کاربردی تمرکز دارد تا خواننده بتواند انگیزه‌ها، امکانات و محدودیت‌های خود را بسنجد و برای گام بعدی تصمیم بگیرد. اطلاعات وابسته به کشور یا زمان، مانند قوانین و حمایت‌های مالی، برای هر تصمیم واقعی به بررسی منبع معتبر و شرایط روز نیاز دارند.

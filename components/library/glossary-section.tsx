@@ -44,27 +44,29 @@ export function GlossarySection({ terms }: { terms: GlossaryTerm[] }) {
   const filtered = filterGlossaryTerms(terms, search, letterFilter);
 
   return (
-    <div ref={root} tabIndex={-1} id="glossary" className="scroll-mt-24">
+    <div ref={root} tabIndex={-1} id="glossary" className="library-glossary scroll-mt-24">
       <Suspense fallback={null}><GlossaryQuerySync onRequest={requestTerm} /></Suspense>
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <h2 className="text-xl font-bold text-foreground">واژه‌نامه</h2>
-        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs text-muted-foreground">
+      <div className="library-panel-heading">
+        <div><h2>واژه‌نامه</h2><p>اصطلاح موردنظرتان را جستجو کنید یا با حروف الفبا پیش بروید.</p></div>
+        <span className="library-count">
           {westernToPersian(terms.length)} واژه
         </span>
       </div>
 
       {/* Search input */}
-      <input
+      <label className="library-glossary-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <input
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         aria-label="جستجو در واژه‌نامه"
         placeholder="جستجو در واژه‌نامه..."
-        className="mb-4 w-full max-w-sm rounded-lg border border-border bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
       />
+      </label>
 
       {/* Alphabet filter */}
-      <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label="فیلتر حروف الفبا">
+      <div className="library-alphabet" role="group" aria-label="فیلتر حروف الفبا">
         <button
           type="button"
           onClick={() => setLetterFilter(null)}
@@ -90,9 +92,9 @@ export function GlossarySection({ terms }: { terms: GlossaryTerm[] }) {
       {filtered.length === 0 ? (
         <p role="status" className="text-sm text-muted-foreground">واژه‌ای یافت نشد.</p>
       ) : (
-        <dl className="divide-y divide-border rounded-xl border border-border">
+        <dl className="library-definitions">
           {filtered.map((term) => (
-            <div key={glossaryAnchor(term)} id={glossaryAnchor(term)} className="scroll-mt-24 px-4 py-4">
+            <div key={glossaryAnchor(term)} id={glossaryAnchor(term)} className="scroll-mt-24">
               <dt className="flex flex-wrap items-start gap-3">
                 <a href={`#${glossaryAnchor(term)}`} className="font-semibold text-foreground underline-offset-4 hover:underline">{term.term}</a>
                 <Link

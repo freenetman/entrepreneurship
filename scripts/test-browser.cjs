@@ -8,6 +8,9 @@ const { testReadingExperience } = require('./test-reading-experience.cjs');
 const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
 const { testPwaInstall } = require('./test-pwa-install.cjs');
 const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
+const { testMyLearningExperience } = require('./test-my-learning-experience.cjs');
+const { testWorkbookOverview } = require('./test-workbook-overview.cjs');
+const { testLibraryNavigation } = require('./test-library-navigation.cjs');
 const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-offline-package.cjs');
 async function stopTestOrigin(base, serverPid) {
   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
@@ -143,6 +146,7 @@ async function stopTestOrigin(base, serverPid) {
  assert.equal(fallback.status, 200, 'The precached fallback must be directly reachable on the hosting origin');
  assert.match(await fallback.text(), /بدون اتصال اینترنت/);
  await page.goto(base+'/my-learning#app-and-data');
+ await page.getByRole('button',{name:'متوجه شدم',exact:true}).click();
  await page.getByRole('heading',{name:'پیشرفت من',exact:true}).waitFor();
  assert.equal(await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).count(),0);
  assert.equal(await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).count(),0);
@@ -205,7 +209,7 @@ async function stopTestOrigin(base, serverPid) {
  assert.equal(await page.locator('a[data-workbook-card]').count(),12);
  await page.getByRole('button',{name:'صفحه بعدی',exact:true}).click();
  await page.waitForURL(url=>url.searchParams.get('page')==='2');
- await page.getByRole('combobox',{name:'فیلتر فصل',exact:true}).selectOption('1');
+ await page.locator('[data-workbook-chapter="1"]').click();
  await page.waitForURL(url=>url.searchParams.get('chapter')==='1'&&!url.searchParams.has('page'));
  await page.waitForFunction(()=>document.querySelectorAll('a[data-workbook-card]').length===9);
  console.log('PASS paginated exercises and exact glossary search destinations');
@@ -218,17 +222,28 @@ async function stopTestOrigin(base, serverPid) {
  const readingBackup=fs.readFileSync(await readingDownload.path(),'utf8');
  const importedProgress=JSON.parse(readingBackup).progress.find(item=>item.chapterId===1);
  assert.ok(importedProgress);
- await page.evaluate(()=>localStorage.setItem('learning-location:1','ch01-s23'));
+ await page.evaluate(()=>{
+   localStorage.setItem('learning-location:1','ch01-s23');
+   localStorage.setItem('learning-location:recent',JSON.stringify({chapterId:1,anchor:'ch01-s23',updatedAt:Date.now()}));
+ });
  await Promise.all([page.waitForEvent('load'),page.locator('input[type=file]').setInputFiles({name:'reading-backup.json',mimeType:'application/json',buffer:Buffer.from(readingBackup)})]);
  assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:1')),importedProgress.lastSectionId);
+ const latestImportedProgress=[...JSON.parse(readingBackup).progress].sort((a,b)=>b.lastVisitedAt-a.lastVisitedAt)[0];
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('learning-location:recent'))),{
+   chapterId:latestImportedProgress.chapterId,anchor:latestImportedProgress.lastSectionId,updatedAt:latestImportedProgress.lastVisitedAt,
+ },'Import must replace the recent-reading cursor with a location from the restored backup');
  page.once('dialog',d=>d.accept());
  await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه‌ی داده‌ها',exact:true}).click()]);
  assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:1')),null);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:recent')),null,'Clear must remove the recent-reading cursor too');
  await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
  await Promise.all([page.waitForEvent('load'),page.locator('input[type=file]').setInputFiles({name:'reading-backup.json',mimeType:'application/json',buffer:Buffer.from(readingBackup)})]);
  console.log('PASS reading-location reset and backup reconciliation');
  await testPwaInstall(browser, base);
  await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ await testMyLearningExperience(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ await testWorkbookOverview(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ await testLibraryNavigation(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  const offlinePackage = await prepareOfflinePackageContext(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),siteOrigin+'/course/chapter-01');
  const registration = await page.evaluate(async () => {

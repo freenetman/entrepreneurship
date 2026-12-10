@@ -6,7 +6,7 @@ export { isPublicSearchSite, PUBLIC_SITE_ORIGIN } from './site-origin';
 import type { ContentBlock, Worksheet } from './types';
 
 export const SITE_NAME = 'دانشی برای ساختن';
-export const SITE_DESCRIPTION = 'آموزش رایگان کارآفرینی به فارسی در ۱۶ فصل؛ همراه با مثال، ۲۸۰ تمرین تعاملی و دانلود کتاب و دفتر تمرین PDF، بدون نیاز به ثبت‌نام.';
+export const SITE_DESCRIPTION = 'آموزش رایگان کارآفرینی در ۱۶ فصل؛ همراه با مثال، ۲۸۰ تمرین تعاملی و دانلود کتاب و دفتر تمرین PDF، بدون نیاز به ثبت‌نام.';
 
 export function searchRobots(index = true): Metadata['robots'] {
   return { index: index && isPublicSearchSite(), follow: true };
