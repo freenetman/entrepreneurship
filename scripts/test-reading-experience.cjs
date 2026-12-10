@@ -254,7 +254,10 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await page.locator('.site-navigation a[aria-current="page"]').count(), 1);
     assert.equal(await page.locator('.site-navigation a[href="/"]').getAttribute('aria-current'), 'page');
     assert.equal(await page.locator('.site-navigation a[href="/course"]').getAttribute('aria-current'), null, 'Home must not be presented as the course page');
-    assert.equal(await page.locator('.site-navigation a[href="/about"]').count(), 0);
+    assert.equal(await page.locator('.site-navigation a[href="/about"]').count(), 1);
+    assert.equal(await page.locator('.site-navigation a[href^="/memorial"]').count(), 0);
+    assert.equal(await page.locator('.site-footer a[href="/library#glossary"]').count(), 0);
+    assert.equal(await page.locator('.site-footer a[href^="/memorial"]').count(), 1);
     assert.equal(await page.locator('.site-footer a[href="/about"]').count(), 1, 'About remains reachable in the footer');
     await assertHomeCards(page, 'Desktop home');
     await assertHomeGrid(page, 1440, 'Desktop home');
@@ -291,7 +294,7 @@ async function testReadingExperience(page, base, screenshotDir) {
       { pathname: '/workbook', label: 'دفتر تمرین' },
       { pathname: '/library', label: 'کتابخانه' },
       { pathname: '/my-learning', label: 'پیشرفت من' },
-      { pathname: '/memorial', label: 'یادبود' },
+      { pathname: '/about', label: 'درباره' },
     ];
     for (const { pathname, label } of destinations) {
       const link = mainNav.getByRole('link', { name: new RegExp(`^${label}`) });
