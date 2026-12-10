@@ -13,7 +13,7 @@
     "build:search": "tsx scripts/build-search-index.ts",
     "pretest:content": "node scripts/assemble-release-pdfs.mjs",
     "test:content": "node scripts/validate-content.mjs",
-    "test:presentation": "node --import tsx scripts/test-web-content.ts",
+    "test:presentation": "node --import tsx scripts/test-web-content.ts && node --import tsx scripts/test-learning-summary.ts",
     "test:seo": "node --conditions=react-server --import tsx scripts/test-search-policy.ts && npm run test:analytics",
     "test:browser": "node scripts/test-browser.cjs",
     "test:analytics": "node --import tsx scripts/test-analytics-policy.ts"

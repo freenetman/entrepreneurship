@@ -23,25 +23,27 @@ export default function HomePage() {
         <div className="atlas-hero-copy">
           <p className="discovery-eyebrow">دوره‌ی جامع و رایگان</p>
           <h1 id="home-title" className="atlas-hero-title"><span>کارآفرینی را</span><span>قدم‌به‌قدم یاد بگیرید.</span></h1>
-          <p className="discovery-intro">برای شناخت فرصت، آزمودن ایده و تصمیم‌گیری درباره‌ی کسب‌وکارتان؛ همراه با مثال و تمرین.</p>
+          <p className="discovery-intro">برای شناخت فرصت، آزمودن ایده و تصمیم‌گیری درباره‌ی کسب‌وکارتان؛ همراه با مثال و تمرین. بدون نیاز به ثبت‌نام.</p>
         </div>
         <div className="atlas-hero-aside">
           <div className="atlas-hero-art"><AtlasLandscape /></div>
           <div className="atlas-hero-start">
             <div className="discovery-actions">
-              <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول<PathArrow /></Link>
+              <Link className="discovery-button" href="/course/chapter-01">شروع کن!<PathArrow /></Link>
+              <Link className="discovery-button discovery-button-secondary" href="/my-learning">ادامه بده!</Link>
             </div>
-            <p className="atlas-access-note">بدون ثبت‌نام</p>
           </div>
         </div>
       </section>
 
       <section className="atlas-home-route" aria-labelledby="route-title">
         <div className="atlas-section-heading">
-          <h2 id="route-title">مسیر یادگیری</h2>
-          <p>چهار گام مسیر یادگیری را مرور کنید و برای مطالعه، وارد گام موردنیازتان شوید.</p>
+          <h2 id="route-title">مسیر یادگیری با ۴ گام در ۱۶ فصل!</h2>
         </div>
         <LearningAtlas variant="home" />
+        <div className="atlas-route-action">
+          <Link className="discovery-button discovery-button-secondary" href="/course">جزییات مسیر یادگیری<PathArrow /></Link>
+        </div>
       </section>
 
       <div className="discovery-memorial"><MemorialBanner /></div>

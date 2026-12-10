@@ -57,7 +57,11 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.deepEqual(await cards.evaluateAll(elements => elements.map(element => element.id)), stageIds, `${label} must retain the four stages in order`);
     assert.equal(await overview.locator('details, summary').count(), 0, 'Home stages must remain visible without interaction');
     assert.equal(await overview.locator('a[href^="/course/chapter-"], .learning-chapter-meta').count(), 0, 'Home must omit individual chapter links and reading/exercise metadata');
-    assert.equal(await overview.locator('a').count(), 4, 'Home needs only one destination per stage');
+    assert.equal(await overview.locator('a').count(), 0, 'Home stage cards are an overview without repeated destination links');
+    const routeLink = targetPage.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true });
+    assert.equal(await routeLink.count(), 1, 'Home needs one shared course-details action');
+    assert.equal(await routeLink.getAttribute('href'), '/course');
+    assert.ok(await routeLink.isVisible());
     const fa = number => String(number).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
     for (const [index, stage] of stageIds.entries()) {
       const card = overview.locator(`#${stage}`);
@@ -66,12 +70,8 @@ async function testReadingExperience(page, base, screenshotDir) {
       assert.ok((await titles.allTextContents()).every(title => /[آ-ی]/.test(title)));
       for (const title of await titles.all()) assert.ok(await title.isVisible(), 'All chapter titles must be visible');
       assert.deepEqual(await card.locator('.learning-home-number').allTextContents(), Array.from({ length: 4 }, (_, i) => `فصل ${fa(index * 4 + i + 1)}`));
-      const link = card.locator('a');
-      assert.equal(await link.count(), 1);
-      const destination = new URL(await link.getAttribute('href'), targetPage.url());
-      assert.equal(destination.pathname.replace(/\/$/, ''), '/course');
-      assert.equal(destination.hash, '#' + stage);
-      assert.ok(await link.isVisible());
+      assert.equal(await card.getAttribute('data-learning-stage'), stage);
+      assert.ok(await card.locator('.learning-home-step svg').isVisible());
     }
   }
   async function assertHomeGrid(targetPage, width, label) {
@@ -163,8 +163,10 @@ async function testReadingExperience(page, base, screenshotDir) {
 
       await textPage.goto(origin + '/');
       await assertHomeCards(textPage, 'No-JavaScript home');
-      await textPage.locator('.learning-home-card#grow a').click();
-      await textPage.waitForURL(url => url.pathname.replace(/\/$/, '') === '/course' && url.hash === '#grow');
+      await textPage.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true }).click();
+      await textPage.waitForURL(url => url.pathname.replace(/\/$/, '') === '/course' && !url.hash);
+      await assertCoursePanels(textPage, 'No-JavaScript home destination');
+      await textPage.goto(origin + '/course#grow');
       const linkedPanel = textPage.locator('.learning-atlas #grow');
       assert.equal(await textPage.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior), 'auto', 'Stage fragment navigation must not animate the document scroll');
       await textPage.evaluate(() => document.fonts.ready);
@@ -202,15 +204,20 @@ async function testReadingExperience(page, base, screenshotDir) {
     });
     // Other regression fixtures, especially saved worksheet answers, remain intact.
     await readingProgress(true);
-    await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'شروع کن!', exact: true }).waitFor();
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
     assert.equal(await page.locator('.site-navigation a').count(), 6);
     assert.equal(await page.locator('.atlas-route-exercise').count(), 0, 'The removed first exercise must not remain in the page');
     assert.equal(await page.locator('main a[href="/workbook/W-01-01"]').count(), 0);
     assert.equal(await page.locator('.atlas-learning-tools').count(), 0, 'The duplicate course navigation block must be removed');
-    assert.equal(await page.locator('main a[href="/course"]').count(), 0, 'Home must not repeat links to the course page alongside its chapter panels');
-    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 1, 'The hero must have one clear primary action');
+    assert.equal(await page.locator('main a[href="/course"]').count(), 1, 'Home must have one shared course-details action');
+    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 2, 'The hero must offer start and continue actions');
+    assert.equal(await page.getByRole('link', { name: 'شروع کن!', exact: true }).getAttribute('href'), '/course/chapter-01');
+    assert.equal(await page.getByRole('link', { name: 'ادامه بده!', exact: true }).getAttribute('href'), '/my-learning');
+    assert.match(await page.locator('.atlas-hero .discovery-intro').innerText(), /همراه با مثال و تمرین\. بدون نیاز به ثبت‌نام\.$/);
+    assert.equal(await page.locator('.atlas-access-note').count(), 0);
+    assert.equal(await page.locator('#route-title').innerText(), 'مسیر یادگیری با ۴ گام در ۱۶ فصل!');
     assert.equal(await page.locator('.site-navigation a[aria-current="page"]').count(), 1);
     assert.equal(await page.locator('.site-navigation a[href="/"]').getAttribute('aria-current'), 'page');
     assert.equal(await page.locator('.site-navigation a[href="/course"]').getAttribute('aria-current'), null, 'Home must not be presented as the course page');
@@ -220,16 +227,20 @@ async function testReadingExperience(page, base, screenshotDir) {
     await assertHomeGrid(page, 1440, 'Desktop home');
     await assertNoOverflow('Desktop home');
     await snapshot('home-desktop');
-    await page.locator('.learning-home-card#grow a').press('Enter');
-    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/course' && url.hash === '#grow');
+    await page.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true }).press('Enter');
+    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/course' && !url.hash);
+    await assertCoursePanels(page, 'Keyboard home destination');
+    await page.goto(`${origin}/course#grow`);
     await page.waitForFunction(() => document.querySelector('.learning-atlas #grow')?.open);
-    assert.ok(await page.locator('.learning-atlas #grow a').first().isVisible(), 'The home stage link must open the corresponding course stage');
+    assert.ok(await page.locator('.learning-atlas #grow a').first().isVisible(), 'A stage deep link must open the corresponding course stage');
     await page.goto(`${origin}/`);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await page.getByRole('link', { name: 'شروع از فصل اول', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'شروع کن!', exact: true }).waitFor();
+    assert.ok(await page.locator('.atlas-hero-art').isVisible(), 'Mobile hero must retain its decorative landscape');
+    assert.match(await page.locator('.atlas-hero').evaluate(element => getComputedStyle(element, '::after').backgroundImage), /linear-gradient/, 'Mobile hero needs a readability gradient above its landscape');
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.atlas-route-exercise').count(), 0, 'The first exercise must be removed on mobile as well');
     await assertHomeCards(page, 'Mobile home');
@@ -447,14 +458,26 @@ async function testReadingExperience(page, base, screenshotDir) {
 
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => localStorage.setItem('theme', value), theme);
+      let stagePalette;
       for (const route of ['/', '/course']) {
+        await page.mouse.move(0, 0);
         await page.goto(`${origin}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
         if (route === '/') {
           await assertHomeCards(page, `${theme} home`);
+          stagePalette = await page.locator('.learning-home-card').evaluateAll(cards => Object.fromEntries(cards.map(card => [card.dataset.learningStage, {
+            accent: getComputedStyle(card.querySelector('.learning-home-step')).color,
+            tint: getComputedStyle(card.querySelector('.learning-home-header')).backgroundColor,
+          }])));
+          assert.equal(new Set(Object.values(stagePalette).map(stage => stage.accent)).size, 4, 'Each stage needs a distinct accent');
         } else {
           await assertCoursePanels(page, `${theme} course`);
+          const coursePalette = await page.locator('.learning-stage').evaluateAll(stages => Object.fromEntries(stages.map(stage => [stage.dataset.learningStage, {
+            accent: getComputedStyle(stage.querySelector('.learning-stage-step')).color,
+            tint: getComputedStyle(stage.querySelector('.learning-stage-summary')).backgroundColor,
+          }])));
+          assert.deepEqual(coursePalette, stagePalette, `${theme}: course stages must retain their home colors`);
           await page.locator('.learning-atlas #grow > summary').click();
           assert.ok(await page.locator('.learning-atlas #grow a').first().isVisible());
         }
@@ -462,11 +485,34 @@ async function testReadingExperience(page, base, screenshotDir) {
           await page.setViewportSize({ width, height: 900 });
           await assertNoOverflow(`${theme} ${width}px ${route}`);
           if (route === '/') await assertHomeGrid(page, width, `${theme} ${width}px home`);
-          for (const control of await page.locator('.learning-home-stage-link, .learning-atlas summary, .learning-atlas details[open] a').all()) {
+          for (const control of await page.locator('.atlas-route-action a, .atlas-hero .discovery-actions a, .learning-atlas summary, .learning-atlas details[open] a').all()) {
             const bounds = await control.boundingBox();
             assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, 'Stage summaries and chapter links must retain usable touch targets');
           }
-          if (width === 320 || width === 1440) await snapshot(`${route === '/' ? 'home' : 'course'}-${width}-${theme}`);
+          if (width === 320 || width === 1440) {
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+            await snapshot(`${route === '/' ? 'home' : 'course'}-${width}-${theme}`);
+          }
+        }
+      }
+      for (const [index, stage] of stageIds.entries()) {
+        await page.goto(`${origin}/course/chapter-${String(index * 4 + 1).padStart(2, '0')}`);
+        const route = page.locator(`.chapter-route[data-learning-stage="${stage}"]`);
+        await route.waitFor();
+        const colors = await route.evaluate(element => ({
+          label: getComputedStyle(element.querySelector('.chapter-route-context a')).color,
+          current: getComputedStyle(element.querySelector('[aria-current="page"] .chapter-route-number')).backgroundColor,
+          other: getComputedStyle(element.querySelector('a:not([aria-current]) .chapter-route-number')).backgroundColor,
+        }));
+        assert.deepEqual(colors, { label: stagePalette[stage].accent, current: stagePalette[stage].accent, other: stagePalette[stage].tint }, `${theme}: ${stage} chapter timeline must retain its stage identity`);
+        if (stage === 'grow') {
+          await page.locator('.chapter-reader[data-reading-ready="true"]').waitFor();
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+          await snapshot(`chapter-stage-${stage}-${theme}`, false);
         }
       }
     }

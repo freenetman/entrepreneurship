@@ -9,6 +9,7 @@ import { buildReadingUnits, decodeAnchor, findReadingUnit, isAnswerTitle, readab
 import { ContentRenderer } from './content-renderer';
 import { ReferenceText } from './reference-text';
 import { plainText } from '@/lib/content-presentation';
+import { saveReadingLocation } from '@/lib/reading-location';
 import './reader.css';
 
 interface Props {
@@ -36,8 +37,8 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
   const unit = units[active];
 
   const saveLocation = useCallback((anchor: string) => {
-    try { localStorage.setItem(lastLocationKey, anchor); } catch { /* Reading remains available without storage. */ }
-  }, [lastLocationKey]);
+    saveReadingLocation(chapterId, anchor);
+  }, [chapterId]);
 
   const syncLocation = useCallback(() => {
     locationRevision.current++;
@@ -52,6 +53,7 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
     } else if (!hash) {
       setActive(0);
       pendingAnchor.current = null;
+      if (units[0]) saveLocation(units[0].id);
     }
   }, [units, saveLocation]);
 

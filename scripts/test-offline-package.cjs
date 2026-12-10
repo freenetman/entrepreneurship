@@ -250,8 +250,8 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       return image?.complete && image.naturalWidth > 0;
     });
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
-    await page.locator('.learning-home-card#grow .learning-home-stage-link').click();
-    await page.waitForURL(url => url.pathname === '/course' && url.hash === '#grow');
+    await page.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true }).click();
+    await page.waitForURL(url => url.pathname === '/course' && !url.hash);
     const chapterLink = page.locator(`.learning-chapter-link[href="${lateChapterPath}"]`);
     const chapterPanel = page.locator('.learning-atlas details').filter({ has: chapterLink });
     await chapterPanel.locator('summary').waitFor();
@@ -331,6 +331,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     console.log('PASS offline workbook pagination/history, unseen late worksheet and persisted completion/answers');
 
     await page.goto(base + '/my-learning');
+    await page.getByRole('button', { name: 'متوجه شدم', exact: true }).click();
     await page.getByRole('heading', { name: 'پیشرفت فصل‌ها', exact: true }).waitFor();
     await page.getByRole('link', { name: 'نصب و مدیریت داده‌ها', exact: true }).click();
     await page.waitForURL(url => url.pathname === '/about' && url.hash === '#app-and-data');
