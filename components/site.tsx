@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { BrandMark } from './brand-mark';
 import { ThemeToggle } from './theme-toggle';
 import { SiteNavigation } from './site-navigation';
+import { CONTACT_EMAIL } from '@/lib/site-identity';
 import '@/app/discovery.css';
 
 export function DiscoveryIcon({ name }: { name: 'book' | 'practice' | 'progress' | 'discover' | 'market' | 'resources' | 'grow' }) {
@@ -53,6 +54,9 @@ export function SiteFooter() {
         <nav aria-label="پیوندهای پایانی" className="site-footer-links">
           <Link href="/library">کتابخانه</Link>
           <Link href="/about">درباره</Link>
+          <Link href="/contact">تماس با ما</Link>
+          <Link href="/terms">شرایط استفاده</Link>
+          <a href={'mailto:' + CONTACT_EMAIL} dir="ltr">{CONTACT_EMAIL}</a>
           <Link href="/memorial/">یادبود</Link>
         </nav>
       </div>

@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import { getManifest, getWorksheet } from '../lib/content';
 import { absoluteUrl, pageMetadata, searchRobots, worksheetDescription } from '../lib/seo';
 import { getSiteOrigin, isPublicSearchSite } from '../lib/site-origin';
-import robots from '../app/robots';
+import { GET as robots } from '../app/robots.txt/route';
+import { prefersMarkdown } from '../lib/markdown-accept';
 import sitemap from '../app/sitemap';
 import { siteNextConfig } from '../lib/next-site-config';
 
 const publicOrigin = 'https://iran-karafarin.com';
 const manifest = getManifest();
 const publicPaths = [
-  '/', '/workbook', '/library', '/about', '/memorial',
+  '/', '/workbook', '/library', '/about', '/contact', '/terms', '/memorial',
   ...manifest.chapters.map(chapter => '/course/' + chapter.slug),
   ...manifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
 ];
@@ -34,20 +35,18 @@ async function main() {
         assert.deepEqual(pageMetadata({ path, title: 'ابزار', description: 'ابزار دوره', index: false }).robots, { index: false, follow: true });
       }
 
-      const ruleSet = robots();
-      const rules = Array.isArray(ruleSet.rules) ? ruleSet.rules : [ruleSet.rules];
-      assert.ok(rules.some(rule => rule.userAgent === '*' && rule.allow === '/'), 'Bots must be able to read HTML index directives');
-      for (const rule of rules) {
-        const blocked = Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow];
-        assert.ok(!blocked.includes('/') && utilities.every(path => !blocked.includes(path)), 'Utility noindex must remain crawlable');
-      }
+      const rules = await robots().text();
+      assert.match(rules, /^User-agent: \*\nAllow: \/$/m);
+      assert.deepEqual(rules.match(/^Disallow: .*$/gm), ['Disallow: /api/']);
+      assert.match(rules, /^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m);
       const entries = sitemap();
       if (isPublic) {
-        assert.equal(ruleSet.sitemap, origin + '/sitemap.xml');
+        assert.ok(rules.includes('Sitemap: ' + origin + '/sitemap.xml'));
         assert.deepEqual(entries.map(entry => entry.url).sort(), publicPaths.map(path => origin + path).sort());
-        assert.ok(entries.every(entry => !entry.lastModified), 'Do not manufacture content modification dates');
+        assert.ok(entries.every(entry => typeof entry.lastModified === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.lastModified)));
+        assert.ok(new Set(entries.map(entry => entry.lastModified)).size > 1, 'Lastmod must reflect meaningful changes by route');
       } else {
-        assert.equal(ruleSet.sitemap, undefined);
+        assert.doesNotMatch(rules, /^Sitemap:/m);
         assert.equal(entries.length, 0);
       }
 
@@ -81,6 +80,13 @@ async function main() {
   } finally {
     if (previousOrigin === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
     else process.env.NEXT_PUBLIC_SITE_URL = previousOrigin;
+  }
+
+  for (const accept of ['text/markdown', 'text/markdown;q=0.9, text/html;q=0.5', 'text/markdown, */*']) {
+    assert.ok(prefersMarkdown(accept), accept);
+  }
+  for (const accept of [null, '*/*', 'text/*', 'text/markdown;q=0, */*', 'text/html, text/markdown;q=0.5', 'text/markdown;q=oops']) {
+    assert.ok(!prefersMarkdown(accept), String(accept));
   }
 
   const descriptions = manifest.worksheets.map(meta => {

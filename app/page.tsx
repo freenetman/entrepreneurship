@@ -7,6 +7,8 @@ import { AtlasLandscape } from '@/components/course/atlas-landscape';
 import { StructuredData } from '@/components/structured-data';
 import { getAllChapterMetas } from '@/lib/content';
 import { getChapterSeo } from '@/lib/seo-copy';
+import { WebMcp } from '@/components/webmcp';
+import { getSiteOrigin } from '@/lib/site-origin';
 import './atlas-home.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -23,6 +25,7 @@ export default function HomePage() {
   const chapters = getAllChapterMetas();
   return (
     <div className="discovery-page atlas-home">
+      <WebMcp origin={getSiteOrigin()} />
       <StructuredData data={{
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -32,14 +35,25 @@ export default function HomePage() {
         inLanguage: 'fa',
         isAccessibleForFree: true,
         isPartOf: { '@id': absoluteUrl('/#website') },
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListElement: chapters.map((chapter, index) => ({
-            '@type': 'ListItem', position: index + 1,
-            name: getChapterSeo(chapter).title,
-            url: absoluteUrl('/course/' + chapter.slug),
-          })),
-        },
+        mainEntity: { '@id': absoluteUrl('/#curriculum') },
+      }} />
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        '@id': absoluteUrl('/#curriculum'),
+        url: absoluteUrl('/#learning-path'),
+        name: 'دوره‌ی جامع کارآفرینی',
+        description: SITE_DESCRIPTION,
+        inLanguage: 'fa',
+        isAccessibleForFree: true,
+        license: absoluteUrl('/terms'),
+        provider: { '@id': absoluteUrl('/#organization') },
+        hasPart: chapters.map(chapter => ({
+          '@type': 'LearningResource',
+          name: getChapterSeo(chapter).title,
+          url: absoluteUrl('/course/' + chapter.slug),
+          learningResourceType: 'Lesson',
+        })),
       }} />
       <section className="atlas-hero" aria-labelledby="home-title">
         <div className="atlas-hero-copy">
