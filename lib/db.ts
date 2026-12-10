@@ -74,7 +74,14 @@ export async function saveAnswer(
 ): Promise<void> {
   const db = await getDB();
   const key = `${worksheetId}::${fieldId}`;
-  await db.put('worksheet-answers', { key, worksheetId, fieldId, value, updatedAt: Date.now() });
+  const updatedAt = Date.now();
+  const tx = db.transaction(['worksheet-answers', 'worksheet-status'], 'readwrite');
+  await tx.objectStore('worksheet-answers').put({ key, worksheetId, fieldId, value, updatedAt });
+  const status = await tx.objectStore('worksheet-status').get(worksheetId) as WorksheetStatus | undefined;
+  await tx.objectStore('worksheet-status').put(status ? { ...status, lastUpdatedAt: updatedAt } : {
+    worksheetId, isComplete: false, percentFilled: 0, startedAt: updatedAt, lastUpdatedAt: updatedAt,
+  });
+  await tx.done;
 }
 
 export async function getWorksheetAnswers(worksheetId: string): Promise<Map<string, WorksheetAnswer>> {
@@ -98,9 +105,10 @@ export async function markWorksheetComplete(worksheetId: string, percentFilled: 
 
 export async function markWorksheetStarted(worksheetId: string): Promise<void> {
   const db = await getDB();
-  const existing = await db.get('worksheet-status', worksheetId) as WorksheetStatus | undefined;
-  if (!existing) {
-    await db.put('worksheet-status', {
+  const tx = db.transaction('worksheet-status', 'readwrite');
+  const existing = await tx.store.get(worksheetId) as WorksheetStatus | undefined;
+  if (!existing || !existing.isComplete) {
+    await tx.store.put(existing ? { ...existing, lastUpdatedAt: Date.now() } : {
       worksheetId,
       isComplete: false,
       percentFilled: 0,
@@ -108,6 +116,7 @@ export async function markWorksheetStarted(worksheetId: string): Promise<void> {
       lastUpdatedAt: Date.now(),
     });
   }
+  await tx.done;
 }
 
 export async function getWorksheetStatus(worksheetId: string): Promise<WorksheetStatus | null> {

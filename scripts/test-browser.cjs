@@ -9,6 +9,7 @@ const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
 const { testPwaInstall } = require('./test-pwa-install.cjs');
 const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
 const { testMyLearningExperience } = require('./test-my-learning-experience.cjs');
+const { testWorkbookOverview } = require('./test-workbook-overview.cjs');
 const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-offline-package.cjs');
 async function stopTestOrigin(base, serverPid) {
   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
@@ -240,6 +241,7 @@ async function stopTestOrigin(base, serverPid) {
  await testPwaInstall(browser, base);
  await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await testMyLearningExperience(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ await testWorkbookOverview(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  const offlinePackage = await prepareOfflinePackageContext(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),siteOrigin+'/course/chapter-01');
  const registration = await page.evaluate(async () => {

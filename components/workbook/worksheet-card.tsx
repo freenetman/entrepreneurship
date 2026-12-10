@@ -1,39 +1,23 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import type { WorksheetMeta } from '@/lib/types';
 import type { WorksheetStatus } from '@/lib/db';
-import { toPersianNumber } from '@/lib/reading-units';
+import { getLearningStation } from '@/lib/learning-route';
 import { worksheetCategoryLabels, worksheetLabel } from '@/lib/workbook-presentation';
+import { worksheetState } from '@/lib/workbook-summary';
 
-export function WorksheetCard({ worksheet }: { worksheet: WorksheetMeta }) {
-  const [status, setStatus] = useState<WorksheetStatus>();
-
-  useEffect(() => {
-    let active = true;
-    import('@/lib/db')
-      .then(({ getWorksheetStatus }) => getWorksheetStatus(worksheet.id))
-      .then(value => { if (active) setStatus(value ?? undefined); })
-      .catch(() => {});
-    return () => { active = false; };
-  }, [worksheet.id]);
+export function WorksheetCard({ worksheet, status, progressReady }: { worksheet: WorksheetMeta; status?: WorksheetStatus; progressReady: boolean }) {
+  const state = progressReady ? worksheetState(status) : 'unknown';
 
   return (
-    <Link href={'/workbook/' + worksheet.id} className="worksheet-card" data-workbook-card data-status={status?.isComplete ? 'complete' : status ? 'started' : 'new'}>
+    <Link href={'/workbook/' + worksheet.id} className="worksheet-card" data-workbook-card data-status={state} data-learning-stage={getLearningStation(worksheet.chapterId).id}>
       <div className="worksheet-card-meta">
         <span className="worksheet-number">{worksheetLabel(worksheet.id)}</span>
         <span className="worksheet-category" data-category={worksheet.category}>{worksheetCategoryLabels[worksheet.category]}</span>
       </div>
       <h3>{worksheet.title}</h3>
-      <div className="worksheet-card-context">
-        <span>فصل {toPersianNumber(worksheet.chapterId)}</span>
-        {worksheet.estimatedMinutes && <span>{toPersianNumber(worksheet.estimatedMinutes)} دقیقه</span>}
-      </div>
       <div className="worksheet-card-action">
-        <span>{status?.isComplete ? 'مرور پاسخ‌ها' : status ? 'ادامه تمرین' : 'شروع تمرین'}</span>
-        {status?.isComplete && <span className="worksheet-completed">تکمیل‌شده ✓</span>}
-        {status && !status.isComplete && <span className="worksheet-started">شروع‌شده</span>}
+        <span className="worksheet-card-status"><span aria-hidden="true" className="worksheet-status-symbol">{state === 'complete' ? '✓' : state === 'started' ? '◐' : '○'}</span>{state === 'complete' ? 'تکمیل‌شده' : state === 'started' ? 'در حال انجام' : state === 'new' ? 'شروع‌نشده' : 'تمرین تعاملی'}</span>
+        <span className="worksheet-card-open">{state === 'complete' ? 'مرور پاسخ‌ها' : state === 'started' ? 'ادامه تمرین' : state === 'new' ? 'شروع تمرین' : 'باز کردن تمرین'}<span aria-hidden="true">←</span></span>
       </div>
     </Link>
   );

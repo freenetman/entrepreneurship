@@ -9,6 +9,8 @@ import { plainText } from '@/lib/content-presentation';
 import { readableTitle, toPersianNumber } from '@/lib/reading-units';
 import { worksheetCategoryLabels, worksheetLabel } from '@/lib/workbook-presentation';
 import { WorksheetPageClient } from './page-client';
+import { getLearningStation } from '@/lib/learning-route';
+import { DiscoveryIcon } from '@/components/site';
 
 interface Props { params: Promise<{ id: string }> }
 
@@ -37,8 +39,10 @@ export default async function WorksheetPage({ params }: Props) {
   const next = sameChapter[currentIndex + 1];
   const chapter = getAllChapterMetas().find(item => item.id === worksheet.chapterId)!;
   const label = worksheetLabel(worksheet.id);
+  const station = getLearningStation(worksheet.chapterId);
+  const stageLabel = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'][Math.floor((worksheet.chapterId - 1) / 4)];
 
-  return <article className="worksheet-page">
+  return <article className="worksheet-page" data-learning-stage={station.id}>
     <StructuredData data={breadcrumbData([
       { name: 'خانه', path: '/' },
       { name: 'دفتر تمرین کارآفرینی', path: '/workbook' },
@@ -62,6 +66,7 @@ export default async function WorksheetPage({ params }: Props) {
       <span aria-current="page">{label}</span>
     </nav>
     <header className="worksheet-header">
+      <Link href={'/workbook?stage=' + station.id} className="worksheet-stage-link"><DiscoveryIcon name={station.id} /><span>{stageLabel} | {station.title}</span></Link>
       <div className="worksheet-heading-meta">
         <span className="worksheet-number">{label}</span>
         <span className="worksheet-category" data-category={worksheet.category}>{worksheetCategoryLabels[worksheet.category]}</span>
