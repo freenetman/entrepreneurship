@@ -155,7 +155,7 @@ async function stopTestOrigin(base, serverPid) {
  await page.getByRole('heading',{name:'درباره‌ی دوره',exact:true}).waitFor();
  await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).waitFor();
  await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).waitFor();
- assert.equal(await page.getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
+ assert.equal(await page.locator('.about-contact').getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
  await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
  console.log('PASS progress links to About with install, data controls and contact email');
  await page.goto(base+'/workbook/W-03-10');

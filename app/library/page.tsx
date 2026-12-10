@@ -1,6 +1,7 @@
 import { absoluteUrl, pageMetadata } from '@/lib/seo';
 import { StructuredData } from '@/components/structured-data';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getGlossary, getReferences, getBookGuide, getManifest } from '@/lib/content';
 import { SourceGuide } from '@/components/course/source-guide';
 import { SourcesList } from '@/components/course/reference-text';
@@ -60,6 +61,7 @@ export default function LibraryPage() {
             <DownloadCard title="دفتر تمرین جامع کارآفرینی" description="۲۸۰ تمرین و پروژه‌های عملی ۱۶ فصل | ۲۲۶ صفحه" filename="workbook.pdf" fileType="PDF" href="/downloads/workbook.pdf" />
           </div>
           <p className="library-download-note">حجم کتاب ۵٫۶ و دفتر تمرین ۵٫۱ مگابایت است. فایل‌های PDF را جداگانه دانلود کنید؛ در بسته‌ی آفلاین سایت قرار نمی‌گیرند.</p>
+          <p className="library-download-note">استفاده و بازنشر غیرتجاری این محتوا آزاد و رایگان است؛ حقوق استفاده‌ی تجاری برای مؤلف محفوظ است. <Link href="/about#about-usage" className="text-primary underline underline-offset-4">شرایط استفاده و بازنشر</Link></p>
           <div className="library-data-management"><LearningDataCard /></div>
         </>}
       />
