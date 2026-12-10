@@ -114,14 +114,27 @@ async function stopTestOrigin(base, serverPid) {
  const home = parse(await secureHome.text());
  assertSearchMetadata(secureHome, home, '/', publicSearchSite);
  await testAgentDiscovery({ base, siteOrigin, home, secureHome, browser });
- const courseRedirect = await fetch(base + '/course?source=legacy-course', {
+ const legacyQuery = '?source=legacy-course&term=flow%20%26%20value&tag=a&tag=b';
+ for (const method of ['GET', 'HEAD']) {
+   for (const query of ['', legacyQuery]) {
+     const response = await fetch(base + '/course' + query, {
+       method, redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' },
+     });
+     assert.equal(response.status, 308, 'The old course landing must permanently redirect');
+     const destination = new URL(response.headers.get('location'), base);
+     assert.equal(destination.origin, new URL(base).origin);
+     assert.equal(destination.pathname, '/');
+     assert.deepEqual([...destination.searchParams], [...new URL(base + '/course' + query).searchParams]);
+   }
+ }
+ const slashResponse = await fetch(base + '/course/' + legacyQuery, {
    redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' },
  });
- assert.equal(courseRedirect.status, 308, 'The old course landing must permanently redirect');
- const courseDestination = new URL(courseRedirect.headers.get('location'), base);
- assert.equal(courseDestination.origin, new URL(base).origin);
- assert.equal(courseDestination.pathname, '/');
- assert.equal(courseDestination.searchParams.get('source'), 'legacy-course');
+ assert.equal(slashResponse.status, 308);
+ const slashDestination = new URL(slashResponse.headers.get('location'), base);
+ assert.equal(slashDestination.origin, new URL(base).origin);
+ assert.ok(['/', '/course'].includes(slashDestination.pathname));
+ assert.deepEqual([...slashDestination.searchParams], [...new URL(base + '/course/' + legacyQuery).searchParams]);
  const robots = await fetch(`${base}/robots.txt`);
  assert.equal(robots.status, 200);
  const robotRules = await robots.text();
