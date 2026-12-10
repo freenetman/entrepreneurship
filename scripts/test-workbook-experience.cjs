@@ -149,9 +149,10 @@ async function testWorkbookExperience(page, base, screenshotDir) {
     await page.locator('.worksheet-page a[href="/workbook?chapter=3"]').first().click();
     await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/workbook' && url.searchParams.get('chapter') === '3');
     await page.locator('a[data-workbook-card]').first().waitFor();
-    assert.equal(await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).inputValue(), '3');
+    assert.equal(await page.locator('[data-workbook-chapter="3"]').getAttribute('aria-pressed'), 'true');
     assert.ok((await page.locator('a[data-workbook-card]').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).every((href) => href.startsWith('/workbook/W-03-')), 'Return to exercises must retain the current chapter');
 
+    await page.locator('.workbook-search-details > summary').click();
     const search = page.getByRole('searchbox');
     for (const query of ['تمرین ۱۰', 'تمرین ١٠', 'تمرین 10']) {
       await search.fill(query);
@@ -185,8 +186,8 @@ async function testWorkbookExperience(page, base, screenshotDir) {
     await page.waitForURL((url) => !url.searchParams.has('q') && !url.searchParams.has('chapter') && !url.searchParams.has('category'));
     // The address bar updates before App Router renders the cleared filters.
     await resetFilters.waitFor({ state: 'hidden' });
-    assert.equal(await search.inputValue(), '');
-    assert.equal(await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).inputValue(), '');
+    assert.equal(await page.locator('input[aria-label="جستجو"]').inputValue(), '');
+    assert.equal(await page.locator('[data-workbook-all-chapters]').getAttribute('aria-pressed'), 'true');
     console.log('PASS human exercise labels, previous/next navigation, chapter return, fast typing, URL/Back synchronization and Persian/Arabic digit search');
   } catch (error) {
     if (screenshotDir) {

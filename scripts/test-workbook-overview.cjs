@@ -24,11 +24,31 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
   const ready = () => overview().waitFor();
   const cards = () => page.locator('a[data-workbook-card]');
   const stageButton = id => page.locator(`.workbook-stage-button[data-learning-stage="${id}"]`);
-  const chapterFilter = () => page.getByRole('combobox', { name: 'فیلتر فصل', exact: true });
+  const chapterButton = id => page.locator(`[data-workbook-chapter="${id}"]`);
+  const allChapters = () => page.locator('[data-workbook-all-chapters]');
+  const extraFilters = () => page.locator('.workbook-search-details');
   const statusFilter = () => page.getByRole('combobox', { name: 'فیلتر وضعیت', exact: true });
   const search = () => page.getByRole('searchbox', { name: 'جستجو', exact: true });
   const resume = () => page.locator('[data-workbook-resume]');
   const hrefs = items => items.map(item => '/workbook/' + item.id);
+
+  async function openFilters() {
+    if (!await extraFilters().evaluate(element => element.open)) await extraFilters().locator('summary').click();
+    await search().waitFor();
+  }
+
+  async function assertChapterAvailability(stage) {
+    await page.waitForFunction(stage => {
+      const buttons = [...document.querySelectorAll('[data-workbook-chapter]')];
+      return buttons.length === 16 && buttons.every(button => {
+        const id = Number(button.dataset.workbookChapter);
+        return button.disabled === Boolean(stage && (id < stage.first || id > stage.last));
+      });
+    }, stage);
+    for (let id = 1; id <= 16; id++) {
+      assert.equal(await chapterButton(id).isDisabled(), Boolean(stage && (id < stage.first || id > stage.last)), `Chapter ${id} availability must follow the explicitly selected stage`);
+    }
+  }
 
   async function waitCards(expected) {
     await page.waitForFunction(expectedLinks => {
@@ -109,7 +129,7 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     });
     const dimensions = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
     assert.ok(dimensions.content <= dimensions.viewport + 1, `${label} overflows horizontally: ${JSON.stringify(dimensions)}`);
-    for (const control of await page.locator('.workbook-stage-button, [data-workbook-resume], .workbook-filter-panel :is(input, select, button)').all()) {
+    for (const control of await page.locator('.workbook-stage-button, [data-workbook-resume], .workbook-filter-panel :is(input, select, button, summary)').all()) {
       if (!await control.isVisible()) continue;
       const bounds = await control.boundingBox();
       assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44, `${label}: workbook controls need usable touch targets`);
@@ -122,6 +142,20 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     await assertTotals(0, 0);
     assert.equal(await resume().getAttribute('href'), '/workbook/W-01-01');
     await waitCards(hrefs(worksheets.slice(0, 12)));
+    assert.equal(await page.locator('[data-workbook-chapter]').count(), 16, 'Every chapter must be available as a numbered control');
+    assert.equal(await page.locator('.workbook-chapter-cluster').count(), 4, 'Chapter numbers must retain their four stage groups');
+    assert.equal(await allChapters().getAttribute('aria-pressed'), 'true', 'All chapters must be selected initially');
+    await assertChapterAvailability(null);
+    assert.equal(await extraFilters().evaluate(element => element.open), false, 'Additional filters should start collapsed');
+    assert.equal(await page.locator('.workbook-intro [data-page-title] svg').count(), 1, 'The workbook title needs its shared visual heading');
+    assert.equal(await page.locator('.workbook-utilities a[href*="downloads"]').count(), 0, 'The workbook header must omit its PDF shortcut');
+    await page.goto(`${origin}/workbook?stage=discover&chapter=13`);
+    await ready();
+    await assertChapterAvailability(stages[0]);
+    await waitCards(hrefs(worksheets.filter(item => item.chapterId <= 4).slice(0, 12)));
+    assert.equal(await allChapters().getAttribute('aria-pressed'), 'true', 'A conflicting chapter in an old URL must not override its explicit stage');
+    await page.goto(`${origin}/workbook`);
+    await ready();
 
     const now = Date.now();
     const row = (worksheetId, isComplete, order, percentFilled = isComplete ? 100 : 25) => ({
@@ -153,23 +187,31 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     assert.equal(await page.locator('a[data-workbook-card][href="/workbook/W-01-02"]').getAttribute('data-status'), 'started');
     assert.doesNotMatch(await page.locator('.workbook-shell').innerText(), /W-\d{2}-\d{2}/, 'Stable storage IDs must not leak into public labels');
 
+    await openFilters();
     await page.getByRole('button', { name: 'ضروری', exact: true }).click();
-    await chapterFilter().selectOption('5');
+    await chapterButton(5).focus();
+    await page.keyboard.press('Enter');
     await statusFilter().selectOption('started');
     await waitCards(['/workbook/W-05-02']);
-    assert.equal(await stageButton('market').getAttribute('aria-pressed'), 'true', 'A chapter-only URL must identify its stage');
+    assert.equal(await stageButton('market').getAttribute('aria-pressed'), 'false', 'A chapter-only selection must not silently constrain the stage');
+    assert.equal(await chapterButton(5).getAttribute('aria-pressed'), 'true');
+    assert.equal(await allChapters().getAttribute('aria-pressed'), 'false');
+    await assertChapterAvailability(null);
     await search().pressSequentially('تمرین ۲', { delay: 0 });
     await page.waitForURL(url => url.searchParams.get('q') === 'تمرین ۲' && url.searchParams.get('status') === 'started');
     assert.equal(await search().inputValue(), 'تمرین ۲', 'Fast typing must survive combined filter transitions');
     await page.reload();
     await ready();
     await waitCards(['/workbook/W-05-02']);
-    assert.equal(await chapterFilter().inputValue(), '5');
+    assert.equal(await chapterButton(5).getAttribute('aria-pressed'), 'true');
+    assert.equal(await extraFilters().evaluate(element => element.open), true, 'Linked filters must reveal the active search controls');
     assert.equal(await statusFilter().inputValue(), 'started');
     assert.equal(await search().inputValue(), 'تمرین ۲');
 
     await stageButton('resources').click();
     await page.waitForURL(url => url.searchParams.get('stage') === 'resources' && !url.searchParams.has('chapter') && !url.searchParams.has('page'));
+    await assertChapterAvailability(stages[2]);
+    assert.equal(await allChapters().getAttribute('aria-pressed'), 'true');
     const combined = new URL(page.url()).searchParams;
     assert.equal(combined.get('category'), 'core');
     assert.equal(combined.get('status'), 'started');
@@ -196,20 +238,29 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
 
     await stageButton('market').click();
     await page.waitForURL(url => url.searchParams.get('stage') === 'market' && !url.searchParams.has('page'));
-    await chapterFilter().selectOption('6');
+    await chapterButton(6).click();
     await page.waitForURL(url => url.searchParams.get('chapter') === '6' && url.searchParams.get('stage') === 'market');
-    await chapterFilter().selectOption('13');
+    await assertChapterAvailability(stages[1]);
+    await allChapters().click();
+    await page.waitForURL(url => !url.searchParams.has('chapter') && url.searchParams.get('stage') === 'market');
+    await waitCards(hrefs(worksheets.filter(item => item.chapterId >= 5 && item.chapterId <= 8 && item.category === 'core').slice(0, 12)));
+    await page.getByRole('button', { name: 'همه‌ی گام‌ها', exact: true }).click();
+    await assertChapterAvailability(null);
+    await chapterButton(13).click();
     await page.waitForURL(url => url.searchParams.get('chapter') === '13' && !url.searchParams.has('stage'));
     await waitCards(hrefs(worksheets.filter(item => item.chapterId === 13 && item.category === 'core').slice(0, 12)));
-    assert.equal(await stageButton('grow').getAttribute('aria-pressed'), 'true');
+    assert.equal(await chapterButton(13).getAttribute('aria-pressed'), 'true');
     await stageButton('discover').click();
     await page.waitForURL(url => url.searchParams.get('stage') === 'discover' && !url.searchParams.has('chapter'));
+    await assertChapterAvailability(stages[0]);
     await page.waitForFunction(() => document.querySelector('.workbook-stage-button[data-learning-stage="discover"]')?.getAttribute('aria-pressed') === 'true');
     await stageButton('discover').click();
     await page.waitForURL(url => !url.searchParams.has('stage') && !url.searchParams.has('chapter'));
     await page.getByRole('button', { name: 'پاک کردن فیلترها', exact: true }).click();
     await page.waitForURL(url => !url.search);
     await waitCards(hrefs(worksheets.slice(0, 12)));
+    assert.equal(await extraFilters().evaluate(element => element.open), false, 'Clearing all filters should return to the compact view');
+    await openFilters();
     await statusFilter().selectOption('complete');
     await waitCards(['/workbook/W-01-01', '/workbook/W-05-01', '/workbook/W-13-01']);
     await statusFilter().selectOption('new');
@@ -266,12 +317,21 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
       assert.equal(new Set(Object.values(workbookColors)).size, 4, `${theme}: all four stages need distinct colors`);
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+        if (await extraFilters().evaluate(element => element.open)) await extraFilters().locator('summary').click();
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         await noOverflow(`${theme} workbook at ${width}px`);
         if (width === 390 || width === 1440) await snapshot(`workbook-overview-${width}-${theme}`, width === 1440);
+        await openFilters();
+        await noOverflow(`${theme} expanded workbook filters at ${width}px`);
         if (width === 390) {
           await page.locator('.workbook-filter-panel').scrollIntoViewIfNeeded();
           await snapshot(`workbook-overview-filters-${width}-${theme}`);
+          await extraFilters().locator('summary').click();
+          await stageButton('discover').click();
+          await assertChapterAvailability(stages[0]);
+          await page.locator('.workbook-chapter-selector').scrollIntoViewIfNeeded();
+          await snapshot(`workbook-chapters-${width}-${theme}`);
+          await page.getByRole('button', { name: 'همه‌ی گام‌ها', exact: true }).click();
           await page.locator('.workbook-chapter-group').first().evaluate(element => window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 80, behavior: 'instant' }));
           await snapshot(`workbook-overview-cards-${width}-${theme}`);
         }
@@ -279,7 +339,7 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     }
     await referencePage.close();
     assert.deepEqual(errors, [], 'Workbook overview must not produce browser errors');
-    console.log('PASS workbook overview: current exercise counts, truthful continuation, combined URL filters/history, shared stage colors and responsive layouts');
+    console.log('PASS workbook overview: current exercise counts, continuation, grouped chapter availability, compact filters, URL history and responsive layouts');
   } catch (error) {
     if (screenshotDir) {
       fs.mkdirSync(screenshotDir, { recursive: true });

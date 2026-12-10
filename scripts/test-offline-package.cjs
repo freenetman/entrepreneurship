@@ -297,6 +297,19 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package');
     console.log('PASS offline search typing, query history, glossary deep links and all glossary definitions');
 
+    // The full library is part of the installed package, including its tab shell.
+    await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
+    await page.locator('#downloads #data-management').waitFor({ state: 'visible' });
+    await page.getByRole('tab', { name: 'راهنما و پیوست', exact: true }).click();
+    await page.locator('#guides .source-guide').waitFor({ state: 'visible' });
+    await page.getByRole('tab', { name: 'منابع', exact: true }).click();
+    await page.locator('#references .source-list').waitFor({ state: 'visible' });
+    await page.getByRole('tab', { name: 'واژه‌نامه', exact: true }).click();
+    await glossarySearch.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#glossary dd').count(), glossary.length);
+    assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package');
+    console.log('PASS all library tabs and data controls remain available during cold offline use');
+
     await page.goto(base + '/workbook');
     const worksheetLinks = page.locator('a[data-workbook-card]');
     await worksheetLinks.first().waitFor();
@@ -309,7 +322,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.waitForFunction(first => document.querySelector('a[data-workbook-card]')?.getAttribute('href') === first, firstWorksheet);
     await page.goForward();
     await page.waitForURL(url => url.searchParams.get('page') === '2');
-    await page.getByRole('combobox', { name: 'فیلتر فصل', exact: true }).selectOption(String(lateWorksheet.chapterId));
+    await page.locator(`[data-workbook-chapter="${lateWorksheet.chapterId}"]`).click();
     await page.waitForURL(url => url.searchParams.get('chapter') === String(lateWorksheet.chapterId) && !url.searchParams.has('page'));
     await page.waitForFunction(chapterId => {
       const links = Array.from(document.querySelectorAll('a[data-workbook-card]'));

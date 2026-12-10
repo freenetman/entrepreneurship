@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllChapterMetas } from '@/lib/content';
 import { LearningAtlas } from '@/components/course/learning-atlas';
+import { PageTitle } from '@/components/page-title';
 import './atlas-course.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -40,7 +41,7 @@ export default function CoursePage() {
       <header className="course-map-header">
         <div className="atlas-course-intro">
           <p className="discovery-eyebrow">{fa(chapters.length)} فصل برای شناختن، آزمودن و ساختن</p>
-          <h1>سرفصل‌های دوره‌ی کارآفرینی</h1>
+          <PageTitle icon="discover">سرفصل‌های دوره‌ی کارآفرینی</PageTitle>
           <p className="discovery-intro">هر گام را باز کنید و فصل موردنیازتان را انتخاب کنید. اگر تازه شروع می‌کنید، از فصل اولِ گام نخست پیش بروید.</p>
           <div className="discovery-actions">
             <Link href="/my-learning" className="discovery-text-link">ادامه‌ی یادگیری من</Link>

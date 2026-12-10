@@ -10,6 +10,7 @@ const { testPwaInstall } = require('./test-pwa-install.cjs');
 const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
 const { testMyLearningExperience } = require('./test-my-learning-experience.cjs');
 const { testWorkbookOverview } = require('./test-workbook-overview.cjs');
+const { testLibraryNavigation } = require('./test-library-navigation.cjs');
 const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-offline-package.cjs');
 async function stopTestOrigin(base, serverPid) {
   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
@@ -208,7 +209,7 @@ async function stopTestOrigin(base, serverPid) {
  assert.equal(await page.locator('a[data-workbook-card]').count(),12);
  await page.getByRole('button',{name:'صفحه بعدی',exact:true}).click();
  await page.waitForURL(url=>url.searchParams.get('page')==='2');
- await page.getByRole('combobox',{name:'فیلتر فصل',exact:true}).selectOption('1');
+ await page.locator('[data-workbook-chapter="1"]').click();
  await page.waitForURL(url=>url.searchParams.get('chapter')==='1'&&!url.searchParams.has('page'));
  await page.waitForFunction(()=>document.querySelectorAll('a[data-workbook-card]').length===9);
  console.log('PASS paginated exercises and exact glossary search destinations');
@@ -242,6 +243,7 @@ async function stopTestOrigin(base, serverPid) {
  await testMemorialAndDownloads(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await testMyLearningExperience(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await testWorkbookOverview(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ await testLibraryNavigation(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  const offlinePackage = await prepareOfflinePackageContext(browser, base, path.join(process.cwd(), 'test-results/reading-experience'));
  await page.goto(base+'/course/chapter-01');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),siteOrigin+'/course/chapter-01');
  const registration = await page.evaluate(async () => {

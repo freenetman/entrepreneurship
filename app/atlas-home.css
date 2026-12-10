@@ -44,7 +44,7 @@
 .atlas-home-route { padding-block: 1.75rem 2rem; border-top: 1px solid var(--border); }
 .atlas-section-heading { margin-bottom: 1.5rem; text-align: center; }
 .atlas-section-heading h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.7; text-wrap: balance; }
-.atlas-route-action { display: flex; justify-content: center; margin-top: 1.5rem; }
+.atlas-route-action { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
 .atlas-route-action .discovery-button { gap: .75rem; }
 .atlas-route-action svg { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
 .atlas-home .discovery-memorial { margin-top: 1rem; }
@@ -78,6 +78,7 @@
   .atlas-section-heading { margin-bottom: 1rem; }
   .atlas-section-heading h2 { font-size: 1.25rem; }
   .atlas-route-action { margin-top: 1.1rem; }
+  .atlas-route-action .discovery-button { flex: 1 1 12rem; }
 }
 
 @media print {
