@@ -95,7 +95,7 @@
   .learning-chapters-heading h2 { font-size: 1.2rem; }
   .learning-progress-stage-heading { flex-wrap: wrap; gap: .5rem; }
   .learning-progress-stage-heading h3 { font-size: .9375rem; flex: 1; }
-  .learning-progress-stage-range { width: 100%; margin-inline-start: 2.75rem; }
+  .learning-progress-stage-range { width: calc(100% - 2.75rem); margin-inline-start: 2.75rem; }
   .learning-chapter-grid { grid-template-columns: 1fr; gap: .75rem; }
   .learning-chapter-card { padding: .9rem 1rem .35rem; }
   .learning-chapter-heading h4 { min-height: 0; }
