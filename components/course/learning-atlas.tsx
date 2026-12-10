@@ -10,54 +10,24 @@ import './learning-atlas.css';
 const fa = (number: number) => String(number).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 const steps = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'];
 
-/** Direct chapter links on home; native disclosures on the full course index. */
-export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 'home' | 'course'; className?: string }) {
+/** The course timeline lives on home; each station starts collapsed. */
+export function LearningAtlas({ className = '' }: { className?: string }) {
   const chapters = getAllChapterMetas();
   const groupName = `learning-atlas-${useId()}`;
-  const Heading = variant === 'course' ? 'h2' : 'h3';
-  const ChapterHeading = variant === 'course' ? 'h3' : 'h4';
-
-  if (variant === 'home') {
-    return (
-      <div className={`learning-atlas learning-atlas--home ${className}`}>
-        <ol className="learning-home-grid">
-          {learningStations.map((station, index) => (
-            <li key={station.id} id={station.id} className="learning-home-card" data-learning-stage={station.id}>
-              <header className="learning-home-header">
-                <h3 className="learning-home-title">{station.title}</h3>
-                <p className="learning-home-step"><DiscoveryIcon name={station.id} /><span>{steps[index]}</span></p>
-                <p className="learning-home-question">{station.question}</p>
-              </header>
-              <ol className="learning-home-chapters" start={station.first} aria-label={`فصل‌های ${station.title}`}>
-                {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
-                  <li key={chapter.id}>
-                    <Link className="learning-home-chapter-link" href={`/course/${chapter.slug}`} prefetch={false}>
-                      <span className="learning-home-number">فصل {fa(chapter.id)}</span>
-                      <span className="learning-home-chapter-title">{getChapterSeo(chapter).title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ))}
-        </ol>
-      </div>
-    );
-  }
 
   return (
-    <nav className={`learning-atlas learning-atlas--${variant} ${className}`} aria-label="فصل‌های دوره به ترتیب یادگیری">
+    <nav className={`learning-atlas learning-atlas--timeline ${className}`} aria-label="فصل‌های دوره به ترتیب یادگیری">
       <LearningAtlasNavigation />
       <ol className="learning-stages">
         {learningStations.map((station, index) => (
           <li key={station.id} className="learning-stage-item">
-            <details id={station.id} name={groupName} className="learning-stage" data-learning-stage={station.id} open={variant === 'course' && index === 0}>
+            <details id={station.id} name={groupName} className="learning-stage" data-learning-stage={station.id}>
               <summary className="learning-stage-summary">
                 <span className="learning-stage-milestone" aria-hidden="true"><DiscoveryIcon name={station.id} /></span>
-                <Heading className="learning-stage-heading">
+                <h3 className="learning-stage-heading">
                   <span className="learning-stage-step">{steps[index]}</span>
                   <span className="learning-stage-title">{station.title}</span>
-                </Heading>
+                </h3>
                 <span className="learning-stage-question">{station.question}</span>
                 <span className="learning-stage-toggle" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
@@ -71,7 +41,7 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
                       <Link href={`/course/${chapter.slug}`} className="learning-chapter-link" prefetch={false}>
                         <span className="learning-chapter-number"><span className="sr-only">فصل </span>{fa(chapter.id)}</span>
                         <div className="learning-chapter-copy">
-                          <ChapterHeading>{getChapterSeo(chapter).title}</ChapterHeading>
+                          <h4>{getChapterSeo(chapter).title}</h4>
                           <span className="learning-chapter-meta">
                             {chapter.estimatedReadMinutes ? <span>{fa(chapter.estimatedReadMinutes)} دقیقه مطالعه</span> : null}
                             <span>{fa(chapter.worksheetCount)} برگه‌ی تمرین</span>

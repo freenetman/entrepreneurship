@@ -106,14 +106,12 @@ assert.equal(legacyGlossaryRows.length, glossary.length);
 assert.ok(legacyGlossaryRows.every(([term, definition]) => glossary.some(entry => entry.term === term && entry.definition === definition)), 'Removing the duplicate print glossary must retain every original term and complete definition');
 assert.equal(new Set(glossary.map(glossaryAnchor)).size, glossary.length, 'Every glossary entry has a unique anchor');
 assert.deepEqual([...glossary].reverse().map(glossaryAnchor).reverse(), glossary.map(glossaryAnchor), 'Glossary identities cannot depend on list order');
-assert.deepEqual(filterGlossaryTerms(glossary, '', null), glossary, 'All definitions are available before filtering, without a pagination gate');
+assert.deepEqual(filterGlossaryTerms(glossary, ''), glossary, 'All definitions are available before filtering, without a pagination gate');
 for (const [first, second] of [['ارزش پيشنهادي', 'ارزش پیشنهادی'], ['decision AUTHORITY', 'Decision authority'], ['امکان‌پذیری', 'امکان پذیری']]) {
-  const matches = filterGlossaryTerms(glossary, first, null);
+  const matches = filterGlossaryTerms(glossary, first);
   assert.ok(matches.length > 0);
-  assert.deepEqual(matches, filterGlossaryTerms(glossary, second, null), 'Equivalent Persian/Arabic characters, word spacing and English case preserve search results');
+  assert.deepEqual(matches, filterGlossaryTerms(glossary, second), 'Equivalent Persian/Arabic characters, word spacing and English case preserve search results');
 }
-const letter = glossary[0].term.charAt(0);
-assert.deepEqual(filterGlossaryTerms(glossary, '', letter), glossary.filter(term => term.term.startsWith(letter)), 'Alphabet filtering must not silently paginate matching definitions');
 for (const worksheet of manifest.worksheets) {
   const link = resolveLearningLink(worksheet.id);
   assert.equal(link?.href, `/workbook/${worksheet.id}`);

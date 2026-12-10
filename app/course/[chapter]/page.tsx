@@ -47,7 +47,7 @@ export default async function ChapterPage({ params }: Props) {
   return <div className="chapter-page">
     <StructuredData data={breadcrumbData([
       { name: 'خانه', path: '/' },
-      { name: 'دوره‌ی کارآفرینی', path: '/course' },
+      { name: 'مسیر یادگیری', path: '/#learning-path' },
       { name: seo.title, path: '/course/' + chapter.slug },
     ])} />
     <StructuredData data={{
@@ -62,14 +62,14 @@ export default async function ChapterPage({ params }: Props) {
       inLanguage: 'fa',
       isAccessibleForFree: true,
       learningResourceType: 'درس',
-      isPartOf: { '@id': absoluteUrl('/course#course') },
+      isPartOf: { '@id': absoluteUrl('/#course') },
       citation: sources.map(source => ({ '@type': 'CreativeWork', name: source.title, ...(source.url ? { url: source.url } : {}) })),
     }} />
-    <nav aria-label="مسیر" className="chapter-breadcrumb"><Link href="/">خانه</Link><span aria-hidden="true">/</span><Link href="/course">مسیر دوره</Link><span aria-hidden="true">/</span><span aria-current="page">فصل {toPersianNumber(chapter.id)}</span></nav>
+    <nav aria-label="مسیر" className="chapter-breadcrumb"><Link href="/">خانه</Link><span aria-hidden="true">/</span><Link href="/#learning-path">مسیر یادگیری</Link><span aria-hidden="true">/</span><span aria-current="page">فصل {toPersianNumber(chapter.id)}</span></nav>
     <nav className="chapter-route" data-learning-stage={station.id} aria-label="جای این فصل در مسیر یادگیری">
       <div className="chapter-route-context">
         <span>فصل {toPersianNumber(chapter.id)} از {toPersianNumber(metas.length)}</span>
-        <Link href={`/course#${station.id}`} prefetch={false}>{station.title}</Link>
+        <Link href={`/#${station.id}`} prefetch={false}>{station.title}</Link>
       </div>
       <ol className="chapter-route-list">
         {stationChapters.map(item => <li key={item.id}>

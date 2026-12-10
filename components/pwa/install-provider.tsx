@@ -6,8 +6,9 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui';
 import { trapDialogTab } from '@/lib/dialog-focus';
 import { OFFLINE_FALLBACK_PATH } from '@/lib/offline-shared';
+import { isAnalyticsPromptPending } from '@/lib/prompt-priority';
 import {
-  getInstallPlatform, hasSeenInstallPrompt, INSTALL_PROMPT_SEEN_KEY, isStandalone, rememberInstallPrompt,
+  getInstallPlatform, hasSeenInstallPrompt, INSTALL_PROMPT_DELAY_MS, INSTALL_PROMPT_SEEN_KEY, isStandalone, recordInstallVisit, rememberInstallPrompt,
   type InstallPlatform, type InstallPromptEvent,
 } from '@/lib/pwa-install';
 import { InstallInstructions } from './install-instructions';
@@ -104,14 +105,16 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
     };
   }, [acknowledge]);
 
-  // Wait until the first visit settles; never cover writing, another dialog, or the memorial.
+  // Wait for both thirty seconds and a second page; consent always has priority.
   useEffect(() => {
-    if (!ready || !secure || installed || seen || pathname === '/memorial' || pathname === OFFLINE_FALLBACK_PATH) return;
+    if (!ready || !pathname) return;
+    const visit = recordInstallVisit(pathname);
+    if (!visit.visitedSecondPage || !secure || installed || seen || pathname === '/memorial' || pathname === OFFLINE_FALLBACK_PATH) return;
     let timer: ReturnType<typeof setTimeout>;
     const suggest = () => {
       if (hasSeenInstallPrompt() || installationConfirmed.current || !dialog.current) return;
       const editing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
-      if (document.visibilityState !== 'visible' || editing || document.querySelector('dialog[open]')) {
+      if (isAnalyticsPromptPending() || document.visibilityState !== 'visible' || editing || document.querySelector('dialog[open]')) {
         timer = setTimeout(suggest, 5000);
         return;
       }
@@ -122,7 +125,7 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       // Only a genuinely displayed suggestion consumes the one-time preference.
       acknowledge();
     };
-    timer = setTimeout(suggest, 5000);
+    timer = setTimeout(suggest, Math.max(0, visit.startedAt + INSTALL_PROMPT_DELAY_MS - Date.now()));
     return () => clearTimeout(timer);
   }, [ready, secure, installed, seen, pathname, acknowledge]);
 

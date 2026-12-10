@@ -1,9 +1,12 @@
-import { pageMetadata, SITE_DESCRIPTION } from '@/lib/seo';
+import { absoluteUrl, pageMetadata, SITE_DESCRIPTION } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MemorialBanner } from '@/components/site';
 import { LearningAtlas } from '@/components/course/learning-atlas';
 import { AtlasLandscape } from '@/components/course/atlas-landscape';
+import { StructuredData } from '@/components/structured-data';
+import { getAllChapterMetas } from '@/lib/content';
+import { getChapterSeo } from '@/lib/seo-copy';
 import './atlas-home.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -17,8 +20,27 @@ function PathArrow() {
 }
 
 export default function HomePage() {
+  const chapters = getAllChapterMetas();
   return (
     <div className="discovery-page atlas-home">
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': absoluteUrl('/#course'),
+        url: absoluteUrl('/'),
+        name: 'دوره‌ی جامع کارآفرینی',
+        inLanguage: 'fa',
+        isAccessibleForFree: true,
+        isPartOf: { '@id': absoluteUrl('/#website') },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: chapters.map((chapter, index) => ({
+            '@type': 'ListItem', position: index + 1,
+            name: getChapterSeo(chapter).title,
+            url: absoluteUrl('/course/' + chapter.slug),
+          })),
+        },
+      }} />
       <section className="atlas-hero" aria-labelledby="home-title">
         <div className="atlas-hero-copy">
           <p className="discovery-eyebrow">دوره‌ی جامع و رایگان</p>
@@ -29,20 +51,20 @@ export default function HomePage() {
           <div className="atlas-hero-art"><AtlasLandscape /></div>
           <div className="atlas-hero-start">
             <div className="discovery-actions">
-              <Link className="discovery-button" href="/course/chapter-01">شروع کن!<PathArrow /></Link>
+              <Link className="discovery-button" href="/course/chapter-01">برو به فصل ۱<PathArrow /></Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="atlas-home-route" aria-labelledby="route-title">
+      <section id="learning-path" className="atlas-home-route" aria-labelledby="route-title">
         <div className="atlas-section-heading">
           <h2 id="route-title">مسیر یادگیری با ۴ گام در ۱۶ فصل!</h2>
         </div>
-        <LearningAtlas variant="home" />
+        <LearningAtlas />
         <div className="atlas-route-action">
           <Link className="discovery-button discovery-button-secondary" href="/about">درباره این مجموعه</Link>
-          <Link className="discovery-button discovery-button-secondary" href="/course">جزییات مسیر یادگیری<PathArrow /></Link>
+          <Link className="discovery-button discovery-button-secondary" href="/workbook">دفتر تمرین<PathArrow /></Link>
         </div>
       </section>
 

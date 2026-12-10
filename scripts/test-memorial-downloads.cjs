@@ -166,15 +166,15 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
         };
         return {
           about: measure(nav.querySelector('a.site-navigation-link[href="/about"]')),
-          course: measure(nav.querySelector('a[href="/course"]')),
+          myPath: measure(nav.querySelector('a[href="/my-learning"]')),
         };
       });
       assert.equal(mobileStyles.about.background, 'rgba(0, 0, 0, 0)', 'Inactive mobile About row must not have a filled card');
-      assert.equal(mobileStyles.about.border, mobileStyles.course.border);
-      assert.equal(mobileStyles.about.color, mobileStyles.course.color);
-      assert.ok(Math.abs(mobileStyles.about.titleRight - mobileStyles.course.titleRight) <= 1, 'Mobile About title must align with other rows');
-      assert.ok(Math.abs(mobileStyles.about.descriptionLeft - mobileStyles.course.descriptionLeft) <= 1, 'Mobile About description must align with other rows');
-      assert.equal(mobileStyles.about.separator, mobileStyles.course.separator);
+      assert.equal(mobileStyles.about.border, mobileStyles.myPath.border);
+      assert.equal(mobileStyles.about.color, mobileStyles.myPath.color);
+      assert.ok(Math.abs(mobileStyles.about.titleRight - mobileStyles.myPath.titleRight) <= 1, 'Mobile About title must align with other rows');
+      assert.ok(Math.abs(mobileStyles.about.descriptionLeft - mobileStyles.myPath.descriptionLeft) <= 1, 'Mobile About description must align with other rows');
+      assert.equal(mobileStyles.about.separator, mobileStyles.myPath.separator);
     }
     await mobileAboutLink.click();
     await page.waitForURL(url => url.pathname === '/about');

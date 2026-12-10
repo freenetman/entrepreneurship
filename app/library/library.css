@@ -15,15 +15,11 @@ html:has(.library-page) { scroll-behavior: auto; }
 .library-panel-heading h2 { font-size: 1.2rem; line-height: 1.85; font-weight: 750; }
 .library-panel-heading p { max-width: 42rem; margin-top: .2rem; font-size: .875rem; line-height: 1.9; color: var(--muted-foreground); }
 .library-count { flex-shrink: 0; margin-top: .2rem; padding: .3rem .6rem; border: 1px solid var(--border); border-radius: .4rem; color: var(--muted-foreground); font-size: .75rem; line-height: 1.8; }
-.library-glossary-search { display: flex; align-items: center; gap: .7rem; width: min(100%, 33rem); padding-inline: .85rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--card); }
+.library-glossary-search { margin-block-end: 1.25rem; display: flex; align-items: center; gap: .7rem; width: min(100%, 33rem); padding-inline: .85rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--card); }
 .library-glossary-search:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
 .library-glossary-search svg { width: 1.2rem; height: 1.2rem; color: var(--primary); flex-shrink: 0; }
 .library-glossary-search input { width: 100%; min-width: 0; min-height: 48px; outline: none; background: transparent; color: var(--foreground); font-size: 1rem; }
 .library-glossary-search input::placeholder { color: var(--muted-foreground); }
-.library-alphabet { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1rem 1.35rem; }
-.library-alphabet button { border: 1px solid transparent; }
-.library-alphabet button:not([aria-pressed="true"]) { background: var(--card); border-color: var(--border); }
-.library-alphabet button:hover { border-color: var(--primary); }
 .library-definitions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
 .library-definitions > div { min-width: 0; padding-block: 1rem; border-top: 1px solid var(--border); }
 .library-definitions dt { align-items: baseline; gap: .5rem .75rem; }
@@ -71,7 +67,7 @@ html:has(.library-page) { scroll-behavior: auto; }
   .library-data-management { margin-top: 1.5rem; }
 }
 @media print {
-  .library-tab-list, .library-glossary-search, .library-alphabet, .library-data-management { display: none; }
+  .library-tab-list, .library-glossary-search, .library-data-management { display: none; }
   .library-panel[hidden] { display: block; }
   .library-panel { break-before: auto; }
   .library-download-card { break-inside: avoid; }

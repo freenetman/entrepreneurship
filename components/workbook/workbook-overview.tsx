@@ -30,7 +30,7 @@ export function WorkbookOverview({ summary, progressState, onRetry, onBrowseAll 
         </div>
       </section>
       <section className="workbook-progress-summary" data-workbook-totals aria-labelledby="workbook-progress-title" aria-busy={progressState === 'loading'}>
-        <div className="workbook-progress-heading"><h2 id="workbook-progress-title">وضعیت تمرین‌های شما</h2><Link href="/my-learning">پیشرفت من<span aria-hidden="true">←</span></Link></div>
+        <div className="workbook-progress-heading"><h2 id="workbook-progress-title">وضعیت تمرین‌های شما</h2><Link href="/my-learning">مسیر من<span aria-hidden="true">←</span></Link></div>
         <dl className="workbook-progress-counts">
           <div><dt>تکمیل‌شده</dt><dd data-workbook-count="complete">{count(totals.completed)}</dd></div>
           <div><dt>در حال انجام</dt><dd data-workbook-count="started">{count(totals.inProgress)}</dd></div>

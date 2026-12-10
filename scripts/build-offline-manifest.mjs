@@ -15,7 +15,7 @@ const content = JSON.parse(await readFile(path.join(root, 'content/manifest.json
 const prerender = JSON.parse(await readFile(path.join(root, '.next/prerender-manifest.json'), 'utf8'));
 assert.equal(prerender.routes['/sw.js'], undefined, 'The service worker route must run at request time.');
 const routes = [
-  '/', '/course', '/workbook', '/library', '/search', '/my-learning', '/memorial', '/about',
+  '/', '/workbook', '/library', '/search', '/my-learning', '/memorial', '/about',
   ...content.chapters.map(chapter => {
     assert.match(chapter.slug, /^chapter-(?:0[1-9]|1[0-6])$/);
     return `/course/${chapter.slug}`;

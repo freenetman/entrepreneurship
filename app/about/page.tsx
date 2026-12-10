@@ -9,15 +9,15 @@ import './about.css';
 export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "درباره‌ی دوره",
-  description: "آشنایی با مجموعه‌ی مستقل و رایگان کارآفرینی، روش تدوین و منابع، شیوه‌ی مطالعه و تمرین، نصب برنامه و مدیریت داده‌های یادگیری.",
+  description: "آشنایی با مجموعه‌ی مستقل و رایگان کارآفرینی، روش تدوین و منابع، شرایط استفاده و بازنشر، شیوه‌ی مطالعه و تمرین، نصب برنامه و مدیریت داده‌های یادگیری.",
 });
 
 const learningSteps = [
   {
-    href: '/course',
+    href: '/#learning-path',
     number: '۱',
     action: 'بخوانید',
-    label: 'مسیر دوره',
+    label: 'فصل‌های دوره',
     icon: 'book',
     description: 'از فصل اول شروع کنید یا فصلی را انتخاب کنید که به مسئله‌ی امروزتان مربوط است.',
   },
@@ -33,7 +33,7 @@ const learningSteps = [
     href: '/my-learning',
     number: '۳',
     action: 'ادامه دهید',
-    label: 'پیشرفت من',
+    label: 'مسیر من',
     icon: 'progress',
     description: 'بخش‌های خوانده‌شده و تمرین‌های تکمیل‌شده را ببینید و یادگیری را ادامه دهید.',
   },
@@ -72,6 +72,7 @@ export default function AboutPage() {
         <a href="#about-audience">برای چه کسانی؟</a>
         <a href="#about-steps">روش استفاده</a>
         <a href="#about-editorial">تدوین و منابع</a>
+        <a href="#about-usage">استفاده و بازنشر</a>
         <a href="#app-and-data" className="about-guide-link">نصب و مدیریت داده‌ها</a>
       </nav>
 
@@ -134,6 +135,24 @@ export default function AboutPage() {
           </p>
           <p>
             نسخه‌ی محتوای آموزشی: <strong>۲.۱</strong>. ارجاعات هر درس در متن آن آمده‌اند و <Link href="/library#references" className="about-text-link">فهرست منابع دوره</Link> در کتابخانه در دسترس است.
+          </p>
+        </div>
+      </section>
+
+      <section id="about-usage" className="about-section about-split" aria-labelledby="about-usage-title">
+        <div className="about-section-heading">
+          <h2 id="about-usage-title">استفاده و بازنشر محتوا</h2>
+          <p>برای یادگیری و به‌اشتراک‌گذاشتن دانش.</p>
+        </div>
+        <div className="about-prose">
+          <p>
+            هرگونه استفاده‌ی غیرتجاری از محتوای تألیفی این دوره، شامل کتاب، دفتر تمرین و محتوای آموزشی سایت، <strong>آزاد و رایگان است</strong>. این اجازه، تکثیر و بازنشر، آموزش، ترجمه، اقتباس و ویرایش غیرتجاری را نیز در بر می‌گیرد و به دریافت اجازه‌ی جداگانه نیاز ندارد.
+          </p>
+          <p>
+            <strong>حقوق استفاده‌ی تجاری برای مؤلف محفوظ است.</strong> استفاده‌ی تجاری نیازمند اجازه‌ی مؤلف است؛ برای هماهنگی به <a href="mailto:salam@iran-karafarin.com" className="about-text-link" dir="ltr">salam@iran-karafarin.com</a> ایمیل بزنید.
+          </p>
+          <p className="about-source-note">
+            این شرایط درباره‌ی محتوای تألیفی دوره است. منابع، تصاویر، فونت‌ها و دیگر آثار متعلق به اشخاص ثالث، تابع شرایط صاحبان حقوق خود هستند.
           </p>
         </div>
       </section>

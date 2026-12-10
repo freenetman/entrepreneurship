@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { parse } = require('node-html-parser');
 const { testReadingExperience } = require('./test-reading-experience.cjs');
+const { testReaderDockBoundary } = require('./test-reader-dock-boundary.cjs');
 const { testWorkbookExperience } = require('./test-workbook-experience.cjs');
 const { testPwaInstall } = require('./test-pwa-install.cjs');
 const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
@@ -57,7 +58,7 @@ async function stopTestOrigin(base, serverPid) {
  const publicSearchSite = siteOrigin === 'https://iran-karafarin.com';
  const contentManifest = require('../content/manifest.json');
  const publicPaths = [
-   '/', '/course', '/workbook', '/library', '/about', '/memorial',
+   '/', '/workbook', '/library', '/about', '/memorial',
    ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
    ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
  ];
@@ -111,6 +112,14 @@ async function stopTestOrigin(base, serverPid) {
  const secureHome = await fetch(base, { redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' } });
  const home = parse(await secureHome.text());
  assertSearchMetadata(secureHome, home, '/', publicSearchSite);
+ const courseRedirect = await fetch(base + '/course?source=legacy-course', {
+   redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' },
+ });
+ assert.equal(courseRedirect.status, 308, 'The old course landing must permanently redirect');
+ const courseDestination = new URL(courseRedirect.headers.get('location'), base);
+ assert.equal(courseDestination.origin, new URL(base).origin);
+ assert.equal(courseDestination.pathname, '/');
+ assert.equal(courseDestination.searchParams.get('source'), 'legacy-course');
  const robots = await fetch(`${base}/robots.txt`);
  assert.equal(robots.status, 200);
  const robotRules = await robots.text();
@@ -147,7 +156,7 @@ async function stopTestOrigin(base, serverPid) {
  assert.match(await fallback.text(), /بدون اتصال اینترنت/);
  await page.goto(base+'/my-learning#app-and-data');
  await page.getByRole('button',{name:'متوجه شدم',exact:true}).click();
- await page.getByRole('heading',{name:'پیشرفت من',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'مسیر من',exact:true}).waitFor();
  assert.equal(await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).count(),0);
  assert.equal(await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).count(),0);
  await page.getByRole('link',{name:'نصب و مدیریت داده‌ها',exact:true}).click();
@@ -155,7 +164,7 @@ async function stopTestOrigin(base, serverPid) {
  await page.getByRole('heading',{name:'درباره‌ی دوره',exact:true}).waitFor();
  await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).waitFor();
  await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).waitFor();
- assert.equal(await page.getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
+ assert.equal(await page.locator('.about-contact').getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
  await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
  console.log('PASS progress links to About with install, data controls and contact email');
  await page.goto(base+'/workbook/W-03-10');
@@ -190,6 +199,7 @@ async function stopTestOrigin(base, serverPid) {
  await page.goto(base+'/search?q='+encodeURIComponent('خلق ارزش'));await page.locator('a[href^="/library?term="]').first().waitFor();
  await page.getByRole('button',{name:'واژه‌نامه',exact:true}).click();await page.locator('a[href^="/library?term="]').first().waitFor();console.log('PASS glossary search and type filter');
  await testReadingExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
+ await testReaderDockBoundary(page, base);
  // Search links focus an exact entry; clearing the filter exposes the complete glossary.
  const glossaryTerms = require('../content/glossary.json');
  const lateTerm = glossaryTerms.at(-1).term;
