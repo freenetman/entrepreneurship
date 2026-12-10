@@ -5,6 +5,7 @@ import { getSiteOrigin, isPublicSearchSite } from '../lib/site-origin';
 import robots from '../app/robots';
 import sitemap from '../app/sitemap';
 import { siteNextConfig } from '../lib/next-site-config';
+import { GET as redirectCourse, HEAD as headCourse } from '../app/course/route';
 
 const publicOrigin = 'https://iran-karafarin.com';
 const manifest = getManifest();
@@ -60,11 +61,20 @@ async function main() {
       assert.equal(blanketNoindex, !isPublic, 'Production HTML/assets must not inherit the preview-wide noindex header');
       const redirects = await settings.redirects?.() ?? [];
       assert.ok(redirects.every(rule => new URL(rule.destination, origin).origin === origin), 'No build may redirect visitors to a different environment');
-      const courseRedirect = redirects.find(rule => rule.source === '/course');
-      assert.ok(courseRedirect?.permanent, 'The removed course landing needs a permanent redirect');
-      assert.equal(new URL(courseRedirect.destination, origin).pathname, '/', 'Old course links must reach the home timeline');
+      assert.ok(!redirects.some(rule => rule.source === '/course'), 'The legacy URL must exercise the actual route');
+      const query = '?source=legacy-course&term=flow%20%26%20value&tag=a&tag=b&next=https%3A%2F%2Fother.example';
+      for (const [method, handler] of [['GET', redirectCourse], ['HEAD', headCourse]] as const) {
+        const response = handler(new Request(origin + '/course' + query, {
+          method, headers: { 'X-Forwarded-Host': 'unexpected.example' },
+        }));
+        assert.equal(response.status, 308);
+        assert.equal(response.headers.get('location'), '/' + query);
+        assert.equal(new URL(response.headers.get('location')!, origin).origin, origin);
+        assert.equal(await response.text(), '');
+      }
+      assert.equal(redirectCourse(new Request(origin + '/course')).headers.get('location'), '/');
       if (origin.startsWith('http:')) {
-        assert.deepEqual(redirects, [courseRedirect], 'Local development must retain only the same-origin course redirect');
+        assert.deepEqual(redirects, [], 'Local development must not inherit production host or scheme redirects');
       } else {
         assert.ok(redirects.some(rule => rule.permanent && rule.source === '/:path*' && rule.destination === origin + '/:path*'
           && rule.has?.some(condition => condition.type === 'header' && condition.key === 'x-forwarded-proto' && condition.value === 'http')));
