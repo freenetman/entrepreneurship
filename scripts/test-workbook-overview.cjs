@@ -328,8 +328,9 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
       await page.reload();
       await ready();
       await referencePage.goto(origin + '/');
-      await referencePage.locator('.learning-home-card').first().waitFor();
-      const homeColors = await referencePage.locator('.learning-home-card[data-learning-stage]').evaluateAll(elements => Object.fromEntries(elements.map(element => [element.dataset.learningStage, getComputedStyle(element).getPropertyValue('--stage-accent').trim()])));
+      const homeStages = referencePage.locator('.learning-atlas .learning-stage[data-learning-stage]');
+      await homeStages.first().waitFor();
+      const homeColors = await homeStages.evaluateAll(elements => Object.fromEntries(elements.map(element => [element.dataset.learningStage, getComputedStyle(element).getPropertyValue('--stage-accent').trim()])));
       const workbookColors = await page.locator('.workbook-stage-button').evaluateAll(elements => Object.fromEntries(elements.map(element => [element.dataset.learningStage, getComputedStyle(element).getPropertyValue('--stage-accent').trim()])));
       assert.deepEqual(workbookColors, homeColors, `${theme}: workbook stages must use the landing page's color identity`);
       assert.equal(new Set(Object.values(workbookColors)).size, 4, `${theme}: all four stages need distinct colors`);
