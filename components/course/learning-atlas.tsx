@@ -19,10 +19,10 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
 
   if (variant === 'home') {
     return (
-      <nav className={`learning-atlas learning-atlas--home ${className}`} aria-label="فصل‌های دوره به ترتیب یادگیری">
+      <div className={`learning-atlas learning-atlas--home ${className}`}>
         <ol className="learning-home-grid">
           {learningStations.map((station, index) => (
-            <li key={station.id} id={station.id} className="learning-home-card">
+            <li key={station.id} id={station.id} className="learning-home-card" data-learning-stage={station.id}>
               <header className="learning-home-header">
                 <h3 className="learning-home-title">{station.title}</h3>
                 <p className="learning-home-step"><DiscoveryIcon name={station.id} /><span>{steps[index]}</span></p>
@@ -36,19 +36,10 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
                   </li>
                 ))}
               </ol>
-              <Link
-                href={`/course#${station.id}`}
-                className="learning-home-stage-link"
-                aria-label={`مشاهده‌ی فصل‌های این گام: ${station.title}`}
-                prefetch={false}
-              >
-                <span>مشاهده‌ی فصل‌های این گام</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-              </Link>
             </li>
           ))}
         </ol>
-      </nav>
+      </div>
     );
   }
 
@@ -58,7 +49,7 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
       <ol className="learning-stages">
         {learningStations.map((station, index) => (
           <li key={station.id}>
-            <details id={station.id} name={groupName} className="learning-stage" open={variant === 'course' && index === 0}>
+            <details id={station.id} name={groupName} className="learning-stage" data-learning-stage={station.id} open={variant === 'course' && index === 0}>
               <summary className="learning-stage-summary">
                 <Heading className="learning-stage-heading">
                   <span className="learning-stage-step">{steps[index]}</span>

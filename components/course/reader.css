@@ -3,18 +3,18 @@
 .chapter-breadcrumb a:hover { color: var(--primary); }
 .chapter-route { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: 2rem; padding-block: .4rem 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
 .chapter-route-context > span { display: block; color: var(--muted-foreground); font-size: .875rem; }
-.chapter-route-context > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 700; color: var(--primary); }
+.chapter-route-context > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 700; color: var(--stage-accent); }
 .chapter-route-context > a:hover { text-decoration: underline; }
 .chapter-route-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
 .chapter-route-list > li { position: relative; min-width: 0; }
-.chapter-route-list > li:not(:last-child)::before { content: ''; position: absolute; top: 1.15rem; inset-inline-start: 50%; inset-inline-end: calc(-50% - .8rem); height: 1px; background: var(--border); }
+.chapter-route-list > li:not(:last-child)::before { content: ''; position: absolute; top: 1.15rem; inset-inline-start: 50%; inset-inline-end: calc(-50% - .8rem); height: 1px; background: var(--stage-border); }
 .chapter-route-link { position: relative; display: grid; justify-items: center; align-content: start; gap: .6rem; min-height: 44px; text-align: center; color: var(--muted-foreground); padding-inline: .2rem; }
-.chapter-route-number { position: relative; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--border); border-radius: 50%; background: var(--background); color: var(--foreground); font-size: .9375rem; font-weight: 650; }
+.chapter-route-number { position: relative; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--stage-border); border-radius: 50%; background: var(--stage-tint); color: var(--stage-accent); font-size: .9375rem; font-weight: 650; }
 .chapter-route-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 11rem; font-size: .8125rem; line-height: 1.8; }
-.chapter-route-link:hover .chapter-route-number { border-color: var(--primary); color: var(--primary); }
-.chapter-route-link:hover .chapter-route-title { color: var(--primary); text-decoration: underline; }
-.chapter-route-link[aria-current] .chapter-route-number { color: var(--primary-foreground); border-color: var(--primary); background: var(--primary); }
-.chapter-route-link[aria-current] .chapter-route-title { color: var(--primary); font-weight: 700; }
+.chapter-route-link:hover .chapter-route-number { border-color: var(--stage-accent); color: var(--stage-accent); }
+.chapter-route-link:hover .chapter-route-title { color: var(--stage-accent); text-decoration: underline; }
+.chapter-route-link[aria-current] .chapter-route-number { color: var(--stage-foreground); border-color: var(--stage-accent); background: var(--stage-accent); }
+.chapter-route-link[aria-current] .chapter-route-title { color: var(--stage-accent); font-weight: 700; }
 .chapter-hero { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 3rem; padding-block: .3rem 1.8rem; margin-bottom: .5rem; }
 .chapter-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; color: var(--muted-foreground); font-size: .875rem; margin-bottom: .9rem; }
 .chapter-eyebrow span:first-child { color: var(--primary); font-weight: 750; }

@@ -2,100 +2,131 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import type { ChapterMeta } from '@/lib/types';
 import type { ReadingProgress, WorksheetStatus } from '@/lib/db';
-import { ProgressRing } from './progress-ring';
+import { buildLearningSummary, type LearningChapterMeta } from '@/lib/learning-summary';
+import { getLearningStation, learningStations } from '@/lib/learning-route';
+import { readRecentReadingLocation, type SavedReadingLocation } from '@/lib/reading-location';
+import { toPersianNumber as fa } from '@/lib/reading-units';
+import { DiscoveryIcon } from '@/components/site';
 import { ChapterProgressRow } from './chapter-progress-row';
-import { calcWorksheetProgress } from '@/lib/progress';
+import { LearningProgressBar } from './learning-progress-bar';
+import { LearningDataNotice } from './learning-data-notice';
 
-interface Props {
-  chapters: ChapterMeta[];
-}
+const steps = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'];
 
-export function LearningDashboard({ chapters }: Props) {
+export function LearningDashboard({ chapters }: { chapters: LearningChapterMeta[] }) {
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [readingProgresses, setReadingProgresses] = useState<ReadingProgress[]>([]);
   const [worksheetStatuses, setWorksheetStatuses] = useState<WorksheetStatus[]>([]);
+  const [locations, setLocations] = useState<Record<number, string>>({});
+  const [recentLocation, setRecentLocation] = useState<SavedReadingLocation | null>(null);
 
   useEffect(() => {
+    let active = true;
+    let revision = 0;
     const load = async () => {
+      const current = ++revision;
       try {
         const { getAllReadingProgress, getAllWorksheetStatuses } = await import('@/lib/db');
-        const [rp, ws] = await Promise.all([getAllReadingProgress(), getAllWorksheetStatuses()]);
-        setReadingProgresses(rp);
-        setWorksheetStatuses(ws);
+        const [reading, exercises] = await Promise.all([getAllReadingProgress(), getAllWorksheetStatuses()]);
+        const saved: Record<number, string> = {};
+        try {
+          for (const chapter of chapters) {
+            const anchor = localStorage.getItem(`learning-location:${chapter.id}`);
+            if (anchor) saved[chapter.id] = anchor;
+          }
+        } catch { /* IndexedDB progress remains a valid fallback. */ }
+        if (!active || current !== revision) return;
+        setReadingProgresses(reading);
+        setWorksheetStatuses(exercises);
+        setLocations(saved);
+        setRecentLocation(readRecentReadingLocation());
+        setLoadError(false);
       } catch {
-        // IDB unavailable
+        if (active && current === revision) setLoadError(true);
       } finally {
-        setLoading(false);
+        if (active && current === revision) setLoading(false);
       }
     };
-    load();
-  }, []);
+    void load();
+    window.addEventListener('focus', load);
+    window.addEventListener('pageshow', load);
+    return () => { active = false; window.removeEventListener('focus', load); window.removeEventListener('pageshow', load); };
+  }, [chapters, attempt]);
 
-  const totalWorksheets = chapters.reduce((sum, ch) => sum + ch.worksheetCount, 0);
-  const completedWorksheets = worksheetStatuses.filter((s) => s.isComplete).length;
-  const chaptersStarted = readingProgresses.filter((p) => p.visitedSectionIds.length > 0).length;
-  const overallPct = calcWorksheetProgress(completedWorksheets, totalWorksheets);
+  if (loading) return <p className="learning-progress-loading" role="status">در حال بارگذاری پیشرفت...</p>;
 
-  function westernToPersian(num: number): string {
-    return String(Math.round(num)).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
-  }
+  if (loadError) return (
+    <div className="learning-progress-error" role="status">
+      <h2>پیشرفت ذخیره‌شده در دسترس نیست</h2>
+      <p>خواندن داده‌های یادگیری در این مرورگر ممکن نشد. مطالعه‌ی دوره همچنان در دسترس است.</p>
+      <div className="learning-error-actions">
+        <button type="button" className="learning-action learning-action-primary" onClick={() => { setLoading(true); setAttempt(value => value + 1); }}>دوباره تلاش کن</button>
+        <Link href="/course" className="learning-action">رفتن به درس‌ها</Link>
+      </div>
+      <LearningDataNotice />
+    </div>
+  );
 
-  if (loading) {
-    return (
-      <div className="py-16 text-center text-sm text-muted-foreground">در حال بارگذاری پیشرفت...</div>
-    );
-  }
-
-  const hasData = chaptersStarted > 0 || completedWorksheets > 0;
+  const summary = buildLearningSummary({ chapters, readingProgresses, worksheetStatuses, locations, recentLocation });
+  const { reading, exercises, resume, practice } = summary;
+  const station = resume ? getLearningStation(resume.chapter.id) : null;
 
   return (
-    <div className="space-y-8">
-      {!hasData && <p className="text-muted-foreground">هنوز یادگیری شروع نشده است. <Link href="/course/chapter-01" className="text-primary">شروع از فصل اول</Link></p>}
-      {/* Overall stats */}
-      <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
-        <div className="flex items-center justify-center sm:justify-start">
-          <ProgressRing percent={overallPct} size={100} strokeWidth={9} />
+    <div className="learning-dashboard" data-learning-dashboard>
+      <section className="learning-resume" data-learning-stage={station?.id} aria-labelledby="learning-resume-title">
+        <div className="learning-resume-copy">
+          <p className="learning-resume-kicker">{station ? `${steps[learningStations.indexOf(station)]} | ${station.title}` : 'مطالعه‌ی دوره کامل شده'}</p>
+          <h2 id="learning-resume-title">{resume ? `فصل ${fa(resume.chapter.id)}: ${resume.chapter.title}` : 'همه‌ی درس‌ها را خوانده‌اید.'}</h2>
+          <p>{resume ? `${resume.hasHistory ? 'ادامه از' : 'شروع با'}: ${resume.unitTitle}` : exercises.remaining ? `${fa(exercises.remaining)} تمرین باقی مانده؛ آموخته‌هایتان را به کار ببندید.` : 'می‌توانید درس‌ها و پاسخ تمرین‌ها را مرور کنید.'}</p>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-border bg-card p-4">
-            <p className="text-2xl font-bold text-primary">{westernToPersian(chaptersStarted)}</p>
-            <p className="text-xs text-muted-foreground">فصل شروع‌شده</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <p className="text-2xl font-bold text-primary">{westernToPersian(completedWorksheets)}</p>
-            <p className="text-xs text-muted-foreground">برگه تکمیل‌شده</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <p className="text-2xl font-bold text-primary">{westernToPersian(totalWorksheets - completedWorksheets)}</p>
-            <p className="text-xs text-muted-foreground">برگه باقی‌مانده</p>
-          </div>
+        <div className="learning-resume-actions">
+          <Link className="learning-action learning-action-primary learning-resume-link" href={resume?.href ?? '/course'}>{resume ? resume.hasHistory ? 'ادامه بده!' : 'شروع کن!' : 'مرور درس‌ها'}<span aria-hidden="true">←</span></Link>
+          {practice && <Link className="learning-action learning-resume-practice" href={practice.href}>{exercises.inProgress > 0 ? 'ادامه‌ی تمرین' : 'برو سراغ تمرین'}<span aria-hidden="true">←</span></Link>}
         </div>
+      </section>
+
+      <div className="learning-overview">
+        <section className="learning-overview-card" data-learning-summary="reading" aria-labelledby="learning-reading-title">
+          <header><span className="learning-overview-icon"><DiscoveryIcon name="book" /></span><h2 id="learning-reading-title">مطالعه‌ی درس‌ها</h2></header>
+          <p className="learning-overview-count"><strong>{fa(reading.completed)}</strong> از {fa(reading.total)} بخش خوانده‌شده</p>
+          <LearningProgressBar completed={reading.completed} total={reading.total} label="بخش‌های خوانده‌شده" unit="بخش خوانده‌شده" />
+          <p className="learning-overview-remaining">{fa(reading.remaining)} بخش باقی‌مانده</p>
+          <dl className="learning-overview-details">
+            <div><dt>فصل کامل خوانده‌شده</dt><dd>{fa(reading.completedChapters)} از {fa(chapters.length)}</dd></div>
+            <div><dt>فصل شروع‌شده</dt><dd>{fa(reading.startedChapters)}</dd></div>
+          </dl>
+        </section>
+        <section className="learning-overview-card" data-learning-summary="exercises" aria-labelledby="learning-exercises-title">
+          <header><span className="learning-overview-icon"><DiscoveryIcon name="practice" /></span><h2 id="learning-exercises-title">انجام تمرین‌ها</h2></header>
+          <p className="learning-overview-count"><strong>{fa(exercises.completed)}</strong> از {fa(exercises.total)} تمرین تکمیل‌شده</p>
+          <LearningProgressBar completed={exercises.completed} total={exercises.total} started={exercises.inProgress} label="تمرین‌های تکمیل‌شده" unit="تمرین تکمیل‌شده" />
+          <p className="learning-overview-remaining">{fa(exercises.remaining)} تمرین باقی‌مانده</p>
+          <dl className="learning-overview-details">
+            <div><dt><span className="learning-status-mark" aria-hidden="true" />در حال انجام</dt><dd>{fa(exercises.inProgress)}</dd></div>
+            <div><dt>شروع‌نشده</dt><dd>{fa(exercises.notStarted)}</dd></div>
+          </dl>
+        </section>
       </div>
 
-      {/* Chapter list */}
-      <div>
-        <h2 className="mb-4 text-lg font-bold text-foreground">پیشرفت فصل‌ها</h2>
-        <div className="space-y-3">
-          {chapters.map((chapter) => {
-            const rp = readingProgresses.find((p) => p.chapterId === chapter.id);
-            const wsForChapter = worksheetStatuses.filter((s) => {
-              const match = s.worksheetId.match(/W-(\d+)-/);
-              return match && parseInt(match[1]) === chapter.id;
-            });
-            return (
-              <ChapterProgressRow
-                key={chapter.id}
-                chapter={chapter}
-                readingProgress={rp}
-                worksheetStatuses={wsForChapter}
-              />
-            );
-          })}
-        </div>
-      </div>
-
+      <section className="learning-chapters" aria-labelledby="learning-chapters-title">
+        <div className="learning-chapters-heading"><h2 id="learning-chapters-title">پیشرفت فصل‌ها</h2><p>مطالعه و تمرین هر فصل، جدا از هم.</p></div>
+        {learningStations.map((item, index) => {
+          const rows = summary.chapters.filter(row => row.chapter.id >= item.first && row.chapter.id <= item.last);
+          if (!rows.length) return null;
+          return <section key={item.id} className="learning-progress-stage" data-learning-stage={item.id} aria-labelledby={`learning-progress-${item.id}`}>
+            <header className="learning-progress-stage-heading">
+              <span className="learning-progress-stage-icon"><DiscoveryIcon name={item.id} /></span>
+              <h3 id={`learning-progress-${item.id}`}><span>{steps[index]}</span>{item.title}</h3>
+              <span className="learning-progress-stage-range">فصل {fa(item.first)} تا {fa(item.last)}</span>
+            </header>
+            <div className="learning-chapter-grid">{rows.map(row => <ChapterProgressRow key={row.chapter.id} summary={row} />)}</div>
+          </section>;
+        })}
+      </section>
+      <LearningDataNotice />
     </div>
   );
 }

@@ -1,72 +1,38 @@
-'use client';
-
 import Link from 'next/link';
-import type { ChapterMeta } from '@/lib/types';
-import type { ReadingProgress, WorksheetStatus } from '@/lib/db';
-import { calcChapterProgress } from '@/lib/progress';
+import type { ChapterLearningSummary } from '@/lib/learning-summary';
+import { getLearningStation } from '@/lib/learning-route';
+import { toPersianNumber as fa } from '@/lib/reading-units';
+import { LearningProgressBar } from './learning-progress-bar';
 
-interface Props {
-  chapter: ChapterMeta;
-  readingProgress?: ReadingProgress;
-  worksheetStatuses: WorksheetStatus[];
-}
-
-function westernToPersian(num: number): string {
-  return String(Math.round(num)).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
-}
-
-export function ChapterProgressRow({ chapter, readingProgress, worksheetStatuses }: Props) {
-  const readPct = readingProgress
-    ? calcChapterProgress(readingProgress.visitedSectionIds.length, readingProgress.totalSections)
-    : 0;
-
-  const wsTotal = chapter.worksheetCount;
-  const wsCompleted = worksheetStatuses.filter((s) => s.isComplete).length;
+export function ChapterProgressRow({ summary }: { summary: ChapterLearningSummary }) {
+  const { chapter, reading, exercises, readingHref, practiceHref, hasReadingHistory } = summary;
+  const station = getLearningStation(chapter.id);
+  const titleId = `learning-chapter-title-${chapter.id}`;
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4">
-      {/* Chapter badge */}
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
-        {westernToPersian(chapter.id)}
-      </span>
-
-      {/* Info */}
-      <div className="flex-1 min-w-0">
-        <Link
-          href={`/course/${chapter.slug}`}
-          className="block text-sm font-medium text-foreground hover:text-primary line-clamp-1"
-        >
-          {chapter.title.replace(/^فصل\s+\S+:\s*/, '')}
-        </Link>
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          {/* Reading bar */}
-          <div className="flex items-center gap-2">
-            <div className="h-1.5 w-24 overflow-hidden rounded-full bg-secondary" role="progressbar" aria-valuenow={readPct} aria-valuemin={0} aria-valuemax={100}>
-              <div
-                className="h-full rounded-full bg-primary transition-all duration-300"
-                style={{ width: `${readPct}%` }}
-              />
-            </div>
-            <span className="text-xs text-muted-foreground">{westernToPersian(readPct)}٪</span>
-          </div>
-          {/* Worksheet count */}
-          {wsTotal > 0 && (
-            <span className="text-xs text-muted-foreground">
-              {westernToPersian(wsCompleted)}/{westernToPersian(wsTotal)} برگه
-            </span>
-          )}
+    <article className="learning-chapter-card" data-learning-chapter={chapter.id} data-learning-stage={station.id} aria-labelledby={titleId}>
+      <header className="learning-chapter-heading">
+        <span className="learning-chapter-badge">فصل {fa(chapter.id)}</span>
+        <h4 id={titleId}><Link href={readingHref}>{chapter.title}</Link></h4>
+      </header>
+      <div className="learning-chapter-measures">
+        <div className="learning-chapter-measure">
+          <strong>مطالعه</strong>
+          <p>{fa(reading.completed)} از {fa(reading.total)} بخش خوانده‌شده</p>
+          <LearningProgressBar completed={reading.completed} total={reading.total} label={`مطالعه‌ی فصل ${fa(chapter.id)}`} unit="بخش خوانده‌شده" />
+          <small>{reading.remaining ? `${fa(reading.remaining)} بخش باقی‌مانده` : 'مطالعه‌ی فصل کامل شده'}</small>
+        </div>
+        <div className="learning-chapter-measure">
+          <strong>تمرین</strong>
+          <p>{fa(exercises.completed)} از {fa(exercises.total)} تمرین تکمیل‌شده</p>
+          <LearningProgressBar completed={exercises.completed} total={exercises.total} started={exercises.inProgress} label={`تمرین‌های فصل ${fa(chapter.id)}`} unit="تمرین تکمیل‌شده" />
+          <small>{exercises.remaining ? `${fa(exercises.remaining)} تمرین باقی‌مانده${exercises.inProgress ? ` | ${fa(exercises.inProgress)} در حال انجام` : ''}` : 'تمرین‌های فصل کامل شده'}</small>
         </div>
       </div>
-
-      {/* CTA */}
-      <Link
-        href={readingProgress?.lastSectionId
-          ? `/course/${chapter.slug}#${readingProgress.lastSectionId}`
-          : `/course/${chapter.slug}`}
-        className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary/40 hover:text-foreground"
-      >
-        {readPct > 0 ? 'ادامه' : 'شروع'} ←
-      </Link>
-    </div>
+      <footer className="learning-chapter-actions">
+        <Link href={readingHref} className="learning-chapter-reading-link">{reading.remaining === 0 ? 'مرور درس‌ها' : hasReadingHistory ? 'ادامه‌ی مطالعه' : 'شروع مطالعه'}<span aria-hidden="true">←</span></Link>
+        <Link href={practiceHref} className="learning-chapter-practice-link">{exercises.remaining === 0 ? 'مرور تمرین‌ها' : exercises.inProgress > 0 ? 'ادامه‌ی تمرین' : 'باز کردن تمرین‌ها'}<span aria-hidden="true">←</span></Link>
+      </footer>
+    </article>
   );
 }

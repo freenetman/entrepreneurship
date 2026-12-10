@@ -38,6 +38,8 @@
   --amber-soft: #fff3df;
   --violet: #6b56a6;
   --violet-soft: #f1edf9;
+  --blue: #275fa0;
+  --blue-soft: #eaf2fc;
   --learning-teal: var(--teal);
   --learning-amber: var(--amber);
   --learning-violet: var(--violet);
@@ -65,6 +67,8 @@
   --amber-soft: #403322;
   --violet: #c8b7f5;
   --violet-soft: #312c48;
+  --blue: #a4cafa;
+  --blue-soft: #203449;
   --learning-teal: var(--teal);
   --learning-amber: var(--amber);
   --learning-violet: var(--violet);
@@ -91,11 +95,24 @@
   --amber-soft: #403322;
   --violet: #c8b7f5;
   --violet-soft: #312c48;
+  --blue: #a4cafa;
+  --blue-soft: #203449;
   --learning-teal: var(--teal);
   --learning-amber: var(--amber);
   --learning-violet: var(--violet);
   }
 }
+
+/* A stage keeps its identity on home, the course outline, lessons and progress. */
+[data-learning-stage] {
+  --stage-accent: var(--teal);
+  --stage-tint: var(--teal-soft);
+  --stage-foreground: var(--primary-foreground);
+  --stage-border: color-mix(in srgb, var(--stage-accent) 30%, var(--border));
+}
+[data-learning-stage="market"] { --stage-accent: var(--amber); --stage-tint: var(--amber-soft); }
+[data-learning-stage="resources"] { --stage-accent: var(--violet); --stage-tint: var(--violet-soft); }
+[data-learning-stage="grow"] { --stage-accent: var(--blue); --stage-tint: var(--blue-soft); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 9.5rem; }

@@ -1,6 +1,7 @@
 'use client';
 
 import { openDB, type IDBPDatabase } from 'idb';
+import { RECENT_READING_LOCATION_KEY, saveReadingLocation } from './reading-location';
 
 const DB_NAME = 'entrepreneurship-v1';
 const DB_VERSION = 1;
@@ -38,7 +39,7 @@ let dbPromise: Promise<IDBPDatabase> | null = null;
 function clearReadingLocations(): void {
   try {
     for (const key of Object.keys(localStorage)) {
-      if (/^learning-location:(?:[1-9]|1[0-6])$/.test(key)) localStorage.removeItem(key);
+      if (key === RECENT_READING_LOCATION_KEY || /^learning-location:(?:[1-9]|1[0-6])$/.test(key)) localStorage.removeItem(key);
     }
   } catch { /* Local reading is available even when browser storage is restricted. */ }
 }
@@ -199,6 +200,8 @@ export async function importData(json: string): Promise<void> {
   clearReadingLocations();
   try {
     for (const progress of data.progress) localStorage.setItem(`learning-location:${progress.chapterId}`, progress.lastSectionId);
+    const recent = [...data.progress].sort((a, b) => b.lastVisitedAt - a.lastVisitedAt)[0];
+    if (recent) saveReadingLocation(recent.chapterId, recent.lastSectionId, recent.lastVisitedAt);
   } catch { /* The imported IndexedDB progress remains the fallback. */ }
 }
 
