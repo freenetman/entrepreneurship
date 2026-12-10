@@ -137,6 +137,14 @@ async function stopTestOrigin(base, serverPid) {
    assertSearchMetadata(response, parse(await response.text()), path, indexable);
  }));
  console.log(`PASS search policy, canonical URLs and redirects (${publicSearchSite ? entries.length + ' public sitemap URLs' : 'preview noindex with an empty sitemap'})`);
+ await page.goto(base+'/');
+ await page.evaluate(async () => { await document.fonts.load('400 16px Ganjnameh', 'دانشی برای ساختن'); await document.fonts.ready; });
+ assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Ganjnameh')));
+ assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.family.replace(/["']/g, '') === 'Ganjnameh' && font.status === 'loaded')), 'The real local Ganjnameh font must load');
+ const fontResponse = await fetch(base+'/fonts/ganjnameh/GanjNamehSans-Regular.woff2');
+ assert.equal(fontResponse.status, 200);
+ assert.equal(Buffer.from(await fontResponse.arrayBuffer()).subarray(0,4).toString(), 'wOF2');
+ console.log('PASS local Ganjnameh font and global family');
  const worker = await fetch(`${base}/sw.js`, { redirect: 'manual' });
  assert.equal(worker.status, 200, 'The deployment must serve the service worker at /sw.js');
  assert.match(worker.headers.get('content-type') || '', /\bjavascript\b/);

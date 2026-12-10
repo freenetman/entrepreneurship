@@ -1,8 +1,14 @@
 @import "tailwindcss";
-@import "@fontsource-variable/vazirmatn/wght.css";
+@font-face {
+  font-family: "Ganjnameh";
+  src: url("/fonts/ganjnameh/GanjNamehSans-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 @theme inline {
-  --font-sans: "Vazirmatn Variable", Vazirmatn, sans-serif;
+  --font-sans: "Ganjnameh", Tahoma, Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -118,7 +124,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 9.5rem; }
 body {
   min-height: 100vh; margin: 0; background: var(--background); color: var(--foreground);
-  font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, sans-serif;
+  font-family: "Ganjnameh", Tahoma, Arial, sans-serif;
   font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
 }
 ::selection { background: #106a64; color: white; }
