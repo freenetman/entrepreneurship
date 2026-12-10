@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { AGENT_LINKS, CONTENT_SIGNAL } from "./site-identity";
 import { getSiteOrigin, isPublicSearchSite } from "./site-origin";
 
 // Keep the site's routing policy independent of the hosting adapter's root
@@ -8,15 +9,27 @@ export const siteNextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   async headers() {
-    return isPublicSearchSite() ? [] : [{
-      source: '/:path*',
-      headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
-    }];
+    return [
+      {
+        source: '/',
+        headers: [
+          { key: 'Link', value: AGENT_LINKS },
+          // Next sets its own Vary header on App Router HTML. Disable shared
+          // caching of this negotiated URL so HTML cannot mask Markdown.
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'Content-Signal', value: CONTENT_SIGNAL },
+        ],
+      },
+      ...(!isPublicSearchSite() ? [{
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      }] : []),
+    ];
   },
   async redirects() {
     const origin = getSiteOrigin();
-    const courseIndexRedirect = { source: '/course', destination: '/', permanent: true };
-    if (!origin.startsWith('https://')) return [courseIndexRedirect];
+    // The real route at app/course/route.ts handles the legacy course index.
+    if (!origin.startsWith('https://')) return [];
 
     return [...(isPublicSearchSite(origin) ? [{
       source: '/:path*',
@@ -28,6 +41,6 @@ export const siteNextConfig: NextConfig = {
       has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
       destination: `${origin}/:path*`,
       permanent: true,
-    }, courseIndexRedirect];
+    }];
   },
 };

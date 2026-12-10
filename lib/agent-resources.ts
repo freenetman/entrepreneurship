@@ -1,0 +1,42 @@
+import { SITE_DESCRIPTION, SITE_NAME, CONTACT_EMAIL } from './site-identity';
+
+export const publicLearningResources = [
+  { path: '/#learning-path', title: 'مسیر یادگیری', description: 'فهرست ۱۶ فصل در چهار گام.' },
+  { path: '/course/chapter-01', title: 'فصل اول', description: 'نقطه‌ی شروع مطالعه‌ی دوره.' },
+  { path: '/workbook', title: 'دفتر تمرین', description: 'تمرین‌های تعاملی برای به‌کارگیری آموخته‌ها.' },
+  { path: '/library', title: 'کتابخانه', description: 'نسخه‌های PDF، واژه‌نامه و منابع دوره.' },
+  { path: '/downloads/book.pdf', title: 'دانلود کتاب', description: 'نسخه‌ی PDF کتاب جامع کارآفرینی.' },
+  { path: '/downloads/workbook.pdf', title: 'دانلود دفتر تمرین', description: 'نسخه‌ی PDF تمرین‌ها و پروژه‌ها.' },
+  { path: '/about', title: 'درباره‌ی دوره', description: 'مخاطبان، منابع، نصب آفلاین و مدیریت داده‌ها.' },
+  { path: '/contact', title: 'تماس با ما', description: CONTACT_EMAIL },
+  { path: '/terms', title: 'شرایط استفاده و بازنشر', description: 'شرایط استفاده از محتوای دوره.' },
+  { path: '/memorial', title: 'یادبود', description: 'یادداشت تقدیم مجموعه.' },
+] as const;
+
+export const courseResourcesTool = {
+  name: 'list_course_resources',
+  description: 'List the official links for this free Persian entrepreneurship course, including lessons, exercises, PDF downloads, contact and terms of use.',
+};
+
+export function courseResources(origin: string) {
+  return publicLearningResources.map(({ path, title, description }) => ({
+    url: new URL(path, origin).href,
+    title,
+    description,
+  }));
+}
+
+export function courseOverview(origin: string, agentIndex = false) {
+  const links = courseResources(origin).map(({ url, title, description }) => `- [${title}](${url}): ${description}`);
+  const heading = agentIndex ? '> ' : '';
+  return [
+    `# ${SITE_NAME} | دوره‌ی جامع کارآفرینی`,
+    '',
+    heading + SITE_DESCRIPTION,
+    '',
+    agentIndex ? '## منابع اصلی' : '## مسیر یادگیری و منابع',
+    '',
+    ...links,
+    '',
+  ].join('\n');
+}

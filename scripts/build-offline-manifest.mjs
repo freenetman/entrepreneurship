@@ -15,7 +15,7 @@ const content = JSON.parse(await readFile(path.join(root, 'content/manifest.json
 const prerender = JSON.parse(await readFile(path.join(root, '.next/prerender-manifest.json'), 'utf8'));
 assert.equal(prerender.routes['/sw.js'], undefined, 'The service worker route must run at request time.');
 const routes = [
-  '/', '/workbook', '/library', '/search', '/my-learning', '/memorial', '/about',
+  '/', '/workbook', '/library', '/search', '/my-learning', '/memorial', '/about', '/contact', '/terms',
   ...content.chapters.map(chapter => {
     assert.match(chapter.slug, /^chapter-(?:0[1-9]|1[0-6])$/);
     return `/course/${chapter.slug}`;
@@ -29,7 +29,7 @@ const routes = [
 assert.equal(new Set(routes).size, routes.length, 'Offline page routes must be unique.');
 // Fail visibly when a new public page is introduced without adding it to the
 // package. Metadata endpoints and internal errors are excluded.
-const excludedRoutes = new Set(['/_global-error', '/_not-found', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml']);
+const excludedRoutes = new Set(['/_global-error', '/_not-found', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml', '/llms.txt', '/index.md', '/.well-known/mcp/server-card.json']);
 const includedRoutes = new Set(routes);
 for (const route of Object.keys(prerender.routes)) {
   assert.ok(includedRoutes.has(route) || excludedRoutes.has(route), `Public page is missing from the offline package: ${route}`);

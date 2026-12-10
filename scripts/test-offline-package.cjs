@@ -112,7 +112,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     const card = page.locator('[data-offline-state]');
     const manifest = await page.evaluate(async () => (await fetch('/offline-manifest.json')).json());
     const publicRoutes = [
-      '/', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about',
+      '/', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about', '/contact', '/terms',
       ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];

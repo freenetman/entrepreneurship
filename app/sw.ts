@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { prefersMarkdown } from '../lib/markdown-accept';
 import { defaultCache } from '@serwist/next/worker';
 import { Serwist, StaleWhileRevalidate, ExpirationPlugin, NetworkFirst, Strategy, type SerwistPlugin } from 'serwist';
 import {
@@ -178,6 +179,12 @@ serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: false,
   runtimeCaching: [
+    {
+      // The homepage's Markdown representation must bypass cached HTML snapshots.
+      matcher: ({ url, request }) => url.origin === self.location.origin &&
+        (url.pathname === '/index.md' || (url.pathname === '/' && prefersMarkdown(request.headers.get('Accept')))),
+      handler: async ({ request }) => fetch(request),
+    },
     {
       // Analytics configuration and Google tags are never part of offline caches.
       matcher: ({ url }) => (url.origin === self.location.origin && url.pathname === '/api/analytics-config') || /(?:^|\.)(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net)$/.test(url.hostname),

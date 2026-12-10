@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { LearningDataCard } from '@/components/about/learning-data-card';
 import { PwaInstallCard } from '@/components/pwa/install-card';
 import { DiscoveryIcon, MemorialBanner } from '@/components/site';
+import { ContentUsage } from '@/components/content-usage';
+import { CONTACT_EMAIL } from '@/lib/site-identity';
 import './about.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -144,17 +146,7 @@ export default function AboutPage() {
           <h2 id="about-usage-title">استفاده و بازنشر محتوا</h2>
           <p>برای یادگیری و به‌اشتراک‌گذاشتن دانش.</p>
         </div>
-        <div className="about-prose">
-          <p>
-            هرگونه استفاده‌ی غیرتجاری از محتوای تألیفی این دوره، شامل کتاب، دفتر تمرین و محتوای آموزشی سایت، <strong>آزاد و رایگان است</strong>. این اجازه، تکثیر و بازنشر، آموزش، ترجمه، اقتباس و ویرایش غیرتجاری را نیز در بر می‌گیرد و به دریافت اجازه‌ی جداگانه نیاز ندارد.
-          </p>
-          <p>
-            <strong>حقوق استفاده‌ی تجاری برای مؤلف محفوظ است.</strong> استفاده‌ی تجاری نیازمند اجازه‌ی مؤلف است؛ برای هماهنگی به <a href="mailto:salam@iran-karafarin.com" className="about-text-link" dir="ltr">salam@iran-karafarin.com</a> ایمیل بزنید.
-          </p>
-          <p className="about-source-note">
-            این شرایط درباره‌ی محتوای تألیفی دوره است. منابع، تصاویر، فونت‌ها و دیگر آثار متعلق به اشخاص ثالث، تابع شرایط صاحبان حقوق خود هستند.
-          </p>
-        </div>
+        <ContentUsage />
       </section>
 
       <section id="app-and-data" className="about-section about-app" aria-labelledby="about-app-title">
@@ -173,8 +165,8 @@ export default function AboutPage() {
           <h2 id="about-contact-title">سخنی دارید؟</h2>
           <p>اگر خطا یا ابهامی در محتوا دیدید، نشانی صفحه و توضیح مورد را به همین ایمیل بفرستید تا امکان بررسی و اصلاح فراهم شود.</p>
         </div>
-        <a href="mailto:salam@iran-karafarin.com" dir="ltr" className="about-contact-email">
-          salam@iran-karafarin.com
+        <a href={'mailto:' + CONTACT_EMAIL} dir="ltr" className="about-contact-email">
+          {CONTACT_EMAIL}
         </a>
       </section>
     </div>

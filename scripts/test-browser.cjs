@@ -1,3 +1,4 @@
+const { testAgentDiscovery } = require('./test-agent-discovery.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const net = require('node:net');
@@ -58,7 +59,7 @@ async function stopTestOrigin(base, serverPid) {
  const publicSearchSite = siteOrigin === 'https://iran-karafarin.com';
  const contentManifest = require('../content/manifest.json');
  const publicPaths = [
-   '/', '/workbook', '/library', '/about', '/memorial',
+   '/', '/workbook', '/library', '/about', '/contact', '/terms', '/memorial',
    ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
    ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
  ];
@@ -112,14 +113,28 @@ async function stopTestOrigin(base, serverPid) {
  const secureHome = await fetch(base, { redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' } });
  const home = parse(await secureHome.text());
  assertSearchMetadata(secureHome, home, '/', publicSearchSite);
- const courseRedirect = await fetch(base + '/course?source=legacy-course', {
+ await testAgentDiscovery({ base, siteOrigin, home, secureHome, browser });
+ const legacyQuery = '?source=legacy-course&term=flow%20%26%20value&tag=a&tag=b';
+ for (const method of ['GET', 'HEAD']) {
+   for (const query of ['', legacyQuery]) {
+     const response = await fetch(base + '/course' + query, {
+       method, redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' },
+     });
+     assert.equal(response.status, 308, 'The old course landing must permanently redirect');
+     const destination = new URL(response.headers.get('location'), base);
+     assert.equal(destination.origin, new URL(base).origin);
+     assert.equal(destination.pathname, '/');
+     assert.deepEqual([...destination.searchParams], [...new URL(base + '/course' + query).searchParams]);
+   }
+ }
+ const slashResponse = await fetch(base + '/course/' + legacyQuery, {
    redirect: 'manual', headers: { 'X-Forwarded-Proto': 'https' },
  });
- assert.equal(courseRedirect.status, 308, 'The old course landing must permanently redirect');
- const courseDestination = new URL(courseRedirect.headers.get('location'), base);
- assert.equal(courseDestination.origin, new URL(base).origin);
- assert.equal(courseDestination.pathname, '/');
- assert.equal(courseDestination.searchParams.get('source'), 'legacy-course');
+ assert.equal(slashResponse.status, 308);
+ const slashDestination = new URL(slashResponse.headers.get('location'), base);
+ assert.equal(slashDestination.origin, new URL(base).origin);
+ assert.ok(['/', '/course'].includes(slashDestination.pathname));
+ assert.deepEqual([...slashDestination.searchParams], [...new URL(base + '/course/' + legacyQuery).searchParams]);
  const robots = await fetch(`${base}/robots.txt`);
  assert.equal(robots.status, 200);
  const robotRules = await robots.text();
@@ -128,9 +143,11 @@ async function stopTestOrigin(base, serverPid) {
  assert.doesNotMatch(robotRules, /^Disallow:\s*\/$/mi, 'Crawlers must be able to read page-level noindex directives');
  const sitemap = await fetch(`${base}/sitemap.xml`);
  assert.equal(sitemap.status, 200);
- const entries = Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]));
+ const sitemapXml = await sitemap.text();
+ const entries = Array.from(sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]));
  if (publicSearchSite) {
    assert.deepEqual(entries.map(url => url.pathname).sort(), [...publicPaths].sort(), 'The production sitemap must include each public lesson/exercise once and exclude utilities');
+   assert.equal([...sitemapXml.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)].length, entries.length);
    assert.ok(entries.every(url => url.origin === siteOrigin && !url.search && !url.hash));
  } else {
    assert.equal(entries.length, 0, 'Preview deployments must publish no indexable sitemap URLs');
