@@ -15,11 +15,12 @@ import './reader.css';
 interface Props {
   chapterId: number;
   sections: Section[];
+  readMinutes: number;
   references: Reference[];
   nextChapterSlug?: string;
 }
 
-export function ChapterReader({ chapterId, sections, references, nextChapterSlug }: Props) {
+export function ChapterReader({ chapterId, sections, readMinutes, references, nextChapterSlug }: Props) {
   const [units] = useState(() => buildReadingUnits(sections));
   const [active, setActive] = useState(0);
   const [showAll, setShowAll] = useState(false);
@@ -231,7 +232,7 @@ export function ChapterReader({ chapterId, sections, references, nextChapterSlug
       <div className="reader-content-column">
         <div className={`reader-unit-heading reader-unit-heading--${unit.kind}`}>
           <div><span>{readingKindLabels[unit.kind]}</span><p>{showAll ? 'همه‌ی بخش‌های فصل در یک صفحه' : plainText(unit.title)}</p></div>
-          <span className="reader-unit-duration">{toPersianNumber(showAll ? units.reduce((sum, item) => sum + item.minutes, 0) : unit.minutes)} دقیقه</span>
+          <span className="reader-unit-duration">{toPersianNumber(showAll ? readMinutes : unit.minutes)} دقیقه</span>
         </div>
         <article className="reader-article" aria-label="متن آموزشی فصل" onClickCapture={event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;

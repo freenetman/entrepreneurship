@@ -133,6 +133,19 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));
     assert.ok(manifest.entries.some(entry => /\.woff2$/.test(entry.url)));
+    const rasterAssets = manifest.entries.filter(entry => entry.kind === 'asset' && /\.(?:png|jpe?g|gif|webp|avif|ico)$/i.test(entry.url));
+    assert.ok(rasterAssets.length > 0);
+    assert.ok(rasterAssets.every(entry => entry.transport?.encoding === 'base64' &&
+      entry.transport.url.startsWith(`/offline-data/${manifest.buildId}/assets/`) &&
+      entry.transport.url.endsWith('.base64.txt')), 'Raster images need build-owned text payloads that hosting cannot optimize as images');
+    const icon = rasterAssets.find(entry => entry.url === '/apple-touch-icon.png');
+    assert.ok(icon);
+    const iconPayload = await fetch(new URL(icon.transport.url, base));
+    assert.equal(iconPayload.status, 200);
+    assert.match(iconPayload.headers.get('content-type') || '', /text\/plain/i);
+    const iconBytes = Buffer.from(await iconPayload.text(), 'base64');
+    assert.equal(iconBytes.byteLength, icon.bytes);
+    assert.equal(require('node:crypto').createHash('sha256').update(iconBytes).digest('hex'), icon.revision, 'Decoded raster transport bytes must match the original build hash');
     assert.ok(manifest.entries.every(entry => !/source-materials|kosgeb|\.(?:pdf|docx)(?:$|\?)/i.test(entry.url)), 'Private sources and deferred downloads must not enter the offline package');
     assert.deepEqual(await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url !== '/offline-manifest.json')), [], 'Ordinary browsing must not trigger full content preparation');
     assert.equal(await page.evaluate(prefix => caches.keys().then(keys => keys.some(key => key.startsWith(prefix))), CACHE_PREFIX), false);
@@ -199,6 +212,11 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     const active = await activePackage(page);
     assert.equal(active.manifest.version, manifest.version);
     assert.ok(manifest.entries.every(entry => active.paths.includes(entry.url)), 'Ready must mean every manifest entry is present');
+    const cachedIcon = await page.evaluate(async ({ cacheName, url }) => {
+      const response = await (await caches.open(cacheName)).match(url);
+      return { type: response.headers.get('Content-Type'), bytes: (await response.arrayBuffer()).byteLength };
+    }, { cacheName: active.cacheName, url: icon.url });
+    assert.deepEqual(cachedIcon, { type: 'image/png', bytes: icon.bytes }, 'Image payloads must be restored under their normal URL and MIME type');
     assert.equal(await page.evaluate(async ({ controlName, draftKey }) => Boolean(await (await caches.open(controlName)).match(draftKey)), { controlName: CONTROL_CACHE, draftKey: DRAFT_KEY }), false);
     console.log('PASS pause/reload/resume and corrupt-response rejection without false ready status');
 
@@ -230,7 +248,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
 
 async function downloadBackup(page) {
   const event = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'خروجی JSON', exact: true }).click();
+  await page.getByRole('button', { name: 'دریافت نسخه‌ی پشتیبان', exact: true }).click();
   return fs.readFileSync(await (await event).path(), 'utf8');
 }
 

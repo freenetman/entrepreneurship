@@ -16,7 +16,7 @@ export function SourcesList({ references }: { references: Reference[] }) {
     {references.map((reference) => (
       <li key={reference.id} data-reference-id={reference.id}>
         <p className="source-title" dir="auto">{reference.title}</p>
-        {reference.author && <p className="source-citation" dir="auto">{referenceCitationText(reference)}</p>}
+        {reference.author && <p className="source-citation" dir="auto">{referenceCitationText(reference, defaultReferences)}</p>}
         {reference.year && <p className="source-year">{reference.year.toLocaleString('fa-IR', { useGrouping: false })}</p>}
         {isSafeSourceUrl(reference.url) && <a href={reference.url} target="_blank" rel="noopener noreferrer" className="source-link">مشاهده منبع <span className="sr-only">{reference.title} (در زبانه جدید)</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a>}
       </li>
