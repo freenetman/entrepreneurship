@@ -10,7 +10,7 @@ import './atlas-course.css';
 export const metadata: Metadata = pageMetadata({
   path: "/course",
   title: "سرفصل‌های آموزش کارآفرینی؛ از ایده تا کسب‌وکار",
-  description: "دوره‌ی رایگان کارآفرینی فارسی در ۱۶ فصل؛ شناخت فرصت، مدل کسب‌وکار، بازاریابی، مالی، حقوق و نوشتن برنامه‌ی کسب‌وکار، همراه با تمرین.",
+  description: "دوره‌ی رایگان کارآفرینی در ۱۶ فصل؛ شناخت فرصت، مدل کسب‌وکار، بازاریابی، مالی، حقوق و نوشتن برنامه‌ی کسب‌وکار، همراه با تمرین.",
 });
 
 const fa = (number: number) => String(number).replace(/[0-9]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
@@ -24,7 +24,7 @@ export default function CoursePage() {
         '@type': 'CollectionPage',
         '@id': absoluteUrl('/course#course'),
         url: absoluteUrl('/course'),
-        name: 'دوره‌ی جامع کارآفرینی فارسی',
+        name: 'دوره‌ی جامع کارآفرینی',
         inLanguage: 'fa',
         isAccessibleForFree: true,
         isPartOf: { '@id': absoluteUrl('/#website') },
