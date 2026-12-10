@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import Link from 'next/link';
+import { DiscoveryIcon } from '@/components/site';
 import { getAllChapterMetas } from '@/lib/content';
 import { learningStations } from '@/lib/learning-route';
 import { getChapterSeo } from '@/lib/seo-copy';
@@ -23,8 +24,8 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
           {learningStations.map((station, index) => (
             <li key={station.id} id={station.id} className="learning-home-card">
               <header className="learning-home-header">
-                <p className="learning-home-step">{steps[index]}</p>
                 <h3 className="learning-home-title">{station.title}</h3>
+                <p className="learning-home-step"><DiscoveryIcon name={station.id} /><span>{steps[index]}</span></p>
                 <p className="learning-home-question">{station.question}</p>
               </header>
               <ol className="learning-home-chapters" start={station.first} aria-label={`فصل‌های ${station.title}`}>

@@ -8,7 +8,7 @@ import './atlas-home.css';
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
-  title: 'آموزش رایگان کارآفرینی؛ دوره جامع فارسی',
+  title: 'آموزش رایگان کارآفرینی؛ دوره‌ی جامع',
   description: SITE_DESCRIPTION,
 });
 
@@ -21,15 +21,19 @@ export default function HomePage() {
     <div className="discovery-page atlas-home">
       <section className="atlas-hero" aria-labelledby="home-title">
         <div className="atlas-hero-copy">
-          <p className="discovery-eyebrow">دوره‌ی جامع و رایگان فارسی</p>
+          <p className="discovery-eyebrow">دوره‌ی جامع و رایگان</p>
           <h1 id="home-title" className="atlas-hero-title"><span>کارآفرینی را</span><span>قدم‌به‌قدم یاد بگیرید.</span></h1>
           <p className="discovery-intro">برای شناخت فرصت، آزمودن ایده و تصمیم‌گیری درباره‌ی کسب‌وکارتان؛ همراه با مثال و تمرین.</p>
-          <div className="discovery-actions">
-            <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول<PathArrow /></Link>
-          </div>
-          <p className="atlas-access-note">بدون ثبت‌نام، با سرعت خودتان</p>
         </div>
-        <div className="atlas-hero-art"><AtlasLandscape /></div>
+        <div className="atlas-hero-aside">
+          <div className="atlas-hero-art"><AtlasLandscape /></div>
+          <div className="atlas-hero-start">
+            <div className="discovery-actions">
+              <Link className="discovery-button" href="/course/chapter-01">شروع از فصل اول<PathArrow /></Link>
+            </div>
+            <p className="atlas-access-note">بدون ثبت‌نام</p>
+          </div>
+        </div>
       </section>
 
       <section className="atlas-home-route" aria-labelledby="route-title">

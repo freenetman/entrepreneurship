@@ -1,12 +1,12 @@
 .atlas-home { max-width: 72rem; }
 
-/* One starting point, with the landscape supporting rather than dividing the page. */
+/* Copy on the right, artwork and one compact starting point on the left. */
 .atlas-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: 1.5rem;
-  padding-block: 3.5rem 3rem;
+  padding-block: 2.75rem 2.5rem;
 }
 .atlas-hero-copy { min-width: 0; }
 .atlas-hero .discovery-eyebrow { font-size: .875rem; font-weight: 650; }
@@ -25,7 +25,9 @@
   font-size: 1.0625rem;
   line-height: 2;
 }
-.atlas-hero .discovery-actions { margin-top: 1.5rem; }
+.atlas-hero-aside { display: grid; justify-items: center; gap: .25rem; min-width: 0; }
+.atlas-hero-start { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.atlas-hero .discovery-actions { margin-top: 0; }
 .atlas-hero .discovery-button {
   gap: 1.5rem;
   min-height: 52px;
@@ -35,8 +37,8 @@
   font-weight: 750;
 }
 .atlas-hero .discovery-actions svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
-.atlas-access-note { margin-top: .6rem; color: var(--muted-foreground); font-size: .8125rem; line-height: 1.9; }
-.atlas-hero-art { min-width: 0; pointer-events: none; }
+.atlas-access-note { margin-top: .45rem; color: var(--muted-foreground); font-size: .8125rem; line-height: 1.9; text-align: center; }
+.atlas-hero-art { width: 100%; max-width: 22rem; min-width: 0; pointer-events: none; }
 
 .atlas-home-route { padding-block: 1.75rem 2rem; border-top: 1px solid var(--border); }
 .atlas-section-heading { margin-bottom: 1.25rem; }
@@ -45,17 +47,17 @@
 .atlas-home .discovery-memorial { margin-top: 1rem; }
 
 @media (max-width: 899px) {
-  .atlas-hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; padding-block: 2.5rem; }
+  .atlas-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; padding-block: 2rem; }
   .atlas-hero-title { font-size: clamp(2rem, 4vw, 2.5rem); }
   .atlas-hero .discovery-intro { font-size: 1rem; }
 }
 
-@media (max-width: 599px) {
+@media (max-width: 719px) {
   .atlas-hero { display: block; padding-block: 2rem; }
   .atlas-hero .discovery-eyebrow { font-size: .8125rem; }
   .atlas-hero-title { margin-top: .65rem; font-size: clamp(1.7rem, 7.2vw, 2.35rem); line-height: 1.65; }
   .atlas-hero .discovery-intro { margin-top: .75rem; font-size: .9375rem; }
-  .atlas-hero .discovery-actions { margin-top: 1.15rem; }
+  .atlas-hero-aside { margin-top: 1.15rem; justify-items: start; }
   .atlas-hero .discovery-button { min-height: 48px; gap: 1rem; font-size: .9375rem; padding-inline: 1.15rem; }
   .atlas-hero-art { display: none; }
   .atlas-home-route { padding-block: 1.5rem; }
@@ -66,6 +68,6 @@
 
 @media print {
   .atlas-hero { display: block; padding-block: 1rem; }
-  .atlas-hero-art, .atlas-hero .discovery-actions { display: none; }
+  .atlas-hero-aside { display: none; }
   .atlas-home-route { padding-top: 1rem; }
 }

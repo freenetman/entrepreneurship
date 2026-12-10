@@ -10,8 +10,8 @@ import { DownloadCard } from '@/components/library/download-card';
 
 export const metadata: Metadata = pageMetadata({
   path: '/library',
-  title: 'دانلود کتاب کارآفرینی و دفتر تمرین فارسی PDF',
-  description: 'دانلود رایگان کتاب جامع کارآفرینی و دفتر تمرین نسخه‌ی ۲.۱؛ همراه با واژه‌نامه‌ی اصطلاحات، منابع و راهنمای مطالعه‌ی دوره‌ی فارسی.',
+  title: 'دانلود کتاب کارآفرینی و دفتر تمرین PDF',
+  description: 'دانلود رایگان کتاب جامع کارآفرینی و دفتر تمرین نسخه‌ی ۲.۱؛ همراه با واژه‌نامه‌ی اصطلاحات، منابع و راهنمای مطالعه‌ی دوره.',
 });
 
 export default function LibraryPage() {
@@ -31,7 +31,7 @@ export default function LibraryPage() {
         inLanguage: 'fa',
         isPartOf: { '@id': absoluteUrl('/#website') },
         hasPart: [
-          { '@type': 'Book', name: 'کتاب جامع کارآفرینی فارسی', inLanguage: 'fa', bookEdition: getManifest().contentVersion, numberOfPages: 254, isAccessibleForFree: true, url: absoluteUrl('/downloads/book.pdf'), encoding: { '@type': 'MediaObject', contentUrl: absoluteUrl('/downloads/book.pdf'), encodingFormat: 'application/pdf' } },
+          { '@type': 'Book', name: 'کتاب جامع کارآفرینی', inLanguage: 'fa', bookEdition: getManifest().contentVersion, numberOfPages: 254, isAccessibleForFree: true, url: absoluteUrl('/downloads/book.pdf'), encoding: { '@type': 'MediaObject', contentUrl: absoluteUrl('/downloads/book.pdf'), encodingFormat: 'application/pdf' } },
           { '@type': 'Book', name: 'دفتر تمرین جامع کارآفرینی', inLanguage: 'fa', bookEdition: getManifest().contentVersion, numberOfPages: 226, isAccessibleForFree: true, url: absoluteUrl('/downloads/workbook.pdf'), encoding: { '@type': 'MediaObject', contentUrl: absoluteUrl('/downloads/workbook.pdf'), encodingFormat: 'application/pdf' } },
         ],
       }} />
@@ -47,7 +47,7 @@ export default function LibraryPage() {
       <section id="downloads" className="library-section" aria-labelledby="downloads-heading">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 id="downloads-heading" className="text-xl font-bold">کتاب و دفتر تمرین</h2><span className="rounded-full bg-secondary px-3 py-1 text-sm text-muted-foreground">نسخه {version}</span></div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <DownloadCard title="کتاب جامع کارآفرینی فارسی" description="خودآموز کامل ۱۶ فصل، همراه با مثال، پروژه و پاسخ‌های تشریحی | ۲۵۴ صفحه" filename="book.pdf" fileType="PDF" href="/downloads/book.pdf" />
+          <DownloadCard title="کتاب جامع کارآفرینی" description="خودآموز کامل ۱۶ فصل، همراه با مثال، پروژه و پاسخ‌های تشریحی | ۲۵۴ صفحه" filename="book.pdf" fileType="PDF" href="/downloads/book.pdf" />
           <DownloadCard title="دفتر تمرین جامع کارآفرینی" description="۲۸۰ تمرین و پروژه‌های عملی ۱۶ فصل | ۲۲۶ صفحه" filename="workbook.pdf" fileType="PDF" href="/downloads/workbook.pdf" />
         </div>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">دانلود رایگان، بدون ثبت‌نام. حجم کتاب ۵٫۶ و دفتر تمرین ۵٫۱ مگابایت است. فایل‌ها جداگانه دانلود می‌شوند و جزو بسته‌ی آماده‌سازی آفلاین سایت نیستند.</p>
