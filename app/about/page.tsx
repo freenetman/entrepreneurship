@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LearningDataCard } from '@/components/about/learning-data-card';
 import { PwaInstallCard } from '@/components/pwa/install-card';
-import { DiscoveryIcon } from '@/components/site';
+import { DiscoveryIcon, MemorialBanner } from '@/components/site';
 import './about.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -114,6 +114,8 @@ export default function AboutPage() {
           ))}
         </ol>
       </section>
+
+      <div className="discovery-memorial"><MemorialBanner /></div>
 
       <section id="about-editorial" className="about-section about-split" aria-labelledby="about-editorial-title">
         <div className="about-section-heading">
