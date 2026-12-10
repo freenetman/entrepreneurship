@@ -46,7 +46,7 @@ async function openLibraryFromNavigation(page) {
 
 // Render the real app at its public origin, but route every request to the isolated local server.
 // Analytics configuration is synthetic and all Google tag requests are intercepted.
-async function testConsentPriority(newContext, base) {
+async function testConsentPriority(newContext, base, registerCleanup) {
   if (!['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostname)) return;
   const publicOrigin = 'https://iran-karafarin.com';
   async function consentContext(delayConfiguration = false) {
@@ -59,6 +59,18 @@ async function testConsentPriority(newContext, base) {
     const tagRequests = [];
     let releaseConfiguration;
     const configurationReady = delayConfiguration ? new Promise(resolve => { releaseConfiguration = resolve; }) : Promise.resolve();
+    let closing;
+    const close = () => closing ??= (async () => {
+      // Page routes take precedence, so no request can escape while unrouteAll
+      // removes context routes and waits for existing fetch/fulfill handlers.
+      await Promise.all(context.pages().map(page => page.route('**/*', route => route.abort('blockedbyclient'))));
+      // Also release the held response when a test fails before normal release.
+      releaseConfiguration?.();
+      await context.unrouteAll({ behavior: 'wait' });
+      // Only now may close() dispose the API responses used by route.fulfill().
+      await context.close();
+    })();
+    registerCleanup(context, close);
     // Nothing may escape this fixture to Google or another third party, including
     // collect/beacon endpoints if the consent gate ever regresses.
     await context.route('**/*', async route => {
@@ -77,7 +89,7 @@ async function testConsentPriority(newContext, base) {
       const response = await route.fetch({ url: base + url.pathname + url.search });
       await route.fulfill({ response });
     });
-    return { context, tagRequests, releaseConfiguration };
+    return { context, tagRequests, releaseConfiguration, close };
   }
 
   const firstVisit = await consentContext();
@@ -96,7 +108,7 @@ async function testConsentPriority(newContext, base) {
   await page.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
   assert.equal(await page.locator('dialog[open]').count(), 1);
   assert.deepEqual(firstVisit.tagRequests, [], 'Declining analytics must keep the tag disabled.');
-  await firstVisit.context.close();
+  await firstVisit.close();
 
   const slowConfiguration = await consentContext(true);
   const slowPage = await preparePage(slowConfiguration.context, publicOrigin);
@@ -117,7 +129,7 @@ async function testConsentPriority(newContext, base) {
   await slowPage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
   assert.equal(await slowPage.locator('dialog[open]').count(), 1);
   assert.deepEqual(slowConfiguration.tagRequests, []);
-  await slowConfiguration.context.close();
+  await slowConfiguration.close();
   console.log('PASS analytics consent opens immediately and keeps priority through slow configuration and install eligibility');
 }
 
@@ -139,6 +151,7 @@ async function installCandidate(page, behavior = 'choice') {
 async function testPwaInstall(browser, base) {
   // Clock control applies to the window only; service-worker registration remains real.
   const contexts = [];
+  const contextCleanups = new Map();
   const errors = [];
   async function newContext(options = {}) {
     const context = await browser.newContext(options);
@@ -285,7 +298,7 @@ async function testPwaInstall(browser, base) {
     await storagePage.clock.fastForward(31_000);
     assert.equal(await storagePage.locator('.pwa-install-dialog').isVisible(), false);
     console.log('PASS denied localStorage falls back without repeated prompts or broken guide');
-    await testConsentPriority(newContext, base);
+    await testConsentPriority(newContext, base, (context, close) => contextCleanups.set(context, close));
     assert.deepEqual(errors, [], 'PWA flows must not raise browser runtime errors.');
   } catch (error) {
     const pages = contexts.flatMap(context => context.pages());
@@ -304,7 +317,7 @@ async function testPwaInstall(browser, base) {
     console.error('PWA regression diagnostics', JSON.stringify({ errors, pages: diagnostics }));
     throw error;
   } finally {
-    await Promise.all(contexts.map(context => context.close()));
+    await Promise.all(contexts.map(context => contextCleanups.has(context) ? contextCleanups.get(context)() : context.close()));
   }
 }
 
