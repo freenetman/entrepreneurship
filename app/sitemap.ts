@@ -2,27 +2,41 @@ import type { MetadataRoute } from 'next';
 import { getAllChapterMetas, getAllWorksheetMetas } from '@/lib/content';
 import { getSiteOrigin, isPublicSearchSite } from '@/lib/site-origin';
 
+// Dates record meaningful changes to page content or a shared content template.
+// Update the relevant date when publishing a change, including per-page overrides
+// when a single lesson or exercise is revised.
+const modified = {
+  home: '2026-12-11',
+  chapters: '2026-12-11',
+  workbook: '2026-12-10',
+  worksheets: '2026-11-30',
+  library: '2026-12-11',
+  about: '2026-12-11',
+  contact: '2026-12-11',
+  terms: '2026-12-11',
+  memorial: '2026-11-30',
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteOrigin();
   if (!isPublicSearchSite(siteUrl)) return [];
-  const chapters = getAllChapterMetas();
-  const worksheets = getAllWorksheetMetas();
+
+  const entry = (path: string, lastModified: string, priority: number) => ({
+    url: siteUrl + path,
+    lastModified,
+    changeFrequency: 'monthly' as const,
+    priority,
+  });
 
   return [
-    { url: `${siteUrl}/`, changeFrequency: 'monthly', priority: 1 },
-    ...chapters.map((ch) => ({
-      url: `${siteUrl}/course/${ch.slug}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
-    { url: `${siteUrl}/workbook`, changeFrequency: 'monthly', priority: 0.8 },
-    ...worksheets.map((ws) => ({
-      url: `${siteUrl}/workbook/${ws.id}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
-    { url: `${siteUrl}/library`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${siteUrl}/about`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${siteUrl}/memorial`, changeFrequency: 'monthly', priority: 0.5 },
+    entry('/', modified.home, 1),
+    ...getAllChapterMetas().map(chapter => entry('/course/' + chapter.slug, modified.chapters, 0.8)),
+    entry('/workbook', modified.workbook, 0.8),
+    ...getAllWorksheetMetas().map(worksheet => entry('/workbook/' + worksheet.id, modified.worksheets, 0.6)),
+    entry('/library', modified.library, 0.7),
+    entry('/about', modified.about, 0.5),
+    entry('/contact', modified.contact, 0.5),
+    entry('/terms', modified.terms, 0.5),
+    entry('/memorial', modified.memorial, 0.5),
   ];
 }

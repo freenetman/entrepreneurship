@@ -8,6 +8,7 @@ import { getSiteOrigin } from "@/lib/site-origin";
 import { PwaInstallProvider } from "@/components/pwa/install-provider";
 import { Analytics } from "@/components/analytics";
 import { StructuredData } from "@/components/structured-data";
+import { CONTACT_EMAIL, PROJECT_REPOSITORY } from "@/lib/site-identity";
 import { absoluteUrl, searchRobots, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -67,6 +68,18 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           description: SITE_DESCRIPTION,
           inLanguage: 'fa',
           isAccessibleForFree: true,
+          publisher: { '@id': absoluteUrl('/#organization') },
+        }} />
+        <StructuredData data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          '@id': absoluteUrl('/#organization'),
+          name: SITE_NAME,
+          description: 'مجموعه‌ی آموزشی مستقل و رایگان کارآفرینی',
+          url: absoluteUrl('/'),
+          logo: absoluteUrl('/icons/icon-512.png'),
+          email: CONTACT_EMAIL,
+          sameAs: [PROJECT_REPOSITORY],
         }} />
         <SerwistProvider
           swUrl="/sw.js"
