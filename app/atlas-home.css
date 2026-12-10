@@ -68,7 +68,7 @@
   .atlas-hero-copy, .atlas-hero-start { position: relative; z-index: 2; }
   .atlas-hero .discovery-eyebrow { font-size: .8125rem; }
   .atlas-hero-title { margin-top: .65rem; font-size: clamp(1.7rem, 7.2vw, 2.35rem); line-height: 1.65; }
-  .atlas-hero .discovery-intro { margin-top: .75rem; font-size: .9375rem; }
+  .atlas-hero .discovery-intro { margin-top: .75rem; color: var(--foreground); font-size: .9375rem; }
   .atlas-hero-aside { margin-top: 1.15rem; justify-items: start; }
   .atlas-hero .discovery-actions { justify-content: flex-start; }
   .atlas-hero .discovery-button { min-height: 48px; gap: 1rem; font-size: .9375rem; padding-inline: 1.15rem; }

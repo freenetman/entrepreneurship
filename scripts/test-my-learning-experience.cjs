@@ -110,7 +110,9 @@ async function testMyLearningExperience(browser, base, screenshotDir) {
     await initialNotice.waitFor({ state: 'hidden' });
     assert.equal(await sessionPage.evaluate(key => sessionStorage.getItem(key), noticeSeenKey), '1');
     assert.equal(await sessionPage.evaluate(key => localStorage.getItem(key), noticeHiddenKey), null, 'Escape must not opt out permanently');
-    assert.ok(await sessionPage.evaluate(() => document.activeElement && !document.activeElement.closest('dialog')), 'Closing the notice must restore focus outside the dialog');
+    // Native dialog close events can be queued; the automatic notice must return
+    // keyboard users to the main continuation action, not merely any outside node.
+    await sessionPage.waitForFunction(() => document.activeElement === document.querySelector('.learning-resume-link'));
     await sessionPage.reload();
     await sessionPage.locator('[data-learning-chapter="1"]').waitFor();
     assert.equal(await notice(sessionPage).isVisible(), false, 'An unchecked dismissal lasts for this browser session');
@@ -204,7 +206,13 @@ async function testMyLearningExperience(browser, base, screenshotDir) {
           const bounds = await control.boundingBox();
           assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, 'Progress actions need usable touch targets');
         }
-        if (width === 390 || width === 1440) await screenshot(page, `my-learning-${width}-${theme}`, width === 1440);
+        if (width === 390 || width === 1440) {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+          await screenshot(page, `my-learning-${width}-${theme}`, width === 1440);
+          if (width === 390 && screenshotDir) {
+            await page.locator('.learning-progress-stage').first().screenshot({ path: path.join(screenshotDir, `my-learning-chapters-${width}-${theme}.png`) });
+          }
+        }
       }
     }
     assert.deepEqual(errors, [], 'Progress and notice flows must not raise browser runtime errors');

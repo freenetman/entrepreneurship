@@ -489,7 +489,10 @@ async function testReadingExperience(page, base, screenshotDir) {
             const bounds = await control.boundingBox();
             assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, 'Stage summaries and chapter links must retain usable touch targets');
           }
-          if (width === 320 || width === 1440) await snapshot(`${route === '/' ? 'home' : 'course'}-${width}-${theme}`);
+          if (width === 320 || width === 1440) {
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+            await snapshot(`${route === '/' ? 'home' : 'course'}-${width}-${theme}`);
+          }
         }
       }
       for (const [index, stage] of stageIds.entries()) {
@@ -502,7 +505,15 @@ async function testReadingExperience(page, base, screenshotDir) {
           other: getComputedStyle(element.querySelector('a:not([aria-current]) .chapter-route-number')).backgroundColor,
         }));
         assert.deepEqual(colors, { label: stagePalette[stage].accent, current: stagePalette[stage].accent, other: stagePalette[stage].tint }, `${theme}: ${stage} chapter timeline must retain its stage identity`);
-        if (stage === 'grow') await snapshot(`chapter-stage-${stage}-${theme}`, false);
+        if (stage === 'grow') {
+          await page.locator('.chapter-reader[data-reading-ready="true"]').waitFor();
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+          await snapshot(`chapter-stage-${stage}-${theme}`, false);
+        }
       }
     }
     await page.evaluate(() => { localStorage.setItem('theme', 'light'); document.documentElement.setAttribute('data-theme', 'light'); });
