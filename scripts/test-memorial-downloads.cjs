@@ -26,6 +26,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       return !(await cache.match('/downloads/book.docx')) && !(await cache.match('/downloads/workbook.docx?download=1'));
     });
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
+    await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
     assert.equal(await page.locator('#downloads a[download]').count(), 2);
     for (const [name, size, hash] of [
@@ -82,12 +83,15 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       await page.waitForFunction(() => Array.from(document.querySelectorAll('main img')).every(img => img.complete && img.naturalWidth > 0));
       const layout = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
-        paragraphs: Array.from(document.querySelectorAll('main article p')).filter(p => p.textContent.length > 140).map(p => ({ align: getComputedStyle(p).textAlign, last: getComputedStyle(p).textAlignLast })),
+        paragraphs: Array.from(document.querySelectorAll('main article p')).filter(p => p.textContent.length > 140).map(p => ({ align: getComputedStyle(p).textAlign, last: getComputedStyle(p).textAlignLast, reflection: Boolean(p.closest('.memorial-page-reflection')) })),
+        reflection: (() => { const style = getComputedStyle(document.querySelector('.memorial-page-reflection')); return { background: style.backgroundColor, borders: [style.borderTopWidth, style.borderBottomWidth, style.borderLeftWidth, style.borderRightWidth] }; })(),
         flags: Array.from(document.querySelectorAll('main img')).map(img => img.getBoundingClientRect().width),
       }));
       assert.equal(layout.overflow, false, `Memorial overflow at ${width}px`);
       assert.ok(layout.paragraphs.length >= 4);
-      assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === 'center'));
+      assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === (p.reflection ? 'start' : 'center')));
+      assert.equal(layout.reflection.background, 'rgba(0, 0, 0, 0)', 'The second memorial paragraph should read as plain prose');
+      assert.ok(layout.reflection.borders.every(width => width === '0px'), 'The second memorial paragraph should have no decorative frame');
       assert.deepEqual(layout.flags, [width < 640 ? 42 : 49]);
       if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `memorial-${width}-${theme}.png`), fullPage: true });
     }

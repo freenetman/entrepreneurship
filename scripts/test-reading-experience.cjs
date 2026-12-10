@@ -62,6 +62,10 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await routeLink.count(), 1, 'Home needs one shared course-details action');
     assert.equal(await routeLink.getAttribute('href'), '/course');
     assert.ok(await routeLink.isVisible());
+    const aboutLink = targetPage.getByRole('link', { name: 'درباره این مجموعه', exact: true });
+    assert.equal(await aboutLink.getAttribute('href'), '/about');
+    assert.ok(await aboutLink.isVisible(), 'The collection introduction must be reachable beside course details');
+    assert.deepEqual(await targetPage.locator('.atlas-route-action a').evaluateAll(elements => elements.map(element => element.getAttribute('href'))), ['/about', '/course'], 'Home route actions must place About before course details in reading order');
     const fa = number => String(number).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
     for (const [index, stage] of stageIds.entries()) {
       const card = overview.locator(`#${stage}`);
@@ -99,6 +103,34 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(new Set(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).size, 16, `${label} must list each chapter only once`);
     assert.ok((await links.allTextContents()).every(text => /[آ-ی]/.test(text)), `${label} links need meaningful chapter names, not number-only chips`);
     assert.equal(await panels.locator('details[open]').count(), 1, `${label} should retain the expanded first course stage`);
+    assert.deepEqual(await panels.locator('.learning-stage').evaluateAll(elements => elements.map(element => element.id)), stageIds, `${label} timeline stages must retain the learning order`);
+    assert.equal(await panels.locator('.learning-stage-milestone svg').count(), 4, `${label} must identify each stage with its shared icon`);
+    const fa = number => String(number).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+    assert.deepEqual(await panels.locator('.learning-chapter-number').allTextContents(), Array.from({ length: 16 }, (_, index) => `فصل ${fa(index + 1)}`), `${label} chapter milestones must retain accessible chapter numbers`);
+    assert.equal(await targetPage.locator('.course-map-header [data-page-title] svg').count(), 1, `${label} needs the common illustrated page title`);
+  }
+  async function assertCourseTimeline(targetPage, label) {
+    await targetPage.evaluate(() => document.fonts.ready);
+    const timeline = await targetPage.locator('.learning-stages').evaluate(element => {
+      const bounds = node => { const { x, y, width, height } = node.getBoundingClientRect(); return { x, y, width, height }; };
+      return {
+        milestones: Array.from(element.querySelectorAll('.learning-stage-milestone')).map(bounds),
+        connectors: Array.from(element.children).slice(0, -1).map(item => ({ width: getComputedStyle(item, '::before').width, height: getComputedStyle(item, '::before').height })),
+        chapters: Array.from(element.querySelectorAll('details[open] .learning-chapter-number')).map(bounds),
+      };
+    });
+    assert.equal(timeline.milestones.length, 4);
+    for (let index = 1; index < timeline.milestones.length; index++) {
+      const previous = timeline.milestones[index - 1];
+      const current = timeline.milestones[index];
+      assert.ok(Math.abs(current.x - previous.x) <= 1 && current.y >= previous.y + previous.height, `${label}: stage milestones must form one vertical line`);
+    }
+    assert.ok(timeline.connectors.every(connector => parseFloat(connector.width) >= 1 && parseFloat(connector.height) > 0), `${label}: successive stages need a continuous visible spine`);
+    for (let index = 1; index < timeline.chapters.length; index++) {
+      const previous = timeline.chapters[index - 1];
+      const current = timeline.chapters[index];
+      assert.ok(Math.abs(current.x - previous.x) <= 1 && current.y >= previous.y + previous.height, `${label}: chapter numbers must follow a vertical rail inside their stage`);
+    }
   }
   async function waitReader(anchor) {
     await page.locator('.chapter-reader[data-reading-ready="true"]').waitFor();
@@ -177,6 +209,7 @@ async function testReadingExperience(page, base, screenshotDir) {
       assert.ok(await linkedPanel.locator('a').first().isVisible(), 'The linked stage must be reachable without JavaScript');
       await textPage.goto(origin + '/course');
       await assertCoursePanels(textPage, 'No-JavaScript course');
+      await assertCourseTimeline(textPage, 'No-JavaScript course');
       for (const stage of stageIds) {
         const panel = textPage.locator(`.learning-atlas #${stage}`);
         if (!(await panel.evaluate(element => element.open))) await panel.locator('summary').click();
@@ -485,6 +518,7 @@ async function testReadingExperience(page, base, screenshotDir) {
           await page.setViewportSize({ width, height: 900 });
           await assertNoOverflow(`${theme} ${width}px ${route}`);
           if (route === '/') await assertHomeGrid(page, width, `${theme} ${width}px home`);
+          else await assertCourseTimeline(page, `${theme} ${width}px course`);
           for (const control of await page.locator('.atlas-route-action a, .atlas-hero .discovery-actions a, .learning-atlas summary, .learning-atlas details[open] a').all()) {
             const bounds = await control.boundingBox();
             assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, 'Stage summaries and chapter links must retain usable touch targets');

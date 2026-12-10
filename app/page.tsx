@@ -42,6 +42,7 @@ export default function HomePage() {
         </div>
         <LearningAtlas variant="home" />
         <div className="atlas-route-action">
+          <Link className="discovery-button discovery-button-secondary" href="/about">درباره این مجموعه</Link>
           <Link className="discovery-button discovery-button-secondary" href="/course">جزییات مسیر یادگیری<PathArrow /></Link>
         </div>
       </section>

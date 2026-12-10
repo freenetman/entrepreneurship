@@ -3,7 +3,6 @@
 .workbook-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 1.65rem; }
 .workbook-intro > div { min-width: 0; }
 .workbook-eyebrow { color: var(--primary); font-size: .8125rem; font-weight: 650; line-height: 1.8; }
-.workbook-intro h1 { margin-block: .35rem; font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 850; line-height: 1.6; }
 .workbook-intro > div > p:last-child { color: var(--muted-foreground); font-size: .9375rem; line-height: 1.9; max-width: 38rem; }
 .workbook-utilities { display: grid; flex-shrink: 0; gap: .1rem; }
 .workbook-utilities a { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.2rem; min-height: 44px; border-radius: .3rem; color: var(--muted-foreground); font-size: .8125rem; }
@@ -48,11 +47,34 @@
 .workbook-stage-track { height: 3px; width: 100%; margin-top: .35rem; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--stage-accent) 15%, var(--stage-tint)); }
 .workbook-stage-track > span { display: block; height: 100%; background: var(--stage-accent); }
 .workbook-results-start { margin-top: 1.5rem; scroll-margin-top: 6rem; border-radius: .85rem; }
-.workbook-filter-panel { padding: 1.15rem 1.3rem .65rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--card); }
-.workbook-filter-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; margin-bottom: 1rem; }
-.workbook-filter-heading h2 { font-size: 1rem; font-weight: 750; line-height: 1.8; }
-.workbook-filter-heading p { color: var(--muted-foreground); font-size: .75rem; line-height: 1.8; }
-.workbook-controls { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, .8fr); gap: .8rem; }
+.workbook-filter-panel { min-width: 0; }
+.workbook-chapter-selector-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; }
+.workbook-chapter-selector-heading > div { min-width: 0; }
+.workbook-chapter-selector-heading h2 { font-size: 1rem; font-weight: 750; line-height: 1.8; }
+.workbook-chapter-selector-heading p { margin-top: .2rem; color: var(--muted-foreground); font-size: .75rem; line-height: 1.8; }
+.workbook-all-chapters { min-height: 44px; flex-shrink: 0; padding: .4rem .8rem; border: 1px solid var(--border); border-radius: .55rem; color: var(--muted-foreground); font-size: .8125rem; cursor: pointer; }
+.workbook-all-chapters[aria-pressed="true"] { background: var(--secondary); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+.workbook-chapter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.workbook-chapter-cluster { min-width: 0; padding: .65rem; border: 1px solid var(--stage-border); border-radius: .65rem; background: var(--stage-tint); }
+.workbook-chapter-group-label { display: block; margin-bottom: .45rem; color: var(--stage-accent); font-size: .75rem; font-weight: 650; line-height: 1.8; }
+.workbook-chapter-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.workbook-chapter-number { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--stage-border); border-radius: .45rem; background: var(--card); color: var(--stage-accent); font-size: .9375rem; font-weight: 750; cursor: pointer; }
+.workbook-chapter-number:not(:disabled):hover { border-color: var(--stage-accent); }
+.workbook-chapter-number[aria-pressed="true"] { background: var(--stage-accent); color: var(--stage-foreground); border-color: var(--stage-accent); }
+.workbook-chapter-number:focus-visible { outline-color: var(--stage-accent); }
+.workbook-chapter-cluster[data-disabled="true"] { background: var(--muted); border-color: var(--border); }
+.workbook-chapter-cluster[data-disabled="true"] .workbook-chapter-group-label { color: var(--muted-foreground); }
+.workbook-chapter-number:disabled { background: transparent; color: var(--muted-foreground); border-color: var(--border); opacity: .48; cursor: not-allowed; }
+.workbook-search-details { margin-top: .85rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); }
+.workbook-search-details > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 54px; padding: .7rem 1rem; list-style: none; cursor: pointer; font-size: .875rem; font-weight: 650; line-height: 1.8; border-radius: .75rem; }
+.workbook-search-details > summary::-webkit-details-marker { display: none; }
+.workbook-search-summary-title, .workbook-search-summary-state { display: inline-flex; align-items: center; gap: .6rem; }
+.workbook-search-summary-title svg { width: 1.15rem; height: 1.15rem; color: var(--primary); flex-shrink: 0; }
+.workbook-search-summary-state { flex-shrink: 0; font-size: .75rem; font-weight: 500; color: var(--muted-foreground); }
+.workbook-search-summary-state > svg { width: 1.1rem; height: 1.1rem; }
+.workbook-search-details[open] .workbook-search-summary-state > svg { transform: rotate(180deg); }
+.workbook-search-content { padding: .25rem 1rem 1rem; }
+.workbook-controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .8rem; }
 .workbook-control { display: grid; min-width: 0; gap: .35rem; }
 .workbook-control > span:first-child { font-size: .8125rem; font-weight: 650; }
 .workbook-control input, .workbook-control select { width: 100%; min-width: 0; min-height: 48px; padding: .6rem .8rem; border: 1px solid var(--border); border-radius: .55rem; font-size: 1rem; color: var(--foreground); background: var(--background); }
@@ -135,13 +157,11 @@
 @media (max-width: 959px) {
   .workbook-workspace { grid-template-columns: 1fr; gap: .85rem; }
   .workbook-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .workbook-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .workbook-search-control { grid-column: 1 / -1; }
+  .workbook-chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 719px) {
   .workbook-shell { width: calc(100% - 2rem); padding-top: 1.6rem; }
   .workbook-intro { display: block; margin-bottom: 1.2rem; }
-  .workbook-intro h1 { font-size: 1.9rem; }
   .workbook-intro > div > p:last-child { font-size: .875rem; }
   .workbook-utilities { display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; margin-top: .5rem; }
   .workbook-utilities a { gap: .5rem; font-size: .75rem; }
@@ -157,7 +177,6 @@
   .workbook-stage-title { font-size: .875rem; }
   .workbook-stage-progress { margin-top: .4rem; }
   .workbook-results-start { margin-top: 1.15rem; }
-  .workbook-filter-panel { padding: 1rem 1rem .5rem; }
   .workbook-category-filters { gap: .4rem; }
   .workbook-filter-label { width: 100%; }
   .workbook-category-filters button { flex: 1; padding-inline: .5rem; }
@@ -189,6 +208,16 @@
   .workbook-source-guide { padding: .8rem 1rem; }
 }
 @media (max-width: 479px) {
+  .workbook-chapter-selector-heading { align-items: flex-start; }
+  .workbook-chapter-selector-heading h2 { font-size: .9375rem; }
+  .workbook-all-chapters { padding-inline: .55rem; font-size: .75rem; }
+  .workbook-chapter-grid { grid-template-columns: 1fr; gap: .5rem; }
+  .workbook-chapter-cluster { display: flex; align-items: center; gap: .55rem; padding: .5rem .65rem; }
+  .workbook-chapter-group-label { flex: 0 0 2.9rem; margin: 0; font-size: .6875rem; }
+  .workbook-chapter-numbers { flex: 1; min-width: 0; gap: .3rem; }
+  .workbook-search-details > summary { gap: .4rem; padding-inline: .85rem; font-size: .8125rem; }
+  .workbook-search-summary-title, .workbook-search-summary-state { gap: .35rem; }
+  .workbook-search-summary-state { font-size: .6875rem; }
   .workbook-controls { grid-template-columns: 1fr; }
   .workbook-category-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workbook-filter-label { grid-column: 1 / -1; }

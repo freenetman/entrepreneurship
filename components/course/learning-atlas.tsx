@@ -48,9 +48,10 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
       <LearningAtlasNavigation />
       <ol className="learning-stages">
         {learningStations.map((station, index) => (
-          <li key={station.id}>
+          <li key={station.id} className="learning-stage-item">
             <details id={station.id} name={groupName} className="learning-stage" data-learning-stage={station.id} open={variant === 'course' && index === 0}>
               <summary className="learning-stage-summary">
+                <span className="learning-stage-milestone" aria-hidden="true"><DiscoveryIcon name={station.id} /></span>
                 <Heading className="learning-stage-heading">
                   <span className="learning-stage-step">{steps[index]}</span>
                   <span className="learning-stage-title">{station.title}</span>
@@ -66,7 +67,7 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
                   {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
                     <li key={chapter.id}>
                       <Link href={`/course/${chapter.slug}`} className="learning-chapter-link" prefetch={false}>
-                        <span className="learning-chapter-number">فصل {fa(chapter.id)}</span>
+                        <span className="learning-chapter-number"><span className="sr-only">فصل </span>{fa(chapter.id)}</span>
                         <div className="learning-chapter-copy">
                           <ChapterHeading>{getChapterSeo(chapter).title}</ChapterHeading>
                           <span className="learning-chapter-meta">

@@ -103,23 +103,7 @@
 .guide-section-content { padding: 1.1rem; }
 .guide-subsection { margin: .75rem 0; }
 .guide-subsection > .prose-farsi { padding: 0 1rem 1rem; }
-.library-heading { padding-bottom: 1.5rem; }
-.library-jump-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
-.library-jump-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .9rem; border: 1px solid var(--border); background: var(--card); border-radius: .65rem; font-size: .875rem; color: var(--primary); font-weight: 600; }
-.library-jump-nav a:hover { background: var(--secondary); }
-.library-section { margin-bottom: 2.5rem; scroll-margin-top: 6rem; }
-.library-collection { border: 1px solid var(--border); background: var(--card); border-radius: 1rem; }
-.library-collection > summary { display: flex; align-items: center; gap: 1rem; justify-content: space-between; padding: 1.2rem; cursor: pointer; list-style: none; }
-.library-collection > summary::-webkit-details-marker { display: none; }
-.library-collection-title { display: block; font-size: 1.125rem; font-weight: 700; }
-.library-collection-description { display: block; margin-top: .35rem; font-size: .875rem; line-height: 1.8; color: var(--muted-foreground); }
-.library-collection-action { color: var(--primary); font-size: .875rem; display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
-.library-collection-action::after { content: '+'; font: 1.4rem sans-serif; }
-.library-collection[open] > summary .library-collection-action::after { content: '−'; }
-.library-collection[open] > summary { border-bottom: 1px solid var(--border); }
-.library-collection-content { padding: 1.2rem; }
-:is(.library-jump-nav a, .library-collection summary, .guide-section summary, .guide-subsection summary):focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+:is(.guide-section summary, .guide-subsection summary):focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 @media (max-width: 540px) {
-  .guide-section-content, .library-collection-content { padding: .9rem; }
-  .library-collection > summary { padding: 1rem; }
+  .guide-section-content { padding: .9rem; }
 }

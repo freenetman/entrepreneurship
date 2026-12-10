@@ -142,7 +142,6 @@
 
 .course-map-page { padding-top: 2.5rem; }
 .course-map-header { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 3rem; }
-.course-map-header h1 { margin-top: .6rem; font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.65; letter-spacing: -.025em; }
 .course-map-header .discovery-intro { max-width: 36rem; }
 .course-map-search { border: 1px solid var(--border); border-radius: .9rem; padding: 1.2rem; background: var(--card); }
 .course-map-search label { display: block; margin-bottom: .7rem; font-size: .95rem; font-weight: 650; }
@@ -370,7 +369,7 @@
 .memorial-page-title { margin-top: .75rem; color: #fbf7f1; text-align: center; font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.75; }
 .memorial-page-divider { width: 5.5rem; height: 1px; margin: 1.55rem auto 1.4rem; background: linear-gradient(90deg, transparent, #c18b8d, transparent); }
 .memorial-page-lead { max-width: 39rem; margin-inline: auto; color: #eee5e1; text-align: justify; text-align-last: center; font-size: 1rem; line-height: 2.2; }
-.memorial-page-reflection { max-width: 43rem; margin: 1.7rem auto 0; padding: 1.15rem 1.35rem; border: 1px solid color-mix(in srgb, var(--memorial-accent) 24%, var(--border)); border-inline-start: 3px solid var(--memorial-accent); border-radius: .9rem; background: color-mix(in srgb, var(--memorial-accent-soft) 78%, var(--card)); color: var(--muted-foreground); text-align: justify; text-align-last: center; font-size: .98rem; line-height: 2.1; }
+.memorial-page-reflection { max-width: 39rem; margin: 2rem auto 0; padding-inline: .25rem; color: var(--foreground); text-align: justify; text-align-last: start; font-size: 1rem; line-height: 2.2; }
 .memorial-page-postscript { max-width: 43rem; margin: 2.7rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; }
 .memorial-page-postscript-label { color: var(--memorial-accent); font-size: .875rem; font-weight: 650; }
 .memorial-page-postscript h2 { margin-top: .2rem; color: var(--foreground); font-size: 1.55rem; font-weight: 800; line-height: 1.8; }
@@ -390,7 +389,7 @@
   .memorial-page-title { margin-top: .55rem; }
   .memorial-page-divider { margin-block: 1.2rem; }
   .memorial-page-lead { font-size: .95rem; line-height: 2.15; }
-  .memorial-page-reflection { margin-top: 1rem; padding: 1rem; font-size: .93rem; }
+  .memorial-page-reflection { margin-top: 1.5rem; padding-inline: .6rem; font-size: .95rem; line-height: 2.15; }
   .memorial-page-postscript { margin-top: 2.1rem; padding-top: 1.5rem; }
   .memorial-page-postscript-copy { gap: 1rem; font-size: .93rem; line-height: 2.1; }
 }

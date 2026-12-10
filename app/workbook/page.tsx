@@ -6,6 +6,7 @@ import { SourceGuide } from '@/components/course/source-guide';
 import { toPersianNumber } from '@/lib/reading-units';
 import { getChapterSeo } from '@/lib/seo-copy';
 import { WorkbookPageClient } from './page-client';
+import { PageTitle } from '@/components/page-title';
 
 export const metadata: Metadata = pageMetadata({
   path: "/workbook",
@@ -20,11 +21,10 @@ export default function WorkbookPage() {
     <header className="workbook-intro">
       <div>
         <p className="workbook-eyebrow">{toPersianNumber(worksheets.length)} تمرین برای {toPersianNumber(chapters.length)} فصل</p>
-        <h1>دفتر تمرین کارآفرینی</h1>
+        <PageTitle icon="practice">دفتر تمرین کارآفرینی</PageTitle>
         <p>تمرین موردنیازتان را پیدا کنید، پاسخ‌ها را بنویسید و از همان‌جا ادامه دهید.</p>
       </div>
       <nav className="workbook-utilities" aria-label="راهنمای دفتر تمرین">
-        <Link href="/library#downloads">نسخه‌ی PDF دفتر تمرین<span aria-hidden="true">↙</span></Link>
         <Link href="/about#data-management">ذخیره و انتقال پاسخ‌ها<span aria-hidden="true">←</span></Link>
       </nav>
     </header>

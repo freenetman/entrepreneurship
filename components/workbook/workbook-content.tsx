@@ -44,9 +44,9 @@ function WorkbookContentInner({ worksheets, chapters }: Props) {
   }, [loadAttempt]);
   const summary = useMemo(() => buildWorkbookSummary({ worksheets, worksheetStatuses }), [worksheets, worksheetStatuses]);
   const category = searchParams.get('category') ?? '';
-  const selectedChapter = chapters.find(item => String(item.id) === searchParams.get('chapter'));
+  const stage = learningStations.find(item => item.id === searchParams.get('stage'));
+  const selectedChapter = chapters.find(item => String(item.id) === searchParams.get('chapter') && (!stage || item.id >= stage.first && item.id <= stage.last));
   const chapter = selectedChapter ? String(selectedChapter.id) : '';
-  const stage = selectedChapter ? getLearningStation(selectedChapter.id) : learningStations.find(item => item.id === searchParams.get('stage'));
   const q = searchParams.get('q') ?? '';
   const statusFilter = normalizeWorkbookStatusFilter(searchParams.get('status'));
   const waitingForStatus = statusFilter !== 'all' && progressState !== 'ready';
