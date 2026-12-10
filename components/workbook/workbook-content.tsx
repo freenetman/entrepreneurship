@@ -89,12 +89,12 @@ function WorkbookContentInner({ worksheets, chapters }: Props) {
   }
 
   return <>
-    <WorkbookOverview summary={summary} progressState={progressState} activeStage={stage?.id ?? ''} onStageChange={changeStage} onRetry={() => { setProgressState('loading'); setLoadAttempt(value => value + 1); }} onBrowseAll={() => {
+    <WorkbookOverview summary={summary} progressState={progressState} onRetry={() => { setProgressState('loading'); setLoadAttempt(value => value + 1); }} onBrowseAll={() => {
       window.history.replaceState(null, '', pathname + '#workbook-filters');
       resultsStart.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
       resultsStart.current?.focus({ preventScroll: true });
     }} />
-    <div id="workbook-filters" ref={resultsStart} tabIndex={-1} className="workbook-results-start"><WorkbookFilters chapters={chapters} total={worksheets.length} filtered={waitingForStatus ? null : filtered.length} progressReady={progressState === 'ready'} /></div>
+    <div id="workbook-filters" ref={resultsStart} tabIndex={-1} className="workbook-results-start"><WorkbookFilters summary={summary} onStageChange={changeStage} chapters={chapters} total={worksheets.length} filtered={waitingForStatus ? null : filtered.length} progressReady={progressState === 'ready'} /></div>
     {waitingForStatus ? <div className="workbook-empty" role="status"><h2>{progressState === 'loading' ? 'در حال خواندن وضعیت تمرین‌ها...' : 'فیلتر وضعیت در دسترس نیست.'}</h2><p>{progressState === 'loading' ? 'تمرین‌های انتخاب‌شده پس از بارگذاری نمایش داده می‌شوند.' : 'بارگذاری را دوباره امتحان کنید یا فیلترها را پاک کنید تا تمرین‌ها را ببینید.'}</p></div> : filtered.length === 0 ? <div className="workbook-empty">
       <h2>تمرینی با این انتخاب‌ها پیدا نشد.</h2>
       <p>نام کوتاه‌تری جستجو کنید یا با «پاک کردن فیلترها» همه تمرین‌ها را ببینید.</p>

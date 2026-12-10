@@ -26,6 +26,11 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
   const stageButton = id => page.locator(`.workbook-stage-button[data-learning-stage="${id}"]`);
   const chapterButton = id => page.locator(`[data-workbook-chapter="${id}"]`);
   const allChapters = () => page.locator('[data-workbook-all-chapters]');
+  const scopeFilters = () => page.locator('.workbook-scope-details');
+  async function openScope() {
+    if (!await scopeFilters().evaluate(element => element.open)) await scopeFilters().locator('summary').click();
+    await stageButton('discover').waitFor({ state: 'visible' });
+  }
   const extraFilters = () => page.locator('.workbook-search-details');
   const statusFilter = () => page.getByRole('combobox', { name: 'فیلتر وضعیت', exact: true });
   const search = () => page.getByRole('searchbox', { name: 'جستجو', exact: true });
@@ -147,6 +152,12 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     assert.equal(await allChapters().getAttribute('aria-pressed'), 'true', 'All chapters must be selected initially');
     await assertChapterAvailability(null);
     assert.equal(await extraFilters().evaluate(element => element.open), false, 'Additional filters should start collapsed');
+    assert.equal(await scopeFilters().evaluate(element => element.open), false, 'Stage and chapter filters should start collapsed');
+    await openScope();
+    assert.equal(await chapterButton(1).isVisible(), true);
+    await scopeFilters().locator('summary').click();
+    assert.equal(await chapterButton(1).isVisible(), false);
+    assert.equal(await stageButton('discover').isVisible(), false);
     assert.equal(await page.locator('.workbook-intro [data-page-title] svg').count(), 1, 'The workbook title needs its shared visual heading');
     assert.equal(await page.locator('.workbook-utilities a[href*="downloads"]').count(), 0, 'The workbook header must omit its PDF shortcut');
     await page.goto(`${origin}/workbook?stage=discover&chapter=13`);
@@ -172,6 +183,7 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
       row('W-01-99', true, 95), row('W-99-99', false, 99),
     ];
     await seedStatuses(seeded);
+    await openScope();
     const originalData = await storedData();
     await assertTotals(3, 3);
     assert.equal(await resume().getAttribute('href'), '/workbook/W-05-02');
@@ -187,6 +199,7 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     assert.equal(await page.locator('a[data-workbook-card][href="/workbook/W-01-02"]').getAttribute('data-status'), 'started');
     assert.doesNotMatch(await page.locator('.workbook-shell').innerText(), /W-\d{2}-\d{2}/, 'Stable storage IDs must not leak into public labels');
 
+    await openScope();
     await openFilters();
     await page.getByRole('button', { name: 'ضروری', exact: true }).click();
     await chapterButton(5).focus();
@@ -208,10 +221,15 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
     assert.equal(await statusFilter().inputValue(), 'started');
     assert.equal(await search().inputValue(), 'تمرین ۲');
 
+    await openScope();
     await stageButton('resources').click();
     await page.waitForURL(url => url.searchParams.get('stage') === 'resources' && !url.searchParams.has('chapter') && !url.searchParams.has('page'));
     await assertChapterAvailability(stages[2]);
     assert.equal(await allChapters().getAttribute('aria-pressed'), 'true');
+    await scopeFilters().locator('summary').click();
+    assert.equal(await stageButton('resources').isVisible(), false);
+    assert.match(await scopeFilters().locator('summary').innerText(), /گام سوم/);
+    await openScope();
     const combined = new URL(page.url()).searchParams;
     assert.equal(combined.get('category'), 'core');
     assert.equal(combined.get('status'), 'started');
@@ -317,10 +335,12 @@ async function testWorkbookOverview(browser, base, screenshotDir) {
       assert.equal(new Set(Object.values(workbookColors)).size, 4, `${theme}: all four stages need distinct colors`);
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+        if (await scopeFilters().evaluate(element => element.open)) await scopeFilters().locator('summary').click();
         if (await extraFilters().evaluate(element => element.open)) await extraFilters().locator('summary').click();
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         await noOverflow(`${theme} workbook at ${width}px`);
         if (width === 390 || width === 1440) await snapshot(`workbook-overview-${width}-${theme}`, width === 1440);
+        await openScope();
         await openFilters();
         await noOverflow(`${theme} expanded workbook filters at ${width}px`);
         if (width === 390) {

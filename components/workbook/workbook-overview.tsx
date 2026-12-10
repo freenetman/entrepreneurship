@@ -1,18 +1,14 @@
 import Link from 'next/link';
-import { DiscoveryIcon } from '@/components/site';
 import { getLearningStation } from '@/lib/learning-route';
 import { toPersianNumber as fa } from '@/lib/reading-units';
 import { worksheetLabel } from '@/lib/workbook-presentation';
 import type { WorkbookSummary } from '@/lib/workbook-summary';
 
 export type WorkbookProgressState = 'loading' | 'ready' | 'error';
-const steps = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'];
 
-export function WorkbookOverview({ summary, progressState, activeStage, onStageChange, onRetry, onBrowseAll }: {
+export function WorkbookOverview({ summary, progressState, onRetry, onBrowseAll }: {
   summary: WorkbookSummary;
   progressState: WorkbookProgressState;
-  activeStage: string;
-  onStageChange: (stage: string) => void;
   onRetry: () => void;
   onBrowseAll: () => void;
 }) {
@@ -49,16 +45,6 @@ export function WorkbookOverview({ summary, progressState, activeStage, onStageC
         </>}
         {!ready && <p>{progressState === 'loading' ? 'وضعیت ذخیره‌شده در حال بارگذاری است.' : 'برای دیدن پیشرفت، بارگذاری را دوباره امتحان کنید.'}</p>}
       </section>
-    </div>
-    <div className="workbook-stages-heading"><h2>تمرین‌های کدام گام؟</h2><button type="button" onClick={() => onStageChange('')} aria-pressed={!activeStage}>همه‌ی گام‌ها</button></div>
-    <div className="workbook-stage-grid" role="group" aria-label="انتخاب گام یادگیری">
-      {summary.stages.map(({ station: item, totals: stageTotals }, index) => <button key={item.id} type="button" className="workbook-stage-button" data-learning-stage={item.id} aria-pressed={activeStage === item.id} onClick={() => onStageChange(activeStage === item.id ? '' : item.id)}>
-        <span className="workbook-stage-top"><span>{steps[index]}</span><DiscoveryIcon name={item.id} /></span>
-        <span className="workbook-stage-title">{item.title}</span>
-        <span className="workbook-stage-range">فصل {fa(item.first)} تا {fa(item.last)}</span>
-        <span className="workbook-stage-progress"><span data-workbook-stage-complete>{count(stageTotals.completed)}</span> از <span data-workbook-stage-total>{fa(stageTotals.total)}</span> تمرین تکمیل‌شده</span>
-        <span className="workbook-stage-track" aria-hidden="true"><span style={{ width: `${ready && stageTotals.total ? stageTotals.completed / stageTotals.total * 100 : 0}%` }} /></span>
-      </button>)}
     </div>
   </section>;
 }
