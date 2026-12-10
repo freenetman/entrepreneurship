@@ -1,5 +1,6 @@
-import type { ContentBlock, Section } from './types';
-import { plainText } from './content-presentation';
+import type { ContentBlock, Reference, Section } from './types';
+import { plainText, publicSourceNote } from './content-presentation';
+import references from '../content/references.json';
 
 const fa = (value: number | string) => String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 
@@ -20,7 +21,10 @@ function publicGuideText(text: string): string {
   if (text.startsWith('قاعده ممیزی: «مطالعه‌شده»')) {
     return 'درباره‌ی منابع: «مطالعه‌شده» به معنی مطالعه‌ی بخش مرتبط با ادعای مورد استفاده است، نه لزوماً خواندن کامل هر کتاب یا استاندارد. هنگام استفاده از منابع، قلمرو کشور، وضعیت پیش‌نویس و تاریخ بازنگری آن‌ها را در نظر بگیرید.';
   }
-  return text
+  if (text.startsWith('تمام ۲۸۰ برگه حفظ شده‌اند.')) {
+    return 'تمرین‌های «ضروری» برای ساخت خروجی و تصمیم اصلی هر فصل‌اند؛ تمرین‌های «تکمیلی» به تحلیل عمیق‌تر کمک می‌کنند؛ تمرین‌های «اختیاری» را زمانی انجام دهید که با مسئله، صنعت یا مدل کسب‌وکار شما ارتباط دارند.';
+  }
+  return publicSourceNote(text, references as Reference[])
     .replace(/کارآفرینی فارسی/g, 'کارآفرینی')
     .replace('این مجموعه برای مخاطب فارسی‌زبان تدوین شده و به نظام اداری یا برنامه حمایتی یک کشور وابسته نیست.', 'این مجموعه به نظام اداری یا برنامه‌ی حمایتی یک کشور وابسته نیست.')
     .replace('هیچ داده روز یا عدد کشوری از این منبع وارد هسته نشده است.', 'این مجموعه از این منبع داده‌ی روز یا عدد کشوری نقل نمی‌کند.')

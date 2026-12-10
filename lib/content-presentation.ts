@@ -142,6 +142,17 @@ export function isSafeSourceUrl(url?: string): boolean {
   try { return ['https:', 'http:'].includes(new URL(url).protocol); } catch { return false; }
 }
 
-export function referenceCitationText(reference: Reference): string {
-  return (reference.author ?? '').split(/\s*—\s*(?:نشانی چاپی|تاریخ کنترل|دامنه استفاده)/)[0].trim();
+/** Preserve a source's scope and caveats while removing editorial labels and IDs. */
+export function publicSourceNote(text: string, references: Reference[] = []): string {
+  const titles = new Map(references.map(reference => [reference.id, reference.title]));
+  return text
+    .replace(/یادداشت دامنه:\s*(?:یادداشت ممیزی:\s*)?/g, 'دامنه‌ی استفاده: ')
+    .replace(/یادداشت ممیزی:\s*/g, '')
+    .replace(/این ممیزی/g, 'این بررسی')
+    // Bracketed markers still belong to ReferenceText's citation controls.
+    .replace(/(?<!\[)\bS\d{3}\b(?!\])/g, id => titles.has(id) ? `«${titles.get(id)}»` : id);
+}
+
+export function referenceCitationText(reference: Reference, references: Reference[] = []): string {
+  return publicSourceNote((reference.author ?? '').split(/\s*—\s*(?:نشانی چاپی|تاریخ کنترل|دامنه استفاده)/)[0].trim(), references);
 }

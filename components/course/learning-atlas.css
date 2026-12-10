@@ -103,10 +103,12 @@ html:has(.learning-atlas--course .learning-stage:target) { scroll-behavior: auto
 .learning-home-title { min-width: 0; margin: 0; font-size: 1.125rem; font-weight: 750; line-height: 1.75; overflow-wrap: anywhere; }
 .learning-home-question { grid-column: 1 / -1; margin: 0; color: var(--muted-foreground); font-size: .875rem; line-height: 1.9; }
 .learning-home-chapters { display: flex; flex-direction: column; flex: 1; list-style: none; margin: 0; padding: .15rem 1.15rem .4rem; }
-.learning-home-chapters > li { display: flex; gap: .75rem; align-items: baseline; flex: 1; padding-block: .65rem; }
+.learning-home-chapters > li { flex: 1; }
 .learning-home-chapters > li + li { border-block-start: 1px solid var(--border); }
+.learning-home-chapter-link { display: flex; gap: .75rem; align-items: baseline; min-height: 44px; height: 100%; padding-block: .65rem; border-radius: .2rem; }
 .learning-home-number { flex: 0 0 3rem; color: var(--muted-foreground); font-size: .8125rem; line-height: 1.8; }
-.learning-home-chapter-title { min-width: 0; font-size: .9375rem; font-weight: 600; line-height: 1.85; overflow-wrap: anywhere; }
+.learning-home-chapter-title { min-width: 0; font-size: .9375rem; font-weight: 600; line-height: 1.85; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--stage-border); text-underline-offset: .25em; border-radius: .2rem; }
+.learning-home-chapter-link:hover .learning-home-chapter-title { color: var(--stage-accent); text-decoration-color: currentColor; }
 
 @media (max-width: 719px) {
   .learning-home-grid { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
@@ -115,7 +117,7 @@ html:has(.learning-atlas--course .learning-stage:target) { scroll-behavior: auto
   .learning-home-step { margin-top: .15rem; gap: .3rem; font-size: .75rem; }
   .learning-home-step svg { width: 1.125rem; height: 1.125rem; }
   .learning-home-chapters { padding-inline: .85rem; }
-  .learning-home-chapters > li { gap: .5rem; }
+  .learning-home-chapter-link { gap: .5rem; }
 }
 
 @media print {

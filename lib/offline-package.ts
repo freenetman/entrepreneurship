@@ -32,6 +32,7 @@ const REVISION_HEADER = 'X-Offline-Revision';
 const DOWNLOAD_LOCK = 'entrepreneurship-offline-download';
 const REQUEST_ATTEMPTS = 3;
 const DOWNLOAD_CONCURRENCY = 6;
+const RASTER_CONTENT_TYPES = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/avif', 'image/x-icon']);
 
 class OfflineRequestError extends Error {
   constructor(message: string, readonly retryable: boolean) {
@@ -54,10 +55,14 @@ function readManifest(value: unknown): OfflineManifest {
   const manifest = value as OfflineManifest;
   if (!manifest || manifest.schema !== 1 || typeof manifest.version !== 'string' ||
     !/^[a-zA-Z0-9_-]+$/.test(manifest.version) || !Array.isArray(manifest.entries) ||
+    typeof manifest.buildId !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(manifest.buildId) ||
     !manifest.entries.length || !Number.isFinite(manifest.totalBytes) ||
     manifest.entries.some(entry => !safeLocalUrl(entry.url) ||
       !/^[a-f0-9]{64}$/.test(entry.revision) || !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 ||
-      !['page', 'rsc', 'asset'].includes(entry.kind) || (entry.kind === 'rsc' && !safeLocalUrl(entry.route)))) {
+      !['page', 'rsc', 'asset'].includes(entry.kind) || (entry.kind === 'rsc' && !safeLocalUrl(entry.route)) ||
+      (entry.transport !== undefined && (entry.kind !== 'asset' || entry.transport?.encoding !== 'base64' ||
+        !safeLocalUrl(entry.transport.url) || !entry.transport.url.startsWith(`/offline-data/${manifest.buildId}/assets/`) ||
+        !entry.transport.url.endsWith('.base64.txt') || !RASTER_CONTENT_TYPES.has(entry.transport.contentType))))) {
     throw new Error('فهرست نسخه‌ی آفلاین معتبر نیست. صفحه را تازه کنید و دوباره تلاش کنید.');
   }
   if (new Set(manifest.entries.map(entry => entry.url)).size !== manifest.entries.length ||
@@ -201,11 +206,24 @@ async function withDownloadLock<T>(task: () => Promise<T>): Promise<T> {
   });
 }
 
-async function verifiedResponse(response: Response | undefined, entry: OfflineEntry): Promise<Response | null> {
+async function verifiedResponse(response: Response | undefined, entry: OfflineEntry, fromDownload = false): Promise<Response | null> {
   if (!response?.ok || response.type === 'opaque') return null;
   // Every reused response is hashed again. A cached offline fallback must never
   // count as the requested chapter, and an update cannot mix different builds.
-  const body = await response.arrayBuffer();
+  let body: ArrayBuffer;
+  if (fromDownload && entry.transport) {
+    const encoded = await response.text();
+    // Check the encoded size before decoding and accept only canonical base64.
+    // A rewritten/error document must never be treated as an image payload.
+    if (encoded.length !== Math.ceil(entry.bytes / 3) * 4 || /[^A-Za-z0-9+/=]/.test(encoded)) return null;
+    try {
+      const decoded = atob(encoded);
+      if (btoa(decoded) !== encoded) return null;
+      body = Uint8Array.from(decoded, character => character.charCodeAt(0)).buffer;
+    } catch { return null; }
+  } else {
+    body = await response.arrayBuffer();
+  }
   if (body.byteLength !== entry.bytes) return null;
   const digest = await crypto.subtle.digest('SHA-256', body);
   const revision = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -217,6 +235,7 @@ async function verifiedResponse(response: Response | undefined, entry: OfflineEn
   headers.delete('vary');
   headers.set(REVISION_HEADER, revision);
   if (entry.kind === 'rsc') headers.set('content-type', 'text/x-component');
+  if (entry.transport) headers.set('content-type', entry.transport.contentType);
   return new Response(body, { status: 200, headers });
 }
 
@@ -276,8 +295,8 @@ export async function prepareOfflinePackage(
               // Retry transient request/timeout errors for this entry only. A single
               // failed URL must not cancel the other worker or discard its progress.
               response = await withRequestRetry(async () => {
-                const fetched = await fetchWithTimeout(entry.url, downloads.signal);
-                const verified = await verifiedResponse(fetched, entry);
+                const fetched = await fetchWithTimeout(entry.transport?.url ?? entry.url, downloads.signal);
+                const verified = await verifiedResponse(fetched, entry, true);
                 if (!verified) throw new Error('محتوای دریافت‌شده با نسخه‌ی مورد انتظار مطابقت ندارد: ' + entry.url);
                 return verified;
               }, downloads.signal);

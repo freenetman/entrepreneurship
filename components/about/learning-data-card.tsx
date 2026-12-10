@@ -17,7 +17,7 @@ export function LearningDataCard() {
       link.click();
       URL.revokeObjectURL(url);
     } catch {
-      alert('خطا در خروجی گرفتن.');
+      alert('دریافت نسخه‌ی پشتیبان انجام نشد. دوباره تلاش کنید.');
     }
   }
 
@@ -49,9 +49,10 @@ export function LearningDataCard() {
     <section id="data-management" aria-labelledby="data-management-title" className="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-5">
       <h2 id="data-management-title" className="text-base leading-7 font-bold text-foreground">مدیریت داده‌ها</h2>
       <p className="mt-2 leading-8 text-muted-foreground">پیشرفت و پاسخ‌های شما در همین مرورگر ذخیره می‌شوند. برای نگهداری یا انتقال آن‌ها به دستگاه دیگر، نسخه‌ی پشتیبان بگیرید و فایل را در مرورگر مقصد وارد کنید.</p>
+      <p className="mt-2 text-sm leading-7 text-muted-foreground">فایل پشتیبان با فرمت JSON ذخیره می‌شود. برای بازیابی، همین فایل را بدون تغییر انتخاب کنید.</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button variant="outline" onClick={exportBackup}>خروجی JSON</Button>
-        <Button variant="outline" onClick={() => fileInput.current?.click()}>وارد کردن داده</Button>
+        <Button variant="outline" onClick={exportBackup}>دریافت نسخه‌ی پشتیبان</Button>
+        <Button variant="outline" onClick={() => fileInput.current?.click()}>بازیابی از فایل پشتیبان</Button>
         <input ref={fileInput} type="file" accept=".json" onChange={importBackup} hidden />
         <Button variant="outline" className="border-red-200 text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/30" onClick={clearLearningData}>پاک کردن همه‌ی داده‌ها</Button>
       </div>

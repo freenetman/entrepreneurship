@@ -43,10 +43,30 @@ const entries = [];
 let estimatedTransferBytes = 0;
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
-function addEntry(url, bytes, kind, route) {
-  entries.push({ url, revision: sha256(bytes), bytes: bytes.byteLength, kind, ...(route ? { route } : {}) });
-  const compressible = kind === 'page' || kind === 'rsc' || /\.(?:js|css|json|svg|webmanifest)$/i.test(url);
-  estimatedTransferBytes += compressible ? Math.min(bytes.byteLength, gzipSync(bytes, { level: 6 }).byteLength) : bytes.byteLength;
+function addEntry(url, bytes, kind, route, transport) {
+  entries.push({ url, revision: sha256(bytes), bytes: bytes.byteLength, kind, ...(route ? { route } : {}), ...(transport ? { transport } : {}) });
+  const transferred = transport ? Buffer.from(bytes.toString('base64'), 'utf8') : bytes;
+  const compressible = transport || kind === 'page' || kind === 'rsc' || /\.(?:js|css|json|svg|webmanifest)$/i.test(url);
+  estimatedTransferBytes += compressible ? Math.min(transferred.byteLength, gzipSync(transferred, { level: 6 }).byteLength) : transferred.byteLength;
+}
+
+const rasterTypes = new Map([
+  ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'],
+  ['.gif', 'image/gif'], ['.webp', 'image/webp'], ['.avif', 'image/avif'], ['.ico', 'image/x-icon'],
+]);
+async function addAsset(url, bytes) {
+  const contentType = rasterTypes.get(path.extname(url).toLowerCase());
+  let transport;
+  if (contentType) {
+    // Images at public URLs can be losslessly re-encoded by a CDN, invalidating
+    // their build-time hash. Plain text avoids image transformations entirely.
+    // Decode and verify the original bytes before storing at the original URL.
+    const filename = `${Buffer.from(url).toString('base64url')}.base64.txt`;
+    await mkdir(path.join(dataDirectory, 'assets'), { recursive: true });
+    await writeFile(path.join(dataDirectory, 'assets', filename), bytes.toString('base64'));
+    transport = { url: `/offline-data/${buildId}/assets/${filename}`, encoding: 'base64', contentType };
+  }
+  addEntry(url, bytes, 'asset', undefined, transport);
 }
 
 for (const route of routes) {
@@ -94,14 +114,14 @@ const assetExtension = /\.(?:js|css|json|woff2?|ttf|otf|svg|png|jpe?g|gif|webp|a
 for await (const name of files(path.join(root, '.next/static'))) {
   if (!assetExtension.test(name) || name.endsWith('.map')) continue;
   const url = '/_next/static/' + name.split('/').map(encodeURIComponent).join('/');
-  addEntry(url, await readFile(path.join(root, '.next/static', name)), 'asset');
+  await addAsset(url, await readFile(path.join(root, '.next/static', name)));
 }
 
 for await (const name of files(publicDir)) {
   if (/^(?:downloads|offline-data)\//.test(name) || /^(?:sw\.js(?:\.map)?|swe-worker-.*|offline-manifest\.json)$/.test(name)) continue;
   if (!assetExtension.test(name) || name.endsWith('.map')) continue;
   const url = '/' + name.split('/').map(encodeURIComponent).join('/');
-  addEntry(url, await readFile(path.join(publicDir, name)), 'asset');
+  await addAsset(url, await readFile(path.join(publicDir, name)));
 }
 addEntry('/manifest.webmanifest', await readFile(path.join(appDir, 'manifest.webmanifest.body')), 'asset');
 

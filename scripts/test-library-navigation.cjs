@@ -66,7 +66,7 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/downloads/book.pdf', 'Hidden glossary controls must not remain in the tab order');
 
     // History can hide the currently focused control before an effect can see it.
-    await page.locator('#downloads').getByRole('button', { name: 'خروجی JSON', exact: true }).focus();
+    await page.locator('#downloads').getByRole('button', { name: 'دریافت نسخه‌ی پشتیبان', exact: true }).focus();
     await page.goBack();
     await selected('glossary');
     await page.waitForFunction(() => document.activeElement?.id === 'library-tab-glossary');
@@ -107,7 +107,7 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     await ready();
     await selected('downloads');
     assert.equal(await page.locator('#downloads a[download]').count(), 2);
-    for (const name of ['خروجی JSON', 'وارد کردن داده', 'پاک کردن همه‌ی داده‌ها']) {
+    for (const name of ['دریافت نسخه‌ی پشتیبان', 'بازیابی از فایل پشتیبان', 'پاک کردن همه‌ی داده‌ها']) {
       assert.equal(await page.locator('#downloads').getByRole('button', { name, exact: true }).isVisible(), true);
     }
     await tab('glossary').click();

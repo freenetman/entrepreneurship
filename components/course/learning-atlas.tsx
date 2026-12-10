@@ -10,7 +10,7 @@ import './learning-atlas.css';
 const fa = (number: number) => String(number).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 const steps = ['گام اول', 'گام دوم', 'گام سوم', 'گام چهارم'];
 
-/** A static overview on home; native disclosures on the full course index. */
+/** Direct chapter links on home; native disclosures on the full course index. */
 export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 'home' | 'course'; className?: string }) {
   const chapters = getAllChapterMetas();
   const groupName = `learning-atlas-${useId()}`;
@@ -31,8 +31,10 @@ export function LearningAtlas({ variant = 'home', className = '' }: { variant?: 
               <ol className="learning-home-chapters" start={station.first} aria-label={`فصل‌های ${station.title}`}>
                 {chapters.filter((chapter) => chapter.id >= station.first && chapter.id <= station.last).map((chapter) => (
                   <li key={chapter.id}>
-                    <span className="learning-home-number">فصل {fa(chapter.id)}</span>
-                    <span className="learning-home-chapter-title">{getChapterSeo(chapter).title}</span>
+                    <Link className="learning-home-chapter-link" href={`/course/${chapter.slug}`} prefetch={false}>
+                      <span className="learning-home-number">فصل {fa(chapter.id)}</span>
+                      <span className="learning-home-chapter-title">{getChapterSeo(chapter).title}</span>
+                    </Link>
                   </li>
                 ))}
               </ol>

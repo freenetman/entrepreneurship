@@ -38,6 +38,15 @@ export function sectionKind(title: string): ReadingKind {
   return 'concept';
 }
 
+/** Use the lesson's own stated deliverable, including the later chapters' project headings. */
+export function chapterOutcome(sections: Section[]): string {
+  const stated = sections.flatMap(section => section.content)
+    .find(block => block.type === 'paragraph' && block.text?.startsWith('خروجی عملی'))?.text;
+  if (stated) return stated.replace(/^خروجی عملی\s*[:：]?\s*/, '');
+  const project = sections.find(section => sectionKind(section.title) === 'project');
+  return project ? readableTitle(project.title).replace(/^پروژه[^:：]*[:：]\s*/, '') : '';
+}
+
 function blockText(block: ContentBlock): string {
   return [block.text, ...(block.items ?? []), ...(block.headers ?? []),
     ...(block.rows ?? []).flat(), ...(block.content ?? []).map(blockText)].filter(Boolean).join(' ');
