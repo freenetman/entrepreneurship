@@ -47,6 +47,16 @@ function Block({ block, caption, references, chapterId }: BlockProps) {
     }
     case 'table': {
       const headers = block.headers ?? [];
+      // The final printed response area has an existing, persistent web worksheet.
+      // Keep every prompt here and route answers to that worksheet instead of dots.
+      if (chapterId === 16 && headers[0] === 'مهم‌ترین فرض باز' && /^\.{5,}$/.test(headers[1] ?? '')
+        && (block.rows ?? []).every(row => row.length === 2 && /^\.{5,}$/.test(row[1]))) {
+        return <aside className="learning-callout callout-reflection">
+          <p className="callout-label">تصمیم ۹۰روزه‌ی شما</p>
+          <ul className="content-list">{[headers[0], ...(block.rows ?? []).map(row => row[0])].map(prompt => <li key={prompt}>{text(prompt)}</li>)}</ul>
+          <p><Link className="learning-inline-link" href="/workbook/W-16-21">ثبت پاسخ در تمرین «تصمیم ۹۰روزه بعد از دوره»</Link></p>
+        </aside>;
+      }
       const labelled = headers.length > 0 && (block.rows ?? []).every((row) => row.length === headers.length);
       return <div className={`content-table-wrap ${labelled ? 'has-column-labels' : ''}`} tabIndex={0} role="region" aria-label="جدول آموزشی">
         <table className="content-table">

@@ -13,6 +13,13 @@ export interface OfflineEntry {
   bytes: number;
   kind: 'page' | 'rsc' | 'asset';
   route?: string;
+  // Raster downloads travel as plain text so hosting image optimizers cannot
+  // change the bytes that the build manifest verifies. Cache keys stay public.
+  transport?: {
+    url: string;
+    encoding: 'base64';
+    contentType: string;
+  };
 }
 
 export interface OfflineManifest {

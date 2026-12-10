@@ -156,7 +156,7 @@ async function stopTestOrigin(base, serverPid) {
  await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).waitFor();
  await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).waitFor();
  assert.equal(await page.getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
- await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
+ await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
  console.log('PASS progress links to About with install, data controls and contact email');
  await page.goto(base+'/workbook/W-03-10');
  await page.locator('table :is(input, textarea)').first().waitFor();
@@ -180,10 +180,10 @@ async function stopTestOrigin(base, serverPid) {
  await page.locator('table :is(input, textarea)').nth(1).fill('backup-answer');await page.getByText('ذخیره شد ✓',{exact:true}).waitFor();
  await page.getByRole('button',{name:'علامت‌گذاری به عنوان تکمیل‌شده',exact:true}).click();
  await page.getByRole('status').filter({hasText:'این تمرین را تکمیل‌شده علامت زده‌اید'}).waitFor();
- await page.goto(base+'/about#data-management');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'خروجی JSON',exact:true}).click();
+ await page.goto(base+'/about#data-management');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'دریافت نسخه‌ی پشتیبان',exact:true}).click();
  const dl=await downloadEvent;const json=fs.readFileSync(await dl.path(),'utf8');assert.ok(json.includes('backup-answer'));
  page.once('dialog',d=>d.accept());await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه‌ی داده‌ها',exact:true}).click()]);
- await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
+ await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
  await Promise.all([page.waitForEvent('load'), page.locator('input[type=file]').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(json)})]);
  await page.goto(base+'/workbook/W-01-01');await page.locator('table :is(input, textarea)').first().waitFor();
  assert.equal(await page.locator('table :is(input, textarea)').nth(1).inputValue(),'backup-answer');console.log('PASS export/clear/import round trip');
@@ -218,7 +218,7 @@ async function stopTestOrigin(base, serverPid) {
  // A restored backup supersedes a newer browser-only reading location.
  await page.goto(base+'/about#data-management');
  const readingDownloadEvent=page.waitForEvent('download');
- await page.getByRole('button',{name:'خروجی JSON',exact:true}).click();
+ await page.getByRole('button',{name:'دریافت نسخه‌ی پشتیبان',exact:true}).click();
  const readingDownload=await readingDownloadEvent;
  const readingBackup=fs.readFileSync(await readingDownload.path(),'utf8');
  const importedProgress=JSON.parse(readingBackup).progress.find(item=>item.chapterId===1);
@@ -237,7 +237,7 @@ async function stopTestOrigin(base, serverPid) {
  await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه‌ی داده‌ها',exact:true}).click()]);
  assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:1')),null);
  assert.equal(await page.evaluate(()=>localStorage.getItem('learning-location:recent')),null,'Clear must remove the recent-reading cursor too');
- await page.getByRole('button',{name:'وارد کردن داده',exact:true}).waitFor();
+ await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
  await Promise.all([page.waitForEvent('load'),page.locator('input[type=file]').setInputFiles({name:'reading-backup.json',mimeType:'application/json',buffer:Buffer.from(readingBackup)})]);
  console.log('PASS reading-location reset and backup reconciliation');
  await testPwaInstall(browser, base);

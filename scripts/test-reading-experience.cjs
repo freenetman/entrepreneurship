@@ -56,8 +56,9 @@ async function testReadingExperience(page, base, screenshotDir) {
     const cards = overview.locator('.learning-home-card');
     assert.deepEqual(await cards.evaluateAll(elements => elements.map(element => element.id)), stageIds, `${label} must retain the four stages in order`);
     assert.equal(await overview.locator('details, summary').count(), 0, 'Home stages must remain visible without interaction');
-    assert.equal(await overview.locator('a[href^="/course/chapter-"], .learning-chapter-meta').count(), 0, 'Home must omit individual chapter links and reading/exercise metadata');
-    assert.equal(await overview.locator('a').count(), 0, 'Home stage cards are an overview without repeated destination links');
+    assert.equal(await overview.locator('.learning-chapter-meta').count(), 0, 'Home must remain a compact overview without reading/exercise metadata');
+    const chapterLinks = overview.locator('a[href^="/course/chapter-"]');
+    assert.deepEqual(await chapterLinks.evaluateAll(elements => elements.map(element => element.getAttribute('href'))), Array.from({ length: 16 }, (_, index) => `/course/chapter-${String(index + 1).padStart(2, '0')}`), 'Every home chapter title must lead to its own lesson, in reading order');
     const routeLink = targetPage.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true });
     assert.equal(await routeLink.count(), 1, 'Home needs one shared course-details action');
     assert.equal(await routeLink.getAttribute('href'), '/course');
@@ -181,6 +182,7 @@ async function testReadingExperience(page, base, screenshotDir) {
       const textPage = await textContext.newPage();
       await textPage.bringToFront();
       await textPage.goto(chapterUrl);
+      assert.match(await textPage.locator('.chapter-eyebrow').innerText(), new RegExp(String(chapter.estimatedReadMinutes).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]) + ' دقیقه مطالعه'), 'Chapter hero must use the same reading estimate as the course index');
       const article = textPage.locator('.reader-article');
       assert.equal(await article.locator('[data-reading-unit][hidden]').count(), 0, 'Every lesson unit must be readable before JavaScript runs');
       for (const section of chapter.sections) {
@@ -220,6 +222,13 @@ async function testReadingExperience(page, base, screenshotDir) {
       await textPage.locator('.learning-atlas #grow a[href="/course/chapter-16"]').click();
       await textPage.waitForURL(url => url.pathname === '/course/chapter-16');
       await textPage.getByRole('heading', { level: 1 }).waitFor();
+      assert.equal(await textPage.locator('.chapter-outcome p').innerText(), 'برنامه کسب‌وکار قابل دفاع');
+      const finalDecision = textPage.locator('#ch16-s36');
+      assert.doesNotMatch(await finalDecision.innerText(), /\.{5,}/, 'The final decision should not display printed dotted response lines');
+      const decisionLink = finalDecision.locator('a[href="/workbook/W-16-21"]');
+      await decisionLink.click();
+      await textPage.waitForURL(url => url.pathname === '/workbook/W-16-21');
+      assert.match(await textPage.getByRole('heading', { level: 1 }).innerText(), /تصمیم ۹۰روزه بعد از دوره/);
     } finally {
       await textContext.close();
       await page.bringToFront();
@@ -469,6 +478,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.waitForURL((url) => url.searchParams.get('view') === 'all');
     await page.locator(`.reader-article [data-reading-unit="${unitIds.at(-1)}"]`).waitFor({ state: 'visible' });
     assert.equal(await page.locator('.reader-article [data-reading-unit]:not([hidden])').count(), unitIds.length);
+    assert.equal(await page.locator('.reader-unit-duration').innerText(), String(chapter.estimatedReadMinutes).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]) + ' دقیقه', 'Whole-chapter view must retain the same reading estimate as the chapter hero and course index');
     for (const section of chapter.sections) assert.ok(await page.locator(`#${section.id}`).isVisible(), `${section.id} must remain available in whole-chapter view`);
     assert.equal(await page.locator('#ch01-s20-1').evaluate((element) => element.open), false, 'Assessment answers must stay behind a disclosure');
     await assertNoRawReferences('Whole chapter');
@@ -522,7 +532,7 @@ async function testReadingExperience(page, base, screenshotDir) {
           await assertNoOverflow(`${theme} ${width}px ${route}`);
           if (route === '/') await assertHomeGrid(page, width, `${theme} ${width}px home`);
           else await assertCourseTimeline(page, `${theme} ${width}px course`);
-          for (const control of await page.locator('.atlas-route-action a, .atlas-hero .discovery-actions a, .learning-atlas summary, .learning-atlas details[open] a').all()) {
+          for (const control of await page.locator('.atlas-route-action a, .atlas-hero .discovery-actions a, .learning-home-chapter-link, .learning-atlas summary, .learning-atlas details[open] a').all()) {
             const bounds = await control.boundingBox();
             assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, 'Stage summaries and chapter links must retain usable touch targets');
           }

@@ -6,7 +6,7 @@ import { ChapterReader } from '@/components/course/chapter-reader';
 import { ChapterNav } from '@/components/course/chapter-nav';
 import { SourcesList } from '@/components/course/reference-text';
 import { extractSourceIds } from '@/lib/content-presentation';
-import { buildReadingUnits, readableTitle, toPersianNumber } from '@/lib/reading-units';
+import { buildReadingUnits, chapterOutcome, readableTitle, sectionWordCount, toPersianNumber } from '@/lib/reading-units';
 import { worksheetLabel } from '@/lib/workbook-presentation';
 import { absoluteUrl, breadcrumbData, pageMetadata } from '@/lib/seo';
 import { getChapterSeo } from '@/lib/seo-copy';
@@ -39,7 +39,10 @@ export default async function ChapterPage({ params }: Props) {
   const sources = references.filter(reference => sourceIds.has(reference.id));
   const units = buildReadingUnits(chapter.sections);
   const seo = getChapterSeo(chapter);
-  const outcome = chapter.sections[0]?.content.find(block => block.text?.startsWith('خروجی عملی'))?.text?.replace(/^خروجی عملی\s*/, '');
+  const outcome = chapterOutcome(chapter.sections);
+  // The manifest and chapter carry the same full-text estimate. Summing rounded
+  // unit estimates inflated the hero and made it disagree with the course index.
+  const readMinutes = chapter.estimatedReadMinutes ?? Math.max(1, Math.ceil(chapter.sections.reduce((sum, section) => sum + sectionWordCount(section), 0) / 200));
 
   return <div className="chapter-page">
     <StructuredData data={breadcrumbData([
@@ -79,11 +82,11 @@ export default async function ChapterPage({ params }: Props) {
     </nav>
     <header className="chapter-hero">
       <div>
-        <div className="chapter-eyebrow"><span>فصل {toPersianNumber(chapter.id)}</span><span>{toPersianNumber(units.length)} بخش کوتاه</span><span>حدود {toPersianNumber(units.reduce((sum, unit) => sum + unit.minutes, 0))} دقیقه مطالعه</span></div>
+        <div className="chapter-eyebrow"><span>فصل {toPersianNumber(chapter.id)}</span><span>{toPersianNumber(units.length)} بخش کوتاه</span><span>حدود {toPersianNumber(readMinutes)} دقیقه مطالعه</span></div>
         <h1>{seo.title}</h1>
         <p className="chapter-hero-description">{readableTitle(chapter.title)}</p>
       </div>
-      <div className="chapter-outcome"><span className="chapter-outcome-label">چیزی که می‌سازید</span><p>{outcome || 'یک تصمیم روشن و یک گام عملی برای کسب‌وکار خودتان'}</p><Link href={`/workbook?chapter=${chapter.id}`}>{toPersianNumber(chapter.worksheets.length)} تمرین همراه فصل</Link></div>
+      <div className="chapter-outcome"><span className="chapter-outcome-label">چیزی که می‌سازید</span><p>{outcome}</p><Link href={`/workbook?chapter=${chapter.id}`}>{toPersianNumber(chapter.worksheets.length)} تمرین همراه فصل</Link></div>
     </header>
 
     <section className="chapter-summary" aria-labelledby="chapter-summary-title">
@@ -92,7 +95,7 @@ export default async function ChapterPage({ params }: Props) {
       <Link href="/about#about-editorial-title">روش تدوین و منابع دوره</Link>
     </section>
 
-    <ChapterReader key={chapter.id} chapterId={chapter.id} sections={chapter.sections} references={references} nextChapterSlug={chapter.nextChapterSlug} />
+    <ChapterReader key={chapter.id} chapterId={chapter.id} sections={chapter.sections} readMinutes={readMinutes} references={references} nextChapterSlug={chapter.nextChapterSlug} />
 
     {chapter.worksheets.length > 0 && <details className="chapter-extras" id="chapter-worksheets">
       <summary>دفتر تمرین این فصل | {toPersianNumber(chapter.worksheets.length)} برگه</summary>

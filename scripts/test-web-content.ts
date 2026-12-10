@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Chapter, ContentBlock, GlossaryTerm, Reference, Section } from '../lib/types';
-import { buildReadingUnits, decodeAnchor, findReadingUnit, isAnswerTitle, sectionKind, toPersianNumber } from '../lib/reading-units';
-import { extractSourceIds, isSafeSourceUrl, parseLearningText, plainText, prepareContentBlocks, resolveLearningLink, resolveSourceReferences, splitCalloutText } from '../lib/content-presentation';
+import { buildReadingUnits, chapterOutcome, decodeAnchor, findReadingUnit, isAnswerTitle, sectionKind, toPersianNumber } from '../lib/reading-units';
+import { extractSourceIds, isSafeSourceUrl, parseLearningText, plainText, prepareContentBlocks, publicSourceNote, referenceCitationText, resolveLearningLink, resolveSourceReferences, splitCalloutText } from '../lib/content-presentation';
 import { matchesWorksheetQuery, normalizeWorkbookQuery, worksheetLabel } from '../lib/workbook-presentation';
 import { filterGlossaryTerms, glossaryAnchor } from '../lib/glossary-presentation';
-import { prepareSourceGuide } from '../lib/source-guide-presentation';
+import { prepareSourceGuide, sourceGuideTitle } from '../lib/source-guide-presentation';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const references: Reference[] = read('content/references.json');
 const manifest = read('content/manifest.json');
 let sections = 0, anchors = 0, citations = 0;
+const outcomes: string[] = [];
 
 function textParts(blocks: ContentBlock[]): string[] {
   return blocks.flatMap(block => [block.text, ...(block.items ?? []), ...(block.headers ?? []), ...(block.rows ?? []).flat(), ...textParts(block.content ?? [])].filter((value): value is string => Boolean(value)));
@@ -19,6 +20,10 @@ function textParts(blocks: ContentBlock[]): string[] {
 for (const meta of manifest.chapters) {
   const chapter: Chapter = read(`content/chapters/${meta.slug}.json`);
   const units = buildReadingUnits(chapter.sections);
+  assert.equal(chapter.estimatedReadMinutes, meta.estimatedReadMinutes, `${meta.slug}: the lesson and course index must share one full-text reading estimate`);
+  const outcome = chapterOutcome(chapter.sections);
+  assert.ok(outcome.length > 0 && JSON.stringify(chapter.sections).includes(outcome), `${meta.slug}: show the chapter's actual deliverable`);
+  outcomes.push(outcome);
   // Pagination must never lose, reorder or duplicate a source section.
   assert.deepEqual(units.flatMap(unit => unit.sections), chapter.sections);
   assert.ok(units.length < chapter.sections.length);
@@ -43,6 +48,14 @@ for (const meta of manifest.chapters) {
   const projectSection = chapter.sections.find(section => section.id === project.href.split('#')[1]);
   assert.ok(projectSection && /پروژه/.test(projectSection.title), `Project link must point at actual project: ${project.href}`);
 }
+assert.equal(new Set(outcomes).size, 16, 'Every chapter must show its own deliverable instead of a generic repeated outcome');
+
+for (const reference of references) {
+  assert.doesNotMatch(referenceCitationText(reference, references), /\bS\d{3}\b|یادداشت ممیزی/, 'Public source notes must use readable source names and labels');
+}
+const scopeNote = 'یادداشت دامنه: یادداشت ممیزی: راهنما مختص ایالات متحده است؛ الزام حقوقی عمومی نیست.';
+assert.equal(publicSourceNote(scopeNote, references), 'دامنه‌ی استفاده: راهنما مختص ایالات متحده است؛ الزام حقوقی عمومی نیست.', 'Cleaning editorial labels must retain the substantive source caveat');
+assert.equal(sourceGuideTitle('[S009] The Path of Warriors and Winners'), 'The Path of Warriors and Winners', 'Source headings must not duplicate names when their citation markers are removed');
 
 function guideImages(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(guideImages);
@@ -80,7 +93,7 @@ for (const path of ['content/book-guide.json', 'content/workbook-guide.json']) {
     && block.rows!.every(row => row.length === 2 && /^[۰-۹0-9]+$/.test(row[1]))
   ), `${path}: no stale printed page-number table of contents`);
   const visibleGuide = guideVisibleText(presented).join('\n');
-  assert.ok(!/هسته دانشی|ویرایش متن در Word|به‌روزرسانی فیلد|شناسه‌های W|CASE-01|\b[DIK]-?\d{2}/.test(visibleGuide), `${path}: keep internal and print-production instructions out of public guides`);
+  assert.ok(!/هسته دانشی|ویرایش متن در Word|به‌روزرسانی فیلد|شناسه‌های W|CASE-01|\b[DIK]-?\d{2}|\bS\d{3}\b|یادداشت ممیزی|تمام ۲۸۰ برگه حفظ شده‌اند|قابل حذف از مجموعه/.test(visibleGuide), `${path}: keep internal and print-production instructions out of public guides`);
 }
 assert.equal(guideImageCount, 11, 'Both guides retain their 11 diagram occurrences');
 assert.equal(guideProjectCount, 16, 'Every chapter retains its project');
