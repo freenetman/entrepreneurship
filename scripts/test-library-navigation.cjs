@@ -162,9 +162,12 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     assert.equal(await noJsPage.locator('#glossary dd').count(), glossary.length, 'The complete dictionary must be in server HTML');
     assert.equal(await noJsPage.locator('#references [data-reference-id]').count(), references.length);
     assert.equal(await noJsPage.locator('.library-panel[hidden]').count(), 0, 'No-JavaScript readers must retain every section');
+    assert.equal(await noJsPage.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto', 'Library section jumps must not leave the long fallback page moving between clicks');
     await noJsPage.locator('.library-tab-list a[href="#downloads"]').click();
+    await noJsPage.waitForURL(url => url.hash === '#downloads');
     assert.equal(await noJsPage.locator('#downloads a[download]').first().isVisible(), true);
     await noJsPage.locator('.library-tab-list a[href="#guides"]').click();
+    await noJsPage.waitForURL(url => url.hash === '#guides');
     const guide = noJsPage.locator('#guides .guide-section').first();
     await guide.locator(':scope > summary').click();
     assert.equal(await guide.getAttribute('open'), '');
