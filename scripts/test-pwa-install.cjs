@@ -59,35 +59,50 @@ async function testConsentPriority(newContext, base, registerCleanup) {
     const tagRequests = [];
     let releaseConfiguration;
     const configurationReady = delayConfiguration ? new Promise(resolve => { releaseConfiguration = resolve; }) : Promise.resolve();
-    let closing;
-    const close = () => closing ??= (async () => {
-      // Page routes take precedence, so no request can escape while unrouteAll
-      // removes context routes and waits for existing fetch/fulfill handlers.
-      await Promise.all(context.pages().map(page => page.route('**/*', route => route.abort('blockedbyclient'))));
-      // Also release the held response when a test fails before normal release.
+    const activeHandlers = new Set();
+    let closing = false;
+    let closePromise;
+    const close = () => closePromise ??= (async () => {
+      // Keep the same route registered until close: new requests are denied,
+      // while existing fetch/fulfill pairs finish before their responses are disposed.
+      closing = true;
       releaseConfiguration?.();
-      await context.unrouteAll({ behavior: 'wait' });
-      // Only now may close() dispose the API responses used by route.fulfill().
+      const failures = [];
+      while (activeHandlers.size) {
+        const settled = await Promise.allSettled([...activeHandlers]);
+        failures.push(...settled.filter(result => result.status === 'rejected').map(result => result.reason));
+      }
       await context.close();
+      if (failures.length) throw new AggregateError(failures, 'Consent fixture routing failed during cleanup.');
     })();
     registerCleanup(context, close);
-    // Nothing may escape this fixture to Google or another third party, including
-    // collect/beacon endpoints if the consent gate ever regresses.
-    await context.route('**/*', async route => {
+    const handleRoute = async route => {
       const url = new URL(route.request().url());
-      if (url.origin === publicOrigin || url.origin === new URL(base).origin) return route.continue();
-      tagRequests.push(url.href);
-      await route.abort('blockedbyclient');
-    });
-    await context.route(publicOrigin + '/**', async route => {
-      const url = new URL(route.request().url());
+      if (url.origin !== publicOrigin) tagRequests.push(url.href);
+      if (closing || url.origin !== publicOrigin) {
+        await route.abort('blockedbyclient');
+        return;
+      }
       if (url.pathname === '/api/analytics-config') {
         await configurationReady;
         await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ measurementId: 'G-TEST123456' }) });
         return;
       }
-      const response = await route.fetch({ url: base + url.pathname + url.search });
+      // Keep API-side fetching on loopback. These fixture routes need no redirects;
+      // reject them because browser routing may skip later URLs in a redirect chain.
+      const response = await route.fetch({ url: base + url.pathname + url.search, maxRedirects: 0 });
+      if ([301, 302, 303, 307, 308].includes(response.status())) {
+        await route.abort('blockedbyclient');
+        assert.fail('Unexpected redirect in isolated consent fixture: ' + response.status() + ' ' + (response.headers().location ?? '(missing Location)'));
+      }
       await route.fulfill({ response });
+    };
+    // A single stable handler prevents both routing gaps and double-handling
+    // during teardown. Track it before its first asynchronous operation starts.
+    await context.route('**/*', route => {
+      const task = Promise.resolve().then(() => handleRoute(route)).finally(() => activeHandlers.delete(task));
+      activeHandlers.add(task);
+      return task;
     });
     return { context, tagRequests, releaseConfiguration, close };
   }
