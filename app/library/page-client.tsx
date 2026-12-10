@@ -10,8 +10,8 @@ const tabs = [
 ] as const;
 type TabId = typeof tabs[number]['id'];
 
-function requestedTab(): TabId {
-  let hash = window.location.hash.slice(1);
+function requestedTab(fragment = window.location.hash): TabId {
+  let hash = fragment.slice(1);
   try { hash = decodeURIComponent(hash); } catch { /* An incomplete URL fragment is not a tab. */ }
   if (hash === 'downloads' || hash === 'data-management') return 'downloads';
   if (hash === 'guides' || hash.startsWith('guide-')) return 'guides';
@@ -36,6 +36,7 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
   const tabRefs = useRef<Partial<Record<TabId, HTMLAnchorElement>>>({});
   const scrollFromLocation = useRef(false);
   const restoreTabFocus = useRef<TabId | null>(null);
+  const locationTab = useRef<TabId>('glossary');
   const panels = { glossary, guides, references, downloads };
 
   function rememberOutgoingFocus(next: TabId) {
@@ -47,12 +48,20 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
   }
 
   useEffect(() => {
-    const sync = () => {
+    const sync = (event?: Event) => {
       const next = requestedTab();
+      // Same-document traversal can restore or discard native focus before
+      // popstate, then move focus again while processing the fragment. The
+      // hashchange old URL also identifies a real tab transition if popstate
+      // already updated our state.
+      const previous = event instanceof HashChangeEvent
+        ? requestedTab(new URL(event.oldURL).hash)
+        : locationTab.current;
+      const focused = document.activeElement;
+      const inLibrary = focused === document.body || !focused || Boolean(focused.closest('[data-library-tabs]'));
       rememberOutgoingFocus(next);
-      // Move focus out of the outgoing panel before React hides it. Native
-      // history restoration can otherwise leave focus inside a hidden section
-      // until the next animation frame (and briefly break keyboard navigation).
+      if (event && previous !== next && inLibrary) restoreTabFocus.current = next;
+      locationTab.current = next;
       if (restoreTabFocus.current === next) tabRefs.current[next]?.focus({ preventScroll: true });
       scrollFromLocation.current = true;
       setActive(next);
@@ -69,7 +78,8 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
     if (!enhanced) return;
     if (restoreTabFocus.current === active) {
       tabRefs.current[active]?.focus({ preventScroll: true });
-      restoreTabFocus.current = null;
+      // Keep the request until the browser has finished native hash/history
+      // restoration; the frame below is the final focus reconciliation.
     }
   }, [enhanced, locationRevision, active]);
 
@@ -78,7 +88,7 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
     const frame = requestAnimationFrame(() => {
       // Location links may point into a panel that was hidden before this render.
       let anchor = window.location.hash.slice(1);
-      try { anchor = decodeURIComponent(anchor); } catch { return; }
+      try { anchor = decodeURIComponent(anchor); } catch { anchor = ''; }
       const target = scrollFromLocation.current && anchor ? document.getElementById(anchor) : null;
       scrollFromLocation.current = false;
       if (target?.closest('.library-panel:not([hidden])')) {
@@ -91,12 +101,23 @@ export function LibraryPageClient({ glossary, guides, references, downloads }: R
         if (target instanceof HTMLDetailsElement) target.open = true;
         target.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
+      if (restoreTabFocus.current === active) {
+        const focused = document.activeElement;
+        // Don't steal focus from a control outside the library (e.g. a modal).
+        if (focused === document.body || !focused || focused.closest('[data-library-tabs]')) {
+          tabRefs.current[active]?.focus({ preventScroll: true });
+        }
+        restoreTabFocus.current = null;
+      }
     });
     return () => cancelAnimationFrame(frame);
   }, [enhanced, locationRevision, active]);
 
   function activate(id: TabId) {
+    // A deliberate tab action supersedes any pending history restoration.
+    restoreTabFocus.current = null;
     rememberOutgoingFocus(id);
+    locationTab.current = id;
     scrollFromLocation.current = false;
     if (active !== id || window.location.hash !== `#${id}`) {
       const url = new URL(window.location.href);
