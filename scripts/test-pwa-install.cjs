@@ -49,13 +49,33 @@ async function openLibraryFromNavigation(page) {
 async function testConsentPriority(newContext, base, registerCleanup) {
   if (!['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostname)) return;
   const publicOrigin = 'https://iran-karafarin.com';
+  async function assertPendingRegistration(page) {
+    const state = await page.evaluate(async () => ({
+      calls: window.__consentFixtureRegisterCalls ?? [],
+      registrations: (await navigator.serviceWorker.getRegistrations()).length,
+      controlling: navigator.serviceWorker.controller !== null,
+    }));
+    assert.ok(state.calls.includes(publicOrigin + '/sw.js'), 'The fixture must intercept the real SerwistProvider registration attempt.');
+    assert.equal(state.registrations, 0, 'The synthetic public origin must not register a native worker.');
+    assert.equal(state.controlling, false, 'No native worker may control the consent fixture.');
+  }
   async function consentContext(delayConfiguration = false) {
-    const context = await newContext({ serviceWorkers: 'block' });
-    // Playwright's blocked register() resolves undefined, which is not the native
-    // registration contract Serwist expects. Exclude CacheStorage in this isolated
-    // fixture so Serwist's capability guard skips registration altogether. The
-    // ordinary contexts still exercise real service-worker and offline behavior.
-    await context.addInitScript(() => { delete window.caches; });
+    const context = await newContext();
+    // Model registration still pending, rather than Playwright's block-mode
+    // register() that resolves undefined. Keep the SW capability for installation
+    // UI, but never invoke native registration on the synthetic public origin.
+    // Real service-worker/offline behavior is exercised by the ordinary contexts.
+    await context.addInitScript(origin => {
+      if (location.origin !== origin || !('serviceWorker' in navigator)) return;
+      const calls = window.__consentFixtureRegisterCalls = [];
+      Object.defineProperty(navigator.serviceWorker, 'register', {
+        configurable: true,
+        value: scriptURL => {
+          calls.push(new URL(String(scriptURL), location.href).href);
+          return new Promise(() => {});
+        },
+      });
+    }, publicOrigin);
     const tagRequests = [];
     let releaseConfiguration;
     const configurationReady = delayConfiguration ? new Promise(resolve => { releaseConfiguration = resolve; }) : Promise.resolve();
@@ -109,7 +129,7 @@ async function testConsentPriority(newContext, base, registerCleanup) {
 
   const firstVisit = await consentContext();
   const page = await preparePage(firstVisit.context, publicOrigin);
-  assert.equal(await page.evaluate(() => 'caches' in window), false, 'The consent fixture must exclude service-worker caching.');
+  await assertPendingRegistration(page);
   const consent = page.locator('.analytics-consent-dialog');
   // The clock is paused: this fails if an artificial startup timeout is reintroduced.
   await consent.waitFor({ state: 'visible' });
@@ -127,7 +147,7 @@ async function testConsentPriority(newContext, base, registerCleanup) {
 
   const slowConfiguration = await consentContext(true);
   const slowPage = await preparePage(slowConfiguration.context, publicOrigin);
-  assert.equal(await slowPage.evaluate(() => 'caches' in window), false, 'The slow-consent fixture must exclude service-worker caching.');
+  await assertPendingRegistration(slowPage);
   await openLibraryFromNavigation(slowPage);
   await slowPage.clock.fastForward(30_000);
   assert.equal(await slowPage.locator('.pwa-install-dialog').isVisible(), false, 'Pending analytics configuration must keep priority over installation.');
