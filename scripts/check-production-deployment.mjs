@@ -6,7 +6,7 @@ const origin = 'https://iran-karafarin.com';
 const manifest = JSON.parse(await readFile(new URL('../content/manifest.json', import.meta.url), 'utf8'));
 const chapters = manifest.chapters.map(c => '/course/' + c.slug);
 const exercises = manifest.worksheets.map(w => '/workbook/' + w.id);
-const publicPaths = ['/', '/workbook', '/library', '/about', '/memorial', ...chapters, ...exercises];
+const publicPaths = ['/', '/workbook', '/library', '/about', '/contact', '/terms', '/memorial', ...chapters, ...exercises];
 const utilityPaths = ['/search', '/my-learning', '/offline'];
 const failures = [];
 async function check(name, run) {
@@ -22,13 +22,17 @@ async function redirect(start, expected, method = 'GET') {
   for (let hop = 0; hop < 4; hop++) {
     const r = await request(url, method);
     await r.body?.cancel();
-    if (r.status === 200) { assert.ok(hop > 0, 'Expected a permanent redirect'); assert.equal(url.href, target.href); return; }
+    if (r.status === 200) {
+      assert.ok(hop > 0, 'Expected a permanent redirect');
+      assert.equal(url.origin + url.pathname + url.hash, target.origin + target.pathname + target.hash);
+      return;
+    }
     assert.ok([301,308].includes(r.status), 'Expected permanent redirect, got ' + r.status);
     const location = r.headers.get('location');
     assert.ok(location, 'Missing Location');
     const next = new URL(location, url);
     assert.ok(['iran-karafarin.com','www.iran-karafarin.com'].includes(next.hostname) && ['http:','https:'].includes(next.protocol) && !next.port && !next.username && !next.password, 'Unexpected redirect destination');
-    assert.equal(next.search, target.search, 'Query changed');
+    assert.deepEqual([...next.searchParams], [...target.searchParams], 'Query changed');
     assert.ok(next.href !== url.href, 'Redirect loop');
     url = next;
   }
@@ -45,7 +49,9 @@ async function html(path, indexable) {
   const body = await r.text();
   const links = body.match(/<link\b[^>]*>/gi) || [];
   const metas = body.match(/<meta\b[^>]*>/gi) || [];
-  assert.equal(attr(links.find(t => attr(t,'rel') === 'canonical') || '', 'href'), origin + path);
+  const canonical = attr(links.find(t => attr(t,'rel') === 'canonical') || '', 'href');
+  assert.ok(canonical, 'Missing canonical URL');
+  assert.equal(new URL(canonical).href, new URL(path, origin).href);
   const robots = attr(metas.find(t => attr(t,'name') === 'robots') || '', 'content') || '';
   const tokens = robots.toLowerCase().split(/[,\s]+/);
   assert.ok(tokens.includes(indexable ? 'index' : 'noindex'), 'Unexpected robots metadata: ' + robots);
@@ -70,7 +76,7 @@ await check('Home timeline', async () => {
   assert.ok(body.includes('مسیر یادگیری با ۴ گام در ۱۶ فصل!'));
   for (const path of chapters) assert.ok(body.includes('href="' + path + '"'), 'Missing chapter link: ' + path);
 });
-for (const path of ['/about','/library','/workbook','/memorial',chapters[0],chapters.at(-1),exercises[0],exercises.at(-1)]) await check(path, () => html(path,true));
+for (const path of ['/about','/contact','/terms','/library','/workbook','/memorial',chapters[0],chapters.at(-1),exercises[0],exercises.at(-1)]) await check(path, () => html(path,true));
 for (const path of utilityPaths) await check(path, () => html(path,false));
 await check('robots.txt', async () => {
   const r = await request(origin + '/robots.txt'); assert.equal(r.status,200);
