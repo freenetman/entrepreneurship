@@ -6,8 +6,6 @@ import { useSearchParams } from 'next/navigation';
 import type { GlossaryTerm } from '@/lib/types';
 import { filterGlossaryTerms, glossaryAnchor } from '@/lib/glossary-presentation';
 
-const PERSIAN_ALPHABET = ['آ', 'ا', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی'];
-
 function westernToPersian(num: number): string {
   return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
 }
@@ -23,13 +21,11 @@ function GlossaryQuerySync({ onRequest }: { onRequest: (term: string) => void | 
 
 export function GlossarySection({ terms }: { terms: GlossaryTerm[] }) {
   const root = useRef<HTMLDivElement>(null);
-  const [letterFilter, setLetterFilter] = useState<string | null>(null);
   const [search, setSearch] = useState('');
 
   // Existing search links continue to focus a requested term after hydration.
   const requestTerm = useCallback((requestedTerm: string) => {
     setSearch(requestedTerm);
-    setLetterFilter(null);
     if (!requestedTerm || window.location.hash !== '#glossary') return;
     const frame = requestAnimationFrame(() => {
       root.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -38,16 +34,13 @@ export function GlossarySection({ terms }: { terms: GlossaryTerm[] }) {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Find which letters have terms
-  const availableLetters = new Set(terms.map((t) => t.term.charAt(0)));
-
-  const filtered = filterGlossaryTerms(terms, search, letterFilter);
+  const filtered = filterGlossaryTerms(terms, search);
 
   return (
     <div ref={root} tabIndex={-1} id="glossary" className="library-glossary scroll-mt-24">
       <Suspense fallback={null}><GlossaryQuerySync onRequest={requestTerm} /></Suspense>
       <div className="library-panel-heading">
-        <div><h2>واژه‌نامه</h2><p>اصطلاح موردنظرتان را جستجو کنید یا با حروف الفبا پیش بروید.</p></div>
+        <div><h2>واژه‌نامه</h2><p>اصطلاح موردنظرتان را جستجو کنید.</p></div>
         <span className="library-count">
           {westernToPersian(terms.length)} واژه
         </span>
@@ -64,29 +57,6 @@ export function GlossarySection({ terms }: { terms: GlossaryTerm[] }) {
         placeholder="جستجو در واژه‌نامه..."
       />
       </label>
-
-      {/* Alphabet filter */}
-      <div className="library-alphabet" role="group" aria-label="فیلتر حروف الفبا">
-        <button
-          type="button"
-          onClick={() => setLetterFilter(null)}
-          aria-pressed={!letterFilter}
-          className={`min-h-11 min-w-11 rounded-md px-2.5 py-1 text-sm transition-colors ${!letterFilter ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:bg-secondary/80'}`}
-        >
-          همه
-        </button>
-        {PERSIAN_ALPHABET.filter((l) => availableLetters.has(l)).map((letter) => (
-          <button
-            key={letter}
-            type="button"
-            onClick={() => setLetterFilter(letter === letterFilter ? null : letter)}
-            aria-pressed={letter === letterFilter}
-            className={`min-h-11 min-w-11 rounded-md px-2.5 py-1 text-sm transition-colors ${letter === letterFilter ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:bg-secondary/80'}`}
-          >
-            {letter}
-          </button>
-        ))}
-      </div>
 
       {/* Terms list */}
       {filtered.length === 0 ? (

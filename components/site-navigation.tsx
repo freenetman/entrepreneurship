@@ -6,10 +6,9 @@ import { useEffect, useRef, useState } from 'react';
 
 const links = [
   { href: '/', label: 'خانه', description: 'آشنایی با دوره و شروع یادگیری' },
-  { href: '/course', label: 'مسیر دوره', description: 'فصل‌ها و درس‌ها' },
+  { href: '/my-learning', label: 'مسیر من', description: 'ادامه‌ی مسیر یادگیری' },
   { href: '/workbook', label: 'دفتر تمرین', description: 'از خواندن به عمل' },
   { href: '/library', label: 'کتابخانه', description: 'واژه نامه، منابع و دانلودها' },
-  { href: '/my-learning', label: 'پیشرفت من', description: 'ادامه مسیر یادگیری' },
   { href: '/about', label: 'درباره', description: 'درباره‌ی مجموعه و راهنمای استفاده' },
 ];
 

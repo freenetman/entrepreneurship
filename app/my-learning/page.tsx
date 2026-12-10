@@ -10,7 +10,7 @@ import '@/components/my-learning/learning-dashboard.css';
 
 export const metadata: Metadata = pageMetadata({
   path: "/my-learning",
-  title: "پیشرفت من",
+  title: "مسیر من",
   description: "مشاهده‌ی جداگانه‌ی پیشرفت مطالعه و تمرین، بخش‌های باقی‌مانده و ادامه‌ی یادگیری از جای قبلی.",
   index: false,
 });
@@ -36,7 +36,7 @@ export default function MyLearningPage() {
     <div className="learning-progress-page">
       <header className="learning-progress-heading">
         <p className="discovery-eyebrow">هر بار، یک گام جلوتر</p>
-        <h1>پیشرفت من</h1>
+        <h1>مسیر من</h1>
         <p>چه خوانده‌اید، چه تمرین کرده‌اید و از کجا ادامه بدهید.</p>
       </header>
       <MyLearningPageClient chapters={chapters} />

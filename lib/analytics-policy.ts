@@ -11,7 +11,7 @@ export function measurementId(value: string | undefined, origin: string): string
 // Only known educational routes, never personal progress, search, or memorial.
 export function analyticsPath(pathname: string): string | null {
   const path = pathname.replace(/\/$/, '') || '/';
-  return /^(?:\/|\/(?:course|workbook|library|about)|\/course\/chapter-(?:0[1-9]|1[0-6])|\/workbook\/W-(?:0[1-9]|1[0-6])-\d{2})$/.test(path) ? path : null;
+  return /^(?:\/|\/(?:workbook|library|about)|\/course\/chapter-(?:0[1-9]|1[0-6])|\/workbook\/W-(?:0[1-9]|1[0-6])-\d{2})$/.test(path) ? path : null;
 }
 
 export function analyticsReferrer(referrer: string): string {

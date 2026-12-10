@@ -10,10 +10,9 @@ export function normalizeGlossaryQuery(value: string): string {
   return value.normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200d]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
-export function filterGlossaryTerms(terms: GlossaryTerm[], search: string, letter: string | null): GlossaryTerm[] {
+export function filterGlossaryTerms(terms: GlossaryTerm[], search: string): GlossaryTerm[] {
   const query = normalizeGlossaryQuery(search);
   return terms.filter(term => {
-    if (letter && term.term.charAt(0) !== letter) return false;
     return !query || normalizeGlossaryQuery(`${term.term} ${term.definition}`).includes(query);
   }).sort((a, b) => Number(normalizeGlossaryQuery(b.term) === query) - Number(normalizeGlossaryQuery(a.term) === query));
 }

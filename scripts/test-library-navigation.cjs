@@ -41,6 +41,7 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     await selected('glossary');
     assert.deepEqual(await page.getByRole('tab').allTextContents(), tabs.map(([, label]) => label));
     assert.equal(await page.locator('#glossary dd').count(), glossary.length);
+    assert.equal(await page.getByRole('group', { name: 'فیلتر حروف الفبا', exact: true }).count(), 0, 'Glossary discovery must use text search without an alphabet filter');
     assert.equal(await page.locator('#references [data-reference-id]').count(), references.length);
     assert.equal(await page.locator('[data-page-title] svg').count(), 1);
     assert.equal(await page.getByRole('link', { name: 'مطالعه‌ی آنلاین دوره', exact: true }).count(), 0);

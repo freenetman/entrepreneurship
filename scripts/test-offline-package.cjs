@@ -112,11 +112,12 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     const card = page.locator('[data-offline-state]');
     const manifest = await page.evaluate(async () => (await fetch('/offline-manifest.json')).json());
     const publicRoutes = [
-      '/', '/course', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about',
+      '/', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about',
       ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];
     const pages = manifest.entries.filter(entry => entry.kind === 'page');
+    assert.ok(!pages.some(entry => entry.route === '/course'), 'The removed course landing must not remain in the offline package');
     assert.ok(pages.some(entry => entry.route === '/offline'), 'The downloadable package must include the fallback');
     assert.equal(manifest.pageCount, pages.filter(entry => entry.route !== '/offline').length);
     assert.ok(publicRoutes.every(route => pages.some(entry => entry.route === route && entry.url.startsWith('/offline-data/'))), 'Every page must use an immutable build-owned payload URL rather than the live route URL');
@@ -268,8 +269,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       return image?.complete && image.naturalWidth > 0;
     });
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
-    await page.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true }).click();
-    await page.waitForURL(url => url.pathname === '/course' && !url.hash);
+    assert.equal(await page.locator('.learning-atlas details[open]').count(), 0, 'The cold offline home timeline must start collapsed');
     const chapterLink = page.locator(`.learning-chapter-link[href="${lateChapterPath}"]`);
     const chapterPanel = page.locator('.learning-atlas details').filter({ has: chapterLink });
     await chapterPanel.locator('summary').waitFor();
