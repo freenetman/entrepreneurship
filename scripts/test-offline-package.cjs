@@ -132,7 +132,7 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
     assert.equal((await aboutPayloadResponse.arrayBuffer()).byteLength, aboutPagePayload.bytes, 'Immutable page payload byte count must match the build manifest');
     assert.ok(publicRoutes.every(route => manifest.entries.some(entry => entry.kind === 'rsc' && entry.route === route)), 'Every public route needs its matching server-component payload for internal navigation');
     assert.ok(manifest.entries.some(entry => entry.url === '/search-index.json'));
-    assert.ok(manifest.entries.some(entry => /\.woff2$/.test(entry.url)));
+    assert.ok(manifest.entries.some(entry => entry.url === '/fonts/ganjnameh/GanjNamehSans-Regular.woff2'), 'The local Ganjnameh font must be included in the offline package');
     assert.ok(manifest.entries.every(entry => !/source-materials|kosgeb|\.(?:pdf|docx)(?:$|\?)/i.test(entry.url)), 'Private sources and deferred downloads must not enter the offline package');
     assert.deepEqual(await page.evaluate(() => window.__offlinePrepareRequests.filter(url => url !== '/offline-manifest.json')), [], 'Ordinary browsing must not trigger full content preparation');
     assert.equal(await page.evaluate(prefix => caches.keys().then(keys => keys.some(key => key.startsWith(prefix))), CACHE_PREFIX), false);
@@ -249,6 +249,8 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       const image = document.querySelector('header .site-brand-mark img');
       return image?.complete && image.naturalWidth > 0;
     });
+    await page.evaluate(async () => { await document.fonts.load('400 16px Ganjnameh', 'دانشی برای ساختن'); await document.fonts.ready; });
+    assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.family.replace(/["']/g, '') === 'Ganjnameh' && font.status === 'loaded')), 'Ganjnameh must load without the origin');
     await page.evaluate(() => { window.__offlineDocumentToken = 'cold-offline-package'; });
     await page.getByRole('link', { name: 'جزییات مسیر یادگیری', exact: true }).click();
     await page.waitForURL(url => url.pathname === '/course' && !url.hash);

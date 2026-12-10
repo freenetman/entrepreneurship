@@ -78,12 +78,12 @@ for (const size of [192, 512]) {
 if (!process.argv.includes('--skip-social')) {
   // Sharp's Pango renderer shapes Persian with the same locally hosted font as
   // the website. No browser, network font, or image-generation call is needed.
-  const fontfile = join(root, 'node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2');
+  const fontfile = join(root, 'public/fonts/ganjnameh/GanjNamehSans-Regular.woff2');
   const layers = [{ input: await png(logo, 280), left: 840, top: 175 }];
   for (const { text, font, color, top } of [
-    { text: 'آموزش آزاد و رایگان', font: 'Vazirmatn 24', color: '#526974', top: 205 },
-    { text: 'دانشی برای ساختن', font: 'Vazirmatn Bold 64', color: '#163D3B', top: 259 },
-    { text: 'دوره جامع کارآفرینی', font: 'Vazirmatn 32', color: '#526974', top: 350 },
+    { text: 'آموزش آزاد و رایگان', font: 'GanjNameh Sans 24', color: '#526974', top: 205 },
+    { text: 'دانشی برای ساختن', font: 'GanjNameh Sans Bold 64', color: '#163D3B', top: 259 },
+    { text: 'دوره جامع کارآفرینی', font: 'GanjNameh Sans 32', color: '#526974', top: 350 },
   ]) {
     const { data, info } = await sharp({ text: { text: `<span foreground="${color}">${text}</span>`, font, fontfile, rgba: true, dpi: 72 } })
       .png().toBuffer({ resolveWithObject: true });

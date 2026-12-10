@@ -37,6 +37,6 @@ With the project's normal dependencies installed:
 node scripts/generate-brand-assets.mjs
 ```
 
-The script reads the canonical SVG and exports all derived formats. It uses `sharp`, installed with the project's Next.js image dependencies, and the project's existing `@fontsource-variable/vazirmatn` WOFF2. Sharp's Pango renderer handles Persian shaping for the social card; it does not need a browser, a network font, or an image-generation service. `--skip-social` can be used to export only the logo and icon variants.
+The script reads the canonical SVG and exports all derived formats. It uses `sharp`, installed with the project's Next.js image dependencies, and the project's locally hosted Ganjnameh WOFF2. Sharp's Pango renderer handles Persian shaping for the social card; it does not need a browser, a network font, or an image-generation service. `--skip-social` can be used to export only the logo and icon variants.
 
-Review the regenerated social image if wording or font dependencies change. After changing the source vector, also inspect its small favicon sizes and check the colored bounds of both maskable icons against the central safe circle. The compatibility 512 px icon must remain the maskable export.
+The existing approved social image remains unchanged until deliberately regenerated and visually reviewed. Review the regenerated social image if wording or font dependencies change. After changing the source vector, also inspect its small favicon sizes and check the colored bounds of both maskable icons against the central safe circle. The compatibility 512 px icon must remain the maskable export.
