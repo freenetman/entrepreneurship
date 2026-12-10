@@ -369,7 +369,7 @@
 .memorial-page-title { margin-top: .75rem; color: #fbf7f1; text-align: center; font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.75; }
 .memorial-page-divider { width: 5.5rem; height: 1px; margin: 1.55rem auto 1.4rem; background: linear-gradient(90deg, transparent, #c18b8d, transparent); }
 .memorial-page-lead { max-width: 39rem; margin-inline: auto; color: #eee5e1; text-align: justify; text-align-last: center; font-size: 1rem; line-height: 2.2; }
-.memorial-page-reflection { max-width: 39rem; margin: 2rem auto 0; padding-inline: .25rem; color: var(--foreground); text-align: justify; text-align-last: start; font-size: 1rem; line-height: 2.2; }
+.memorial-page-reflection { max-width: 39rem; margin: 2rem auto 0; padding-inline: .25rem; color: var(--foreground); text-align: justify; text-align-last: center; font-size: 1rem; line-height: 2.2; }
 .memorial-page-postscript { max-width: 43rem; margin: 2.7rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; }
 .memorial-page-postscript-label { color: var(--memorial-accent); font-size: .875rem; font-weight: 650; }
 .memorial-page-postscript h2 { margin-top: .2rem; color: var(--foreground); font-size: 1.55rem; font-weight: 800; line-height: 1.8; }
