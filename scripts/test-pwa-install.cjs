@@ -51,6 +51,11 @@ async function testConsentPriority(newContext, base) {
   const publicOrigin = 'https://iran-karafarin.com';
   async function consentContext(delayConfiguration = false) {
     const context = await newContext({ serviceWorkers: 'block' });
+    // Playwright's blocked register() resolves undefined, which is not the native
+    // registration contract Serwist expects. Exclude CacheStorage in this isolated
+    // fixture so Serwist's capability guard skips registration altogether. The
+    // ordinary contexts still exercise real service-worker and offline behavior.
+    await context.addInitScript(() => { delete window.caches; });
     const tagRequests = [];
     let releaseConfiguration;
     const configurationReady = delayConfiguration ? new Promise(resolve => { releaseConfiguration = resolve; }) : Promise.resolve();
@@ -77,6 +82,7 @@ async function testConsentPriority(newContext, base) {
 
   const firstVisit = await consentContext();
   const page = await preparePage(firstVisit.context, publicOrigin);
+  assert.equal(await page.evaluate(() => 'caches' in window), false, 'The consent fixture must exclude service-worker caching.');
   const consent = page.locator('.analytics-consent-dialog');
   // The clock is paused: this fails if an artificial startup timeout is reintroduced.
   await consent.waitFor({ state: 'visible' });
@@ -94,6 +100,7 @@ async function testConsentPriority(newContext, base) {
 
   const slowConfiguration = await consentContext(true);
   const slowPage = await preparePage(slowConfiguration.context, publicOrigin);
+  assert.equal(await slowPage.evaluate(() => 'caches' in window), false, 'The slow-consent fixture must exclude service-worker caching.');
   await openLibraryFromNavigation(slowPage);
   await slowPage.clock.fastForward(30_000);
   assert.equal(await slowPage.locator('.pwa-install-dialog').isVisible(), false, 'Pending analytics configuration must keep priority over installation.');
