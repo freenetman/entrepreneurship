@@ -89,7 +89,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       }));
       assert.equal(layout.overflow, false, `Memorial overflow at ${width}px`);
       assert.ok(layout.paragraphs.length >= 4);
-      assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === (p.reflection ? 'start' : 'center')));
+      assert.ok(layout.paragraphs.every(p => p.align === 'justify' && p.last === 'center'));
       assert.equal(layout.reflection.background, 'rgba(0, 0, 0, 0)', 'The second memorial paragraph should read as plain prose');
       assert.ok(layout.reflection.borders.every(width => width === '0px'), 'The second memorial paragraph should have no decorative frame');
       assert.deepEqual(layout.flags, [width < 640 ? 42 : 49]);
