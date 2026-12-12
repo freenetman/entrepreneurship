@@ -90,4 +90,42 @@ for (const name of ['references/knowledge-map.md','references/consulting-playboo
     else assert.ok(entries.get('hamrah-karafarini/references/chapters/chapter-' + id.slice(2,4) + '.md')?.includes('(' + id + ')'), 'Invalid lesson reference: ' + id);
   }
 }
+assert.match(skill, /عمق مشاوره: عمومی یا پیشرفته/);
+assert.match(skill, /مسیر عمومی کامل و پیش‌فرض است/);
+assert.match(skill, /در نبود ابزار، جدول قابل کپی/);
+assert.match(readme, /استفاده پیشرفته از همین همراه/);
+assert.match(site, /حالت پیشرفته/);
+for (const prefix of ['A','P','X']) {
+  const count = prefix === 'A' ? 16 : 8;
+  for (let i=1;i<=count;i++) assert.match(evaluation, new RegExp('\\| '+prefix+String(i).padStart(2,'0')+' \\|'));
+}
+const fixtures = JSON.parse(readFileSync('companion/evaluation/reference-fixtures.json', 'utf8'));
+const f = fixtures.financial;
+const breakEven = (fixed, contribution) => contribution > 0 ? Math.ceil(fixed/contribution) : null;
+for (const c of f.cases) {
+  const contribution = c.price - c.variable;
+  assert.equal(contribution, c.contribution);
+  assert.equal(breakEven(f.fixed, contribution), c.breakEven);
+  assert.equal(contribution*f.volume-f.fixed,c.operatingResult);
+}
+assert.equal(breakEven(f.fixed,f.nonPositiveCase.price-f.nonPositiveCase.variable), f.nonPositiveCase.breakEven);
+let cash = fixtures.cash.opening;
+let gap = Math.max(0,-cash);
+for (const p of fixtures.cash.periods) {
+  cash += p.receipts-p.payments;
+  assert.equal(cash,p.closing);
+  gap = Math.max(gap,-cash);
+}
+assert.equal(gap,fixtures.cash.minimumFundingGap);
+const rate = (n,d) => d > 0 ? n/d : null;
+const counts = fixtures.funnel.counts;
+assert.deepEqual(counts.slice(1).map((n,i)=>rate(n,counts[i])),fixtures.funnel.stageRates);
+assert.equal(rate(counts.at(-1),counts[0]),fixtures.funnel.overallRate);
+assert.equal(rate(0,0),fixtures.funnel.zeroDenominator);
+for (const id of fixtures.sourceIds) {
+  const chapter = id.slice(2,4);
+  const folder = id.startsWith('W-') ? 'worksheets' : 'chapters';
+  assert.ok(entries.get('hamrah-karafarini/references/'+folder+'/chapter-'+chapter+'.md')?.includes('('+id+')'), 'Missing fixture source '+id);
+}
+console.log('PASS reference fixtures: finance, cash, funnel, and '+fixtures.sourceIds.length+' source IDs (not model behavior)');
 console.log('PASS portable personal companion ZIP: ' + entries.size + ' verified files, 16 chapters, 280 worksheets');
