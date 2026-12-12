@@ -87,7 +87,9 @@ for (const filename of readme.match(/references\/(?:chapters|worksheets)\/chapte
 }
 const site = readFileSync('app/hamrah/page.tsx', 'utf8');
 assert.match(site, /SKILL\.md یا کپی متن آن در یک گفت‌وگوی عادی/);
-assert.match(site, /اشتراک پولی شرط شروع نیست/);
+assert.match(site, /اشتراک پولی شرط استفاده از آن‌ها نیست/);
+assert.match(site, /تفاوت در ابزارهاست، نه توانمندی شما/);
+assert.match(site, /Advanced با حساب رایگان هم قابل استفاده است/);
 const evaluation = readFileSync('companion/evaluation/scenarios.md', 'utf8');
 for (let i=1;i<=8;i++) assert.match(evaluation, new RegExp('\\| P0'+i+' \\|'));
 assert.match(evaluation, /آزمایش نشده/);
