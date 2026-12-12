@@ -279,6 +279,10 @@ def validate_transition(d):
             raise ValueError(f'record group cannot change: {key}')
         if group == 'change_log' and record != new_record:
             raise ValueError(f'prior change log cannot be modified: {key}')
+        if group == 'facts' and record != new_record:
+            raise ValueError(f'prior fact cannot be overwritten; add a new fact: {key}')
+        if group == 'decisions' and record['statement'] != new_record['statement']:
+            raise ValueError(f'prior decision statement cannot be overwritten; add a new decision: {key}')
         if group != 'change_log' and record != new_record:
             changed.add(key)
     changed.update(key for key in set(after)-set(before) if after[key][0] != 'change_log')
