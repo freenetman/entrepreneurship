@@ -181,13 +181,13 @@ export function PwaInstallProvider({ children }: { children: ReactNode }) {
       <p id="pwa-dialog-description">«دانشی برای ساختن» را به صفحه‌ی اصلی دستگاه اضافه کنید تا از نشان آن وارد دوره شوید.</p>
       {mode === 'guide'
         ? <InstallInstructions platform={platform} installed={installed} secure={secure} />
-        : <p className="pwa-dialog-offline">برای مطالعه‌ی بدون اینترنت، در صفحه‌ی «درباره» یک‌بار همه‌ی محتوا را آماده کنید. نصب به‌تنهایی دانلود را شروع نمی‌کند.</p>}
+        : <p className="pwa-dialog-offline">برای مطالعه‌ی بدون اینترنت، در صفحه‌ی «همراه» یک‌بار همه‌ی محتوا را آماده کنید. نصب به‌تنهایی دانلود را شروع نمی‌کند.</p>}
       <div className="pwa-dialog-actions">
         {canInstall && <Button onClick={install} disabled={prompting}>نصب</Button>}
         {mode === 'intro' && <Button variant={canInstall ? 'outline' : 'default'} onClick={() => setMode('guide')}>راهنما</Button>}
         <Button variant="ghost" onClick={() => dialog.current?.close()}>{mode === 'intro' ? 'فعلاً نه' : 'متوجه شدم'}</Button>
       </div>
-      <p className="pwa-dialog-later">نصب و راهنما در صفحه‌ی <Link href="/about#app-and-data" onClick={() => dialog.current?.close()}>درباره</Link> در دسترس است.</p>
+      <p className="pwa-dialog-later">نصب و راهنما در صفحه‌ی <Link href="/hamrah#offline" onClick={() => dialog.current?.close()}>همراه</Link> در دسترس است.</p>
     </dialog>
   </InstallContext.Provider>;
 }

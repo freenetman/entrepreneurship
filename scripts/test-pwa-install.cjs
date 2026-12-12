@@ -20,22 +20,22 @@ async function waitForVisit(page, pathname, secondPage = false) {
   assert.fail('Navigation and install-visit observation did not settle for ' + pathname);
 }
 
-async function preparePage(context, base, path = '/about') {
+async function preparePage(context, base, path = '/hamrah') {
   const page = await context.newPage();
   // pauseAt must be in the future of installation; freeze before loading app timers.
   await page.clock.install({ time: new Date(clockStart.getTime() - 60_000) });
   await page.clock.pauseAt(clockStart);
   await page.goto(base + path);
-  if (path === '/about') await page.locator('[data-pwa-ready="true"]').waitFor();
+  if (path === '/hamrah') await page.locator('[data-pwa-ready="true"]').waitFor();
   else await page.waitForLoadState('networkidle');
   await waitForVisit(page, new URL(base + path).pathname);
   return page;
 }
 
-async function openAboutFromNavigation(page) {
-  await page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true }).getByRole('link', { name: 'درباره', exact: true }).click();
+async function openHamrahFromNavigation(page) {
+  await page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true }).getByRole('link', { name: 'همراه', exact: true }).click();
   await page.locator('[data-pwa-ready="true"]').waitFor();
-  await waitForVisit(page, '/about', true);
+  await waitForVisit(page, '/hamrah', true);
 }
 
 async function openLibraryFromNavigation(page) {
@@ -203,7 +203,7 @@ async function testPwaInstall(browser, base) {
     const suggestion = page.locator('.pwa-install-dialog');
     await page.clock.fastForward(31_000);
     assert.equal(await suggestion.isVisible(), false, 'Thirty seconds alone must not show installation on the first page.');
-    await page.goto(base + '/about#app-and-data');
+    await page.goto(base + '/hamrah#offline');
     await page.clock.fastForward(5000);
     assert.equal(await suggestion.isVisible(), false, 'An anchor change must not count as a second page.');
     await page.reload();
@@ -215,12 +215,12 @@ async function testPwaInstall(browser, base) {
     await suggestion.waitFor({ state: 'visible' });
     assert.equal(await page.evaluate(key => localStorage.getItem(key), seenKey), '1');
     await page.keyboard.press('Shift+Tab');
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/about#app-and-data');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/hamrah#offline');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'بستن پیشنهاد نصب');
     await page.keyboard.press('Escape');
     await suggestion.waitFor({ state: 'hidden' });
-    await openAboutFromNavigation(page);
+    await openHamrahFromNavigation(page);
     await page.reload();
     await page.locator('[data-pwa-ready="true"]').waitFor();
     await page.clock.fastForward(31_000);
@@ -240,7 +240,7 @@ async function testPwaInstall(browser, base) {
     const timing = await newContext();
     const timingPage = await preparePage(timing, base, '/library');
     await timingPage.clock.fastForward(10_000);
-    await openAboutFromNavigation(timingPage);
+    await openHamrahFromNavigation(timingPage);
     await timingPage.clock.fastForward(19_999);
     assert.equal(await timingPage.locator('.pwa-install-dialog').isVisible(), false, 'A second page must still wait until thirty seconds.');
     await timingPage.clock.fastForward(1);
@@ -285,9 +285,9 @@ async function testPwaInstall(browser, base) {
     await iosPage.clock.fastForward(31_000);
     assert.equal(await iosPage.locator('.pwa-install-dialog').isVisible(), false);
     assert.equal(await iosPage.evaluate(key => localStorage.getItem(key), seenKey), null, 'Memorial must not consume the one-time suggestion.');
-    await iosPage.goto(base + '/about');
+    await iosPage.goto(base + '/hamrah');
     await iosPage.locator('[data-pwa-ready="true"]').waitFor();
-    await waitForVisit(iosPage, '/about', true);
+    await waitForVisit(iosPage, '/hamrah', true);
     await iosPage.clock.fastForward(1);
     await iosPage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
     await iosPage.locator('.pwa-install-dialog').getByRole('button', { name: 'راهنما', exact: true }).click();
@@ -320,7 +320,7 @@ async function testPwaInstall(browser, base) {
       configurable: true, get() { throw new DOMException('Storage denied', 'SecurityError'); },
     }));
     const storagePage = await preparePage(blockedStorage, base, '/library');
-    await openAboutFromNavigation(storagePage);
+    await openHamrahFromNavigation(storagePage);
     await storagePage.clock.fastForward(30_000);
     await storagePage.locator('.pwa-install-dialog').waitFor({ state: 'visible' });
     await storagePage.keyboard.press('Escape');

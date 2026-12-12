@@ -25,7 +25,7 @@ export default function WorkbookPage() {
         <p>تمرین موردنیازتان را پیدا کنید، پاسخ‌ها را بنویسید و از همان‌جا ادامه دهید.</p>
       </div>
       <nav className="workbook-utilities" aria-label="راهنمای دفتر تمرین">
-        <Link href="/about#data-management">ذخیره و انتقال پاسخ‌ها<span aria-hidden="true">←</span></Link>
+        <Link href="/hamrah#data-management">ذخیره و انتقال پاسخ‌ها<span aria-hidden="true">←</span></Link>
       </nav>
     </header>
     <WorkbookPageClient worksheets={worksheets} chapters={chapters} />

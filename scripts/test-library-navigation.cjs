@@ -67,7 +67,7 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/downloads/book.pdf', 'Hidden glossary controls must not remain in the tab order');
 
     // History can hide the currently focused control before an effect can see it.
-    await page.locator('#downloads').getByRole('button', { name: 'دریافت نسخه‌ی پشتیبان', exact: true }).focus();
+    await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').focus();
     await page.goBack();
     await selected('glossary');
     await page.waitForFunction(() => document.activeElement?.id === 'library-tab-glossary');
@@ -90,7 +90,7 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     await ready();
     await selected('guides');
 
-    for (const [fragment, id] of [['#downloads', 'downloads'], ['#data-management', 'downloads'], ['#references', 'references'], ['#guides', 'guides'], ['#glossary', 'glossary']]) {
+    for (const [fragment, id] of [['#downloads', 'downloads'], ['#references', 'references'], ['#guides', 'guides'], ['#glossary', 'glossary']]) {
       await visit(fragment);
       await selected(id);
     }
@@ -107,10 +107,8 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     await page.reload();
     await ready();
     await selected('downloads');
-    assert.equal(await page.locator('#downloads a[download]').count(), 2);
-    for (const name of ['دریافت نسخه‌ی پشتیبان', 'بازیابی از فایل پشتیبان', 'پاک کردن همه‌ی داده‌ها']) {
-      assert.equal(await page.locator('#downloads').getByRole('button', { name, exact: true }).isVisible(), true);
-    }
+    assert.equal(await page.locator('#downloads a[download]').count(), 3);
+    assert.equal(await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').isVisible(), true);
     await tab('glossary').click();
     await selected('glossary');
     assert.equal(await search.inputValue(), lateTerm, 'Switching sections must preserve the glossary search');
@@ -144,7 +142,7 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
       }
     }
     assert.deepEqual(errors, []);
-    console.log('PASS library tabs, RTL keyboard, history, deep links, search retention, download/data controls and responsive themes');
+    console.log('PASS library tabs, RTL keyboard, history, deep links, search retention, download/companion controls and responsive themes');
   } catch (error) {
     if (screenshotDir) {
       fs.mkdirSync(screenshotDir, { recursive: true });
