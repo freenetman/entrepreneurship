@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "business_id": null,
   "revision": 0,
   "updated_at": null,
@@ -17,6 +17,7 @@
   "experiments": [],
   "risks": [],
   "actions": [],
+  "conflicts": [],
   "change_log": [],
   "next_review": null
 }
