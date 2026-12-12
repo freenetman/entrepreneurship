@@ -35,8 +35,8 @@ export default function HamrahPage() {
           <article className="hamrah-choice" aria-labelledby="hamrah-general-title">
             <span className="hamrah-kicker" dir="ltr">General</span>
             <h3 id="hamrah-general-title">به سبک خودتان</h3>
-            <p>درس‌ها، تمرین‌ها و مسیر یادگیری در همین سایت؛ بدون نیاز به دستیار هوش مصنوعی.</p>
-            <Link href="/#learning-path" className="hamrah-download hamrah-download-outline">شروع یادگیری</Link>
+            <p>درس‌ها، تمرین‌ها و مسیر یادگیری در همین سایت، آنلاین یا آفلاین؛ بدون نیاز به دستیار هوش مصنوعی.</p>
+            <a href="#offline" className="hamrah-download hamrah-download-outline">نصب و استفاده‌ی آفلاین</a>
             <details className="hamrah-disclosure">
               <summary>چه امکاناتی دارم؟</summary>
               <p>۱۶ فصل، ۲۸۰ تمرین، کتاب و دفتر تمرین و امکان استفاده‌ی آفلاین.</p>
@@ -90,6 +90,7 @@ export default function HamrahPage() {
 
       <section id="offline" className="hamrah-section" aria-labelledby="pwa-card-title">
         <PwaInstallCard />
+        <Link href="/#learning-path" className="hamrah-secondary-link">شروع یادگیری (با یا بدون نصب)</Link>
       </section>
 
       <div className="hamrah-section hamrah-data">
