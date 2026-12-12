@@ -145,6 +145,13 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.locator('a[href="/downloads/hamrah-personal.zip"]').count(), 1);
     assert.equal(await page.locator('a[href="/downloads/hamrah-advanced.zip"]').count(), 1);
     assert.equal(await page.locator('.hamrah-choice').count(), 3);
+    assert.equal(await page.locator('#hamrah-advanced-title').innerText(), 'اگه خفنید و به اشتراک پولی هم دسترسی دارید!');
+    assert.doesNotMatch(await page.locator('#personal').innerText(), /واقعاً خیلی خفنید/);
+    const subscriptionHelp = page.locator('.hamrah-help details').filter({ has: page.getByText('آیا اشتراک پولی یا ابزار خاص لازم است؟', { exact: true }) });
+    await subscriptionHelp.locator('summary').click();
+    assert.match(await subscriptionHelp.innerText(), /اشتراک پولی شرط استفاده از آن‌ها نیست/);
+    assert.match(await subscriptionHelp.innerText(), /تفاوت در ابزارهاست، نه توانمندی شما/);
+    await subscriptionHelp.locator('summary').click();
     assert.equal(await page.locator('.hamrah-disclosure[open]').count(), 0);
     const advancedDetails = page.locator('.hamrah-choice-advanced details');
     await advancedDetails.locator('summary').focus();

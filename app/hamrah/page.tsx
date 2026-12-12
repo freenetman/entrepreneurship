@@ -56,10 +56,10 @@ export default function HamrahPage() {
           </article>
           <article className="hamrah-choice hamrah-choice-advanced" aria-labelledby="hamrah-advanced-title">
             <span className="hamrah-kicker" dir="ltr">Advanced</span>
-            <h3 id="hamrah-advanced-title">اگه واقعاً خیلی خفنید!</h3>
+            <h3 id="hamrah-advanced-title">اگه خفنید و به اشتراک پولی هم دسترسی دارید!</h3>
             <p>تحقیق بازار، تحلیل داده و مدل مالی، تصمیم‌سازی و برنامه‌های اجرایی با دستیار خودتان.</p>
             <a className="hamrah-download" href="/downloads/hamrah-advanced.zip" download="hamrah-advanced.zip">دریافت همراه پیشرفته</a>
-            <span className="hamrah-file-label">ZIP | مناسب اشتراک‌های پولی و ابزارهای پیشرفته</span>
+            <span className="hamrah-file-label">ZIP | مناسب دستیارهای مجهز به ابزارهای پیشرفته</span>
             <details className="hamrah-disclosure">
               <summary>چه چیزی بیشتر دارد؟</summary>
               <p>همه‌ی محتوای همراه شخصی، به‌علاوه‌ی گردش‌کار پژوهش و تحلیل، قالب شواهد، سناریوهای مالی، آزمایش رشد و یادداشت تصمیم. استفاده از ابزارها به امکانات واقعی دستیار بستگی دارد.</p>
@@ -78,7 +78,7 @@ export default function HamrahPage() {
           </details>
           <details className="hamrah-disclosure">
             <summary>آیا اشتراک پولی یا ابزار خاص لازم است؟</summary>
-            <p>اشتراک پولی شرط شروع نیست. هر دو بسته رایگان‌اند؛ حساب‌های پولی معمولاً برای پژوهش و تحلیل‌های طولانی مناسب‌ترند. امکانات در هر دستیار متفاوت است؛ Advanced هم در صورت نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
+            <p>هر دو بسته رایگان‌اند و اشتراک پولی شرط استفاده از آن‌ها نیست. اشتراک پولی ممکن است امکانات بیشتری برای پژوهش و تحلیل فراهم کند؛ تفاوت در ابزارهاست، نه توانمندی شما. Advanced با حساب رایگان هم قابل استفاده است و در نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
           </details>
           <details className="hamrah-disclosure">
             <summary>حریم خصوصی و محدودیت‌ها</summary>
