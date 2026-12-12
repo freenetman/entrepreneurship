@@ -12,6 +12,9 @@ const manifest = read('content/manifest.json');
 assert.equal(manifest.chapters.length, 16, 'Expected 16 published chapters');
 assert.equal(manifest.worksheets.length, 280, 'Expected 280 published worksheets');
 const files = new Map();
+const worksheetSectionMap = read('companion/worksheet-section-map.json');
+const chapterSectionTitles = new Map();
+assert.deepEqual(Object.keys(worksheetSectionMap).sort(), manifest.worksheets.map(w => w.id).sort(), 'Companion worksheet lesson map must cover exactly all worksheets');
 
 function add(name, value) {
   assert(!files.has(name), 'Duplicate companion entry: ' + name);
@@ -60,13 +63,18 @@ function formatField(field) {
   if (field.decisionFields) parts.push('  - فیلدهای تصمیم: ' + Object.values(field.decisionFields).map(clean).join(' | '));
   return parts.join('\n');
 }
-function worksheetText(ws) {
+function worksheetInstruction(instruction) {
+  return ['## ' + clean(instruction.title), blocks(instruction.content),
+    ...(instruction.subsections ?? []).flatMap(sub => ['### ' + clean(sub.title), blocks(sub.content)])].filter(Boolean).join('\n\n');
+}
+function worksheetText(ws, lessonIds) {
   return [
     '# ' + ws.title + ' (' + ws.id + ')',
     'فصل ' + ws.chapterId + ' | دسته: ' + ({core:'هسته',advanced:'تکمیلی',optional:'اختیاری'}[ws.category] ?? ws.category),
     'نشانی آنلاین: https://iran-karafarin.com/workbook/' + ws.id,
     ws.description, ws.objective,
-    ...(ws.instructions ?? []).map(section),
+    'درس‌های مرتبط (نگاشت مشاوره‌ای پیشنهادی): ' + lessonIds.map(id => id + ' — ' + chapterSectionTitles.get(ws.chapterId).get(id)).join(' | '),
+    ...(ws.instructions ?? []).map(worksheetInstruction),
     '## پرسش‌ها و قالب‌های تمرین',
     ...ws.fields.map(formatField),
     ...(ws.repeatableGroups ?? []).flatMap(group => ['### ' + group.label, ...group.fields.map(formatField)]),
@@ -83,6 +91,7 @@ const catalog = [
 for (const meta of manifest.chapters) {
   const ch = read('content/chapters/' + meta.slug + '.json');
   const filename = 'references/chapters/' + meta.slug + '.md';
+  chapterSectionTitles.set(ch.id, new Map(ch.sections.flatMap(s => [[s.id, clean(s.title)], ...(s.subsections ?? []).map(sub => [sub.id, clean(sub.title)])])));
   const lines = [
     '# ' + ch.title, 'فصل ' + ch.id + ' | نسخه‌ی محتوای ' + manifest.contentVersion,
     'نشانی آنلاین: https://iran-karafarin.com/course/' + ch.slug, ch.description, '## اهداف یادگیری',
@@ -99,8 +108,12 @@ const worksheetBuckets = new Map(manifest.chapters.map(ch => [ch.id, []]));
 for (const meta of manifest.worksheets) {
   const ws = read('content/worksheets/' + meta.id + '.json');
   assert.equal(ws.id, meta.id, 'Worksheet identifier mismatch');
-  worksheetBuckets.get(meta.chapterId).push(worksheetText(ws));
-  catalog.push('- [' + meta.id + ' — ' + clean(meta.title) + '](worksheets/chapter-' + String(meta.chapterId).padStart(2, '0') + '.md) — [تمرین در سایت](https://iran-karafarin.com/workbook/' + meta.id + ')');
+  assert.equal(ws.chapterId, meta.chapterId, 'Worksheet chapter mismatch');
+  const lessonIds = worksheetSectionMap[ws.id];
+  assert(Array.isArray(lessonIds) && lessonIds.length && new Set(lessonIds).size === lessonIds.length, 'Missing or duplicate lesson mapping: ' + ws.id);
+  for (const id of lessonIds) assert(chapterSectionTitles.get(ws.chapterId)?.has(id), 'Unknown lesson ' + id + ' for ' + ws.id);
+  worksheetBuckets.get(meta.chapterId).push(worksheetText(ws, lessonIds));
+  catalog.push('- [' + meta.id + ' — ' + clean(meta.title) + '](worksheets/chapter-' + String(meta.chapterId).padStart(2, '0') + '.md) — [تمرین در سایت](https://iran-karafarin.com/workbook/' + meta.id + ') — درس‌های مرتبط (پیشنهادی): ' + lessonIds.join('، '));
 }
 for (const [chapterId, items] of worksheetBuckets) {
   add('references/worksheets/chapter-' + String(chapterId).padStart(2, '0') + '.md',
@@ -111,9 +124,16 @@ const glossary = read('content/glossary.json');
 add('references/glossary.md', '# واژه‌نامه‌ی دوره\n\n' + glossary.map(g => '## ' + clean(g.term) + '\n\n' + clean(g.definition)).join('\n\n'));
 const references = read('content/references.json');
 add('references/references.md', '# منابع منتشرشده‌ی دوره\n\n' + references.map(r => '- ' + clean(r.title) + (r.author ? ' — ' + clean(r.author) : '') + (r.url ? '\n  ' + r.url : '')).join('\n'));
-for (const name of ['SKILL.md', 'README.md', 'templates/business-profile.md', 'templates/session-log.md'])
+for (const name of ['SKILL.md', 'README.md', 'templates/business-profile.md', 'templates/session-log.md',
+  'references/knowledge-map.md', 'references/consulting-playbooks.md', 'references/examples.md'])
   add(name, content('companion/' + name));
-add('LICENSE-CONTENT.md', content('CONTENT-LICENSE.md'));
+add('LICENSE-CONTENT.md', content('CONTENT-LICENSE.md').replace('(README.md#مجوزها)', '(https://github.com/freenetman/entrepreneurship#مجوزها)').replace('(THIRD-PARTY-NOTICES.md)', '(https://github.com/freenetman/entrepreneurship/blob/main/THIRD-PARTY-NOTICES.md)'));
+for (const name of ['references/knowledge-map.md','references/consulting-playbooks.md','references/examples.md']) {
+  for (const id of files.get(name).match(/\b(?:ch\d{2}-s\d+(?:-\d+)?|W-\d{2}-\d{2})\b/g) ?? []) {
+    if (id.startsWith('W-')) assert(Object.hasOwn(worksheetSectionMap, id), 'Unknown worksheet ' + id + ' in ' + name);
+    else assert(chapterSectionTitles.get(Number(id.slice(2,4)))?.has(id), 'Unknown lesson ' + id + ' in ' + name);
+  }
+}
 
 const rootDir = 'hamrah-karafarini/';
 const fixedDate = new Date('2026-01-01T00:00:00Z');
