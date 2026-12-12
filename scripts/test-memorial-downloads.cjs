@@ -167,6 +167,18 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(await page.locator('.hamrah-disclosure[open]').count(),0);
       if (screenshotDir) await page.screenshot({path:path.join(screenshotDir,'hamrah-'+width+'-'+theme+'.png'),fullPage:true});
     }
+    await page.setViewportSize({width:390,height:900});
+    const generalAction = page.locator('.hamrah-choice').first().getByRole('link', {name:'نصب و استفاده‌ی آفلاین', exact:true});
+    assert.equal(await generalAction.getAttribute('href'), '#offline');
+    await generalAction.click();
+    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/hamrah' && url.hash === '#offline');
+    const startLearning = page.locator('#offline').getByRole('link', {name:'شروع یادگیری (با یا بدون نصب)', exact:true});
+    await startLearning.waitFor({state:'visible'});
+    assert.equal(await startLearning.getAttribute('href'), '/#learning-path');
+    await startLearning.click();
+    await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
+    await page.locator('#learning-path').waitFor({state:'visible'});
+    console.log('PASS mobile General option guides learners to offline setup and then lessons without requiring installation');
     await page.goto(base + '/about');
 
     // Review the real About layout alongside the existing memorial screenshots.
