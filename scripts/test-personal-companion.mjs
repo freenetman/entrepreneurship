@@ -59,6 +59,30 @@ assert.match(all, /مشاوره‌ی مسئله/);
 assert.equal(entries.size, 43, 'Expected only the approved chapter, worksheet, skill, reference and template entries');
 assert.match(entries.get('hamrah-karafarini/SKILL.md'), /مشاور شخصی و متخصص/);
 assert.match(entries.get('hamrah-karafarini/SKILL.md'), /سؤال ساده را مستقیم پاسخ بده/);
+const skill = entries.get('hamrah-karafarini/SKILL.md');
+const readme = entries.get('hamrah-karafarini/README.md');
+const frontmatter = skill.match(/^---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n/);
+assert.ok(frontmatter, 'Skill metadata must be portable');
+assert.match(frontmatter[1], /^[a-z0-9-]{1,64}$/);
+assert.equal(frontmatter[1], 'hamrah-karafarini');
+assert.ok([...frontmatter[2]].length <= 200, 'Keep skill description within the intended 200-character portability budget');
+assert.match(skill, /نصب مهارت، مدل خاص، اشتراک پولی/);
+assert.match(skill, /اگر فقط SKILL\.md را در اختیار داری/);
+assert.match(skill, /اگر فهرست و نقشه‌ی دانش در دسترس نیستند|وقتی فهرست و نقشه‌ی دانش در دسترس نیستند/);
+assert.match(readme, /گفت‌وگوی عادی، با یا بدون پروژه/);
+assert.match(readme, /فقط فایل `SKILL\.md` را به گفت‌وگو اضافه کنید/);
+assert.match(readme, /حداکثر سه فایل برای یک مسئله‌ی مشخص/);
+assert.match(readme, /فقط دستورالعمل در دسترس است/);
+assert.match(readme, /نسخه‌ی جداگانه‌ای برای حساب رایگان یا پولی وجود ندارد/);
+for (const filename of readme.match(/references\/(?:chapters|worksheets)\/chapter-\d{2}\.md/g) ?? []) {
+  assert.ok(entries.has('hamrah-karafarini/' + filename), 'Missing onboarding example file ' + filename);
+}
+const site = readFileSync('app/hamrah/page.tsx', 'utf8');
+assert.match(site, /SKILL\.md یا کپی متن آن در یک گفت‌وگوی عادی/);
+assert.match(site, /اشتراک پولی شرط شروع نیست/);
+const evaluation = readFileSync('companion/evaluation/scenarios.md', 'utf8');
+for (let i=1;i<=8;i++) assert.match(evaluation, new RegExp('\\| P0'+i+' \\|'));
+assert.match(evaluation, /آزمایش نشده/);
 for (const name of ['references/knowledge-map.md','references/consulting-playbooks.md','references/examples.md']) {
   const text = entries.get('hamrah-karafarini/' + name);
   for (const id of text.match(/\b(?:ch\d{2}-s\d+(?:-\d+)?|W-\d{2}-\d{2})\b/g) ?? []) {
