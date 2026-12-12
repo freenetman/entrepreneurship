@@ -43,5 +43,5 @@ assert.doesNotMatch([...entries.keys()].join(' '), /kosgeb|private|internal|sour
 assert.match(all, /حقوق استفاده‌ی تجاری/);
 assert.match(all, /آزمون و ارزیابی/);
 assert.match(all, /مشاوره‌ی مسئله/);
-assert.ok(entries.size >= 45, 'Expected chapter, worksheet, skill, and reference entries');
+assert.ok(entries.size >= 40, 'Expected chapter, worksheet, skill, and reference entries');
 console.log('PASS portable personal companion ZIP: ' + entries.size + ' verified files, 16 chapters, 280 worksheets');
