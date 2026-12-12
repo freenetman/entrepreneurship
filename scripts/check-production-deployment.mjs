@@ -6,7 +6,7 @@ const origin = 'https://iran-karafarin.com';
 const manifest = JSON.parse(await readFile(new URL('../content/manifest.json', import.meta.url), 'utf8'));
 const chapters = manifest.chapters.map(c => '/course/' + c.slug);
 const exercises = manifest.worksheets.map(w => '/workbook/' + w.id);
-const publicPaths = ['/', '/workbook', '/library', '/about', '/contact', '/terms', '/memorial', ...chapters, ...exercises];
+const publicPaths = ['/', '/workbook', '/library', '/about', '/hamrah', '/contact', '/terms', '/memorial', ...chapters, ...exercises];
 const utilityPaths = ['/search', '/my-learning', '/offline'];
 const failures = [];
 async function check(name, run) {
@@ -76,7 +76,7 @@ await check('Home timeline', async () => {
   assert.ok(body.includes('مسیر یادگیری با ۴ گام در ۱۶ فصل!'));
   for (const path of chapters) assert.ok(body.includes('href="' + path + '"'), 'Missing chapter link: ' + path);
 });
-for (const path of ['/about','/contact','/terms','/library','/workbook','/memorial',chapters[0],chapters.at(-1),exercises[0],exercises.at(-1)]) await check(path, () => html(path,true));
+for (const path of ['/about','/hamrah','/contact','/terms','/library','/workbook','/memorial',chapters[0],chapters.at(-1),exercises[0],exercises.at(-1)]) await check(path, () => html(path,true));
 for (const path of utilityPaths) await check(path, () => html(path,false));
 await check('robots.txt', async () => {
   const r = await request(origin + '/robots.txt'); assert.equal(r.status,200);

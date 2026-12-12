@@ -28,7 +28,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
     await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
-    assert.equal(await page.locator('#downloads a[download]').count(), 2);
+    assert.equal(await page.locator('#downloads a[download]').count(), 3);
     for (const [name, size, hash] of [
       ['book.pdf', 5611063, '73bf759c8f6be4ef79e054b771bda6916955a2aaaea1f8b75e8b728f9a0c2e7b'],
       ['workbook.pdf', 5074282, '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c'],
@@ -48,7 +48,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(download.suggestedFilename(), name);
       assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), hash);
     }
-    console.log('PASS both library PDF links deliver exact owner-approved bytes');
+    assert.equal((await context.request.get(base + '/downloads/hamrah-personal.zip')).status(), 200);
+    assert.equal(await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"][download]').count(), 1);
+    console.log('PASS both library PDF links deliver exact owner-approved bytes and companion archive is available');
 
     for (const pathname of [
       '/downloads/book.docx',
@@ -117,16 +119,20 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
 
     await page.goto(`${base}/about`);
     const aboutText = await page.locator('main').innerText();
-    for (const heading of ['درباره‌ی دوره', 'برای چه کسانی؟', 'چرا الان؟', 'چطور از دوره استفاده کنیم؟', 'نصب و استفاده‌ی آفلاین', 'مدیریت داده‌ها', 'سخنی دارید؟']) {
+    for (const heading of ['درباره‌ی دوره', 'برای چه کسانی؟', 'چرا الان؟', 'چطور از دوره استفاده کنیم؟', 'ابزارهای همراه', 'سخنی دارید؟']) {
       assert.ok(aboutText.includes(heading), `Missing About section: ${heading}`);
     }
-    assert.ok(aboutText.includes('قابل نصب به‌صورت اپلیکیشن وب (PWA)'));
+    assert.ok(aboutText.includes('نصب و استفاده‌ی آفلاین'));
     assert.ok(aboutText.includes('چهار ایستگاه و شانزده فصل'));
     assert.ok(aboutText.includes('یاد بگیرند تا بسازند'));
     assert.ok(!aboutText.includes('حرفی داری؟'));
-    assert.equal(await page.locator('.about-guide-link[href="#app-and-data"]').count(), 1);
-    assert.equal(await page.locator('#app-and-data #pwa-card-title').count(), 1);
-    assert.equal(await page.locator('#app-and-data #data-management-title').count(), 1);
+    assert.equal(await page.locator('.about-guide-link[href="/hamrah"]').count(), 1);
+    await page.goto(base + '/hamrah');
+    assert.equal(await page.locator('#pwa-card-title').count(), 1);
+    assert.equal(await page.locator('#data-management-title').count(), 1);
+    assert.equal(await page.locator('a[href="/downloads/hamrah-personal.zip"]').count(), 1);
+    assert.match(await page.locator('#online').innerText(), /به‌زودی/);
+    await page.goto(base + '/about');
 
     // Review the real About layout alongside the existing memorial screenshots.
     for (const { width, theme } of [

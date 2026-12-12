@@ -53,6 +53,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="پیوندهای پایانی" className="site-footer-links">
           <Link href="/library">کتابخانه</Link>
+          <Link href="/hamrah">همراه</Link>
           <Link href="/about">درباره</Link>
           <Link href="/contact">تماس با ما</Link>
           <Link href="/terms">شرایط استفاده</Link>

@@ -1,0 +1,39 @@
+.hamrah-page { width: min(100% - 3rem, 70rem); margin-inline: auto; padding-block: clamp(1.7rem, 4vw, 3rem) 2rem; }
+.hamrah-intro { max-width: 46rem; }
+.hamrah-eyebrow, .hamrah-kicker { color: var(--primary); font-size: .82rem; font-weight: 750; line-height: 1.8; }
+.hamrah-intro h1 { margin-top: .35rem; font-size: clamp(2.15rem, 4vw, 3.1rem); line-height: 1.4; font-weight: 850; }
+.hamrah-intro > p:last-child { margin-top: .7rem; color: var(--muted-foreground); line-height: 2; }
+.hamrah-index { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; border-block-end: 1px solid var(--border); margin-block: 1.5rem .3rem; padding-block: .4rem; }
+.hamrah-index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-size: .875rem; font-weight: 650; }
+.hamrah-index a:hover, .hamrah-index a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.hamrah-section { padding-block: 2.1rem; scroll-margin-top: 6rem; }
+.hamrah-section + .hamrah-section { border-block-start: 1px solid var(--border); }
+.hamrah-section-heading { margin-bottom: 1.1rem; }
+.hamrah-section-heading h2, .hamrah-online-card h2 { font-size: 1.3rem; font-weight: 780; line-height: 1.8; }
+.hamrah-section-heading p, .hamrah-online-card p { margin-top: .35rem; max-width: 47rem; color: var(--muted-foreground); line-height: 1.95; }
+.hamrah-section > .pwa-install-card { padding: clamp(1.1rem, 3vw, 1.6rem); border: 1px solid var(--border); border-radius: .9rem; background: var(--card); }
+.hamrah-data { border-block-start: 1px solid var(--border); }
+.hamrah-data > section { padding: clamp(1.1rem, 3vw, 1.6rem); }
+.hamrah-fineprint { margin-top: .85rem; font-size: .85rem; line-height: 1.95; color: var(--muted-foreground); }
+.hamrah-personal-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .38fr); gap: clamp(1.25rem, 4vw, 2.5rem); padding: clamp(1.2rem, 3vw, 1.8rem); background: var(--card); border: 1px solid var(--border); border-radius: .9rem; border-inline-start: 4px solid var(--primary); }
+.hamrah-personal-copy { min-width: 0; }
+.hamrah-personal-copy h3 { font-weight: 750; font-size: 1.04rem; line-height: 1.9; }
+.hamrah-personal-copy > p { margin-top: .6rem; line-height: 1.95; color: var(--muted-foreground); }
+.hamrah-personal-copy ol { list-style: decimal; padding-inline-start: 1.45rem; margin-top: .8rem; line-height: 2; }
+.hamrah-personal-copy li { padding-inline-start: .2rem; }
+.hamrah-personal-actions { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: .85rem; }
+.hamrah-file-label { align-self: center; font-size: .8rem; font-weight: 650; color: var(--muted-foreground); }
+.hamrah-download { min-height: 48px; display: inline-flex; justify-content: center; align-items: center; border-radius: .6rem; background: var(--primary); color: var(--primary-foreground); padding: .8rem 1rem; font-weight: 700; text-align: center; }
+.hamrah-download:hover { opacity: .9; }
+.hamrah-secondary-link { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; color: var(--primary); text-decoration: underline; text-underline-offset: .25em; font-weight: 650; }
+.hamrah-online-card { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; border: 1px dashed var(--border); border-radius: .9rem; background: var(--secondary); padding: clamp(1.2rem, 3vw, 1.8rem); }
+.hamrah-soon { flex-shrink: 0; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .8rem; font-size: .8rem; font-weight: 700; }
+@media (max-width: 679px) {
+  .hamrah-page { width: calc(100% - 2rem); }
+  .hamrah-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .65rem; }
+  .hamrah-index a { font-size: .81rem; }
+  .hamrah-section { padding-block: 1.5rem; }
+  .hamrah-personal-card { grid-template-columns: 1fr; }
+  .hamrah-online-card { align-items: flex-start; flex-direction: column; }
+}
+@media print { .hamrah-index, .hamrah-personal-actions { display:none; } .hamrah-page { width:100%; } }

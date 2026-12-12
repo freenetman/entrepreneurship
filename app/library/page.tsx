@@ -8,14 +8,13 @@ import { SourcesList } from '@/components/course/reference-text';
 import { LibraryPageClient } from './page-client';
 import { DownloadCard } from '@/components/library/download-card';
 import { GlossarySection } from '@/components/library/glossary-section';
-import { LearningDataCard } from '@/components/about/learning-data-card';
 import { PageTitle } from '@/components/page-title';
 import './library.css';
 
 export const metadata: Metadata = pageMetadata({
   path: '/library',
-  title: 'دانلود کتاب کارآفرینی و دفتر تمرین PDF',
-  description: 'دانلود رایگان کتاب جامع کارآفرینی و دفتر تمرین نسخه‌ی ۲.۱؛ همراه با واژه‌نامه‌ی اصطلاحات، منابع و راهنمای مطالعه‌ی دوره.',
+  title: 'کتابخانه: کتاب، دفتر تمرین و همراه شخصی کارآفرینی',
+  description: 'دانلود رایگان کتاب و دفتر تمرین نسخه‌ی ۲.۱ و بسته‌ی همراه شخصی کارآفرینی؛ واژه‌نامه، منابع و راهنمای مطالعه‌ی دوره.',
 });
 
 export default function LibraryPage() {
@@ -42,7 +41,7 @@ export default function LibraryPage() {
       <header className="library-heading">
         <p className="library-eyebrow">همراه مطالعه و اجرا</p>
         <PageTitle icon="book">کتابخانه‌ی دوره</PageTitle>
-        <p className="library-description">معنای واژه‌ها را پیدا کنید، راهنما و منابع را بخوانید یا نسخه‌ی کامل کتاب و دفتر تمرین را دریافت کنید.</p>
+        <p className="library-description">معنای واژه‌ها را پیدا کنید، راهنما و منابع را بخوانید یا کتاب، دفتر تمرین و همراه شخصی را دریافت کنید.</p>
       </header>
       <LibraryPageClient
         glossary={<GlossarySection terms={glossary} />}
@@ -55,14 +54,15 @@ export default function LibraryPage() {
           <SourcesList references={references} />
         </>}
         downloads={<>
-          <div className="library-panel-heading"><div><h2>کتاب و دفتر تمرین</h2><p>نسخه‌ی کامل مجموعه برای مطالعه و تمرین در کنار سایت.</p></div><span className="library-count">نسخه‌ی {version}</span></div>
+          <div className="library-panel-heading"><div><h2>دانلودهای دوره</h2><p>کتاب، دفتر تمرین و همراه شخصی برای مطالعه و پیش‌بردن کار با دستیار هوش مصنوعی خودتان.</p></div><span className="library-count">نسخه‌ی {version}</span></div>
           <div className="library-download-grid">
             <DownloadCard title="کتاب جامع کارآفرینی" description="خودآموز ۱۶ فصل، همراه با مثال، پروژه و پاسخ‌های تشریحی | ۲۵۴ صفحه" filename="book.pdf" fileType="PDF" href="/downloads/book.pdf" />
             <DownloadCard title="دفتر تمرین جامع کارآفرینی" description="۲۸۰ تمرین و پروژه‌های عملی ۱۶ فصل | ۲۲۶ صفحه" filename="workbook.pdf" fileType="PDF" href="/downloads/workbook.pdf" />
+            <DownloadCard title="همراه شخصی کارآفرینی" description="بسته‌ی مهارت، آموزش، مشاوره، تمرین و ارزیابی همراه متن عمومی ۱۶ فصل و تمرین‌های دوره" filename="hamrah-personal.zip" fileType="ZIP" href="/downloads/hamrah-personal.zip" />
           </div>
-          <p className="library-download-note">حجم کتاب ۵٫۶ و دفتر تمرین ۵٫۱ مگابایت است. فایل‌های PDF را جداگانه دانلود کنید؛ در بسته‌ی آفلاین سایت قرار نمی‌گیرند.</p>
+          <p className="library-download-note">حجم کتاب ۵٫۶ و دفتر تمرین ۵٫۱ مگابایت است. بسته‌ی همراه شخصی نیز به‌صورت جداگانه دریافت می‌شود. هیچ‌یک از این فایل‌های دانلودی به شکل خودکار در بسته‌ی آفلاین سایت قرار نمی‌گیرند.</p>
           <p className="library-download-note">استفاده و بازنشر غیرتجاری این محتوا آزاد و رایگان است؛ حقوق استفاده‌ی تجاری برای مؤلف محفوظ است. <Link href="/about#about-usage" className="text-primary underline underline-offset-4">شرایط استفاده و بازنشر</Link></p>
-          <div className="library-data-management"><LearningDataCard /></div>
+          <p className="library-download-note">برای نصب و آماده‌سازی آفلاین سایت یا مدیریت پیشرفت و پاسخ‌ها، به <Link href="/hamrah" className="text-primary underline underline-offset-4">بخش همراه</Link> بروید.</p>
         </>}
       />
     </div>

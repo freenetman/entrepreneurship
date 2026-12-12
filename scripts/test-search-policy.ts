@@ -11,7 +11,7 @@ import { GET as redirectCourse, HEAD as headCourse } from '../app/course/route';
 const publicOrigin = 'https://iran-karafarin.com';
 const manifest = getManifest();
 const publicPaths = [
-  '/', '/workbook', '/library', '/about', '/contact', '/terms', '/memorial',
+  '/', '/workbook', '/library', '/about', '/hamrah', '/contact', '/terms', '/memorial',
   ...manifest.chapters.map(chapter => '/course/' + chapter.slug),
   ...manifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
 ];

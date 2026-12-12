@@ -59,7 +59,7 @@ async function stopTestOrigin(base, serverPid) {
  const publicSearchSite = siteOrigin === 'https://iran-karafarin.com';
  const contentManifest = require('../content/manifest.json');
  const publicPaths = [
-   '/', '/workbook', '/library', '/about', '/contact', '/terms', '/memorial',
+   '/', '/workbook', '/library', '/about', '/hamrah', '/contact', '/terms', '/memorial',
    ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
    ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
  ];
@@ -177,13 +177,15 @@ async function stopTestOrigin(base, serverPid) {
  assert.equal(await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).count(),0);
  assert.equal(await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).count(),0);
  await page.getByRole('link',{name:'نصب و مدیریت داده‌ها',exact:true}).click();
- await page.waitForURL(url=>url.pathname==='/about'&&url.hash==='#app-and-data');
- await page.getByRole('heading',{name:'درباره‌ی دوره',exact:true}).waitFor();
+ await page.waitForURL(url=>url.pathname==='/hamrah'&&url.hash==='#data-management');
+ await page.getByRole('heading',{name:'همراه',exact:true}).waitFor();
  await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).waitFor();
  await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).waitFor();
+ await page.goto(base+'/about');
  assert.equal(await page.locator('.about-contact').getByRole('link',{name:'salam@iran-karafarin.com',exact:true}).getAttribute('href'),'mailto:salam@iran-karafarin.com');
+ await page.goto(base+'/hamrah#data-management');
  await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
- console.log('PASS progress links to About with install, data controls and contact email');
+ console.log('PASS progress links to Hamrah with install and data controls; About retains contact email');
  await page.goto(base+'/workbook/W-03-10');
  await page.locator('table :is(input, textarea)').first().waitFor();
  const tables=page.locator('table');
@@ -206,7 +208,7 @@ async function stopTestOrigin(base, serverPid) {
  await page.locator('table :is(input, textarea)').nth(1).fill('backup-answer');await page.getByText('ذخیره شد ✓',{exact:true}).waitFor();
  await page.getByRole('button',{name:'علامت‌گذاری به عنوان تکمیل‌شده',exact:true}).click();
  await page.getByRole('status').filter({hasText:'این تمرین را تکمیل‌شده علامت زده‌اید'}).waitFor();
- await page.goto(base+'/about#data-management');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'دریافت نسخه‌ی پشتیبان',exact:true}).click();
+ await page.goto(base+'/hamrah#data-management');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'دریافت نسخه‌ی پشتیبان',exact:true}).click();
  const dl=await downloadEvent;const json=fs.readFileSync(await dl.path(),'utf8');assert.ok(json.includes('backup-answer'));
  page.once('dialog',d=>d.accept());await Promise.all([page.waitForEvent('load'),page.getByRole('button',{name:'پاک کردن همه‌ی داده‌ها',exact:true}).click()]);
  await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
@@ -243,7 +245,7 @@ async function stopTestOrigin(base, serverPid) {
  console.log('PASS paginated exercises and exact glossary search destinations');
  await testWorkbookExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
  // A restored backup supersedes a newer browser-only reading location.
- await page.goto(base+'/about#data-management');
+ await page.goto(base+'/hamrah#data-management');
  const readingDownloadEvent=page.waitForEvent('download');
  await page.getByRole('button',{name:'دریافت نسخه‌ی پشتیبان',exact:true}).click();
  const readingDownload=await readingDownloadEvent;

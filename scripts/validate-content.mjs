@@ -54,7 +54,7 @@ const approvedDownloads = new Map([
   ['workbook.pdf', { bytes: 5074282, sha256: '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c' }],
 ]);
 const downloads = existsSync('public/downloads') ? readdirSync('public/downloads') : [];
-assert.deepEqual(downloads.sort(), [...approvedDownloads.keys()].sort(), 'Both approved release PDFs must be present, with no extra downloads.');
+assert.deepEqual(downloads.sort(), [...approvedDownloads.keys(), 'hamrah-personal.zip'].sort(), 'Only approved PDFs and the generated personal companion archive may be public downloads.');
 for (const [file, expected] of approvedDownloads) {
   const bytes = readFileSync(`public/downloads/${file}`);
   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-', `Invalid PDF: ${file}`);
@@ -83,4 +83,4 @@ function verifyPublicFiles(directory) {
   }
 }
 verifyPublicFiles('public');
-console.log('Content validation passed: 16 chapters, 280 worksheets, 107 glossary terms, 72 references, project/review supplements, valid PNG icons, PDF-only downloads and non-public source materials.');
+console.log('Content validation passed: 16 chapters, 280 worksheets, 107 glossary terms, 72 references, project/review supplements, valid PNG icons, PDF/ZIP downloads and non-public source materials.');

@@ -55,6 +55,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     { pathname: '/my-learning', label: 'مسیر من' },
     { pathname: '/workbook', label: 'دفتر تمرین' },
     { pathname: '/library', label: 'کتابخانه' },
+    { pathname: '/hamrah', label: 'همراه' },
     { pathname: '/about', label: 'درباره' },
   ];
   async function assertNavigationOrder(targetPage, label, layout) {
@@ -248,7 +249,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.getByRole('link', { name: 'برو به فصل ۱', exact: true }).waitFor();
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
-    assert.equal(await page.locator('.site-navigation a').count(), 5);
+    assert.equal(await page.locator('.site-navigation a').count(), navigationDestinations.length, 'Navigation must include the companion section');
     assert.equal(await page.locator('.atlas-route-exercise').count(), 0, 'The removed first exercise must not remain in the page');
     assert.equal(await page.locator('main a[href="/workbook/W-01-01"]').count(), 0);
     assert.equal(await page.locator('.atlas-learning-tools').count(), 0, 'The duplicate course navigation block must be removed');
