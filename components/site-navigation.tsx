@@ -8,7 +8,8 @@ const links = [
   { href: '/', label: 'خانه', description: 'آشنایی با دوره و شروع یادگیری' },
   { href: '/my-learning', label: 'مسیر من', description: 'ادامه‌ی مسیر یادگیری' },
   { href: '/workbook', label: 'دفتر تمرین', description: 'از خواندن به عمل' },
-  { href: '/library', label: 'کتابخانه', description: 'واژه نامه، منابع و دانلودها' },
+  { href: '/library', label: 'کتابخانه', description: 'واژه‌نامه، منابع و دانلودها' },
+  { href: '/hamrah', label: 'همراه', description: 'نصب آفلاین و دستیار شخصی' },
   { href: '/about', label: 'درباره', description: 'درباره‌ی مجموعه و راهنمای استفاده' },
 ];
 
