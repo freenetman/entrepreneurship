@@ -1,6 +1,6 @@
 .atlas-home { max-width: 72rem; }
 
-/* Copy on the right, artwork and one compact starting point on the left. */
+/* Copy on the right, artwork and compact starting actions on the left. */
 .atlas-hero {
   position: relative;
   isolation: isolate;
@@ -29,7 +29,7 @@
 }
 .atlas-hero-aside { display: grid; justify-items: center; gap: .25rem; min-width: 0; }
 .atlas-hero-start { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
-.atlas-hero .discovery-actions { justify-content: center; margin-top: 0; }
+.atlas-hero .discovery-actions { justify-content: center; margin-top: 0; max-width: 100%; }
 .atlas-hero .discovery-button {
   gap: 1.5rem;
   min-height: 52px;
