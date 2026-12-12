@@ -55,6 +55,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     { pathname: '/my-learning', label: 'مسیر من' },
     { pathname: '/workbook', label: 'دفتر تمرین' },
     { pathname: '/library', label: 'کتابخانه' },
+    { pathname: '/hamrah', label: 'همراه' },
     { pathname: '/about', label: 'درباره' },
   ];
   async function assertNavigationOrder(targetPage, label, layout) {
