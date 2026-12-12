@@ -48,8 +48,11 @@ export function LearningDataCard() {
   return (
     <section id="data-management" aria-labelledby="data-management-title" className="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-5">
       <h2 id="data-management-title" className="text-base leading-7 font-bold text-foreground">مدیریت داده‌ها</h2>
-      <p className="mt-2 leading-8 text-muted-foreground">پیشرفت و پاسخ‌های شما در همین مرورگر ذخیره می‌شوند. برای نگهداری یا انتقال آن‌ها به دستگاه دیگر، نسخه‌ی پشتیبان بگیرید و فایل را در مرورگر مقصد وارد کنید.</p>
-      <p className="mt-2 text-sm leading-7 text-muted-foreground">فایل پشتیبان با فرمت JSON ذخیره می‌شود. برای بازیابی، همین فایل را بدون تغییر انتخاب کنید.</p>
+      <p className="mt-2 leading-8 text-muted-foreground">پیشرفت و پاسخ‌ها در همین مرورگر ذخیره می‌شوند؛ برای انتقال یا نگهداری آن‌ها نسخه‌ی پشتیبان بگیرید.</p>
+      <details className="mt-2 text-sm leading-7 text-muted-foreground">
+        <summary className="cursor-pointer">راهنمای نسخه‌ی پشتیبان</summary>
+        <p>فایل JSON را بدون تغییر در مرورگر مقصد وارد کنید. داده‌ها به‌طور خودکار با همراه شخصی یا سرویس هوش مصنوعی همگام نمی‌شوند.</p>
+      </details>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="outline" onClick={exportBackup}>دریافت نسخه‌ی پشتیبان</Button>
         <Button variant="outline" onClick={() => fileInput.current?.click()}>بازیابی از فایل پشتیبان</Button>
