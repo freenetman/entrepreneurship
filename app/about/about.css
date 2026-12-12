@@ -45,6 +45,7 @@
 .about-index a:hover, .about-index a:focus-visible { color: var(--primary); text-decoration: underline; }
 .about-index .about-guide-link { margin-inline-start: auto; color: var(--primary); }
 .about-section { padding-block: 2.8rem; scroll-margin-top: 6rem; }
+.about-legacy-anchor { display: block; position: relative; scroll-margin-top: 6rem; }
 .about-section + .about-section { border-top: 1px solid var(--border); }
 .about-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 4.5rem); }
 .about-section-heading h2, .about-contact h2 { font-size: 1.25rem; font-weight: 750; line-height: 1.85; }
