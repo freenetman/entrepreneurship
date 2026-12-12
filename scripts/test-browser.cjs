@@ -178,7 +178,7 @@ async function stopTestOrigin(base, serverPid) {
  assert.equal(await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).count(),0);
  await page.getByRole('link',{name:'نصب و مدیریت داده‌ها',exact:true}).click();
  await page.waitForURL(url=>url.pathname==='/hamrah'&&url.hash==='#data-management');
- await page.getByRole('heading',{name:'همراه',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'همراه!',exact:true}).waitFor();
  await page.getByRole('heading',{name:'نصب و استفاده‌ی آفلاین',exact:true}).waitFor();
  await page.getByRole('heading',{name:'مدیریت داده‌ها',exact:true}).waitFor();
  await page.goto(base+'/about');

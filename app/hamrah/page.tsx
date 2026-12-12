@@ -7,7 +7,7 @@ import './hamrah.css';
 
 export const metadata: Metadata = pageMetadata({
   path: '/hamrah',
-  title: 'همراه | ابزارهای یادگیری و مشاوره‌ی کارآفرینی',
+  title: 'همراه! | ابزارهای یادگیری و مشاوره‌ی کارآفرینی',
   description: 'مسیر عمومی دوره، همراه شخصی و همراه پیشرفته کارآفرینی برای دستیار هوش مصنوعی دلخواه، نصب آفلاین و مدیریت داده‌ها.',
 });
 
@@ -16,7 +16,7 @@ export default function HamrahPage() {
     <div className="hamrah-page">
       <header className="hamrah-intro">
         <p className="hamrah-eyebrow">ابزارهای یادگیری در کنار شما</p>
-        <h1>همراه</h1>
+        <h1>همراه!</h1>
         <p>یاد بگیرید، تمرین کنید و ایده‌تان را به عمل تبدیل کنید؛ به روشی که برای شما مناسب است.</p>
       </header>
       <nav className="hamrah-index" aria-label="بخش‌های همراه">
