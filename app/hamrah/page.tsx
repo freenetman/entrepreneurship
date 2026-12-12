@@ -67,34 +67,38 @@ export default function HamrahPage() {
           </article>
         </div>
 
-        <div className="hamrah-help">
-          <details className="hamrah-disclosure">
-            <summary>چطور همراه را به ChatGPT یا Claude اضافه کنم؟</summary>
-            <ol>
-              <li>یکی از دو بسته را دریافت کنید؛ نصب هر دو لازم نیست.</li>
-              <li>اگر دستیار امکان نصب Skill دارد، ZIP را مطابق راهنمای آن اضافه کنید. در غیر این صورت فایل را باز کنید و با SKILL.md یا کپی متن آن در یک گفت‌وگوی عادی شروع کنید.</li>
-              <li>مسئله‌ی خود را مطرح کنید و فقط منبع مورد نیاز را اضافه کنید. راهنمای فارسی داخل هر بسته مسیر کامل را توضیح می‌دهد.</li>
-            </ol>
-          </details>
-          <details className="hamrah-disclosure">
-            <summary>آیا اشتراک پولی یا ابزار خاص لازم است؟</summary>
-            <p>هر دو بسته رایگان‌اند و اشتراک پولی شرط استفاده از آن‌ها نیست. اشتراک پولی ممکن است امکانات بیشتری برای پژوهش و تحلیل فراهم کند؛ تفاوت در ابزارهاست، نه توانمندی شما. همراه پیشرفته با حساب رایگان هم قابل استفاده است و در نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
-          </details>
-          <details className="hamrah-disclosure">
-            <summary>حریم خصوصی و محدودیت‌ها</summary>
-            <p>بسته‌ها مدل هوش مصنوعی یا سرویس آنلاین نیستند و به داده‌های ذخیره‌شده در سایت متصل نمی‌شوند. اطلاعات محرمانه را بدون بررسی حریم خصوصی دستیار وارد نکنید. تصمیم نهایی و راستی‌آزمایی واقعی بر عهده‌ی شماست.</p>
-          </details>
-          <Link href="/library#downloads" className="hamrah-secondary-link">همه‌ی دانلودها در کتابخانه</Link>
+        <details className="hamrah-disclosure hamrah-help">
+          <summary>راهنمای همراه شخصی و پیشرفته</summary>
+          <div className="hamrah-help-content">
+            <section aria-labelledby="hamrah-setup-help-title">
+              <h3 id="hamrah-setup-help-title">چطور همراه را به ChatGPT یا Claude اضافه کنم؟</h3>
+              <ol>
+                <li>یکی از دو بسته را دریافت کنید؛ نصب هر دو لازم نیست.</li>
+                <li>اگر دستیار امکان نصب Skill دارد، ZIP را مطابق راهنمای آن اضافه کنید. در غیر این صورت فایل را باز کنید و با SKILL.md یا کپی متن آن در یک گفت‌وگوی عادی شروع کنید.</li>
+                <li>مسئله‌ی خود را مطرح کنید و فقط منبع مورد نیاز را اضافه کنید. راهنمای فارسی داخل هر بسته مسیر کامل را توضیح می‌دهد.</li>
+              </ol>
+            </section>
+            <section id="hamrah-subscription-help" aria-labelledby="hamrah-subscription-title">
+              <h3 id="hamrah-subscription-title">آیا اشتراک پولی یا ابزار خاص لازم است؟</h3>
+              <p>هر دو بسته رایگان‌اند و اشتراک پولی شرط استفاده از آن‌ها نیست. اشتراک پولی ممکن است امکانات بیشتری برای پژوهش و تحلیل فراهم کند؛ تفاوت در ابزارهاست، نه توانمندی شما. همراه پیشرفته با حساب رایگان هم قابل استفاده است و در نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
+            </section>
+            <section aria-labelledby="hamrah-privacy-title">
+              <h3 id="hamrah-privacy-title">حریم خصوصی و محدودیت‌ها</h3>
+              <p>بسته‌ها مدل هوش مصنوعی یا سرویس آنلاین نیستند و به داده‌های ذخیره‌شده در سایت متصل نمی‌شوند. اطلاعات محرمانه را بدون بررسی حریم خصوصی دستیار وارد نکنید. تصمیم نهایی و راستی‌آزمایی واقعی بر عهده‌ی شماست.</p>
+            </section>
+            <Link href="/library#downloads" className="hamrah-secondary-link">همه‌ی دانلودها در کتابخانه</Link>
+          </div>
+        </details>
+      </section>
+
+      <div className="hamrah-utility-grid">
+        <section id="offline" className="hamrah-offline" aria-labelledby="pwa-card-title">
+          <PwaInstallCard />
+          <Link href="/#learning-path" className="hamrah-secondary-link">شروع یادگیری (با یا بدون نصب)</Link>
+        </section>
+        <div className="hamrah-data">
+          <LearningDataCard />
         </div>
-      </section>
-
-      <section id="offline" className="hamrah-section" aria-labelledby="pwa-card-title">
-        <PwaInstallCard />
-        <Link href="/#learning-path" className="hamrah-secondary-link">شروع یادگیری (با یا بدون نصب)</Link>
-      </section>
-
-      <div className="hamrah-section hamrah-data">
-        <LearningDataCard />
       </div>
 
       <section id="online" className="hamrah-section" aria-labelledby="hamrah-online-title">
