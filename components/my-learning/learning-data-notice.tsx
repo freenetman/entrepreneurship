@@ -66,7 +66,7 @@ export function LearningDataNotice() {
     <>
       <div id="app-and-data" className="learning-data-links">
         <button ref={trigger} type="button" onClick={() => open(trigger.current)} aria-haspopup="dialog" aria-controls="learning-data-notice">درباره‌ی ذخیره‌ی پیشرفت</button>
-        <Link href="/about#app-and-data">نصب و مدیریت داده‌ها</Link>
+        <Link href="/hamrah#data-management">نصب و مدیریت داده‌ها</Link>
       </div>
       <dialog ref={dialog} id="learning-data-notice" className="learning-data-dialog" aria-labelledby="learning-data-title" aria-describedby="learning-data-description"
         onKeyDown={trapDialogTab}
@@ -80,7 +80,7 @@ export function LearningDataNotice() {
           <p>پیشرفت مطالعه و پاسخ تمرین‌ها فقط روی همین مرورگر و دستگاه ذخیره می‌شوند.</p>
           <p>برای نگه‌داشتن آن‌ها یا انتقال به دستگاه دیگر، از داده‌ها نسخه‌ی پشتیبان بگیرید.</p>
         </div>
-        <Link href="/about#app-and-data" className="learning-data-help">راهنمای نگه‌داری و انتقال داده‌ها</Link>
+        <Link href="/hamrah#data-management" className="learning-data-help">راهنمای نگه‌داری و انتقال داده‌ها</Link>
         <label className="learning-data-choice"><input type="checkbox" checked={dontShow} onChange={event => setDontShow(event.target.checked)} />دیگر نمایش نده</label>
         <button ref={acknowledge} type="button" className="learning-action learning-action-primary" onClick={() => dismiss(true)}>متوجه شدم</button>
       </dialog>
