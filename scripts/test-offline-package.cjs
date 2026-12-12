@@ -387,7 +387,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     });
     console.log('PASS offline progress, Hamrah data controls and the memorial with its local flag');
 
-    await page.goto(base + '/about');
+    await page.goto(base + '/hamrah');
     await page.locator('[data-offline-state="ready"]').waitFor();
     await page.getByRole('button', { name: 'حذف محتوای آفلاین', exact: true }).click();
     await page.locator('[data-offline-state="empty"]').waitFor();
