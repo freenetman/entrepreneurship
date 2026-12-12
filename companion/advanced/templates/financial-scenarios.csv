@@ -1,0 +1,4 @@
+scenario,period,currency,units,unit_price,unit_variable_cost,fixed_cost,revenue,total_contribution,operating_result,break_even_units,opening_cash,receipts,payments,closing_cash,assumptions
+base,,,,,,,,,,,,,,,
+downside,,,,,,,,,,,,,,,
+upside,,,,,,,,,,,,,,,

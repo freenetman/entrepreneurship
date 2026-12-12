@@ -7,8 +7,8 @@ import './hamrah.css';
 
 export const metadata: Metadata = pageMetadata({
   path: '/hamrah',
-  title: 'همراه | ابزارهای یادگیری و مشاوره‌ی کارآفرینی',
-  description: 'نصب و آماده‌سازی آفلاین دوره، نگهداری پیشرفت و دریافت همراه شخصی برای آموزش، مشاوره، تمرین و ارزیابی با دستیار هوش مصنوعی دلخواه شما.',
+  title: 'همراه! | ابزارهای یادگیری و مشاوره‌ی کارآفرینی',
+  description: 'مسیر عمومی دوره، همراه شخصی و همراه پیشرفته کارآفرینی برای دستیار هوش مصنوعی دلخواه، نصب آفلاین و مدیریت داده‌ها.',
 });
 
 export default function HamrahPage() {
@@ -16,66 +16,94 @@ export default function HamrahPage() {
     <div className="hamrah-page">
       <header className="hamrah-intro">
         <p className="hamrah-eyebrow">ابزارهای یادگیری در کنار شما</p>
-        <h1>همراه</h1>
-        <p>مجموعه را روی دستگاهتان داشته باشید، از داده‌هایتان نگهداری کنید و با دستیار هوش مصنوعیِ خودتان روی ایده و کسب‌وکارتان پیش بروید.</p>
+        <h1>همراه!</h1>
+        <p>یاد بگیرید، تمرین کنید و ایده‌تان را به عمل تبدیل کنید؛ به روشی که برای شما مناسب است.</p>
       </header>
-
       <nav className="hamrah-index" aria-label="بخش‌های همراه">
+        <a href="#personal">انتخاب همراه</a>
         <a href="#offline">نصب و استفاده‌ی آفلاین</a>
         <a href="#data-management">مدیریت داده‌ها</a>
-        <a href="#personal">همراه شخصی</a>
         <a href="#online">همراه آنلاین</a>
       </nav>
 
-      <section id="offline" className="hamrah-section" aria-labelledby="pwa-card-title">
+      <section id="personal" className="hamrah-section" aria-labelledby="hamrah-personal-title">
         <div className="hamrah-section-heading">
-          <span className="hamrah-kicker">همراه آفلاین</span>
-          <p>برای مطالعه و تکمیل تمرین‌ها حتی زمانی که به اینترنت دسترسی ندارید.</p>
+          <h2 id="hamrah-personal-title">چطور می‌خواهید پیش بروید؟</h2>
+          <p>هر سه مسیر رایگان‌اند؛ دانش اصلی دوره در همه‌ی مسیرها یکسان است.</p>
         </div>
+        <div className="hamrah-choice-grid">
+          <article className="hamrah-choice" aria-labelledby="hamrah-general-title">
+            <span className="hamrah-kicker" dir="ltr">General</span>
+            <h3 id="hamrah-general-title">به سبک خودتان</h3>
+            <p>درس‌ها، تمرین‌ها و مسیر یادگیری در همین سایت؛ بدون نیاز به دستیار هوش مصنوعی.</p>
+            <Link href="/#learning-path" className="hamrah-download hamrah-download-outline">شروع یادگیری</Link>
+            <details className="hamrah-disclosure">
+              <summary>چه امکاناتی دارم؟</summary>
+              <p>۱۶ فصل، ۲۸۰ تمرین، کتاب و دفتر تمرین و امکان استفاده‌ی آفلاین.</p>
+              <Link href="/library#downloads" className="hamrah-secondary-link">کتابخانه</Link>
+            </details>
+          </article>
+          <article className="hamrah-choice hamrah-choice-personal" aria-labelledby="hamrah-custom-title">
+            <span className="hamrah-kicker" dir="ltr">Personal</span>
+            <h3 id="hamrah-custom-title">اگه خفنید!</h3>
+            <p>همراه شخصی کارآفرینی را به ChatGPT، Claude یا دستیار دلخواهتان ببرید.</p>
+            <a className="hamrah-download" href="/downloads/hamrah-personal.zip" download="hamrah-personal.zip">دریافت همراه شخصی</a>
+            <span className="hamrah-file-label">ZIP | مناسب شروع با حساب رایگان</span>
+            <details className="hamrah-disclosure">
+              <summary>داخل بسته چیست؟</summary>
+              <p>دانش کامل ۱۶ فصل و ۲۸۰ تمرین، مشاوره، ایده‌پردازی، نقد تمرین و آزمون سناریومحور؛ بدون نیاز به ابزار اختصاصی.</p>
+            </details>
+          </article>
+          <article className="hamrah-choice hamrah-choice-advanced" aria-labelledby="hamrah-advanced-title">
+            <span className="hamrah-kicker" dir="ltr">Advanced</span>
+            <h3 id="hamrah-advanced-title">اگه خفنید و به اشتراک پولی هم دسترسی دارید!</h3>
+            <p>تحقیق بازار، تحلیل داده و مدل مالی، تصمیم‌سازی و برنامه‌های اجرایی با دستیار خودتان.</p>
+            <a className="hamrah-download" href="/downloads/hamrah-advanced.zip" download="hamrah-advanced.zip">دریافت همراه پیشرفته</a>
+            <span className="hamrah-file-label">ZIP | مناسب دستیارهای مجهز به ابزارهای پیشرفته</span>
+            <details className="hamrah-disclosure">
+              <summary>چه چیزی بیشتر دارد؟</summary>
+              <p>همه‌ی محتوای همراه شخصی، به‌علاوه‌ی جعبه‌ابزار امکان‌سنجی، مالی و نقدینگی، اعتبارسنجی مشتری، تحلیل بازار و فروش، جذب سرمایه، مدیریت ریسک و عملیات، آمادگی حقوقی و پرونده‌ی قابل انتقال کسب‌وکار. اجرای کد، پژوهش و ساخت فایل به امکانات واقعی دستیار بستگی دارد.</p>
+            </details>
+          </article>
+        </div>
+
+        <div className="hamrah-help">
+          <details className="hamrah-disclosure">
+            <summary>چطور همراه را به ChatGPT یا Claude اضافه کنم؟</summary>
+            <ol>
+              <li>یکی از دو بسته را دریافت کنید؛ نصب هر دو لازم نیست.</li>
+              <li>اگر دستیار امکان نصب Skill دارد، ZIP را مطابق راهنمای آن اضافه کنید. در غیر این صورت فایل را باز کنید و با SKILL.md یا کپی متن آن در یک گفت‌وگوی عادی شروع کنید.</li>
+              <li>مسئله‌ی خود را مطرح کنید و فقط منبع مورد نیاز را اضافه کنید. راهنمای فارسی داخل هر بسته مسیر کامل را توضیح می‌دهد.</li>
+            </ol>
+          </details>
+          <details className="hamrah-disclosure">
+            <summary>آیا اشتراک پولی یا ابزار خاص لازم است؟</summary>
+            <p>هر دو بسته رایگان‌اند و اشتراک پولی شرط استفاده از آن‌ها نیست. اشتراک پولی ممکن است امکانات بیشتری برای پژوهش و تحلیل فراهم کند؛ تفاوت در ابزارهاست، نه توانمندی شما. Advanced با حساب رایگان هم قابل استفاده است و در نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
+          </details>
+          <details className="hamrah-disclosure">
+            <summary>حریم خصوصی و محدودیت‌ها</summary>
+            <p>بسته‌ها مدل هوش مصنوعی یا سرویس آنلاین نیستند و به داده‌های ذخیره‌شده در سایت متصل نمی‌شوند. اطلاعات محرمانه را بدون بررسی حریم خصوصی دستیار وارد نکنید. تصمیم نهایی و راستی‌آزمایی واقعی بر عهده‌ی شماست.</p>
+          </details>
+          <Link href="/library#downloads" className="hamrah-secondary-link">همه‌ی دانلودها در کتابخانه</Link>
+        </div>
+      </section>
+
+      <section id="offline" className="hamrah-section" aria-labelledby="pwa-card-title">
         <PwaInstallCard />
       </section>
 
       <div className="hamrah-section hamrah-data">
         <LearningDataCard />
-        <p className="hamrah-fineprint">پیشرفت مطالعه و پاسخ‌های تمرین در همین مرورگر ذخیره می‌شوند؛ با دریافت نسخه‌ی پشتیبان می‌توانید آن‌ها را به دستگاه دیگر ببرید. این اطلاعات به‌طور خودکار با همراه شخصی یا سرویس هوش مصنوعی همگام نمی‌شوند.</p>
       </div>
-
-      <section id="personal" className="hamrah-section" aria-labelledby="hamrah-personal-title">
-        <div className="hamrah-section-heading">
-          <span className="hamrah-kicker">فایل رایگان و قابل انتقال</span>
-          <h2 id="hamrah-personal-title">همراه شخصی کارآفرینی</h2>
-          <p>یک بسته‌ی قابل دانلود برای استفاده در ChatGPT، Claude یا هر دستیار سازگار با متن، فایل یا مهارت سفارشی؛ شامل دستورالعمل همراه، محتوای عمومی شانزده فصل، تمرین‌ها و قالب ثبت مسیر خودتان.</p>
-        </div>
-        <div className="hamrah-personal-card">
-          <div className="hamrah-personal-copy">
-            <h3>یادگیری، مشاوره، تمرین و ارزیابی در یک همراه</h3>
-            <p>می‌توانید درباره‌ی وضعیت خودتان مشورت کنید، درس مرتبط پیدا کنید، پاسخ تمرین‌ها را نقد کنید و آزمون سناریومحور بگیرید. همراه به شما در تصمیم‌گیری کمک می‌کند؛ تأیید موفقیت کسب‌وکار یا راستی‌آزمایی میدانیِ خودکار نیست.</p>
-            <p>برای تصمیم‌های پیچیده‌تر، از همین همراه حالت پیشرفته را بخواهید: پژوهش بازار، تحلیل داده و مدل مالی یا خروجی اجرایی، متناسب با ابزارهای واقعاً در دسترس. در نبود ابزار، تحلیل متنی و جدول قابل کپی همچنان قابل استفاده است؛ بسته یا اشتراک جداگانه‌ای لازم نیست.</p>
-            <ol>
-              <li>بسته‌ی ZIP را دریافت کنید و راهنمای فارسی داخل آن را بخوانید.</li>
-              <li>اگر دستیار شما از نصب مهارت (Skill) پشتیبانی می‌کند، بسته را به همان روش اضافه کنید. در غیر این صورت ZIP را باز کنید و با فایل SKILL.md یا کپی متن آن در یک گفت‌وگوی عادی شروع کنید.</li>
-              <li>مسئله‌ی خود را توضیح دهید و فقط فایل فصل یا تمرین مورد نیاز را اضافه کنید؛ می‌توانید متن بخش مرتبط را هم کپی کنید. برای ادامه‌ی جلسات، در صورت تمایل خلاصه‌ی قابل انتقال را نگه دارید.</li>
-            </ol>
-            <p className="hamrah-fineprint">همین بسته برای حساب‌های رایگان و پولی در نظر گرفته شده است؛ امکان نصب مهارت، بارگذاری و تعداد پیام‌ها به سرویس انتخابی شما بستگی دارد. نصب مهارت، پروژه یا اشتراک پولی شرط شروع نیست. این فایل، یک مدل هوش مصنوعی یا سرویس آنلاین نیست. برای پاسخ‌گرفتن به دستیار انتخابی خود نیاز دارید. محتوای بسته عمومی است؛ اطلاعات شخصی شما در آن قرار ندارد. داده‌ی محرمانه را بدون بررسی سیاست حریم خصوصی سرویس انتخابی وارد نکنید.</p>
-          </div>
-          <div className="hamrah-personal-actions">
-            <span className="hamrah-file-label" dir="ltr">ZIP · Skill + Course</span>
-            <a className="hamrah-download" href="/downloads/hamrah-personal.zip" download="hamrah-personal.zip">دریافت همراه شخصی</a>
-            <Link href="/library#downloads" className="hamrah-secondary-link">مشاهده در کتابخانه</Link>
-          </div>
-        </div>
-      </section>
 
       <section id="online" className="hamrah-section" aria-labelledby="hamrah-online-title">
         <div className="hamrah-online-card">
           <div>
-            <span className="hamrah-kicker">در دست طراحی</span>
             <h2 id="hamrah-online-title">همراه آنلاین</h2>
-            <p>مشاوره‌ی مسئله‌محور، راهنمای مطالعه و ارزیابی تمرین‌ها داخل سایت؛ بدون نیاز به نصب بسته‌ی شخصی.</p>
+            <p>مشاوره و ارزیابی در خود سایت، بدون نصب بسته؛ هنوز فعال نیست.</p>
           </div>
           <span className="hamrah-soon">به‌زودی</span>
         </div>
-        <p className="hamrah-fineprint">همراه آنلاین هنوز فعال نیست. اکنون می‌توانید از امکانات آفلاین سایت یا بسته‌ی قابل دانلود همراه شخصی استفاده کنید.</p>
       </section>
     </div>
   );

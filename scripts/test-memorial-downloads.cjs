@@ -28,7 +28,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
     await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
-    assert.equal(await page.locator('#downloads a[download]').count(), 3);
+    assert.equal(await page.locator('#downloads a[download]').count(), 4);
     for (const [name, size, hash] of [
       ['book.pdf', 5611063, '73bf759c8f6be4ef79e054b771bda6916955a2aaaea1f8b75e8b728f9a0c2e7b'],
       ['workbook.pdf', 5074282, '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c'],
@@ -48,8 +48,20 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(download.suggestedFilename(), name);
       assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), hash);
     }
-    assert.equal((await context.request.get(base + '/downloads/hamrah-personal.zip')).status(), 200);
-    assert.equal(await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"][download]').count(), 1);
+    for (const name of ['hamrah-personal.zip','hamrah-advanced.zip']) {
+      const href = '/downloads/'+name;
+      const response = await context.request.get(base + href);
+      assert.equal(response.status(), 200);
+      const bytes = await response.body();
+      assert.equal(bytes.readUInt32LE(0), 0x04034b50);
+      const link = page.locator('#downloads a[href="'+href+'"][download]');
+      assert.equal(await link.count(), 1);
+      const pending = page.waitForEvent('download');
+      await link.click();
+      const download = await pending;
+      assert.equal(download.suggestedFilename(), name);
+      assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), createHash('sha256').update(bytes).digest('hex'));
+    }
     console.log('PASS both library PDF links deliver exact owner-approved bytes and companion archive is available');
 
     for (const pathname of [
@@ -64,7 +76,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/book.docx')).status), 410);
     await context.setOffline(true);
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/workbook.docx?download=1')).status), 410);
-    for (const name of ['book.pdf', 'workbook.pdf']) {
+    for (const name of ['book.pdf', 'workbook.pdf', 'hamrah-personal.zip', 'hamrah-advanced.zip']) {
       assert.equal(await page.evaluate(async name => (await fetch('/downloads/' + name)).status, name), 503);
     }
     await context.setOffline(false);
@@ -131,7 +143,30 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.locator('#pwa-card-title').count(), 1);
     assert.equal(await page.locator('#data-management-title').count(), 1);
     assert.equal(await page.locator('a[href="/downloads/hamrah-personal.zip"]').count(), 1);
+    assert.equal(await page.locator('a[href="/downloads/hamrah-advanced.zip"]').count(), 1);
+    assert.equal(await page.locator('.hamrah-choice').count(), 3);
+    assert.equal(await page.locator('#hamrah-advanced-title').innerText(), 'اگه خفنید و به اشتراک پولی هم دسترسی دارید!');
+    assert.doesNotMatch(await page.locator('#personal').innerText(), /واقعاً خیلی خفنید/);
+    const subscriptionHelp = page.locator('.hamrah-help details').filter({ has: page.getByText('آیا اشتراک پولی یا ابزار خاص لازم است؟', { exact: true }) });
+    await subscriptionHelp.locator('summary').click();
+    assert.match(await subscriptionHelp.innerText(), /اشتراک پولی شرط استفاده از آن‌ها نیست/);
+    assert.match(await subscriptionHelp.innerText(), /تفاوت در ابزارهاست، نه توانمندی شما/);
+    await subscriptionHelp.locator('summary').click();
+    assert.equal(await page.locator('.hamrah-disclosure[open]').count(), 0);
+    const advancedDetails = page.locator('.hamrah-choice-advanced details');
+    await advancedDetails.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await advancedDetails.evaluate(el=>el.open), true);
+    await page.keyboard.press('Enter');
+    assert.equal(await advancedDetails.evaluate(el=>el.open), false);
     assert.match(await page.locator('#online').innerText(), /به‌زودی/);
+    for (const { width, theme } of [{width:320,theme:'light'},{width:390,theme:'dark'},{width:1440,theme:'light'},{width:1440,theme:'dark'}]) {
+      await page.setViewportSize({width,height:900});
+      await page.evaluate(async theme=>{document.documentElement.setAttribute('data-theme',theme);await document.fonts.ready;},theme);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), 'Hamrah overflow at '+width+'px');
+      assert.equal(await page.locator('.hamrah-disclosure[open]').count(),0);
+      if (screenshotDir) await page.screenshot({path:path.join(screenshotDir,'hamrah-'+width+'-'+theme+'.png'),fullPage:true});
+    }
     await page.goto(base + '/about');
 
     // Review the real About layout alongside the existing memorial screenshots.
