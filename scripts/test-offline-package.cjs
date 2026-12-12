@@ -105,14 +105,14 @@ async function prepareOfflinePackageContext(browser, base, screenshotDir) {
   });
   const page = await context.newPage();
   try {
-    await page.goto(base + '/about');
+    await page.goto(base + '/hamrah');
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
     await page.locator('[data-offline-state="empty"]').waitFor();
     const card = page.locator('[data-offline-state]');
     const manifest = await page.evaluate(async () => (await fetch('/offline-manifest.json')).json());
     const publicRoutes = [
-      '/', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about', '/contact', '/terms',
+      '/', '/workbook', '/search', '/library', '/my-learning', '/memorial', '/about', '/hamrah', '/contact', '/terms',
       ...contentManifest.chapters.map(chapter => '/course/' + chapter.slug),
       ...contentManifest.worksheets.map(worksheet => '/workbook/' + worksheet.id),
     ];
@@ -317,7 +317,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
 
     // The full library is part of the installed package, including its tab shell.
     await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
-    await page.locator('#downloads #data-management').waitFor({ state: 'visible' });
+    await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').waitFor({ state: 'visible' });
     await page.getByRole('tab', { name: 'راهنما و پیوست', exact: true }).click();
     await page.locator('#guides .source-guide').waitFor({ state: 'visible' });
     await page.getByRole('tab', { name: 'منابع', exact: true }).click();
@@ -326,7 +326,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await glossarySearch.waitFor({ state: 'visible' });
     assert.equal(await page.locator('#glossary dd').count(), glossary.length);
     assert.equal(await page.evaluate(() => window.__offlineDocumentToken), 'cold-offline-package');
-    console.log('PASS all library tabs and data controls remain available during cold offline use');
+    console.log('PASS all library tabs and personal companion link remain visible during cold offline use');
 
     await page.goto(base + '/workbook');
     const worksheetLinks = page.locator('a[data-workbook-card]');
@@ -366,7 +366,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.getByRole('button', { name: 'متوجه شدم', exact: true }).click();
     await page.getByRole('heading', { name: 'پیشرفت فصل‌ها', exact: true }).waitFor();
     await page.getByRole('link', { name: 'نصب و مدیریت داده‌ها', exact: true }).click();
-    await page.waitForURL(url => url.pathname === '/about' && url.hash === '#app-and-data');
+    await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#data-management');
     await page.locator('[data-offline-state="ready"]').waitFor();
     const backup = await downloadBackup(page);
     assert.ok(backup.includes(answer) && backup.includes(lateWorksheet.id));
@@ -385,7 +385,7 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
       const flag = document.querySelector('main img[src="/images/iran-lion-sun.svg"]');
       return flag?.complete && flag.naturalWidth > 0;
     });
-    console.log('PASS offline progress, About data controls and the memorial with its local flag');
+    console.log('PASS offline progress, Hamrah data controls and the memorial with its local flag');
 
     await page.goto(base + '/about');
     await page.locator('[data-offline-state="ready"]').waitFor();
