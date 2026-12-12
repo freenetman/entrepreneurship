@@ -33,7 +33,7 @@ async function preparePage(context, base, path = '/hamrah') {
 }
 
 async function openHamrahFromNavigation(page) {
-  await page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true }).getByRole('link', { name: 'همراه', exact: true }).click();
+  await page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true }).getByRole('link', { name: 'همراه!', exact: true }).click();
   await page.locator('[data-pwa-ready="true"]').waitFor();
   await waitForVisit(page, '/hamrah', true);
 }
