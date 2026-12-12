@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "scope": "Reference calculations only; not model behavior",
+  "financial": {
+    "fixed": 8000000,
+    "volume": 120,
+    "cases": [
+      {
+        "name": "base",
+        "price": 200000,
+        "variable": 120000,
+        "contribution": 80000,
+        "breakEven": 100,
+        "operatingResult": 1600000
+      },
+      {
+        "name": "downside",
+        "price": 180000,
+        "variable": 130000,
+        "contribution": 50000,
+        "breakEven": 160,
+        "operatingResult": -2000000
+      },
+      {
+        "name": "upside",
+        "price": 220000,
+        "variable": 110000,
+        "contribution": 110000,
+        "breakEven": 73,
+        "operatingResult": 5200000
+      }
+    ],
+    "nonPositiveCase": {
+      "price": 100,
+      "variable": 100,
+      "breakEven": null
+    }
+  },
+  "cash": {
+    "opening": 10000000,
+    "periods": [
+      {
+        "receipts": 20000000,
+        "payments": 35000000,
+        "closing": -5000000
+      },
+      {
+        "receipts": 25000000,
+        "payments": 12000000,
+        "closing": 8000000
+      }
+    ],
+    "minimumFundingGap": 5000000
+  },
+  "funnel": {
+    "counts": [
+      200,
+      100,
+      40,
+      10
+    ],
+    "stageRates": [
+      0.5,
+      0.4,
+      0.25
+    ],
+    "overallRate": 0.05,
+    "zeroDenominator": null
+  },
+  "sourceIds": [
+    "ch05-s10",
+    "ch05-s11",
+    "ch05-s12",
+    "ch08-s15",
+    "ch08-s18-1",
+    "ch08-s18-7",
+    "ch10-s14",
+    "ch10-s15",
+    "ch10-s17",
+    "ch10-s18",
+    "ch10-s19",
+    "ch10-s23",
+    "ch11-s19",
+    "ch14-s28",
+    "ch14-s29",
+    "ch15-s9",
+    "ch15-s23",
+    "ch16-s17",
+    "ch16-s19",
+    "ch16-s22",
+    "W-05-07",
+    "W-08-15",
+    "W-10-10",
+    "W-10-13",
+    "W-10-14",
+    "W-11-18",
+    "W-14-21",
+    "W-15-19",
+    "W-16-12"
+  ]
+}
