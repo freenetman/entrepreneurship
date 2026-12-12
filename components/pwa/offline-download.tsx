@@ -172,11 +172,10 @@ export function OfflineDownload() {
 
   return <section className="pwa-offline-download" aria-labelledby="offline-download-title" data-offline-state={state}>
     <h3 id="offline-download-title">آماده‌سازی آفلاین</h3>
-    <p>محتوای دوره را یک‌جا ذخیره کنید؛ نیازی به بازکردن صفحه‌ها نیست.</p>
     {supported === false ? <p className="pwa-notice">آماده‌سازی آفلاین در این مرورگر یا نشانی فعال نیست. نسخه‌ی اصلی سایت را با HTTPS در مرورگر به‌روز باز کنید.</p> : <>
       {ready && <p className="pwa-offline-ready" role="status">✓ همه‌ی بخش‌ها آفلاین آماده‌اند.{newer ? ' نسخه‌ی تازه‌ای برای دریافت موجود است.' : ''}</p>}
       {!ready && partial && <p className="pwa-notice">آماده‌سازی هنوز کامل نیست. برای دسترسی به همه‌ی صفحات، دریافت باقی‌مانده را ادامه دهید.</p>}
-      {current && <p className="pwa-offline-size">حدود {megabytes(current.estimatedTransferBytes)} مگابایت دانلود و {megabytes(current.totalBytes)} مگابایت فضای دستگاه.</p>}
+      {current && <p className="pwa-offline-size">دانلود: حدود {megabytes(current.estimatedTransferBytes)} مگابایت | فضای دستگاه: {megabytes(current.totalBytes)} مگابایت</p>}
       {busy === 'downloading' && <div className="pwa-offline-progress">
         <progress value={progress?.completedBytes ?? 0} max={progress?.totalBytes ?? 1} aria-label="آماده‌سازی برای آفلاین" />
         <p role="status">{progress ? percent.toLocaleString('fa-IR') + '٪ آماده شد' : 'در حال بررسی…'}</p>
@@ -195,7 +194,11 @@ export function OfflineDownload() {
       {!online && !ready && <p>برای دریافت محتوا ابتدا به اینترنت وصل شوید.</p>}
       {error && <p className="pwa-notice" role="alert">{error}</p>}
       {notice && <p className="pwa-notice" role="status">{notice}</p>}
-      <p className="pwa-offline-scope">پیوندهای بیرونی و فایل‌های دانلودی ذخیره نمی‌شوند. پاک‌کردن داده‌های سایت، محتوای آفلاین را حذف می‌کند.</p>
+      <details className="pwa-offline-details">
+        <summary>جزئیات و محدودیت‌های آفلاین</summary>
+        <p>محتوای دوره را یک‌جا ذخیره کنید؛ نیازی به بازکردن صفحه‌ها نیست. نصب برنامه به‌تنهایی محتوا را دانلود نمی‌کند.</p>
+        <p className="pwa-offline-scope">پیوندهای بیرونی و فایل‌های دانلودی ذخیره نمی‌شوند. پاک‌کردن داده‌های سایت، محتوای آفلاین را حذف می‌کند.</p>
+      </details>
     </>}
   </section>;
 }
