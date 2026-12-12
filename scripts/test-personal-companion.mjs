@@ -179,10 +179,10 @@ const advancedReadme = advanced.get('hamrah-karafarini/README.md');
 assert.match(advancedReadme, /۶۱ فایل/);
 assert.doesNotMatch(advancedReadme, /همه‌ی ۴۳ فایل|^# همراه شخصی کارآفرینی/m);
 assert.deepEqual(JSON.parse(advanced.get('hamrah-karafarini/templates/venture-state.json')).decisions, []);
-for (let i=1;i<=12;i++) assert.match(evaluation,new RegExp('\\\\| V'+String(i).padStart(2,'0')+' \\\\|'));
+for (let i=1;i<=12;i++) assert.ok(evaluation.includes('| V'+String(i).padStart(2,'0')+' |'), 'Missing venture scenario '+i);
 const calculator = advanced.get('hamrah-karafarini/scripts/feasibility.py');
 function calc(input, failure=false) {
-  const run=spawnSync('python3',['-c',calculator],{input:JSON.stringify({period_unit:'month',currency:'TOMAN',...input}),encoding:'utf8',timeout:5000});
+  const run=spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),['-c',calculator],{input:JSON.stringify({period_unit:'month',currency:'TOMAN',...input}),encoding:'utf8',timeout:5000});
   assert.ifError(run.error);
   if (failure) { assert.equal(run.status,2); assert.ok(JSON.parse(run.stderr).error); return; }
   assert.equal(run.status,0,run.stderr);
