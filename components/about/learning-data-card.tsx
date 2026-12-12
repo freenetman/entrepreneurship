@@ -48,7 +48,7 @@ export function LearningDataCard() {
   return (
     <section id="data-management" aria-labelledby="data-management-title" className="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-5">
       <h2 id="data-management-title" className="text-base leading-7 font-bold text-foreground">مدیریت داده‌ها</h2>
-      <p className="mt-2 leading-8 text-muted-foreground">پیشرفت و پاسخ‌ها در همین مرورگر ذخیره می‌شوند؛ برای انتقال یا نگهداری آن‌ها نسخه‌ی پشتیبان بگیرید.</p>
+      <p className="mt-2 leading-8 text-muted-foreground">پیشرفت و پاسخ‌ها در همین مرورگر ذخیره می‌شوند. برای انتقال، نسخه‌ی پشتیبان بگیرید.</p>
       <details className="mt-2 text-sm leading-7 text-muted-foreground">
         <summary className="cursor-pointer">راهنمای نسخه‌ی پشتیبان</summary>
         <p>فایل JSON را بدون تغییر در مرورگر مقصد وارد کنید. داده‌ها به‌طور خودکار با همراه شخصی یا سرویس هوش مصنوعی همگام نمی‌شوند.</p>

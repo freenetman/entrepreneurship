@@ -15,9 +15,9 @@
 .hamrah-choice { min-width: 0; display: flex; flex-direction: column; gap: .55rem; padding: clamp(1rem, 2.3vw, 1.4rem); background: var(--card); border: 1px solid var(--border); border-radius: .9rem; }
 .hamrah-choice-personal { border-block-start: 3px solid var(--primary); }
 .hamrah-choice-advanced { border-block-start: 3px solid var(--primary); background: color-mix(in srgb, var(--card) 95%, var(--primary)); }
-.hamrah-choice .hamrah-kicker { align-self: flex-start; letter-spacing: .035em; }
+.hamrah-choice .hamrah-kicker { align-self: flex-start; font-size: .9rem; }
 .hamrah-choice h3 { font-size: 1.1rem; font-weight: 800; line-height: 1.8; }
-.hamrah-choice > p { min-height: 5.6em; color: var(--muted-foreground); line-height: 1.9; }
+.hamrah-choice > p { color: var(--muted-foreground); line-height: 1.85; }
 .hamrah-download { min-height: 46px; display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--primary); border-radius: .6rem; background: var(--primary); color: var(--primary-foreground); padding: .65rem .8rem; font-weight: 700; text-align: center; }
 .hamrah-download:hover { opacity: .9; }
 .hamrah-download-outline { background: transparent; color: var(--primary); }
@@ -30,10 +30,30 @@
 .hamrah-disclosure > summary:focus-visible, .hamrah-download:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: .3rem; }
 .hamrah-disclosure > p, .hamrah-disclosure > ol { color: var(--muted-foreground); font-size: .85rem; line-height: 1.9; padding-block: .2rem .65rem; overflow-wrap: anywhere; }
 .hamrah-disclosure > ol { list-style: decimal; padding-inline-start: 1.3rem; }
-.hamrah-help { margin-top: 1rem; }
+.hamrah-help { margin-top: .8rem; }
+.hamrah-help-content { display: grid; gap: .9rem; padding-block: .25rem .6rem; font-size: .875rem; line-height: 1.9; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.hamrah-help-content h3 { margin-bottom: .25rem; color: var(--foreground); font-weight: 700; }
+.hamrah-help-content ol { list-style: decimal; padding-inline-start: 1.3rem; }
+.hamrah-help-content > .hamrah-secondary-link { justify-self: start; }
 .hamrah-secondary-link { min-height: 44px; display: inline-flex; align-items: center; color: var(--primary); text-decoration: underline; text-underline-offset: .25em; font-weight: 650; font-size: .85rem; }
-.hamrah-section > .pwa-install-card { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: .9rem; background: var(--card); }
-.hamrah-data > section { padding: clamp(1rem, 3vw, 1.5rem); }
+.hamrah-utility-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; padding-block: 1.25rem; border-block: 1px solid var(--border); }
+.hamrah-offline, .hamrah-data { min-width: 0; }
+.hamrah-offline { scroll-margin-top: 6rem; }
+.hamrah-page .pwa-install-card, .hamrah-data > section { padding: clamp(.85rem, 2vw, 1.15rem); border-radius: .9rem; }
+.hamrah-page .pwa-install-card > p { margin-top: .35rem; font-size: .875rem; line-height: 1.8; }
+.hamrah-page .pwa-card-actions { gap: .45rem; margin-top: .65rem; }
+.hamrah-page .pwa-card-actions button, .hamrah-data button { min-height: 44px; height: auto; max-width: 100%; white-space: normal; line-height: 1.7; }
+.hamrah-page .pwa-offline-download { margin-top: .85rem; padding-top: .75rem; }
+.hamrah-page .pwa-offline-download p { margin-top: .35rem; font-size: .875rem; line-height: 1.8; }
+.hamrah-page .pwa-offline-download .pwa-offline-size, .hamrah-page .pwa-offline-download .pwa-offline-scope { font-size: .8rem; }
+.hamrah-page .pwa-offline-details { margin-top: .35rem; color: var(--muted-foreground); }
+.hamrah-page .pwa-offline-details summary, .hamrah-data details summary { min-height: 44px; cursor: pointer; color: var(--primary); font-size: .85rem; font-weight: 650; padding-block: .6rem; }
+.hamrah-page .pwa-offline-details summary:focus-visible, .hamrah-data details summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.hamrah-page .pwa-offline-progress { margin-top: .65rem; }
+.hamrah-data #data-management > p { margin-top: .35rem; font-size: .875rem; line-height: 1.85; }
+.hamrah-data #data-management > details { margin-top: .35rem; }
+.hamrah-data #data-management > div { margin-top: .6rem; }
+@media (max-width: 959px) { .hamrah-utility-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
 .hamrah-online-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border: 1px dashed var(--border); border-radius: .9rem; background: var(--secondary); padding: clamp(1rem, 3vw, 1.5rem); }
 .hamrah-soon { flex-shrink: 0; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .8rem; font-size: .8rem; font-weight: 700; }
 @media (max-width: 849px) { .hamrah-choice-grid { grid-template-columns: 1fr; } .hamrah-choice > p { min-height: 0; } }
@@ -41,7 +61,9 @@
   .hamrah-page { width: calc(100% - 2rem); }
   .hamrah-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .65rem; }
   .hamrah-index a { font-size: .81rem; }
-  .hamrah-section { padding-block: 1.25rem; }
-  .hamrah-online-card { align-items: flex-start; flex-direction: column; }
+  .hamrah-section { padding-block: 1rem; }
+  .hamrah-utility-grid { padding-block: 1rem; }
+  .hamrah-choice { gap: .45rem; padding: .9rem; }
+  .hamrah-online-card { align-items: flex-start; flex-wrap: wrap; gap: .5rem; padding: .9rem; }
 }
 @media print { .hamrah-index, .hamrah-download { display: none; } .hamrah-page { width: 100%; } }
