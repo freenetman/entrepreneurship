@@ -1,8 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LearningDataCard } from '@/components/about/learning-data-card';
-import { PwaInstallCard } from '@/components/pwa/install-card';
 import { DiscoveryIcon, MemorialBanner } from '@/components/site';
 import { ContentUsage } from '@/components/content-usage';
 import { CONTACT_EMAIL } from '@/lib/site-identity';
@@ -11,7 +9,7 @@ import './about.css';
 export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "درباره‌ی دوره",
-  description: "آشنایی با مجموعه‌ی مستقل و رایگان کارآفرینی، روش تدوین و منابع، شرایط استفاده و بازنشر، شیوه‌ی مطالعه و تمرین، نصب برنامه و مدیریت داده‌های یادگیری.",
+  description: "آشنایی با مجموعه‌ی مستقل و رایگان کارآفرینی، روش تدوین و منابع، شرایط استفاده و بازنشر، شیوه‌ی مطالعه و تمرین و راهنمای دسترسی به ابزارهای همراه.",
 });
 
 const learningSteps = [
@@ -75,7 +73,7 @@ export default function AboutPage() {
         <a href="#about-steps">روش استفاده</a>
         <a href="#about-editorial">تدوین و منابع</a>
         <a href="#about-usage">استفاده و بازنشر</a>
-        <a href="#app-and-data" className="about-guide-link">نصب و مدیریت داده‌ها</a>
+        <Link href="/hamrah" className="about-guide-link">ابزارهای همراه</Link>
       </nav>
 
       <section id="about-audience" className="about-section about-split" aria-labelledby="about-audience-title">
@@ -149,15 +147,14 @@ export default function AboutPage() {
         <ContentUsage />
       </section>
 
-      <section id="app-and-data" className="about-section about-app" aria-labelledby="about-app-title">
+      <section className="about-section about-app" aria-labelledby="about-app-title">
         <div className="about-section-heading">
-          <h2 id="about-app-title">دوره را همراه داشته باشید</h2>
-          <p>قابل نصب به‌صورت اپلیکیشن وب (PWA) و قابل استفاده حتی بدون اینترنت.</p>
+          <h2 id="about-app-title">ابزارهای همراه</h2>
+          <p>نصب و استفاده‌ی آفلاین، مدیریت داده‌ها و دریافت همراه شخصی در یک بخش مستقل در دسترس‌اند.</p>
         </div>
-        <div className="about-utilities">
-          <PwaInstallCard />
-          <LearningDataCard />
-        </div>
+        <Link href="/hamrah" className="about-text-link">رفتن به بخش همراه ←</Link>
+        <span id="app-and-data" className="about-legacy-anchor" aria-hidden="true" />
+        <span id="data-management" className="about-legacy-anchor" aria-hidden="true" />
       </section>
 
       <section className="about-contact" aria-labelledby="about-contact-title">
