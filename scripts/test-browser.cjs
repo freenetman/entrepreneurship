@@ -245,7 +245,7 @@ async function stopTestOrigin(base, serverPid) {
  console.log('PASS paginated exercises and exact glossary search destinations');
  await testWorkbookExperience(page, base, path.join(process.cwd(), 'test-results/reading-experience'));
  // A restored backup supersedes a newer browser-only reading location.
- await page.goto(base+'/about#data-management');
+ await page.goto(base+'/hamrah#data-management');
  const readingDownloadEvent=page.waitForEvent('download');
  await page.getByRole('button',{name:'دریافت نسخه‌ی پشتیبان',exact:true}).click();
  const readingDownload=await readingDownloadEvent;
