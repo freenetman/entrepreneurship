@@ -145,13 +145,21 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.locator('a[href="/downloads/hamrah-personal.zip"]').count(), 1);
     assert.equal(await page.locator('a[href="/downloads/hamrah-advanced.zip"]').count(), 1);
     assert.equal(await page.locator('.hamrah-choice').count(), 3);
+    assert.deepEqual(await page.locator('.hamrah-choice .hamrah-kicker').allTextContents(), ['همراه خودآموز', 'همراه شخصی', 'همراه پیشرفته']);
+    assert.equal(await page.locator('.hamrah-choice .hamrah-kicker[dir="ltr"]').count(), 0);
     assert.equal(await page.locator('#hamrah-advanced-title').innerText(), 'اگه خفنید و به اشتراک پولی هم دسترسی دارید!');
     assert.doesNotMatch(await page.locator('#personal').innerText(), /واقعاً خیلی خفنید/);
-    const subscriptionHelp = page.locator('.hamrah-help details').filter({ has: page.getByText('آیا اشتراک پولی یا ابزار خاص لازم است؟', { exact: true }) });
-    await subscriptionHelp.locator('summary').click();
+    const companionHelp = page.locator('details.hamrah-help');
+    const subscriptionHelp = companionHelp.locator('#hamrah-subscription-help');
+    assert.equal(await companionHelp.evaluate(el => el.open), false);
+    assert.equal(await subscriptionHelp.isVisible(), false);
+    await companionHelp.locator('summary').click();
+    await subscriptionHelp.waitFor({state:'visible'});
     assert.match(await subscriptionHelp.innerText(), /اشتراک پولی شرط استفاده از آن‌ها نیست/);
     assert.match(await subscriptionHelp.innerText(), /تفاوت در ابزارهاست، نه توانمندی شما/);
-    await subscriptionHelp.locator('summary').click();
+    assert.match(await subscriptionHelp.innerText(), /همراه پیشرفته با حساب رایگان هم قابل استفاده است/);
+    assert.doesNotMatch(await subscriptionHelp.innerText(), /\bAdvanced\b/);
+    await companionHelp.locator('summary').click();
     assert.equal(await page.locator('.hamrah-disclosure[open]').count(), 0);
     const advancedDetails = page.locator('.hamrah-choice-advanced details');
     await advancedDetails.locator('summary').focus();
@@ -160,13 +168,41 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     await page.keyboard.press('Enter');
     assert.equal(await advancedDetails.evaluate(el=>el.open), false);
     assert.match(await page.locator('#online').innerText(), /به‌زودی/);
-    for (const { width, theme } of [{width:320,theme:'light'},{width:390,theme:'dark'},{width:1440,theme:'light'},{width:1440,theme:'dark'}]) {
+    for (const { width, theme } of [{width:320,theme:'light'},{width:320,theme:'dark'},{width:390,theme:'dark'},{width:768,theme:'light'},{width:1440,theme:'light'},{width:1440,theme:'dark'}]) {
       await page.setViewportSize({width,height:900});
       await page.evaluate(async theme=>{document.documentElement.setAttribute('data-theme',theme);await document.fonts.ready;},theme);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), 'Hamrah overflow at '+width+'px');
       assert.equal(await page.locator('.hamrah-disclosure[open]').count(),0);
+      assert.equal(await page.locator('.hamrah-utility-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width >= 960 ? 2 : 1);
+      assert.ok(await page.locator('#data-management').getByRole('button', {name:'دریافت نسخه‌ی پشتیبان', exact:true}).isVisible());
+      assert.ok(await page.locator('#offline .pwa-card-actions button').first().isVisible());
       if (screenshotDir) await page.screenshot({path:path.join(screenshotDir,'hamrah-'+width+'-'+theme+'.png'),fullPage:true});
     }
+    await page.setViewportSize({width:390,height:900});
+    const generalAction = page.locator('.hamrah-choice').first().getByRole('link', {name:'نصب و استفاده‌ی آفلاین', exact:true});
+    assert.equal(await generalAction.getAttribute('href'), '#offline');
+    await generalAction.click();
+    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/hamrah' && url.hash === '#offline');
+    const offlineDetails = page.locator('#offline details.pwa-offline-details');
+    await offlineDetails.waitFor({state:'visible'});
+    assert.equal(await offlineDetails.evaluate(el => el.open), false);
+    assert.equal(await offlineDetails.locator('.pwa-offline-scope').isVisible(), false);
+    await offlineDetails.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await offlineDetails.evaluate(el => el.open), true);
+    await offlineDetails.locator('.pwa-offline-scope').waitFor({state:'visible'});
+    await page.setViewportSize({width:320,height:900});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), 'Expanded offline details overflow at 320px');
+    await offlineDetails.locator('summary').click();
+    assert.equal(await offlineDetails.evaluate(el => el.open), false);
+    await page.setViewportSize({width:390,height:900});
+    const startLearning = page.locator('#offline').getByRole('link', {name:'شروع یادگیری (با یا بدون نصب)', exact:true});
+    await startLearning.waitFor({state:'visible'});
+    assert.equal(await startLearning.getAttribute('href'), '/#learning-path');
+    await startLearning.click();
+    await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
+    await page.locator('#learning-path').waitFor({state:'visible'});
+    console.log('PASS mobile General option guides learners to offline setup and then lessons without requiring installation');
     await page.goto(base + '/about');
 
     // Review the real About layout alongside the existing memorial screenshots.

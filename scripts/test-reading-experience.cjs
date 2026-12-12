@@ -246,7 +246,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     });
     // Other regression fixtures, especially saved worksheet answers, remain intact.
     await readingProgress(true);
-    await page.getByRole('link', { name: 'برو به فصل ۱', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'شروع فصل ۱', exact: true }).waitFor();
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
     assert.equal(await page.locator('.site-navigation').count(), 1, 'Desktop and mobile must share one navigation list');
     assert.equal(await page.locator('.site-navigation a').count(), navigationDestinations.length, 'Navigation must include the companion section');
@@ -254,8 +254,11 @@ async function testReadingExperience(page, base, screenshotDir) {
     assert.equal(await page.locator('main a[href="/workbook/W-01-01"]').count(), 0);
     assert.equal(await page.locator('.atlas-learning-tools').count(), 0, 'The duplicate course navigation block must be removed');
     assert.equal(await page.locator('main a[href="/course"]').count(), 0, 'Home must not link to the removed course landing');
-    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 1, 'The hero must offer only the start action');
-    assert.equal(await page.getByRole('link', { name: 'برو به فصل ۱', exact: true }).getAttribute('href'), '/course/chapter-01');
+    assert.equal(await page.locator('.atlas-hero .discovery-actions a').count(), 2, 'The hero must offer exactly two learning entry points');
+    assert.equal(await page.locator('.atlas-hero').getByRole('link', { name: 'شروع فصل ۱', exact: true }).getAttribute('href'), '/course/chapter-01');
+    const companionAction = page.locator('.atlas-hero').getByRole('link', { name: 'همراه!', exact: true });
+    assert.equal(await companionAction.getAttribute('href'), '/hamrah');
+    assert.match(await companionAction.getAttribute('class'), /discovery-button-secondary/);
     assert.equal(await page.locator('.atlas-hero a[href="/my-learning"]').count(), 0, 'The hero must not duplicate the progress navigation');
     assert.match(await page.locator('.atlas-hero .discovery-intro').innerText(), /همراه با مثال و تمرین\. بدون نیاز به ثبت‌نام\.$/);
     assert.equal(await page.locator('.atlas-access-note').count(), 0);
@@ -286,7 +289,7 @@ async function testReadingExperience(page, base, screenshotDir) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await page.getByRole('link', { name: 'برو به فصل ۱', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'شروع فصل ۱', exact: true }).waitFor();
     assert.ok(await page.locator('.atlas-hero-art').isVisible(), 'Mobile hero must retain its decorative landscape');
     assert.match(await page.locator('.atlas-hero').evaluate(element => getComputedStyle(element, '::after').backgroundImage), /linear-gradient/, 'Mobile hero needs a readability gradient above its landscape');
     assert.equal(await page.locator('.discovery-workshop').count(), 0);
@@ -294,6 +297,12 @@ async function testReadingExperience(page, base, screenshotDir) {
     await assertHomeTimeline(page, 'Mobile home');
     await assertTimelineLayout(page, 'Mobile home');
     await snapshot('home-mobile');
+    const mobileCompanionAction = page.locator('.atlas-hero').getByRole('link', { name: 'همراه!', exact: true });
+    await mobileCompanionAction.click();
+    await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/hamrah');
+    await page.getByRole('heading', { name: 'همراه!', exact: true }).waitFor();
+    await page.goto(`${origin}/`);
+    await page.getByRole('link', { name: 'شروع فصل ۱', exact: true }).waitFor();
     const menu = page.getByRole('button', { name: 'باز کردن منوی اصلی', exact: true });
     const mainNav = page.getByRole('navigation', { name: 'ناوبری اصلی', exact: true });
     await menu.focus();
