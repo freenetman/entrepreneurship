@@ -9,6 +9,7 @@ export const publicLearningResources = [
   { path: '/downloads/workbook.pdf', title: 'دانلود دفتر تمرین', description: 'نسخه‌ی PDF تمرین‌ها و پروژه‌ها.' },
   { path: '/hamrah', title: 'همراه', description: 'راهنمای نصب PWA، آماده‌سازی آفلاین، مدیریت داده‌ها و دریافت بسته‌ی همراه شخصی.' },
   { path: '/downloads/hamrah-personal.zip', title: 'همراه شخصی قابل دانلود', description: 'بسته‌ی مهارت آموزشی و مشاوره‌ای همراه متن عمومی ۱۶ فصل و تمرین‌ها.' },
+  { path: '/downloads/hamrah-advanced.zip', title: 'همراه پیشرفته قابل دانلود', description: 'همان دانش دوره با گردش‌کار پژوهش و تحلیل پیشرفته و قالب‌های اجرایی؛ متناسب با امکانات دستیار.' },
   { path: '/about', title: 'درباره‌ی دوره', description: 'مخاطبان، شیوه‌ی تدوین، شرایط استفاده و تماس.' },
   { path: '/contact', title: 'تماس با ما', description: CONTACT_EMAIL },
   { path: '/terms', title: 'شرایط استفاده و بازنشر', description: 'شرایط استفاده از محتوای دوره.' },

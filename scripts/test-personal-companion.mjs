@@ -3,10 +3,10 @@ import { readFileSync, statSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import path from 'node:path';
 
-const archivePath = path.join(process.cwd(), 'public/downloads/hamrah-personal.zip');
+function readArchive(filename, rootDir) {
+const archivePath = path.join(process.cwd(), 'public/downloads', filename);
 const bytes = readFileSync(archivePath);
 assert.ok(statSync(archivePath).size > 20000, 'Companion ZIP cannot be empty');
-const manifest = JSON.parse(readFileSync('content/manifest.json', 'utf8'));
 const entries = new Map();
 let cursor = 0;
 while (cursor + 4 <= bytes.length && bytes.readUInt32LE(cursor) === 0x04034b50) {
@@ -16,16 +16,24 @@ while (cursor + 4 <= bytes.length && bytes.readUInt32LE(cursor) === 0x04034b50) 
   const nameLength = bytes.readUInt16LE(cursor + 26);
   const extraLength = bytes.readUInt16LE(cursor + 28);
   const filename = bytes.subarray(cursor + 30, cursor + 30 + nameLength).toString('utf8');
-  assert.match(filename, /^hamrah-karafarini\/[A-Za-z0-9._/-]+$/, 'Archive path must be safe and portable');
-  assert.ok(!entries.has(filename), 'Duplicate path in ZIP');
+  assert.ok(filename.startsWith(rootDir), 'Wrong skill root');
+  assert.match(filename, /^[A-Za-z0-9._/-]+$/, 'Archive path must be safe and portable');
+  assert.ok(!filename.split('/').includes('..'), 'Unsafe parent path');
+  const key = 'hamrah-karafarini/' + filename.slice(rootDir.length);
+  assert.ok(!entries.has(key), 'Duplicate path in ZIP');
   const start = cursor + 30 + nameLength + extraLength;
   const compressed = bytes.subarray(start, start + zipped);
   const contents = method === 8 ? inflateRawSync(compressed) : compressed;
   assert.equal(contents.length, uncompressed, 'ZIP entry must round-trip');
-  entries.set(filename, contents.toString('utf8'));
+  entries.set(key, contents.toString('utf8'));
   cursor = start + zipped;
 }
 assert.equal(bytes.readUInt32LE(cursor), 0x02014b50, 'ZIP must contain central directory');
+return entries;
+}
+const manifest = JSON.parse(readFileSync('content/manifest.json', 'utf8'));
+const entries = readArchive('hamrah-personal.zip', 'hamrah-karafarini/');
+const advanced = readArchive('hamrah-advanced.zip', 'hamrah-karafarini-advanced/');
 const required = ['SKILL.md', 'README.md', 'LICENSE-CONTENT.md', 'references/catalog.md',
   'references/glossary.md', 'references/references.md',
   'templates/business-profile.md', 'templates/session-log.md', 'references/knowledge-map.md',
@@ -73,7 +81,7 @@ assert.match(readme, /گفت‌وگوی عادی، با یا بدون پروژه
 assert.match(readme, /فقط فایل `SKILL\.md` را به گفت‌وگو اضافه کنید/);
 assert.match(readme, /حداکثر سه فایل برای یک مسئله‌ی مشخص/);
 assert.match(readme, /فقط دستورالعمل در دسترس است/);
-assert.match(readme, /نسخه‌ی جداگانه‌ای برای حساب رایگان یا پولی وجود ندارد/);
+assert.match(readme, /هر دو بسته‌ی Personal و Advanced از یک محتوای کامل دوره ساخته شده‌اند/);
 for (const filename of readme.match(/references\/(?:chapters|worksheets)\/chapter-\d{2}\.md/g) ?? []) {
   assert.ok(entries.has('hamrah-karafarini/' + filename), 'Missing onboarding example file ' + filename);
 }
@@ -94,11 +102,39 @@ assert.match(skill, /عمق مشاوره: عمومی یا پیشرفته/);
 assert.match(skill, /مسیر عمومی کامل و پیش‌فرض است/);
 assert.match(skill, /در نبود ابزار، جدول قابل کپی/);
 assert.match(readme, /استفاده پیشرفته از همین همراه/);
-assert.match(site, /حالت پیشرفته/);
+assert.match(site, /دریافت همراه پیشرفته/);
+assert.match(site, /href="\/downloads\/hamrah-advanced\.zip"/);
+assert.match(site, /<details className="hamrah-disclosure">/);
+assert.equal(advanced.size, 48);
+for (const [key, value] of entries) {
+  assert.ok(advanced.has(key), 'Advanced must retain '+key);
+  if (!key.endsWith('/SKILL.md') && !key.endsWith('/README.md')) assert.equal(advanced.get(key), value, 'Shared knowledge changed '+key);
+}
+const advancedSkill = advanced.get('hamrah-karafarini/SKILL.md');
+const advancedMeta = advancedSkill.match(/^---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n/);
+assert.ok(advancedMeta);
+assert.equal(advancedMeta[1], 'hamrah-karafarini-advanced');
+assert.ok([...advancedMeta[2]].length <= 200);
+assert.match(advancedSkill, /نمایه‌ی همراه پیشرفته/);
+assert.match(advancedSkill, /اگر ابزار لازم وجود ندارد یا اجرا شکست خورد/);
+assert.match(advanced.get('hamrah-karafarini/README.md'), /شروع با نمایه Advanced/);
+for (const name of ['references/advanced-workflows.md','templates/evidence-register.csv','templates/financial-scenarios.csv','templates/experiment-tracker.csv','templates/decision-brief.md']) {
+  const key = 'hamrah-karafarini/'+name;
+  assert.ok(advanced.get(key)?.trim(), 'Missing advanced-only resource '+name);
+  assert.ok(!entries.has(key));
+}
+assert.match(advanced.get('hamrah-karafarini/references/advanced-workflows.md'), /CSV خام خودبه‌خود یک مدل محاسباتی نیست/);
+const financeRows = advanced.get('hamrah-karafarini/templates/financial-scenarios.csv').trim().split('\n').map(row=>row.split(','));
+assert.equal(financeRows.length,4);
+assert.ok(financeRows.every(row=>row.length===16));
+assert.deepEqual(financeRows.slice(1).map(row=>row[0]),['base','downside','upside']);
+assert.ok(financeRows.slice(1).every(row=>row.slice(1).every(cell=>cell==='')));
+console.log('PASS advanced archive: 48 entries, identical shared knowledge, distinct profile and four executable-workflow templates');
 for (const prefix of ['A','P','X']) {
   const count = prefix === 'A' ? 16 : 8;
   for (let i=1;i<=count;i++) assert.match(evaluation, new RegExp('\\| '+prefix+String(i).padStart(2,'0')+' \\|'));
 }
+for (let i=1;i<=4;i++) assert.match(evaluation, new RegExp('\\| Z0'+i+' \\|'));
 const fixtures = JSON.parse(readFileSync('companion/evaluation/reference-fixtures.json', 'utf8'));
 const f = fixtures.financial;
 const breakEven = (fixed, contribution) => contribution > 0 ? Math.ceil(fixed/contribution) : null;

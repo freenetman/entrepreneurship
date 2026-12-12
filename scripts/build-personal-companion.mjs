@@ -135,7 +135,6 @@ for (const name of ['references/knowledge-map.md','references/consulting-playboo
   }
 }
 
-const rootDir = 'hamrah-karafarini/';
 const fixedDate = new Date('2026-01-01T00:00:00Z');
 function crc32(buf) {
   let crc = ~0;
@@ -149,9 +148,10 @@ function u16(n) { const b=Buffer.alloc(2); b.writeUInt16LE(n); return b; }
 function u32(n) { const b=Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b; }
 const time = (fixedDate.getUTCHours() << 11) | (fixedDate.getUTCMinutes() << 5) | (fixedDate.getUTCSeconds() >> 1);
 const date = ((fixedDate.getUTCFullYear() - 1980) << 9) | ((fixedDate.getUTCMonth() + 1) << 5) | fixedDate.getUTCDate();
+function writeArchive(profileFiles, rootDir, filename) {
 const local = [], central = [];
 let offset = 0;
-for (const [path, text] of [...files.entries()].sort(([a],[b]) => a.localeCompare(b, 'en'))) {
+for (const [path, text] of [...profileFiles.entries()].sort(([a],[b]) => a.localeCompare(b, 'en'))) {
   const name = Buffer.from(rootDir + path, 'utf8');
   const data = Buffer.from(text, 'utf8');
   const zipped = deflateRawSync(data, { level: 9 });
@@ -163,10 +163,27 @@ for (const [path, text] of [...files.entries()].sort(([a],[b]) => a.localeCompar
     u32(crc),u32(zipped.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset),name]));
   offset += localHeader.length + name.length + zipped.length;
 }
-assert(files.size < 65535, 'Too many ZIP entries');
+assert(profileFiles.size < 65535, 'Too many ZIP entries');
 const centralBytes = Buffer.concat(central);
-const end = Buffer.concat([u32(0x06054b50),u16(0),u16(0),u16(files.size),u16(files.size),u32(centralBytes.length),u32(offset),u16(0)]);
+const end = Buffer.concat([u32(0x06054b50),u16(0),u16(0),u16(profileFiles.size),u16(profileFiles.size),u32(centralBytes.length),u32(offset),u16(0)]);
 const output = Buffer.concat([...local,centralBytes,end]);
 mkdirSync(join(root,'public/downloads'), { recursive: true });
-writeFileSync(join(root,'public/downloads/hamrah-personal.zip'),output);
-console.log('PASS personal companion ZIP: ' + files.size + ' entries, ' + output.length + ' bytes, content ' + manifest.contentVersion);
+writeFileSync(join(root,'public/downloads',filename),output);
+console.log('PASS ' + filename + ': ' + profileFiles.size + ' entries, ' + output.length + ' bytes, content ' + manifest.contentVersion);
+}
+
+writeArchive(files, 'hamrah-karafarini/', 'hamrah-personal.zip');
+const advanced = new Map(files);
+const advancedSkill = files.get('SKILL.md').replace(/^name: hamrah-karafarini$/m, 'name: hamrah-karafarini-advanced')
+  .replace(/^description: .*$/m, 'description: همراه پیشرفته فارسی کارآفرینی؛ از دانش دوره و گردش‌کار پژوهش بازار، تحلیل مالی و داده و تصمیم‌سازی برای ساخت خروجی اجرایی استفاده کن.');
+advanced.set('SKILL.md', advancedSkill + '\n' + content('companion/advanced/profile.md'));
+advanced.set('README.md', content('companion/advanced/README.md') + '\n' + files.get('README.md'));
+for (const name of ['references/advanced-workflows.md', 'templates/evidence-register.csv',
+  'templates/financial-scenarios.csv', 'templates/experiment-tracker.csv', 'templates/decision-brief.md']) {
+  assert(!advanced.has(name), 'Duplicate advanced entry: ' + name);
+  const value = content('companion/advanced/' + name);
+  advanced.set(name, value.endsWith('\n') ? value : value + '\n');
+}
+assert.equal(files.size, 43);
+assert.equal(advanced.size, 48);
+writeArchive(advanced, 'hamrah-karafarini-advanced/', 'hamrah-advanced.zip');
