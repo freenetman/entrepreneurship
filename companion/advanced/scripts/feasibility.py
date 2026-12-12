@@ -3,6 +3,7 @@
 import json
 import sys
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
+from datetime import date, datetime
 
 
 def num(v, key, low=None, high=None, integer=False):
@@ -38,17 +39,21 @@ def ceil(n):
 
 def unit(d):
     p, v, f = (num(d[k], k, 0) for k in ('price','variable_cost','fixed_cost'))
-    q = num(d['volume'], 'volume', 0, integer=True)
+    q = num(d['volume'], 'volume', 0, integer=True) if 'volume' in d else None
     m = p-v
     be = ceil(f/m) if m > 0 else None
     target = num(d.get('target_profit', 0), 'target_profit', 0)
     cap = num(d['capacity'], 'capacity', 0, integer=True) if 'capacity' in d else None
-    return dict(revenue=p*q, unit_contribution=m, contribution_rate=m/p if p else None,
-                operating_result=m*q-f, break_even_units=be,
-                target_units=ceil((f+target)/m) if m > 0 else None,
-                volume_minus_break_even=q-be if be is not None else None,
-                volume_exceeds_capacity=q>cap if cap is not None else None,
-                break_even_exceeds_capacity=be>cap if cap is not None and be is not None else None)
+    target_units = ceil((f+target)/m) if m > 0 else None
+    return dict(revenue=p*q if q is not None else None,
+                unit_contribution=m, contribution_rate=m/p if p else None,
+                operating_result=m*q-f if q is not None else None, break_even_units=be,
+                target_units=target_units,
+                volume_minus_break_even=q-be if q is not None and be is not None else None,
+                volume_exceeds_capacity=q>cap if q is not None and cap is not None else None,
+                break_even_exceeds_capacity=be>cap if cap is not None and be is not None else None,
+                target_exceeds_capacity=target_units>cap if cap is not None and target_units is not None else None,
+                max_operating_result_within_capacity=max(0, m)*cap-f if cap is not None else None)
 
 
 def cash(d):
@@ -170,6 +175,124 @@ def calculate(d):
         return dict(kind=kind,period_unit=period,currency=currency,results=functions[kind](d))
 
 
+
+STATE_GROUPS = ('goals', 'facts', 'assumptions', 'unknowns', 'decisions',
+                'experiments', 'risks', 'actions', 'conflicts', 'change_log')
+
+
+def timestamp(value, key):
+    if not isinstance(value, str):
+        raise ValueError(f'{key}: ISO date or datetime required')
+    try:
+        if 'T' in value:
+            datetime.fromisoformat(value.replace('Z', '+00:00'))
+        else:
+            date.fromisoformat(value)
+    except ValueError:
+        raise ValueError(f'{key}: ISO date or datetime required') from None
+
+
+def ref_ids(record, key, minimum=0):
+    ids = record[key]
+    if (not isinstance(ids, list) or len(ids) < minimum or
+            any(not isinstance(x, str) or not x.strip() for x in ids) or
+            len(ids) != len(set(ids))):
+        raise ValueError(f'{key}: distinct record IDs required')
+    return ids
+
+
+def index_state(d):
+    if not isinstance(d, dict) or type(d.get('schema_version')) is not int or d['schema_version'] != 2:
+        raise ValueError('schema_version 2 required; preserve and explicitly normalize older files')
+    revision = d.get('revision')
+    if type(revision) is not int or revision < 0:
+        raise ValueError('revision: nonnegative integer required')
+    if d.get('business_id') is not None or revision:
+        label(d, 'business_id')
+    if d.get('updated_at') is not None or revision:
+        timestamp(d.get('updated_at'), 'updated_at')
+    if d.get('next_review') is not None:
+        timestamp(d['next_review'], 'next_review')
+    if not isinstance(d.get('context'), dict):
+        raise ValueError('context: object required')
+    indexed = {}
+    for group in STATE_GROUPS:
+        for record in rows(d, group, 0, 10000):
+            if not isinstance(record, dict):
+                raise ValueError(f'{group}: record object required')
+            key = label(record, 'id')
+            if key != record['id'] or key in indexed:
+                raise ValueError(f'{group}: duplicate or noncanonical ID {key}')
+            label(record, 'statement')
+            indexed[key] = (group, record)
+    if revision and not d['change_log']:
+        raise ValueError('nonzero revision requires a change log')
+    if indexed and not d.get('business_id'):
+        raise ValueError('populated state requires business_id')
+    for group, record in indexed.values():
+        if group == 'facts':
+            label(record, 'source')
+            timestamp(record['observed_at'], 'observed_at')
+        elif group == 'decisions':
+            label(record, 'rationale')
+            if record['status'] not in ('proposed', 'active', 'superseded', 'rejected'):
+                raise ValueError('invalid decision status')
+            for field, expected in (('evidence_ids', 'facts'), ('assumption_ids', 'assumptions')):
+                for key in ref_ids(record, field):
+                    if key not in indexed or indexed[key][0] != expected:
+                        raise ValueError(f'{field}: missing or wrong-type reference {key}')
+        elif group in ('conflicts', 'change_log'):
+            for key in ref_ids(record, 'record_ids', 2 if group == 'conflicts' else 0):
+                if key not in indexed or indexed[key][0] == 'change_log' or key == record['id']:
+                    raise ValueError(f'{group}: invalid record reference {key}')
+            if group == 'conflicts':
+                if record['status'] not in ('open', 'resolved'):
+                    raise ValueError('invalid conflict status')
+                if record['status'] == 'resolved':
+                    label(record, 'resolution')
+            else:
+                timestamp(record['changed_at'], 'changed_at')
+    return indexed
+
+
+def validate_state(d):
+    indexed = index_state(d)
+    return dict(valid=True, revision=d['revision'], record_count=len(indexed),
+                open_conflict_ids=[r['id'] for r in d['conflicts'] if r['status'] == 'open'])
+
+
+def validate_transition(d):
+    if not isinstance(d, dict):
+        raise ValueError('transition: object required')
+    old, new = d['previous'], d['current']
+    before, after = index_state(old), index_state(new)
+    if not old.get('business_id') or old['business_id'] != new.get('business_id'):
+        raise ValueError('transition requires the same nonempty business_id')
+    if new['revision'] != old['revision'] + 1:
+        raise ValueError('transition must increment revision by one')
+    if not set(before).issubset(after):
+        raise ValueError('prior record IDs cannot be removed')
+    changed = set()
+    for key, (group, record) in before.items():
+        new_group, new_record = after[key]
+        if group != new_group:
+            raise ValueError(f'record group cannot change: {key}')
+        if group == 'change_log' and record != new_record:
+            raise ValueError(f'prior change log cannot be modified: {key}')
+        if group == 'facts' and record != new_record:
+            raise ValueError(f'prior fact cannot be overwritten; add a new fact: {key}')
+        if group == 'decisions' and record['statement'] != new_record['statement']:
+            raise ValueError(f'prior decision statement cannot be overwritten; add a new decision: {key}')
+        if group != 'change_log' and record != new_record:
+            changed.add(key)
+    changed.update(key for key in set(after)-set(before) if after[key][0] != 'change_log')
+    new_logs = [r for r in new['change_log'] if r['id'] not in before]
+    if not new_logs or not changed.issubset({key for r in new_logs for key in r['record_ids']}):
+        raise ValueError('new change log must cover all added or changed records')
+    return dict(valid=True, revision=new['revision'], changed_record_ids=sorted(changed),
+                open_conflict_ids=[r['id'] for r in new['conflicts'] if r['status'] == 'open'])
+
+
 def encode(v):
     if isinstance(v,Decimal):
         return format(v,'f')
@@ -179,7 +302,16 @@ def encode(v):
 if __name__ == '__main__':
     try:
         data = json.load(sys.stdin,parse_float=Decimal)
-        print(json.dumps(calculate(data),default=encode,ensure_ascii=False,allow_nan=False))
+        args = sys.argv[1:]
+        if args == ['--validate-state']:
+            result = validate_state(data)
+        elif args == ['--validate-transition']:
+            result = validate_transition(data)
+        elif not args:
+            result = calculate(data)
+        else:
+            raise ValueError('unknown arguments')
+        print(json.dumps(result,default=encode,ensure_ascii=False,allow_nan=False))
     except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
         print(json.dumps({'error':str(exc)},ensure_ascii=False),file=sys.stderr)
         sys.exit(2)

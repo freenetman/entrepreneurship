@@ -179,7 +179,7 @@ const advancedReadme = advanced.get('hamrah-karafarini/README.md');
 assert.match(advancedReadme, /۶۱ فایل/);
 assert.doesNotMatch(advancedReadme, /همه‌ی ۴۳ فایل|^# همراه شخصی کارآفرینی/m);
 assert.deepEqual(JSON.parse(advanced.get('hamrah-karafarini/templates/venture-state.json')).decisions, []);
-for (let i=1;i<=12;i++) assert.ok(evaluation.includes('| V'+String(i).padStart(2,'0')+' |'), 'Missing venture scenario '+i);
+for (let i=1;i<=15;i++) assert.ok(evaluation.includes('| V'+String(i).padStart(2,'0')+' |'), 'Missing venture scenario '+i);
 const calculator = advanced.get('hamrah-karafarini/scripts/feasibility.py');
 function calc(input, failure=false) {
   const run=spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),['-c',calculator],{input:JSON.stringify({period_unit:'month',currency:'TOMAN',...input}),encoding:'utf8',timeout:5000});
@@ -207,4 +207,65 @@ assert.equal(calc({kind:'customer_economics',acquisition_spend:200,new_customers
 assert.equal(calc({kind:'funnel',counts:[200,100,40,10]}).overall_rate,'0.05');
 assert.equal(calc({kind:'funnel',counts:[0,0]}).overall_rate,null);
 calc({kind:'funnel',counts:[2,3]},true); calc({kind:'market',reachable_customers:10,conversion_rate:2,purchases_per_customer:1,price:1,capacity_units:10},true);
-console.log('PASS venture toolkit: 12 scenarios, 8 calculator modes and error checks (not model behavior)');
+// Regression: no invented sales volume; target and break-even capacity are distinct.
+const noVolume=calc({kind:'unit',price:200000,variable_cost:120000,fixed_cost:8000000,capacity:120,target_profit:4000000});
+assert.equal(noVolume.break_even_units,100);
+assert.equal(noVolume.target_units,150);
+assert.equal(noVolume.revenue,null);
+assert.equal(noVolume.operating_result,null);
+assert.equal(noVolume.volume_minus_break_even,null);
+assert.equal(noVolume.volume_exceeds_capacity,null);
+assert.equal(noVolume.break_even_exceeds_capacity,false);
+assert.equal(noVolume.target_exceeds_capacity,true);
+assert.equal(Number(noVolume.max_operating_result_within_capacity),1600000);
+assert.equal(calc({kind:'unit',price:200000,variable_cost:120000,fixed_cost:8000000,capacity:150,target_profit:4000000}).target_exceeds_capacity,false);
+assert.equal(calc({kind:'unit',price:100,variable_cost:100,fixed_cost:50,capacity:0}).target_exceeds_capacity,null);
+assert.equal(Number(calc({kind:'unit',price:10,variable_cost:20,fixed_cost:50,capacity:10}).max_operating_result_within_capacity),-50);
+calc({kind:'unit',price:100,variable_cost:50,fixed_cost:100,volume:null},true);
+
+function stateCheck(flag,input,failure=false) {
+  const run=spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),['-c',calculator,flag],{input:JSON.stringify(input),encoding:'utf8',timeout:5000});
+  assert.ifError(run.error);
+  if (failure) { assert.equal(run.status,2); assert.ok(JSON.parse(run.stderr).error); return; }
+  assert.equal(run.status,0,run.stderr);
+  return JSON.parse(run.stdout);
+}
+const clone = value => JSON.parse(JSON.stringify(value));
+const emptyState=JSON.parse(advanced.get('hamrah-karafarini/templates/venture-state.json'));
+assert.equal(emptyState.schema_version,2);
+assert.equal(stateCheck('--validate-state',emptyState).record_count,0);
+const previous={...clone(emptyState),business_id:'sample',updated_at:'2026-12-12',
+  facts:[{id:'f1',statement:'Two observed orders',source:'sample log',observed_at:'2026-12-12'}],
+  assumptions:[{id:'a1',statement:'More demand may exist'}],
+  decisions:[{id:'d1',statement:'Run a small pilot',status:'active',rationale:'Limited evidence',evidence_ids:['f1'],assumption_ids:['a1']}]};
+assert.equal(stateCheck('--validate-state',previous).record_count,3);
+const current=clone(previous);
+current.revision=1;
+current.updated_at='2026-12-13';
+current.facts.push({id:'f2',statement:'One order reported by second source',source:'second sample log',observed_at:'2026-12-13'});
+current.conflicts.push({id:'c1',statement:'Order counts differ',record_ids:['f1','f2'],status:'open'});
+current.change_log.push({id:'l1',statement:'Record second source and open discrepancy',changed_at:'2026-12-13',record_ids:['f2','c1']});
+assert.deepEqual(stateCheck('--validate-state',current).open_conflict_ids,['c1']);
+assert.deepEqual(stateCheck('--validate-transition',{previous,current}).changed_record_ids,['c1','f2']);
+const invalid = change => { const copy=clone(current);change(copy);return copy; };
+stateCheck('--validate-state',invalid(x=>x.schema_version=1),true);
+stateCheck('--validate-state',invalid(x=>x.facts[1].id='a1'),true);
+stateCheck('--validate-state',invalid(x=>x.facts[1].observed_at='not-a-date'),true);
+stateCheck('--validate-state',invalid(x=>x.decisions[0].evidence_ids=['a1']),true);
+stateCheck('--validate-state',invalid(x=>x.conflicts[0].record_ids=['f1','missing']),true);
+stateCheck('--validate-state',invalid(x=>x.conflicts[0].status='resolved'),true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>x.business_id='other')},true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>x.revision=2)},true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>x.change_log[0].record_ids=['f2'])},true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>x.facts[0].statement='Changed prior evidence')},true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>x.decisions[0].statement='Overwrite prior decision')},true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>x.assumptions.push({id:'a2',statement:'Unlogged assumption'}))},true);
+stateCheck('--validate-transition',{previous,current:invalid(x=>{x.assumptions=[];x.decisions[0].assumption_ids=[];})},true);
+const next=clone(current);
+next.revision=2;
+next.conflicts[0].status='resolved';next.conflicts[0].resolution='Sample logs reconciled';
+next.change_log.push({id:'l2',statement:'Document reconciliation',changed_at:'2026-12-13',record_ids:['c1']});
+assert.deepEqual(stateCheck('--validate-transition',{previous:current,current:next}).open_conflict_ids,[]);
+next.change_log[0].statement='Rewritten history';
+stateCheck('--validate-transition',{previous:current,current:next},true);
+console.log('PASS venture toolkit: 15 scenarios, 8 calculator modes, state and transition regression checks (not model behavior)');
