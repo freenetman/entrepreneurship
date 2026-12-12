@@ -177,13 +177,26 @@ const advanced = new Map(files);
 const advancedSkill = files.get('SKILL.md').replace(/^name: hamrah-karafarini$/m, 'name: hamrah-karafarini-advanced')
   .replace(/^description: .*$/m, 'description: همراه پیشرفته فارسی کارآفرینی؛ از دانش دوره و گردش‌کار پژوهش بازار، تحلیل مالی و داده و تصمیم‌سازی برای ساخت خروجی اجرایی استفاده کن.');
 advanced.set('SKILL.md', advancedSkill + '\n' + content('companion/advanced/profile.md'));
-advanced.set('README.md', content('companion/advanced/README.md') + '\n' + files.get('README.md'));
+advanced.set('README.md', content('companion/advanced/README.md') + '\n' + files.get('README.md').replace(/^# همراه شخصی کارآفرینی \| راهنمای شروع$/m, '## راهنمای مشترک استفاده از همراه').replace('همه‌ی ۴۳ فایل', 'همه‌ی فایل‌ها'));
 for (const name of ['references/advanced-workflows.md', 'templates/evidence-register.csv',
-  'templates/financial-scenarios.csv', 'templates/experiment-tracker.csv', 'templates/decision-brief.md']) {
+  'templates/financial-scenarios.csv', 'templates/experiment-tracker.csv', 'templates/decision-brief.md',
+  "references/venture-workflows.md",
+  "references/calculator-guide.md",
+  "scripts/feasibility.py",
+  "templates/feasibility-brief.md",
+  "templates/cash-flow.csv",
+  "templates/customer-interviews.csv",
+  "templates/operating-dashboard.csv",
+  "templates/risk-register.csv",
+  "templates/execution-plan.csv",
+  "templates/venture-state.json",
+  "templates/investor-brief.md",
+  "templates/legal-readiness.md",
+  "templates/sop.md"]) {
   assert(!advanced.has(name), 'Duplicate advanced entry: ' + name);
   const value = content('companion/advanced/' + name);
   advanced.set(name, value.endsWith('\n') ? value : value + '\n');
 }
 assert.equal(files.size, 43);
-assert.equal(advanced.size, 48);
+assert.equal(advanced.size, 61);
 writeArchive(advanced, 'hamrah-karafarini-advanced/', 'hamrah-advanced.zip');

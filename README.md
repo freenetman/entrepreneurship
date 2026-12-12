@@ -165,3 +165,7 @@ node scripts/check-production-deployment.mjs
 **قبل از فعال‌سازی در GA4:** از Admin → Data Streams → Web → Enhanced measurement، Enhanced Measurement را خاموش کنید؛ page view و کلیک دانلود PDF دستی ارسال می‌شوند و فعال‌بودن History Changes باعث شمارش دوباره می‌شود. Google signals و امکانات تبلیغاتی را نیز غیرفعال نگه دارید. تگ فقط پس از موافقت مخاطب بارگذاری می‌شود. مسیر جستجو، پیشرفت، یادبود و آفلاین از page view دستی کنار گذاشته شده‌اند؛ هیچ متن تمرین، یادداشت، پارامتر جستجو یا شناسه کاربری ارسال نمی‌شود. گزارش‌ها صرفاً بازدید آموزشی کاربران موافق و آنلاین را منعکس می‌کنند؛ نصب تنها هنگام دریافت رویداد واقعی appinstalled و دانلود به معنای کلیک است، نه تکمیل انتقال فایل.
 
 برای کنترل: قبل از رضایت و بعد از رد یا لغو، هیچ درخواست Analytics نباید ارسال شود؛ پس از پذیرش، Tag Assistant و Realtime را برای دامنه اصلی بررسی کنید. تغییر فصل باید یک page_view داشته باشد. dev و localhost حتی با ENV پر نباید تگ را بارگذاری کنند. استفاده‌ی آفلاین نباید به Analytics وابسته باشد.
+
+### Advanced companion calculator checks
+
+`npm run test:content` also tests the optional Advanced calculator from the generated ZIP with Python 3 (standard library only). Set `PYTHON` to your Python executable if needed. Python is required for this development check, not for building the ZIP, using the site, or using the companion without code execution.

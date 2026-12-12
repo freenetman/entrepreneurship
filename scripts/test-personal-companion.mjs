@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 function readArchive(filename, rootDir) {
 const archivePath = path.join(process.cwd(), 'public/downloads', filename);
@@ -107,7 +108,7 @@ assert.match(readme, /استفاده پیشرفته از همین همراه/);
 assert.match(site, /دریافت همراه پیشرفته/);
 assert.match(site, /href="\/downloads\/hamrah-advanced\.zip"/);
 assert.match(site, /<details className="hamrah-disclosure">/);
-assert.equal(advanced.size, 48);
+assert.equal(advanced.size, 61);
 for (const [key, value] of entries) {
   assert.ok(advanced.has(key), 'Advanced must retain '+key);
   if (!key.endsWith('/SKILL.md') && !key.endsWith('/README.md')) assert.equal(advanced.get(key), value, 'Shared knowledge changed '+key);
@@ -131,7 +132,7 @@ assert.equal(financeRows.length,4);
 assert.ok(financeRows.every(row=>row.length===16));
 assert.deepEqual(financeRows.slice(1).map(row=>row[0]),['base','downside','upside']);
 assert.ok(financeRows.slice(1).every(row=>row.slice(1).every(cell=>cell==='')));
-console.log('PASS advanced archive: 48 entries, identical shared knowledge, distinct profile and four executable-workflow templates');
+console.log('PASS advanced archive: 61 entries, identical shared knowledge and distinct venture toolkit');
 for (const prefix of ['A','P','X']) {
   const count = prefix === 'A' ? 16 : 8;
   for (let i=1;i<=count;i++) assert.match(evaluation, new RegExp('\\| '+prefix+String(i).padStart(2,'0')+' \\|'));
@@ -167,3 +168,43 @@ for (const id of fixtures.sourceIds) {
 }
 console.log('PASS reference fixtures: finance, cash, funnel, and '+fixtures.sourceIds.length+' source IDs (not model behavior)');
 console.log('PASS portable personal companion ZIP: ' + entries.size + ' verified files, 16 chapters, 280 worksheets');
+
+const venturePaths = ["references/venture-workflows.md","references/calculator-guide.md","scripts/feasibility.py","templates/feasibility-brief.md","templates/cash-flow.csv","templates/customer-interviews.csv","templates/operating-dashboard.csv","templates/risk-register.csv","templates/execution-plan.csv","templates/venture-state.json","templates/investor-brief.md","templates/legal-readiness.md","templates/sop.md"];
+for (const name of venturePaths) {
+  const key = 'hamrah-karafarini/'+name;
+  assert.ok(advanced.get(key)?.trim(), 'Missing venture resource '+name);
+  assert.ok(!entries.has(key), 'Personal must not contain '+name);
+}
+const advancedReadme = advanced.get('hamrah-karafarini/README.md');
+assert.match(advancedReadme, /۶۱ فایل/);
+assert.doesNotMatch(advancedReadme, /همه‌ی ۴۳ فایل|^# همراه شخصی کارآفرینی/m);
+assert.deepEqual(JSON.parse(advanced.get('hamrah-karafarini/templates/venture-state.json')).decisions, []);
+for (let i=1;i<=12;i++) assert.ok(evaluation.includes('| V'+String(i).padStart(2,'0')+' |'), 'Missing venture scenario '+i);
+const calculator = advanced.get('hamrah-karafarini/scripts/feasibility.py');
+function calc(input, failure=false) {
+  const run=spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),['-c',calculator],{input:JSON.stringify({period_unit:'month',currency:'TOMAN',...input}),encoding:'utf8',timeout:5000});
+  assert.ifError(run.error);
+  if (failure) { assert.equal(run.status,2); assert.ok(JSON.parse(run.stderr).error); return; }
+  assert.equal(run.status,0,run.stderr);
+  return JSON.parse(run.stdout).results;
+}
+const unit=calc({kind:'unit',price:200000,variable_cost:120000,fixed_cost:8000000,volume:120,capacity:90});
+assert.equal(unit.break_even_units,100); assert.equal(Number(unit.operating_result),1600000); assert.equal(unit.break_even_exceeds_capacity,true);
+assert.equal(calc({kind:'unit',price:100,variable_cost:100,fixed_cost:50,volume:2}).break_even_units,null);
+const cashCalc=calc({kind:'cash',opening:10,periods:[{period:'1',receipts:20,payments:35},{period:'2',receipts:25,payments:12}]});
+assert.equal(Number(cashCalc.funding_gap_to_zero),5); assert.equal(Number(cashCalc.closing),8); assert.equal(cashCalc.first_below_reserve,'1');
+const marketCalc=calc({kind:'market',reachable_customers:100,conversion_rate:0.2,purchases_per_customer:2,price:100000,capacity_units:30});
+assert.equal(Number(marketCalc.expected_demand_units),40); assert.equal(Number(marketCalc.capacity_adjusted_revenue),3000000);
+const capacityCalc=calc({kind:'capacity',demand_units:15,resources:[{resource:'a',available_time:120,time_per_unit:6},{resource:'b',available_time:90,time_per_unit:9}]});
+assert.equal(capacityCalc.capacity_units,10); assert.deepEqual(capacityCalc.bottlenecks,['b']); assert.equal(Number(capacityCalc.unserved_units),5);
+const investmentCalc=calc({kind:'investment',initial_investment:100,discount_rate:0.1,net_cash_flows:[60,60]});
+assert.ok(Math.abs(Number(investmentCalc.npv)-4.13223140495868)<1e-9); assert.equal(investmentCalc.first_nonnegative_end_period,2);
+const wc=calc({kind:'working_capital',inventory:20,receivables:30,payables:15,days_inventory:20,days_receivable:30,days_payable:10});
+assert.equal(Number(wc.operating_working_capital),35); assert.equal(Number(wc.cash_conversion_cycle_days),40);
+const customer=calc({kind:'customer_economics',acquisition_spend:2000000,new_customers:10,contribution_per_customer:100000,expected_lifetime_periods:6});
+assert.equal(Number(customer.cac),200000); assert.equal(Number(customer.simple_contribution_ltv),600000); assert.equal(Number(customer.ltv_to_cac),3); assert.equal(Number(customer.simple_cac_payback_periods),2);
+assert.equal(calc({kind:'customer_economics',acquisition_spend:200,new_customers:0,contribution_per_customer:10}).cac,null);
+assert.equal(calc({kind:'funnel',counts:[200,100,40,10]}).overall_rate,'0.05');
+assert.equal(calc({kind:'funnel',counts:[0,0]}).overall_rate,null);
+calc({kind:'funnel',counts:[2,3]},true); calc({kind:'market',reachable_customers:10,conversion_rate:2,purchases_per_customer:1,price:1,capacity_units:10},true);
+console.log('PASS venture toolkit: 12 scenarios, 8 calculator modes and error checks (not model behavior)');
