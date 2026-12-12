@@ -8,7 +8,7 @@ import './hamrah.css';
 export const metadata: Metadata = pageMetadata({
   path: '/hamrah',
   title: 'همراه! | ابزارهای یادگیری و مشاوره‌ی کارآفرینی',
-  description: 'مسیر عمومی دوره، همراه شخصی و همراه پیشرفته کارآفرینی برای دستیار هوش مصنوعی دلخواه، نصب آفلاین و مدیریت داده‌ها.',
+  description: 'همراه خودآموز، همراه شخصی و همراه پیشرفته کارآفرینی برای دستیار هوش مصنوعی دلخواه، نصب آفلاین و مدیریت داده‌ها.',
 });
 
 export default function HamrahPage() {
@@ -33,7 +33,7 @@ export default function HamrahPage() {
         </div>
         <div className="hamrah-choice-grid">
           <article className="hamrah-choice" aria-labelledby="hamrah-general-title">
-            <span className="hamrah-kicker" dir="ltr">General</span>
+            <span className="hamrah-kicker">همراه خودآموز</span>
             <h3 id="hamrah-general-title">به سبک خودتان</h3>
             <p>درس‌ها، تمرین‌ها و مسیر یادگیری در همین سایت، آنلاین یا آفلاین؛ بدون نیاز به دستیار هوش مصنوعی.</p>
             <a href="#offline" className="hamrah-download hamrah-download-outline">نصب و استفاده‌ی آفلاین</a>
@@ -44,7 +44,7 @@ export default function HamrahPage() {
             </details>
           </article>
           <article className="hamrah-choice hamrah-choice-personal" aria-labelledby="hamrah-custom-title">
-            <span className="hamrah-kicker" dir="ltr">Personal</span>
+            <span className="hamrah-kicker">همراه شخصی</span>
             <h3 id="hamrah-custom-title">اگه خفنید!</h3>
             <p>همراه شخصی کارآفرینی را به ChatGPT، Claude یا دستیار دلخواهتان ببرید.</p>
             <a className="hamrah-download" href="/downloads/hamrah-personal.zip" download="hamrah-personal.zip">دریافت همراه شخصی</a>
@@ -55,7 +55,7 @@ export default function HamrahPage() {
             </details>
           </article>
           <article className="hamrah-choice hamrah-choice-advanced" aria-labelledby="hamrah-advanced-title">
-            <span className="hamrah-kicker" dir="ltr">Advanced</span>
+            <span className="hamrah-kicker">همراه پیشرفته</span>
             <h3 id="hamrah-advanced-title">اگه خفنید و به اشتراک پولی هم دسترسی دارید!</h3>
             <p>تحقیق بازار، تحلیل داده و مدل مالی، تصمیم‌سازی و برنامه‌های اجرایی با دستیار خودتان.</p>
             <a className="hamrah-download" href="/downloads/hamrah-advanced.zip" download="hamrah-advanced.zip">دریافت همراه پیشرفته</a>
@@ -78,7 +78,7 @@ export default function HamrahPage() {
           </details>
           <details className="hamrah-disclosure">
             <summary>آیا اشتراک پولی یا ابزار خاص لازم است؟</summary>
-            <p>هر دو بسته رایگان‌اند و اشتراک پولی شرط استفاده از آن‌ها نیست. اشتراک پولی ممکن است امکانات بیشتری برای پژوهش و تحلیل فراهم کند؛ تفاوت در ابزارهاست، نه توانمندی شما. Advanced با حساب رایگان هم قابل استفاده است و در نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
+            <p>هر دو بسته رایگان‌اند و اشتراک پولی شرط استفاده از آن‌ها نیست. اشتراک پولی ممکن است امکانات بیشتری برای پژوهش و تحلیل فراهم کند؛ تفاوت در ابزارهاست، نه توانمندی شما. همراه پیشرفته با حساب رایگان هم قابل استفاده است و در نبود ابزار، خروجی متنی و جدول قابل کپی می‌دهد.</p>
           </details>
           <details className="hamrah-disclosure">
             <summary>حریم خصوصی و محدودیت‌ها</summary>
