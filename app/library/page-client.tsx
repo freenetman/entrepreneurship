@@ -13,7 +13,7 @@ type TabId = typeof tabs[number]['id'];
 function requestedTab(fragment = window.location.hash): TabId {
   let hash = fragment.slice(1);
   try { hash = decodeURIComponent(hash); } catch { /* An incomplete URL fragment is not a tab. */ }
-  if (hash === 'downloads' || hash === 'data-management') return 'downloads';
+  if (hash === 'downloads') return 'downloads';
   if (hash === 'guides' || hash.startsWith('guide-')) return 'guides';
   if (hash === 'references') return 'references';
   return 'glossary';
