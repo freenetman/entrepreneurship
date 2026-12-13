@@ -4,6 +4,8 @@ import { pageMetadata } from '@/lib/seo';
 import { PwaInstallCard } from '@/components/pwa/install-card';
 import { LearningDataCard } from '@/components/about/learning-data-card';
 import { HamrahPrompts } from '@/components/hamrah-prompts';
+import { HamrahAdvancedRequest } from '@/components/hamrah-advanced-request';
+import { advancedOffer } from '@/lib/hamrah-advanced';
 import './hamrah.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -55,17 +57,10 @@ export default function HamrahPage() {
               <p>دانش کامل ۱۶ فصل و ۲۸۰ تمرین، مشاوره، ایده‌پردازی، نقد تمرین و آزمون سناریومحور؛ بدون نیاز به ابزار اختصاصی.</p>
             </details>
           </article>
-          <article className="hamrah-choice hamrah-choice-advanced" aria-labelledby="hamrah-advanced-title">
-            <span className="hamrah-kicker">همراه پیشرفته</span>
-            <h3 id="hamrah-advanced-title">اگه خفنید و به اشتراک پولی هم دسترسی دارید!</h3>
-            <p>تحقیق بازار، تحلیل داده و مدل مالی، تصمیم‌سازی و برنامه‌های اجرایی با دستیار خودتان.</p>
-            <a className="hamrah-download" href="/downloads/hamrah-advanced.zip" download="hamrah-advanced.zip">دریافت همراه پیشرفته</a>
-            <span className="hamrah-file-label">ZIP | مناسب دستیارهای مجهز به ابزارهای پیشرفته</span>
-            <details className="hamrah-disclosure">
-              <summary>چه چیزی بیشتر دارد؟</summary>
-              <p>همه‌ی محتوای همراه شخصی، به‌علاوه‌ی آزمایشگاه مالی ۲۴ ماهه، پژوهش بازار و رقبا، مسیرهای تخصصی کسب‌وکار، تولید مستندات اجرایی، اتاق فکر و پرونده‌ی قابل انتقال. اجرای کد، پژوهش و ساخت فایل به امکانات واقعی دستیار بستگی دارد.</p>
-              <a href="/downloads/hamrah-resources/advanced/templates/financial-model.xlsx" download className="hamrah-secondary-link">دریافت مستقیم مدل مالی اکسل</a>
-            </details>
+          <article id="advanced-request" className="hamrah-choice hamrah-choice-advanced" aria-labelledby="hamrah-advanced-title">
+            <span className="hamrah-kicker">{advancedOffer.title}</span>
+            <h3 id="hamrah-advanced-title">{advancedOffer.headline}</h3>
+            <HamrahAdvancedRequest />
           </article>
         </div>
 
@@ -77,7 +72,7 @@ export default function HamrahPage() {
             <section aria-labelledby="hamrah-setup-help-title">
               <h3 id="hamrah-setup-help-title">چطور همراه را به ChatGPT یا Claude اضافه کنم؟</h3>
               <ol>
-                <li>یکی از دو بسته را دریافت کنید؛ نصب هر دو لازم نیست.</li>
+                <li>همراه شخصی را مستقیم دریافت کنید یا برای همراه پیشرفته ایمیل بفرستید؛ نصب هر دو لازم نیست.</li>
                 <li>اگر دستیار امکان نصب Skill دارد، ZIP را مطابق راهنمای آن اضافه کنید. در غیر این صورت فایل را باز کنید و با SKILL.md یا کپی متن آن در یک گفت‌وگوی عادی شروع کنید.</li>
                 <li>مسئله‌ی خود را مطرح کنید و فقط منبع مورد نیاز را اضافه کنید. راهنمای فارسی داخل هر بسته مسیر کامل را توضیح می‌دهد.</li>
               </ol>
@@ -90,7 +85,7 @@ export default function HamrahPage() {
               <h3 id="hamrah-privacy-title">حریم خصوصی و محدودیت‌ها</h3>
               <p>بسته‌ها مدل هوش مصنوعی یا سرویس آنلاین نیستند و به داده‌های ذخیره‌شده در سایت متصل نمی‌شوند. اطلاعات محرمانه را بدون بررسی حریم خصوصی دستیار وارد نکنید. تصمیم نهایی و راستی‌آزمایی واقعی بر عهده‌ی شماست.</p>
             </section>
-            <Link href="/library#downloads" className="hamrah-secondary-link">همه‌ی دانلودها در کتابخانه</Link>
+            <Link href="/library#downloads" className="hamrah-secondary-link">دانلودهای آزاد در کتابخانه</Link>
           </div>
         </details>
       </section>

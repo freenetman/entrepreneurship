@@ -1,12 +1,15 @@
+import Link from 'next/link';
+
 interface Props {
   title: string;
   description: string;
-  filename: string;
+  filename?: string;
+  actionLabel?: string;
   fileType: string;
   href: string;
 }
 
-export function DownloadCard({ title, description, filename, fileType, href }: Props) {
+export function DownloadCard({ title, description, filename, fileType, href, actionLabel }: Props) {
   return (
     <div className="library-download-card">
       <div className="library-download-document">
@@ -23,7 +26,7 @@ export function DownloadCard({ title, description, filename, fileType, href }: P
         <span className="library-download-format" dir="ltr">{fileType}</span>
       </div>
       <div className="library-download-copy"><h3>{title}</h3><p>{description}</p></div>
-      <a
+      {filename ? <a
         href={href}
         download={filename}
         aria-label={`دانلود ${title}`}
@@ -35,7 +38,7 @@ export function DownloadCard({ title, description, filename, fileType, href }: P
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
         دانلود
-      </a>
+      </a> : <Link href={href} className="library-download-action" aria-label={(actionLabel ?? 'درخواست') + ' ' + title}>{actionLabel ?? 'درخواست'}</Link>}
     </div>
   );
 }

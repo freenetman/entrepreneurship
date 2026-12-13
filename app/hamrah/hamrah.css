@@ -81,3 +81,15 @@
 .hamrah-prompt-resources a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; display: inline-flex; min-height: 44px; align-items: center; }
 @media (max-width: 360px) { .hamrah-prompt-options { grid-template-columns: 1fr; } }
 @media print { .hamrah-prompt-panel { display: none; } }
+
+/* A short invitation first; detailed contents and the email fallback are opt-in. */
+#advanced-request { scroll-margin-top: 6rem; }
+.hamrah-choice > .hamrah-request-note { font-size: .82rem; line-height: 1.8; }
+.hamrah-advanced-content { display: grid; gap: .6rem; padding-block: .2rem .7rem; font-size: .83rem; line-height: 1.9; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.hamrah-feature-list { display: grid; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.hamrah-feature-list li { display: grid; gap: .1rem; border-inline-start: 2px solid var(--border); padding-inline-start: .6rem; }
+.hamrah-feature-list strong { color: var(--foreground); font-weight: 700; }
+.hamrah-copy-email { cursor: pointer; min-height: 44px; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .7rem; color: var(--primary); font-weight: 650; background: var(--background); }
+.hamrah-copy-email:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.hamrah-email-preview { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; user-select: text; padding: .6rem; border-radius: .5rem; background: var(--background); border: 1px solid var(--border); }
+.hamrah-request-address { unicode-bidi: isolate; }

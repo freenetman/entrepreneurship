@@ -10,6 +10,9 @@ const root = process.cwd();
 const content = path => readFileSync(join(root, path), 'utf8');
 const read = path => JSON.parse(content(path));
 const manifest = read('content/manifest.json');
+const offer = read('companion/advanced/offer.json');
+assert.equal(offer.chapters, manifest.chapters.length);
+assert.equal(offer.exercises, manifest.worksheets.length);
 assert.equal(manifest.chapters.length, 16, 'Expected 16 published chapters');
 assert.equal(manifest.worksheets.length, 280, 'Expected 280 published worksheets');
 const files = new Map();
@@ -218,7 +221,11 @@ for (const name of ['references/advanced-workflows.md', 'templates/evidence-regi
 }
 assert.equal(files.size, 43);
 advanced.set('templates/financial-model.xlsx', buildFinancialWorkbook(zipBytes));
-assert.equal(advanced.size, 77);
+assert.equal(advanced.size, offer.fileCount, 'Update the public offer when the Advanced package changes');
+const advancedOnly = [...advanced.keys()].filter(name => !files.has(name)).sort();
+const advertisedResources = offer.features.flatMap(feature => feature.resources).sort();
+assert.deepEqual(advertisedResources, advancedOnly, 'Review the offer feature list whenever Advanced tools are added or removed');
+assert.ok(offer.features.every(feature => feature.title.trim() && feature.description.trim() && feature.resources.length));
 writeArchive(advanced, 'hamrah-karafarini-advanced/', 'hamrah-advanced.zip');
 
 // Only publish the allowlisted archive entries, never the source directory.

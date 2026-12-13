@@ -106,8 +106,16 @@ assert.match(skill, /عمق مشاوره: عمومی یا پیشرفته/);
 assert.match(skill, /مسیر عمومی کامل و پیش‌فرض است/);
 assert.match(skill, /در نبود ابزار، جدول قابل کپی/);
 assert.match(readme, /استفاده پیشرفته از همین همراه/);
-assert.match(site, /دریافت همراه پیشرفته/);
-assert.match(site, /href="\/downloads\/hamrah-advanced\.zip"/);
+assert.match(site, /<HamrahAdvancedRequest\s*\/>/);
+assert.doesNotMatch(site, /href="\/downloads\/hamrah-advanced\.zip"/);
+const offer = JSON.parse(readFileSync('companion/advanced/offer.json','utf8'));
+assert.equal(offer.fileCount, advanced.size);
+assert.equal(offer.chapters, manifest.chapters.length);
+assert.equal(offer.exercises, manifest.worksheets.length);
+const advertisedResources = offer.features.flatMap(feature => feature.resources).sort();
+const advancedOnly = [...advanced.keys()].filter(key => !entries.has(key)).map(key => key.slice('hamrah-karafarini/'.length)).sort();
+assert.deepEqual(advertisedResources, advancedOnly);
+assert.equal(offer.questions.length, 3);
 assert.match(site, /<details className="hamrah-disclosure">/);
 assert.equal(advanced.size, 77);
 for (const [key, value] of entries) {

@@ -1,15 +1,16 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { buildHamrahPrompt, type HamrahMode, type HamrahProvider } from '@/lib/hamrah-prompts';
+import Link from 'next/link';
+import { buildHamrahPrompt, type HamrahProvider } from '@/lib/hamrah-prompts';
+import { advancedRequestPath } from '@/lib/hamrah-advanced';
 
 export function HamrahPrompts() {
-  const [mode, setMode] = useState<HamrahMode>('personal');
   const [provider, setProvider] = useState<HamrahProvider>('chatgpt');
   const [message, setMessage] = useState('');
   const input = useRef<HTMLTextAreaElement>(null);
-  const prompt = buildHamrahPrompt(mode, provider);
-  const resource = '/downloads/hamrah-resources/' + mode;
+  const prompt = buildHamrahPrompt('personal', provider);
+  const resource = '/downloads/hamrah-resources/personal';
 
   async function copyPrompt() {
     try {
@@ -26,11 +27,8 @@ export function HamrahPrompts() {
   return <details id="prompts" className="hamrah-disclosure hamrah-prompt-panel">
     <summary>پرامپت شروع بدون نصب | ChatGPT و Claude</summary>
     <div className="hamrah-prompt-content">
-      <p>نوع همراه و دستیار را انتخاب کنید. متن را کپی کنید، گفت‌وگوی تازه باز کنید و آن را بفرستید. دستیار در صورت دسترسی می‌تواند منابع عمومی دوره را مستقیم بخواند؛ در غیر این صورت فقط فایل لازم را اضافه کنید. ارسال خودکار یا اتصال به حساب شما انجام نمی‌شود.</p>
+      <p>برای همراه شخصی، دستیار را انتخاب کنید، متن را کپی کنید و در گفت‌وگوی تازه بفرستید. دستیار در صورت دسترسی می‌تواند منابع عمومی دوره را مستقیم بخواند؛ در غیر این صورت فقط فایل لازم را اضافه کنید. ارسال خودکار یا اتصال به حساب شما انجام نمی‌شود.</p>
       <div className="hamrah-prompt-options">
-        <label>نوع همراه<select value={mode} onChange={event => { setMode(event.target.value as HamrahMode); setMessage(''); }}>
-          <option value="personal">همراه شخصی</option><option value="advanced">همراه پیشرفته</option>
-        </select></label>
         <label>دستیار<select value={provider} onChange={event => { setProvider(event.target.value as HamrahProvider); setMessage(''); }}>
           <option value="chatgpt">ChatGPT</option><option value="claude">Claude</option>
         </select></label>
@@ -45,7 +43,7 @@ export function HamrahPrompts() {
       <div className="hamrah-prompt-resources">
         <a href={resource + '/index.md'} target="_blank" rel="noopener noreferrer">فهرست فایل‌های عمومی (آنلاین)</a>
         <a href={resource + '/SKILL.md'} download>دریافت دستورالعمل همراه</a>
-        <a href="https://github.com/freenetman/entrepreneurship/tree/main/companion" target="_blank" rel="noopener noreferrer">منابع پروژه در گیت‌هاب</a>
+        <Link href={advancedRequestPath}>درخواست همراه پیشرفته و راهنمای شروع آن</Link>
       </div>
       <small>اگر ابزار دستیار محدود است، کپی متن یا بارگذاری فایل مرتبط کافی است. فایل‌های مستقیم برای دریافت به اینترنت نیاز دارند؛ متن پرامپت در صفحه‌ی آماده‌شده‌ی آفلاین نیز دیده می‌شود.</small>
     </div>
