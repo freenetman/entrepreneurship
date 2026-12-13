@@ -282,7 +282,10 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await advancedDetails.evaluate(el=>el.open), true);
     await page.keyboard.press('Enter');
     assert.equal(await advancedDetails.evaluate(el=>el.open), false);
-    assert.match(await page.locator('#online').innerText(), /به‌زودی/);
+    assert.equal(await page.locator('#online, .hamrah-online-card, .hamrah-soon').count(), 0);
+    assert.equal(await page.locator('.hamrah-index a[href="#online"]').count(), 0);
+    assert.equal(await page.getByRole('heading', { name: 'همراه آنلاین', exact: true }).count(), 0);
+    assert.deepEqual(await page.locator('.hamrah-index a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['#personal', '#offline', '#data-management']);
     for (const { width, theme } of [{width:320,theme:'light'},{width:320,theme:'dark'},{width:390,theme:'dark'},{width:768,theme:'light'},{width:1440,theme:'light'},{width:1440,theme:'dark'}]) {
       await page.setViewportSize({width,height:900});
       await page.evaluate(async theme=>{document.documentElement.setAttribute('data-theme',theme);await document.fonts.ready;},theme);
