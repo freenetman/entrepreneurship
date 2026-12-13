@@ -7,6 +7,7 @@ import { brandSocialImage } from "@/lib/brand";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { PwaInstallProvider } from "@/components/pwa/install-provider";
 import { Analytics } from "@/components/analytics";
+import { NavigationReturnPosition } from "@/components/navigation-return-position";
 import { StructuredData } from "@/components/structured-data";
 import { CONTACT_EMAIL, PROJECT_REPOSITORY } from "@/lib/site-identity";
 import { absoluteUrl, searchRobots, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             </a>
             <SiteHeader />
             <main id="main-content">{children}</main>
+            <NavigationReturnPosition />
             <SiteFooter />
             <Analytics />
           </PwaInstallProvider>
