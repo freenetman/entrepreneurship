@@ -5,6 +5,18 @@ import Link from 'next/link';
 import { buildHamrahPrompt, type HamrahProvider } from '@/lib/hamrah-prompts';
 import { advancedRequestPath } from '@/lib/hamrah-advanced';
 
+export function HamrahPromptLink() {
+  return (
+    <Link href="#prompts" className="hamrah-secondary-link" aria-controls="prompts" onClick={event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const panel = document.getElementById('prompts');
+      if (panel instanceof HTMLDetailsElement) panel.open = true;
+    }}>
+      پرامپت شروع بدون نصب | ChatGPT و Claude
+    </Link>
+  );
+}
+
 export function HamrahPrompts() {
   const [provider, setProvider] = useState<HamrahProvider>('chatgpt');
   const [message, setMessage] = useState('');
@@ -25,7 +37,7 @@ export function HamrahPrompts() {
   }
 
   return <details id="prompts" className="hamrah-disclosure hamrah-prompt-panel">
-    <summary>پرامپت شروع بدون نصب | ChatGPT و Claude</summary>
+    <summary>پرامپت شروع همراه شخصی | ChatGPT و Claude</summary>
     <div className="hamrah-prompt-content">
       <p>برای همراه شخصی، دستیار را انتخاب کنید، متن را کپی کنید و در گفت‌وگوی تازه بفرستید. دستیار در صورت دسترسی می‌تواند منابع عمومی دوره را مستقیم بخواند؛ در غیر این صورت فقط فایل لازم را اضافه کنید. ارسال خودکار یا اتصال به حساب شما انجام نمی‌شود.</p>
       <div className="hamrah-prompt-options">
