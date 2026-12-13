@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { PwaInstallCard } from '@/components/pwa/install-card';
 import { LearningDataCard } from '@/components/about/learning-data-card';
+import { HamrahPrompts } from '@/components/hamrah-prompts';
 import './hamrah.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -21,6 +22,7 @@ export default function HamrahPage() {
       </header>
       <nav className="hamrah-index" aria-label="بخش‌های همراه">
         <Link href="#personal">انتخاب همراه</Link>
+        <Link href="#prompts">پرامپت شروع</Link>
         <Link href="#offline">نصب و استفاده‌ی آفلاین</Link>
         <Link href="#data-management">مدیریت داده‌ها</Link>
         <Link href="#online">همراه آنلاین</Link>
@@ -62,10 +64,13 @@ export default function HamrahPage() {
             <span className="hamrah-file-label">ZIP | مناسب دستیارهای مجهز به ابزارهای پیشرفته</span>
             <details className="hamrah-disclosure">
               <summary>چه چیزی بیشتر دارد؟</summary>
-              <p>همه‌ی محتوای همراه شخصی، به‌علاوه‌ی جعبه‌ابزار امکان‌سنجی، مالی و نقدینگی، اعتبارسنجی مشتری، تحلیل بازار و فروش، جذب سرمایه، مدیریت ریسک و عملیات، آمادگی حقوقی و پرونده‌ی قابل انتقال کسب‌وکار. اجرای کد، پژوهش و ساخت فایل به امکانات واقعی دستیار بستگی دارد.</p>
+              <p>همه‌ی محتوای همراه شخصی، به‌علاوه‌ی آزمایشگاه مالی ۲۴ ماهه، پژوهش بازار و رقبا، مسیرهای تخصصی کسب‌وکار، تولید مستندات اجرایی، اتاق فکر و پرونده‌ی قابل انتقال. اجرای کد، پژوهش و ساخت فایل به امکانات واقعی دستیار بستگی دارد.</p>
+              <a href="/downloads/hamrah-resources/advanced/templates/financial-model.xlsx" download className="hamrah-secondary-link">دریافت مستقیم مدل مالی اکسل</a>
             </details>
           </article>
         </div>
+
+        <HamrahPrompts />
 
         <details className="hamrah-disclosure hamrah-help">
           <summary>راهنمای همراه شخصی و پیشرفته</summary>

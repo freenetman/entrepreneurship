@@ -59,7 +59,7 @@ export default function LibraryPage() {
             <DownloadCard title="کتاب جامع کارآفرینی" description="خودآموز ۱۶ فصل، همراه با مثال، پروژه و پاسخ‌های تشریحی | ۲۵۴ صفحه" filename="book.pdf" fileType="PDF" href="/downloads/book.pdf" />
             <DownloadCard title="دفتر تمرین جامع کارآفرینی" description="۲۸۰ تمرین و پروژه‌های عملی ۱۶ فصل | ۲۲۶ صفحه" filename="workbook.pdf" fileType="PDF" href="/downloads/workbook.pdf" />
             <DownloadCard title="همراه شخصی کارآفرینی" description="دانش کامل دوره و مشاوره با دستیار دلخواه؛ مناسب شروع با حساب رایگان" filename="hamrah-personal.zip" fileType="ZIP" href="/downloads/hamrah-personal.zip" />
-            <DownloadCard title="همراه پیشرفته کارآفرینی" description="همه‌ی دانش دوره، گردش‌کار پژوهش و تحلیل، مدل مالی و قالب‌های اجرایی" filename="hamrah-advanced.zip" fileType="ZIP" href="/downloads/hamrah-advanced.zip" />
+            <DownloadCard title="همراه پیشرفته کارآفرینی" description="همه‌ی دانش دوره، مدل مالی فرمول‌دار، پژوهش بازار، پرونده زنده و قالب‌های اجرایی" filename="hamrah-advanced.zip" fileType="ZIP" href="/downloads/hamrah-advanced.zip" />
           </div>
           <p className="library-download-note">حجم کتاب ۵٫۶ و دفتر تمرین ۵٫۱ مگابایت است. بسته‌های همراه شخصی و پیشرفته نیز جداگانه قابل دریافت‌اند. هیچ‌یک از این فایل‌های دانلودی به شکل خودکار در بسته‌ی آفلاین سایت قرار نمی‌گیرند.</p>
           <p className="library-download-note">استفاده و بازنشر غیرتجاری این محتوا آزاد و رایگان است؛ حقوق استفاده‌ی تجاری برای مؤلف محفوظ است. <Link href="/about#about-usage" className="text-primary underline underline-offset-4">شرایط استفاده و بازنشر</Link></p>

@@ -149,6 +149,35 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.locator('.hamrah-choice .hamrah-kicker[dir="ltr"]').count(), 0);
     assert.equal(await page.locator('#hamrah-advanced-title').innerText(), 'اگه خفنید و به اشتراک پولی هم دسترسی دارید!');
     assert.doesNotMatch(await page.locator('#personal').innerText(), /واقعاً خیلی خفنید/);
+    const prompts = page.locator('#prompts');
+    assert.equal(await prompts.evaluate(element => element.open), false);
+    await prompts.locator('summary').click();
+    const promptText = prompts.locator('textarea');
+    assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
+    await prompts.getByLabel('نوع همراه').selectOption('advanced');
+    await prompts.getByLabel('دستیار').selectOption('claude');
+    assert.match(await promptText.inputValue(), /hamrah-resources\/advanced\/SKILL\.md/);
+    assert.match(await promptText.inputValue(), /در Claude/);
+    assert.equal(await prompts.getByRole('link',{name:'باز کردن Claude (زبانه جدید)',exact:true}).getAttribute('href'), 'https://claude.ai/new');
+    await context.grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(base).origin });
+    await prompts.getByRole('button',{name:'کپی پرامپت',exact:true}).click();
+    await prompts.getByText('پرامپت کپی شد.',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await promptText.inputValue());
+    await prompts.getByLabel('دستیار').selectOption('chatgpt');
+    assert.match(await promptText.inputValue(), /در ChatGPT/);
+    for (const mode of ['personal','advanced']) {
+      const root = base + '/downloads/hamrah-resources/' + mode + '/';
+      const index = await page.request.get(root + 'index.md');
+      assert.equal(index.status(),200);
+      assert.match(await index.text(), /references\/catalog\.md/);
+      const skill = await page.request.get(root + 'SKILL.md');
+      assert.equal(skill.status(),200);
+      assert.match(await skill.text(), /name: hamrah-karafarini/);
+    }
+    const model = await page.request.get(base + '/downloads/hamrah-resources/advanced/templates/financial-model.xlsx');
+    assert.equal(model.status(),200);
+    assert.equal((await model.body()).subarray(0,2).toString(),'PK');
+    await prompts.locator('summary').click();
     const companionHelp = page.locator('details.hamrah-help');
     const subscriptionHelp = companionHelp.locator('#hamrah-subscription-help');
     assert.equal(await companionHelp.evaluate(el => el.open), false);

@@ -67,3 +67,17 @@
   .hamrah-online-card { align-items: flex-start; flex-wrap: wrap; gap: .5rem; padding: .9rem; }
 }
 @media print { .hamrah-index, .hamrah-download { display: none; } .hamrah-page { width: 100%; } }
+
+.hamrah-prompt-panel { margin-top: .8rem; scroll-margin-top: 6rem; padding-inline: .85rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); }
+.hamrah-prompt-content { display: grid; gap: .65rem; padding-block: .2rem .85rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.8; min-width: 0; overflow-wrap: anywhere; }
+.hamrah-prompt-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+.hamrah-prompt-options label { min-width: 0; display: grid; gap: .3rem; font-weight: 650; color: var(--foreground); }
+.hamrah-prompt-options select, .hamrah-prompt-content textarea { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: .5rem; background: var(--background); color: var(--foreground); padding: .5rem .65rem; }
+.hamrah-prompt-options select { min-height: 44px; }
+.hamrah-prompt-content textarea { resize: vertical; font: inherit; max-height: 22rem; }
+.hamrah-prompt-actions, .hamrah-prompt-resources { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+.hamrah-prompt-actions button { min-height: 44px; cursor: pointer; }
+.hamrah-prompt-status:empty { display: none; }
+.hamrah-prompt-resources a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; display: inline-flex; min-height: 44px; align-items: center; }
+@media (max-width: 360px) { .hamrah-prompt-options { grid-template-columns: 1fr; } }
+@media print { .hamrah-prompt-panel { display: none; } }
