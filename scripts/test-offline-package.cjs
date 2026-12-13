@@ -368,6 +368,29 @@ async function testOfflinePackage(prepared, base, screenshotDir) {
     await page.getByRole('link', { name: 'نصب و مدیریت داده‌ها', exact: true }).click();
     await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#data-management');
     await page.locator('[data-offline-state="ready"]').waitFor();
+    await page.evaluate(() => { window.__offlineHamrahToken = 'hamrah-history'; });
+    const hamrahStart = page.getByRole('link', { name: 'شروع یادگیری (با یا بدون نصب)', exact: true });
+    await hamrahStart.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const hamrahStartTop = await hamrahStart.evaluate(element => element.getBoundingClientRect().top);
+    await hamrahStart.click();
+    await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
+    await page.waitForFunction(() => {
+      const rect = document.getElementById('learning-path')?.getBoundingClientRect();
+      return rect && rect.top < innerHeight && rect.bottom > 0;
+    });
+    assert.equal(await page.evaluate(() => window.__offlineHamrahToken), 'hamrah-history', 'Hamrah must navigate to the curriculum using the packaged RSC');
+    await page.goBack();
+    await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#data-management');
+    await page.locator('[data-offline-state="ready"]').waitFor();
+    await page.waitForFunction(top => {
+      const rect = document.querySelector('#offline a[href="/#learning-path"]')?.getBoundingClientRect();
+      return rect && rect.top >= 0 && rect.bottom <= innerHeight && Math.abs(rect.top - top) <= 100;
+    }, hamrahStartTop);
+    await page.goForward();
+    await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
+    await page.goBack();
+    await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#data-management');
+    await page.locator('[data-offline-state="ready"]').waitFor();
     const backup = await downloadBackup(page);
     assert.ok(backup.includes(answer) && backup.includes(lateWorksheet.id));
     assert.ok(JSON.parse(backup).progress.some(item => item.chapterId === lateWorksheet.chapterId));

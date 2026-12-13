@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -26,7 +26,7 @@ while (cursor + 4 <= bytes.length && bytes.readUInt32LE(cursor) === 0x04034b50) 
   const compressed = bytes.subarray(start, start + zipped);
   const contents = method === 8 ? inflateRawSync(compressed) : compressed;
   assert.equal(contents.length, uncompressed, 'ZIP entry must round-trip');
-  entries.set(key, contents.toString('utf8'));
+  entries.set(key, filename.endsWith('.xlsx') ? contents : contents.toString('utf8'));
   cursor = start + zipped;
 }
 assert.equal(bytes.readUInt32LE(cursor), 0x02014b50, 'ZIP must contain central directory');
@@ -106,10 +106,18 @@ assert.match(skill, /عمق مشاوره: عمومی یا پیشرفته/);
 assert.match(skill, /مسیر عمومی کامل و پیش‌فرض است/);
 assert.match(skill, /در نبود ابزار، جدول قابل کپی/);
 assert.match(readme, /استفاده پیشرفته از همین همراه/);
-assert.match(site, /دریافت همراه پیشرفته/);
-assert.match(site, /href="\/downloads\/hamrah-advanced\.zip"/);
+assert.match(site, /<HamrahAdvancedRequest\s*\/>/);
+assert.doesNotMatch(site, /href="\/downloads\/hamrah-advanced\.zip"/);
+const offer = JSON.parse(readFileSync('companion/advanced/offer.json','utf8'));
+assert.equal(offer.fileCount, advanced.size);
+assert.equal(offer.chapters, manifest.chapters.length);
+assert.equal(offer.exercises, manifest.worksheets.length);
+const advertisedResources = offer.features.flatMap(feature => feature.resources).sort();
+const advancedOnly = [...advanced.keys()].filter(key => !entries.has(key)).map(key => key.slice('hamrah-karafarini/'.length)).sort();
+assert.deepEqual(advertisedResources, advancedOnly);
+assert.match(offer.introductionHint, /اختیاری/);
 assert.match(site, /<details className="hamrah-disclosure">/);
-assert.equal(advanced.size, 61);
+assert.equal(advanced.size, 77);
 for (const [key, value] of entries) {
   assert.ok(advanced.has(key), 'Advanced must retain '+key);
   if (!key.endsWith('/SKILL.md') && !key.endsWith('/README.md')) assert.equal(advanced.get(key), value, 'Shared knowledge changed '+key);
@@ -133,7 +141,7 @@ assert.equal(financeRows.length,4);
 assert.ok(financeRows.every(row=>row.length===16));
 assert.deepEqual(financeRows.slice(1).map(row=>row[0]),['base','downside','upside']);
 assert.ok(financeRows.slice(1).every(row=>row.slice(1).every(cell=>cell==='')));
-console.log('PASS advanced archive: 61 entries, identical shared knowledge and distinct venture toolkit');
+console.log('PASS advanced archive: 77 entries, identical shared knowledge and distinct venture toolkit');
 for (const prefix of ['A','P','X']) {
   const count = prefix === 'A' ? 16 : 8;
   for (let i=1;i<=count;i++) assert.match(evaluation, new RegExp('\\| '+prefix+String(i).padStart(2,'0')+' \\|'));
@@ -177,10 +185,10 @@ for (const name of venturePaths) {
   assert.ok(!entries.has(key), 'Personal must not contain '+name);
 }
 const advancedReadme = advanced.get('hamrah-karafarini/README.md');
-assert.match(advancedReadme, /۶۱ فایل/);
+assert.match(advancedReadme, /۷۷ فایل/);
 assert.doesNotMatch(advancedReadme, /همه‌ی ۴۳ فایل|^# همراه شخصی کارآفرینی/m);
 assert.deepEqual(JSON.parse(advanced.get('hamrah-karafarini/templates/venture-state.json')).decisions, []);
-for (let i=1;i<=15;i++) assert.ok(evaluation.includes('| V'+String(i).padStart(2,'0')+' |'), 'Missing venture scenario '+i);
+for (let i=1;i<=24;i++) assert.ok(evaluation.includes('| V'+String(i).padStart(2,'0')+' |'), 'Missing venture scenario '+i);
 const calculator = advanced.get('hamrah-karafarini/scripts/feasibility.py');
 function calc(input, failure=false) {
   const run=spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),['-c',calculator],{input:JSON.stringify({period_unit:'month',currency:'TOMAN',...input}),encoding:'utf8',timeout:5000});
@@ -269,4 +277,33 @@ next.change_log.push({id:'l2',statement:'Document reconciliation',changed_at:'20
 assert.deepEqual(stateCheck('--validate-transition',{previous:current,current:next}).open_conflict_ids,[]);
 next.change_log[0].statement='Rewritten history';
 stateCheck('--validate-transition',{previous:current,current:next},true);
-console.log('PASS venture toolkit: 15 scenarios, 8 calculator modes, state and transition regression checks (not model behavior)');
+console.log('PASS venture toolkit: 24 scenarios, 8 calculator modes, state and transition regression checks (not model behavior)');
+
+// The per-file website resources must be byte-identical to their package entries.
+for (const [mode, archive] of [['personal', entries], ['advanced', advanced]]) {
+  const root = 'public/downloads/hamrah-resources/' + mode + '/';
+  const index = readFileSync(root + 'index.md','utf8');
+  function walk(dir, prefix='') {
+    return readdirSync(dir, {withFileTypes:true}).flatMap(entry => {
+      assert.ok(!entry.isSymbolicLink(), 'Generated resources cannot contain symlinks');
+      return entry.isDirectory() ? walk(path.join(dir,entry.name),prefix+entry.name+'/') : [prefix+entry.name];
+    });
+  }
+  assert.deepEqual(walk(root).sort(), ['index.md', ...[...archive.keys()].map(k=>k.slice('hamrah-karafarini/'.length))].sort());
+  for (const [key, value] of archive) {
+    const name = key.slice('hamrah-karafarini/'.length);
+    assert.deepEqual(readFileSync(root + name), Buffer.isBuffer(value) ? value : Buffer.from(value,'utf8'), 'Public resource mismatch ' + name);
+    assert.ok(index.includes('https://iran-karafarin.com/downloads/hamrah-resources/' + mode + '/' + name));
+  }
+}
+for (const name of ["references/financial-lab.md","references/market-research-protocol.md","references/sector-playbooks.md","references/document-studio.md","references/advisory-board.md","references/workspace-runbook.md","references/worked-case.md","templates/competitor-matrix.csv","templates/market-brief.md","templates/business-plan.md","templates/commercial-proposal.md","templates/sales-plan.md","templates/role-scorecard.md","templates/management-review.md","templates/session-handoff.md"]) {
+  assert.ok(advanced.get('hamrah-karafarini/'+name)?.trim(), 'Missing workshop resource '+name);
+  assert.ok(!entries.has('hamrah-karafarini/'+name));
+}
+const workbook = advanced.get('hamrah-karafarini/templates/financial-model.xlsx');
+assert.ok(Buffer.isBuffer(workbook) && workbook.subarray(0,2).toString() === 'PK');
+const wbCheck = spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['scripts/test-financial-workbook.py'], {input: workbook, timeout: 5000, encoding:'utf8'});
+assert.ifError(wbCheck.error);
+assert.equal(wbCheck.status,0,wbCheck.stderr);
+console.log(wbCheck.stdout.trim());
+console.log('PASS public resource parity and 60 designed scenarios (not model behavior)');

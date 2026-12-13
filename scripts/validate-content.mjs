@@ -54,7 +54,7 @@ const approvedDownloads = new Map([
   ['workbook.pdf', { bytes: 5074282, sha256: '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c' }],
 ]);
 const downloads = existsSync('public/downloads') ? readdirSync('public/downloads') : [];
-assert.deepEqual(downloads.sort(), [...approvedDownloads.keys(), 'hamrah-personal.zip', 'hamrah-advanced.zip'].sort(), 'Only approved PDFs and the generated personal companion archive may be public downloads.');
+assert.deepEqual(downloads.sort(), [...approvedDownloads.keys(), 'hamrah-personal.zip', 'hamrah-advanced.zip', 'hamrah-resources'].sort(), 'Only approved PDFs, generated companion archives and their allowlisted per-file resources may be public downloads.');
 for (const [file, expected] of approvedDownloads) {
   const bytes = readFileSync(`public/downloads/${file}`);
   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-', `Invalid PDF: ${file}`);

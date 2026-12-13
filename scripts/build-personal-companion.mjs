@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 /** Build portable ZIP from published course JSON. No private sources or user answers. */
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { buildFinancialWorkbook } from './build-financial-workbook.mjs';
+import { join, dirname } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 
 const root = process.cwd();
 const content = path => readFileSync(join(root, path), 'utf8');
 const read = path => JSON.parse(content(path));
 const manifest = read('content/manifest.json');
+const offer = read('companion/advanced/offer.json');
+assert.equal(offer.chapters, manifest.chapters.length);
+assert.equal(offer.exercises, manifest.worksheets.length);
 assert.equal(manifest.chapters.length, 16, 'Expected 16 published chapters');
 assert.equal(manifest.worksheets.length, 280, 'Expected 280 published worksheets');
 const files = new Map();
@@ -148,12 +152,12 @@ function u16(n) { const b=Buffer.alloc(2); b.writeUInt16LE(n); return b; }
 function u32(n) { const b=Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b; }
 const time = (fixedDate.getUTCHours() << 11) | (fixedDate.getUTCMinutes() << 5) | (fixedDate.getUTCSeconds() >> 1);
 const date = ((fixedDate.getUTCFullYear() - 1980) << 9) | ((fixedDate.getUTCMonth() + 1) << 5) | fixedDate.getUTCDate();
-function writeArchive(profileFiles, rootDir, filename) {
+function zipBytes(profileFiles, rootDir = '') {
 const local = [], central = [];
 let offset = 0;
 for (const [path, text] of [...profileFiles.entries()].sort(([a],[b]) => a.localeCompare(b, 'en'))) {
   const name = Buffer.from(rootDir + path, 'utf8');
-  const data = Buffer.from(text, 'utf8');
+  const data = Buffer.isBuffer(text) ? text : Buffer.from(text, 'utf8');
   const zipped = deflateRawSync(data, { level: 9 });
   const crc = crc32(data);
   const localHeader = Buffer.concat([u32(0x04034b50),u16(20),u16(0x0800),u16(8),u16(time),u16(date),
@@ -166,7 +170,10 @@ for (const [path, text] of [...profileFiles.entries()].sort(([a],[b]) => a.local
 assert(profileFiles.size < 65535, 'Too many ZIP entries');
 const centralBytes = Buffer.concat(central);
 const end = Buffer.concat([u32(0x06054b50),u16(0),u16(0),u16(profileFiles.size),u16(profileFiles.size),u32(centralBytes.length),u32(offset),u16(0)]);
-const output = Buffer.concat([...local,centralBytes,end]);
+return Buffer.concat([...local,centralBytes,end]);
+}
+function writeArchive(profileFiles, rootDir, filename) {
+const output = zipBytes(profileFiles, rootDir);
 mkdirSync(join(root,'public/downloads'), { recursive: true });
 writeFileSync(join(root,'public/downloads',filename),output);
 console.log('PASS ' + filename + ': ' + profileFiles.size + ' entries, ' + output.length + ' bytes, content ' + manifest.contentVersion);
@@ -192,11 +199,50 @@ for (const name of ['references/advanced-workflows.md', 'templates/evidence-regi
   "templates/venture-state.json",
   "templates/investor-brief.md",
   "templates/legal-readiness.md",
-  "templates/sop.md"]) {
+  "templates/sop.md",
+  "references/financial-lab.md",
+  "references/market-research-protocol.md",
+  "references/sector-playbooks.md",
+  "references/document-studio.md",
+  "references/advisory-board.md",
+  "references/workspace-runbook.md",
+  "references/worked-case.md",
+  "templates/competitor-matrix.csv",
+  "templates/market-brief.md",
+  "templates/business-plan.md",
+  "templates/commercial-proposal.md",
+  "templates/sales-plan.md",
+  "templates/role-scorecard.md",
+  "templates/management-review.md",
+  "templates/session-handoff.md"]) {
   assert(!advanced.has(name), 'Duplicate advanced entry: ' + name);
   const value = content('companion/advanced/' + name);
   advanced.set(name, value.endsWith('\n') ? value : value + '\n');
 }
 assert.equal(files.size, 43);
-assert.equal(advanced.size, 61);
+advanced.set('templates/financial-model.xlsx', buildFinancialWorkbook(zipBytes));
+assert.equal(advanced.size, offer.fileCount, 'Update the public offer when the Advanced package changes');
+const advancedOnly = [...advanced.keys()].filter(name => !files.has(name)).sort();
+const advertisedResources = offer.features.flatMap(feature => feature.resources).sort();
+assert.deepEqual(advertisedResources, advancedOnly, 'Review the offer feature list whenever Advanced tools are added or removed');
+assert.ok(offer.features.every(feature => feature.title.trim() && feature.description.trim() && feature.resources.length));
+assert.ok(offer.introductionHint.trim(), 'Keep the invitation to introduce yourself in the email');
 writeArchive(advanced, 'hamrah-karafarini-advanced/', 'hamrah-advanced.zip');
+
+// Only publish the allowlisted archive entries, never the source directory.
+// This fixed generated path is excluded from automatic offline preparation.
+const resources = join(root, 'public/downloads/hamrah-resources');
+rmSync(resources, { recursive: true, force: true });
+for (const [mode, entries] of [['personal', files], ['advanced', advanced]]) {
+  const target = join(resources, mode);
+  mkdirSync(target, { recursive: true });
+  const index = ['# فهرست فایل‌های عمومی همراه ' + (mode === 'advanced' ? 'پیشرفته' : 'شخصی'), '', 'نسخه محتوای دوره ' + manifest.contentVersion + ' | کارگاه همراه نسخه ۲', 'فقط فایل مرتبط را باز کنید. لینک به‌تنهایی به معنای دسترسی یا خواندن نیست.', '', 'نشانی رسمی: https://iran-karafarin.com/downloads/hamrah-resources/' + mode + '/', '', ...[...entries.keys()].sort().map(name => '- [' + name + '](https://iran-karafarin.com/downloads/hamrah-resources/' + mode + '/' + name + ')')];
+  for (const [name, value] of entries) {
+    assert.match(name, /^[A-Za-z0-9._/-]+$/);
+    assert.ok(!name.split('/').includes('..') && !name.startsWith('/'));
+    const path = join(target, name);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, value);
+  }
+  writeFileSync(join(target,'index.md'), index.join('\n') + '\n');
+}

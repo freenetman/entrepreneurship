@@ -1,4 +1,5 @@
 import { SITE_DESCRIPTION, SITE_NAME, CONTACT_EMAIL } from './site-identity';
+import { advancedOffer, advancedRequestPath } from './hamrah-advanced';
 
 export const publicLearningResources = [
   { path: '/#learning-path', title: 'مسیر یادگیری', description: 'فهرست ۱۶ فصل در چهار گام.' },
@@ -7,9 +8,10 @@ export const publicLearningResources = [
   { path: '/library', title: 'کتابخانه', description: 'نسخه‌های PDF، واژه‌نامه و منابع دوره.' },
   { path: '/downloads/book.pdf', title: 'دانلود کتاب', description: 'نسخه‌ی PDF کتاب جامع کارآفرینی.' },
   { path: '/downloads/workbook.pdf', title: 'دانلود دفتر تمرین', description: 'نسخه‌ی PDF تمرین‌ها و پروژه‌ها.' },
-  { path: '/hamrah', title: 'همراه!', description: 'راهنمای نصب PWA، آماده‌سازی آفلاین، مدیریت داده‌ها و دریافت بسته‌ی همراه شخصی.' },
+  { path: '/hamrah', title: 'همراه!', description: 'راهنمای نصب، مدیریت داده‌ها، دانلود همراه شخصی، پرامپت شروع و درخواست ایمیلی همراه پیشرفته.' },
   { path: '/downloads/hamrah-personal.zip', title: 'همراه شخصی قابل دانلود', description: 'بسته‌ی مهارت آموزشی و مشاوره‌ای همراه متن عمومی ۱۶ فصل و تمرین‌ها.' },
-  { path: '/downloads/hamrah-advanced.zip', title: 'همراه پیشرفته قابل دانلود', description: 'همان دانش دوره با گردش‌کار پژوهش و تحلیل پیشرفته و قالب‌های اجرایی؛ متناسب با امکانات دستیار.' },
+  { path: advancedRequestPath, title: advancedOffer.requestLabel, description: advancedOffer.intro + ' درخواست از طریق ایمیل؛ رایگان و بدون ثبت‌نام.' },
+  { path: '/downloads/hamrah-resources/personal/index.md', title: 'فهرست فایل‌های همراه شخصی', description: 'دسترسی آنلاین تک‌فایل به دستورالعمل، فصل‌ها و تمرین‌ها؛ بدون نیاز به باز کردن ZIP.' },
   { path: '/about', title: 'درباره‌ی دوره', description: 'مخاطبان، شیوه‌ی تدوین، شرایط استفاده و تماس.' },
   { path: '/contact', title: 'تماس با ما', description: CONTACT_EMAIL },
   { path: '/terms', title: 'شرایط استفاده و بازنشر', description: 'شرایط استفاده از محتوای دوره.' },

@@ -1,4 +1,5 @@
 import { PUBLIC_SITE_ORIGIN } from './site-origin';
+import { CONTACT_EMAIL } from './site-identity';
 
 export const ANALYTICS_CONFIG_PATH = '/api/analytics-config';
 export const ANALYTICS_CONSENT_KEY = 'entrepreneurship:analytics-consent:v1';
@@ -19,4 +20,9 @@ export function analyticsReferrer(referrer: string): string {
     const url = new URL(referrer);
     return ['https:', 'http:'].includes(url.protocol) && url.origin !== PUBLIC_SITE_ORIGIN ? url.origin + '/' : '';
   } catch { return ''; }
+}
+
+/** Recognize only the explicit request action; do not send its URL or email contents. */
+export function isAdvancedRequestClick(href: string, marker: string | undefined): boolean {
+  return marker === 'advanced' && href.startsWith('mailto:' + CONTACT_EMAIL + '?');
 }

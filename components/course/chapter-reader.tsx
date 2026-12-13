@@ -67,7 +67,7 @@ export function ChapterReader({ chapterId, sections, readMinutes, references, ne
         if (saved && findReadingUnit(units, saved) >= 0) {
           const url = new URL(window.location.href);
           url.hash = saved;
-          window.history.replaceState(window.history.state, '', url);
+          window.history.replaceState(null, '', url);
         }
       } catch { /* Storage is optional. */ }
     }
@@ -81,7 +81,7 @@ export function ChapterReader({ chapterId, sections, readMinutes, references, ne
         if (!window.location.hash && locationRevision.current === initialRevision && findReadingUnit(units, progress.lastSectionId) >= 0) {
           const url = new URL(window.location.href);
           url.hash = progress.lastSectionId;
-          window.history.replaceState(window.history.state, '', url);
+          window.history.replaceState(null, '', url);
           syncLocation();
         }
       }
@@ -124,11 +124,13 @@ export function ChapterReader({ chapterId, sections, readMinutes, references, ne
     return () => { window.removeEventListener('beforeprint', beforePrint); window.removeEventListener('afterprint', afterPrint); };
   }, []);
 
+  // Let the App Router copy its own internal history state; supplying that
+  // state ourselves bypasses its native History API integration.
   function navigate(index: number, anchor = units[index]?.id) {
     if (!anchor || index < 0 || index >= units.length) return;
     const url = new URL(window.location.href);
     url.hash = anchor;
-    if (url.href !== window.location.href) window.history.pushState(window.history.state, '', url);
+    if (url.href !== window.location.href) window.history.pushState(null, '', url);
     locationRevision.current++;
     setLocationTick(value => value + 1);
     pendingAnchor.current = anchor;
@@ -143,7 +145,7 @@ export function ChapterReader({ chapterId, sections, readMinutes, references, ne
     const url = new URL(window.location.href);
     if (next) url.searchParams.set('view', 'all'); else url.searchParams.delete('view');
     url.hash = unit.id;
-    window.history.pushState(window.history.state, '', url);
+    window.history.pushState(null, '', url);
     setShowAll(next);
     pendingAnchor.current = unit.id;
   }
