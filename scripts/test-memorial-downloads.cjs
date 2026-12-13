@@ -76,7 +76,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/book.docx')).status), 410);
     await context.setOffline(true);
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/workbook.docx?download=1')).status), 410);
-    for (const name of ['book.pdf', 'workbook.pdf', 'hamrah-personal.zip', 'hamrah-advanced.zip']) {
+    for (const name of ['book.pdf', 'workbook.pdf', 'hamrah-personal.zip', 'hamrah-advanced.zip', 'hamrah-resources/advanced/index.md', 'hamrah-resources/advanced/templates/financial-model.xlsx']) {
       assert.equal(await page.evaluate(async name => (await fetch('/downloads/' + name)).status, name), 503);
     }
     await context.setOffline(false);

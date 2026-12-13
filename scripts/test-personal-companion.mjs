@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -275,6 +275,13 @@ console.log('PASS venture toolkit: 24 scenarios, 8 calculator modes, state and t
 for (const [mode, archive] of [['personal', entries], ['advanced', advanced]]) {
   const root = 'public/downloads/hamrah-resources/' + mode + '/';
   const index = readFileSync(root + 'index.md','utf8');
+  function walk(dir, prefix='') {
+    return readdirSync(dir, {withFileTypes:true}).flatMap(entry => {
+      assert.ok(!entry.isSymbolicLink(), 'Generated resources cannot contain symlinks');
+      return entry.isDirectory() ? walk(path.join(dir,entry.name),prefix+entry.name+'/') : [prefix+entry.name];
+    });
+  }
+  assert.deepEqual(walk(root).sort(), ['index.md', ...[...archive.keys()].map(k=>k.slice('hamrah-karafarini/'.length))].sort());
   for (const [key, value] of archive) {
     const name = key.slice('hamrah-karafarini/'.length);
     assert.deepEqual(readFileSync(root + name), Buffer.isBuffer(value) ? value : Buffer.from(value,'utf8'), 'Public resource mismatch ' + name);

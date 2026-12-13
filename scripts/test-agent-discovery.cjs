@@ -51,6 +51,12 @@ async function testAgentDiscovery({ base, siteOrigin, home, secureHome, browser 
     const result = await client.callTool({ name: tools[0].name, arguments: {} });
     resources = JSON.parse(result.content[0].text);
     assert.ok(resources.some(resource => resource.url === siteOrigin + '/workbook'));
+    for (const mode of ['personal','advanced']) {
+      assert.ok(resources.some(resource=>resource.url===siteOrigin+'/downloads/hamrah-resources/'+mode+'/index.md'));
+      const response=await get('/downloads/hamrah-resources/'+mode+'/index.md');
+      assert.equal(response.status,200);
+      assert.match(await response.text(), /SKILL\.md/);
+    }
   } finally {
     await client.close();
   }

@@ -169,3 +169,7 @@ node scripts/check-production-deployment.mjs
 ### Advanced companion calculator checks
 
 `npm run test:content` also tests the optional Advanced calculator from the generated ZIP with Python 3 (standard library only). Set `PYTHON` to your Python executable if needed. Python is required for this development check, not for building the ZIP, using the site, or using the companion without code execution.
+
+### Companion workshop v2
+
+The Advanced ZIP includes a deterministic, macro-free 24-month financial workbook, workshop guides and editable templates. The Node-only build also exposes the allowlisted package entries individually under `public/downloads/hamrah-resources/{personal,advanced}/`; these are generated, never committed, and excluded from the automatic offline inventory. Each public file must match its ZIP entry byte for byte. The Hamrah page provides a copyable, provider-specific starter prompt; the service is not integrated with the user's account. Python's standard-library CI check evaluates the emitted spreadsheet formula subset against synthetic fixtures; it does not certify external model behavior or the Excel UI. No external AI API or runtime spreadsheet dependency is required.

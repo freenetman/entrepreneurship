@@ -22,7 +22,6 @@ export default function HamrahPage() {
       </header>
       <nav className="hamrah-index" aria-label="بخش‌های همراه">
         <Link href="#personal">انتخاب همراه</Link>
-        <Link href="#prompts">پرامپت شروع</Link>
         <Link href="#offline">نصب و استفاده‌ی آفلاین</Link>
         <Link href="#data-management">مدیریت داده‌ها</Link>
         <Link href="#online">همراه آنلاین</Link>
