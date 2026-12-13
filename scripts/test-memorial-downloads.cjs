@@ -163,8 +163,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(mail.pathname, 'salam@iran-karafarin.com');
     assert.equal(mail.searchParams.get('subject'), offer.subject);
     const emailBody = mail.searchParams.get('body');
-    assert.ok(offer.questions.every(question => emailBody.includes(question)));
-    assert.ok(offer.features.every(feature => emailBody.includes(feature.emailLabel)));
+    assert.ok(emailBody.includes(offer.title) && emailBody.includes(offer.introductionHint));
+    assert.match(emailBody, /آخرین نسخه را برایم بفرستید/);
+    assert.doesNotMatch(emailBody, /[۰-۹0-9]|امکانات:|\.zip|\.xlsx/);
     assert.ok((await request.getAttribute('href')).length < 2000, 'Keep the encoded email draft compact');
     assert.match(emailBody, /اختیاری/);
     const advancedCard = page.locator('#advanced-request');
@@ -179,7 +180,8 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     await advancedCard.getByRole('button',{name:'کپی موضوع و متن ایمیل',exact:true}).click();
     await advancedCard.getByText('نشانی، موضوع و متن ایمیل کپی شد.',{exact:true}).waitFor();
     const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(copiedEmail.includes(offer.subject) && copiedEmail.includes(offer.questions[2]));
+    assert.ok(copiedEmail.includes(offer.subject) && copiedEmail.includes(offer.introductionHint));
+    assert.ok(copiedEmail.replace(/\r\n/g, '\n').includes(emailBody.replace(/\r\n/g, '\n')));
     await advancedCard.locator('details').last().locator('summary').click();
     assert.equal(await page.locator('.hamrah-choice').count(), 3);
     assert.deepEqual(await page.locator('.hamrah-choice .hamrah-kicker').allTextContents(), ['همراه خودآموز', 'همراه شخصی', 'همراه پیشرفته']);
@@ -202,6 +204,8 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     const promptText = prompts.locator('textarea');
     assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
     assert.equal(await prompts.locator('a[href="/hamrah#advanced-request"]').count(), 1);
+    assert.equal(await prompts.getByRole('link',{name:'دریافت دستورالعمل همراه',exact:true}).count(), 0);
+    assert.equal(await prompts.locator('a[href$="/SKILL.md"]').count(), 0);
     await prompts.getByLabel('دستیار').selectOption('claude');
     assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
     assert.doesNotMatch(await promptText.inputValue(), /hamrah-resources\/advanced|github\.com/);
