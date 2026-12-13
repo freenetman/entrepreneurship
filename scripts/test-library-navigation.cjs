@@ -107,7 +107,9 @@ async function testLibraryNavigation(browser, base, screenshotDir) {
     await page.reload();
     await ready();
     await selected('downloads');
-    assert.equal(await page.locator('#downloads a[download]').count(), 4);
+    assert.equal(await page.locator('#downloads a[download]').count(), 3);
+    assert.equal(await page.locator('#downloads a[href="/hamrah#advanced-request"]').count(), 1);
+    assert.equal(await page.locator('#downloads a[href="/downloads/hamrah-advanced.zip"]').count(), 0);
     assert.equal(await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').isVisible(), true);
     await tab('glossary').click();
     await selected('glossary');

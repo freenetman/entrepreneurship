@@ -28,7 +28,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await (await caches.open('legacy-download-migration-fixture')).match('/unrelated-learning-fixture'))?.text()), 'keep learning data');
     await page.getByRole('tab', { name: 'دانلود', exact: true }).click();
     assert.equal(await page.locator('a[href$=".docx"], a[href*="/source-materials/"], a[href*="KOSGEB"]').count(), 0);
-    assert.equal(await page.locator('#downloads a[download]').count(), 4);
+    assert.equal(await page.locator('#downloads a[download]').count(), 3);
+    assert.equal(await page.locator('#downloads a[href="/hamrah#advanced-request"]').count(), 1);
+    assert.equal(await page.locator('#downloads a[href="/downloads/hamrah-advanced.zip"]').count(), 0);
     for (const [name, size, hash] of [
       ['book.pdf', 5611063, '73bf759c8f6be4ef79e054b771bda6916955a2aaaea1f8b75e8b728f9a0c2e7b'],
       ['workbook.pdf', 5074282, '9040fac33a165c101c3a61a54f813080d886e47f3a781512aa65b5a5c8c05a9c'],
@@ -54,6 +56,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(response.status(), 200);
       const bytes = await response.body();
       assert.equal(bytes.readUInt32LE(0), 0x04034b50);
+      if (name === 'hamrah-advanced.zip') continue; // Still public by direct URL; normal site flow requests by email.
       const link = page.locator('#downloads a[href="'+href+'"][download]');
       assert.equal(await link.count(), 1);
       const pending = page.waitForEvent('download');
@@ -62,7 +65,14 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(download.suggestedFilename(), name);
       assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), createHash('sha256').update(bytes).digest('hex'));
     }
-    console.log('PASS both library PDF links deliver exact owner-approved bytes and companion archive is available');
+    const requestFromLibrary = page.locator('#downloads a[href="/hamrah#advanced-request"]');
+    await requestFromLibrary.click();
+    await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#advanced-request');
+    await page.locator('#advanced-request a[data-hamrah-request="advanced"]').waitFor({state:'visible'});
+    await page.goBack();
+    await page.waitForURL(url => url.pathname === '/library' && url.hash === '#downloads');
+    await requestFromLibrary.waitFor({state:'visible'});
+    console.log('PASS exact PDF downloads, public archives and library Advanced request navigation');
 
     for (const pathname of [
       '/downloads/book.docx',
@@ -76,7 +86,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/book.docx')).status), 410);
     await context.setOffline(true);
     assert.equal(await page.evaluate(async () => (await fetch('/downloads/workbook.docx?download=1')).status), 410);
-    for (const name of ['book.pdf', 'workbook.pdf', 'hamrah-personal.zip', 'hamrah-advanced.zip']) {
+    for (const name of ['book.pdf', 'workbook.pdf', 'hamrah-personal.zip', 'hamrah-advanced.zip', 'hamrah-resources/advanced/index.md', 'hamrah-resources/advanced/templates/financial-model.xlsx']) {
       assert.equal(await page.evaluate(async name => (await fetch('/downloads/' + name)).status, name), 503);
     }
     await context.setOffline(false);
@@ -143,12 +153,69 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await page.locator('#pwa-card-title').count(), 1);
     assert.equal(await page.locator('#data-management-title').count(), 1);
     assert.equal(await page.locator('a[href="/downloads/hamrah-personal.zip"]').count(), 1);
-    assert.equal(await page.locator('a[href="/downloads/hamrah-advanced.zip"]').count(), 1);
+    assert.equal(await page.locator('a[href="/downloads/hamrah-advanced.zip"]').count(), 0);
+    assert.equal(await page.locator('a[href*="/hamrah-resources/advanced/"]').count(), 0);
+    const request = page.locator('#advanced-request a[data-hamrah-request="advanced"]');
+    assert.equal(await request.count(), 1);
+    const mail = new URL(await request.getAttribute('href'));
+    const offer = JSON.parse(fs.readFileSync(path.join(process.cwd(),'companion/advanced/offer.json'),'utf8'));
+    assert.equal(mail.protocol, 'mailto:');
+    assert.equal(mail.pathname, 'salam@iran-karafarin.com');
+    assert.equal(mail.searchParams.get('subject'), offer.subject);
+    const emailBody = mail.searchParams.get('body');
+    assert.ok(offer.questions.every(question => emailBody.includes(question)));
+    assert.ok(offer.features.every(feature => emailBody.includes(feature.emailLabel)));
+    assert.ok((await request.getAttribute('href')).length < 2000, 'Keep the encoded email draft compact');
+    assert.match(emailBody, /اختیاری/);
+    const advancedCard = page.locator('#advanced-request');
+    assert.equal(await advancedCard.locator('details[open]').count(), 0);
+    assert.equal(await advancedCard.locator('form, input').count(), 0);
+    await advancedCard.locator('details').first().locator('summary').click();
+    assert.ok((await advancedCard.locator('details').first().innerText()).includes('۲۴ ماهه'));
+    assert.equal(await advancedCard.locator('.hamrah-feature-list li').count(), offer.features.length);
+    await advancedCard.locator('details').first().locator('summary').click();
+    await advancedCard.locator('details').last().locator('summary').click();
+    await context.grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(base).origin });
+    await advancedCard.getByRole('button',{name:'کپی موضوع و متن ایمیل',exact:true}).click();
+    await advancedCard.getByText('نشانی، موضوع و متن ایمیل کپی شد.',{exact:true}).waitFor();
+    const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());
+    assert.ok(copiedEmail.includes(offer.subject) && copiedEmail.includes(offer.questions[2]));
+    await advancedCard.locator('details').last().locator('summary').click();
     assert.equal(await page.locator('.hamrah-choice').count(), 3);
     assert.deepEqual(await page.locator('.hamrah-choice .hamrah-kicker').allTextContents(), ['همراه خودآموز', 'همراه شخصی', 'همراه پیشرفته']);
     assert.equal(await page.locator('.hamrah-choice .hamrah-kicker[dir="ltr"]').count(), 0);
-    assert.equal(await page.locator('#hamrah-advanced-title').innerText(), 'اگه خفنید و به اشتراک پولی هم دسترسی دارید!');
+    assert.equal(await page.locator('#hamrah-advanced-title').innerText(), offer.headline);
     assert.doesNotMatch(await page.locator('#personal').innerText(), /واقعاً خیلی خفنید/);
+    const prompts = page.locator('#prompts');
+    assert.equal(await prompts.evaluate(element => element.open), false);
+    await prompts.locator('summary').click();
+    const promptText = prompts.locator('textarea');
+    assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
+    assert.equal(await prompts.locator('a[href="/hamrah#advanced-request"]').count(), 1);
+    await prompts.getByLabel('دستیار').selectOption('claude');
+    assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
+    assert.doesNotMatch(await promptText.inputValue(), /hamrah-resources\/advanced|github\.com/);
+    assert.match(await promptText.inputValue(), /در Claude/);
+    assert.equal(await prompts.getByRole('link',{name:'باز کردن Claude (زبانه جدید)',exact:true}).getAttribute('href'), 'https://claude.ai/new');
+    await context.grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(base).origin });
+    await prompts.getByRole('button',{name:'کپی پرامپت',exact:true}).click();
+    await prompts.getByText('پرامپت کپی شد.',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await promptText.inputValue());
+    await prompts.getByLabel('دستیار').selectOption('chatgpt');
+    assert.match(await promptText.inputValue(), /در ChatGPT/);
+    for (const mode of ['personal','advanced']) {
+      const root = base + '/downloads/hamrah-resources/' + mode + '/';
+      const index = await page.request.get(root + 'index.md');
+      assert.equal(index.status(),200);
+      assert.match(await index.text(), /references\/catalog\.md/);
+      const skill = await page.request.get(root + 'SKILL.md');
+      assert.equal(skill.status(),200);
+      assert.match(await skill.text(), /name: hamrah-karafarini/);
+    }
+    const model = await page.request.get(base + '/downloads/hamrah-resources/advanced/templates/financial-model.xlsx');
+    assert.equal(model.status(),200);
+    assert.equal((await model.body()).subarray(0,2).toString(),'PK');
+    await prompts.locator('summary').click();
     const companionHelp = page.locator('details.hamrah-help');
     const subscriptionHelp = companionHelp.locator('#hamrah-subscription-help');
     assert.equal(await companionHelp.evaluate(el => el.open), false);
@@ -161,7 +228,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.doesNotMatch(await subscriptionHelp.innerText(), /\bAdvanced\b/);
     await companionHelp.locator('summary').click();
     assert.equal(await page.locator('.hamrah-disclosure[open]').count(), 0);
-    const advancedDetails = page.locator('.hamrah-choice-advanced details');
+    const advancedDetails = page.locator('.hamrah-choice-advanced details').first();
     await advancedDetails.locator('summary').focus();
     await page.keyboard.press('Enter');
     assert.equal(await advancedDetails.evaluate(el=>el.open), true);

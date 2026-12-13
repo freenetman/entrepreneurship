@@ -200,7 +200,7 @@ serwist = new Serwist({
     {
       // PDF and companion ZIP downloads are explicit network requests, not app-shell pages
       // or resources in the offline course package. Never return HTML as a file.
-      matcher: ({ url }) => url.origin === self.location.origin && /^\/downloads\/(?:(?:book|workbook)\.pdf|hamrah-(?:personal|advanced)\.zip)$/.test(url.pathname),
+      matcher: ({ url }) => url.origin === self.location.origin && /^\/downloads\/(?:(?:book|workbook)\.pdf|hamrah-(?:personal|advanced)\.zip|hamrah-resources\/.+)$/.test(url.pathname),
       handler: async ({ request }) => {
         try {
           return await fetch(request);

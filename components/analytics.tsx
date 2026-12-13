@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trapDialogTab } from '@/lib/dialog-focus';
 import { PUBLIC_SITE_ORIGIN } from '@/lib/site-origin';
-import { ANALYTICS_CONFIG_PATH, ANALYTICS_CONSENT_KEY, analyticsPath, analyticsReferrer, measurementId } from '@/lib/analytics-policy';
+import { ANALYTICS_CONFIG_PATH, ANALYTICS_CONSENT_KEY, analyticsPath, analyticsReferrer, measurementId, isAdvancedRequestClick } from '@/lib/analytics-policy';
 import { setAnalyticsPromptPending } from '@/lib/prompt-priority';
 
 type Consent = 'granted' | 'denied' | null;
@@ -144,6 +144,9 @@ export function Analytics() {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const url = new URL(anchor.href);
+      if (readConsent() === 'granted' && isAdvancedRequestClick(anchor.href, anchor.dataset.hamrahRequest)) {
+        send('hamrah_advanced_email_click');
+      }
       if (url.origin === PUBLIC_SITE_ORIGIN && /^\/downloads\/(book|workbook)\.pdf$/.test(url.pathname)) {
         send('file_download', { file_name: url.pathname.split('/').pop()!, file_extension: 'pdf' });
       }

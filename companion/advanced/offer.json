@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "fileCount": 77,
+  "chapters": 16,
+  "exercises": 280,
+  "title": "همراه پیشرفته",
+  "headline": "از ایده تا اجرا",
+  "intro": "برای تصمیم‌های پیچیده، سنجش امکان‌پذیری و ساخت ابزارهای اجرایی کسب‌وکار، با دستیار هوش مصنوعی خودتان.",
+  "requestLabel": "درخواست رایگان همراه پیشرفته",
+  "subject": "درخواست همراه پیشرفته | دانشی برای ساختن",
+  "questions": [
+    "مرحله‌ی فعلی (ایده، شروع، فعالیت یا رشد):",
+    "زمینه‌ی فعالیت یا کسب‌وکار:",
+    "مسئله یا هدف من:"
+  ],
+  "features": [
+    {
+      "title": "مالی و امکان‌سنجی",
+      "description": "مدل اکسل ۲۴ ماهه با سه سناریو، نقدینگی، حساسیت، ظرفیت و ابزارهای محاسبه و تأمین سرمایه.",
+      "resources": [
+        "references/financial-lab.md",
+        "references/calculator-guide.md",
+        "scripts/feasibility.py",
+        "templates/financial-model.xlsx",
+        "templates/financial-scenarios.csv",
+        "templates/feasibility-brief.md",
+        "templates/cash-flow.csv",
+        "templates/investor-brief.md"
+      ],
+      "emailLabel": "مالی"
+    },
+    {
+      "title": "پژوهش بازار و اعتبارسنجی",
+      "description": "تحقیق مستند، شناخت مشتری، مصاحبه، تحلیل رقبا و ثبت شواهد و آزمایش‌ها.",
+      "resources": [
+        "references/market-research-protocol.md",
+        "templates/competitor-matrix.csv",
+        "templates/market-brief.md",
+        "templates/customer-interviews.csv",
+        "templates/experiment-tracker.csv",
+        "templates/evidence-register.csv"
+      ],
+      "emailLabel": "بازار"
+    },
+    {
+      "title": "مسیرهای تخصصی و عملیات",
+      "description": "هفت گونه کسب‌وکار، برنامه‌ی اجرا، شاخص‌ها، ریسک، آمادگی حقوقی و فرایندهای عملیاتی.",
+      "resources": [
+        "references/sector-playbooks.md",
+        "references/venture-workflows.md",
+        "references/advanced-workflows.md",
+        "templates/operating-dashboard.csv",
+        "templates/risk-register.csv",
+        "templates/execution-plan.csv",
+        "templates/legal-readiness.md",
+        "templates/sop.md"
+      ],
+      "emailLabel": "عملیات"
+    },
+    {
+      "title": "مستندات اجرایی",
+      "description": "قالب‌های طرح کسب‌وکار، پیشنهاد تجاری، فروش، کارت نقش و گزارش مدیریتی.",
+      "resources": [
+        "references/document-studio.md",
+        "templates/business-plan.md",
+        "templates/commercial-proposal.md",
+        "templates/sales-plan.md",
+        "templates/role-scorecard.md",
+        "templates/management-review.md"
+      ],
+      "emailLabel": "مستندات"
+    },
+    {
+      "title": "اتاق فکر و تصمیم‌سازی",
+      "description": "نقد فرض‌ها و شبیه‌سازی دیدگاه‌های تخصصی برای تصمیم بهتر؛ نه مشاوره‌ی انسانی واقعی.",
+      "resources": [
+        "references/advisory-board.md",
+        "templates/decision-brief.md"
+      ],
+      "emailLabel": "تصمیم‌سازی"
+    },
+    {
+      "title": "پرونده‌ی قابل انتقال کسب‌وکار",
+      "description": "ثبت تصمیم‌ها، شواهد و اقدام‌ها و ادامه‌ی کار در گفت‌وگوها و دستیارهای مختلف.",
+      "resources": [
+        "references/workspace-runbook.md",
+        "templates/venture-state.json",
+        "templates/session-handoff.md"
+      ],
+      "emailLabel": "پرونده‌ی کسب‌وکار"
+    },
+    {
+      "title": "نمونه‌ی عملی",
+      "description": "یک نمونه‌ی یکپارچه با اعداد فرضی برای فهم روش استفاده از ابزارها.",
+      "resources": [
+        "references/worked-case.md"
+      ],
+      "emailLabel": "نمونه‌ی عملی"
+    }
+  ]
+}
