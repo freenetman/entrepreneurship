@@ -10,13 +10,12 @@ export const advancedPackageLine = `${fa(offer.fileCount)} فایل | ${fa(offer
 export const advancedRequestSubject = offer.subject;
 export const advancedRequestBody = [
   'سلام،',
-  'مایلم بسته‌ی رایگان همراه پیشرفته‌ی کارآفرینی را دریافت کنم.',
-  advancedPackageLine,
-  'امکانات: ' + offer.features.map(feature => feature.title).join('، ') + '.',
+  'لطفاً همراه پیشرفته‌ی رایگان را برایم بفرستید.',
+  fa(offer.fileCount) + ' فایل | نسخه‌ی ' + fa(offer.version),
+  'امکانات: ' + offer.features.map(feature => feature.emailLabel).join('، '),
   '',
-  'کمی درباره‌ی من و کارم (اختیاری؛ بدون اطلاعات محرمانه):',
   ...offer.questions,
-  '',
+  '(اختیاری؛ بدون اطلاعات محرمانه.)',
   'سپاس',
 ].join('\n');
 export const advancedRequestText = 'گیرنده: ' + CONTACT_EMAIL + '\nموضوع: ' + advancedRequestSubject + '\n\n' + advancedRequestBody;

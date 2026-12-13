@@ -65,7 +65,14 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
       assert.equal(download.suggestedFilename(), name);
       assert.equal(createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'), createHash('sha256').update(bytes).digest('hex'));
     }
-    console.log('PASS both library PDF links deliver exact owner-approved bytes and companion archive is available');
+    const requestFromLibrary = page.locator('#downloads a[href="/hamrah#advanced-request"]');
+    await requestFromLibrary.click();
+    await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#advanced-request');
+    await page.locator('#advanced-request a[data-hamrah-request="advanced"]').waitFor({state:'visible'});
+    await page.goBack();
+    await page.waitForURL(url => url.pathname === '/library' && url.hash === '#downloads');
+    await requestFromLibrary.waitFor({state:'visible'});
+    console.log('PASS exact PDF downloads, public archives and library Advanced request navigation');
 
     for (const pathname of [
       '/downloads/book.docx',
@@ -157,7 +164,8 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(mail.searchParams.get('subject'), offer.subject);
     const emailBody = mail.searchParams.get('body');
     assert.ok(offer.questions.every(question => emailBody.includes(question)));
-    assert.ok(offer.features.every(feature => emailBody.includes(feature.title)));
+    assert.ok(offer.features.every(feature => emailBody.includes(feature.emailLabel)));
+    assert.ok((await request.getAttribute('href')).length < 2000, 'Keep the encoded email draft compact');
     assert.match(emailBody, /اختیاری/);
     const advancedCard = page.locator('#advanced-request');
     assert.equal(await advancedCard.locator('details[open]').count(), 0);

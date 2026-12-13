@@ -9,9 +9,9 @@
   "requestLabel": "درخواست رایگان همراه پیشرفته",
   "subject": "درخواست همراه پیشرفته | دانشی برای ساختن",
   "questions": [
-    "مرحله‌ی فعلی من (ایده، شروع، کسب‌وکار فعال یا رشد):",
-    "حوزه یا کسب‌وکار من در یک جمله:",
-    "مسئله‌ای که می‌خواهم با همراه پیشرفته روی آن کار کنم:"
+    "مرحله‌ی فعلی (ایده، شروع، فعالیت یا رشد):",
+    "زمینه‌ی فعالیت یا کسب‌وکار:",
+    "مسئله یا هدف من:"
   ],
   "features": [
     {
@@ -26,7 +26,8 @@
         "templates/feasibility-brief.md",
         "templates/cash-flow.csv",
         "templates/investor-brief.md"
-      ]
+      ],
+      "emailLabel": "مالی"
     },
     {
       "title": "پژوهش بازار و اعتبارسنجی",
@@ -38,7 +39,8 @@
         "templates/customer-interviews.csv",
         "templates/experiment-tracker.csv",
         "templates/evidence-register.csv"
-      ]
+      ],
+      "emailLabel": "بازار"
     },
     {
       "title": "مسیرهای تخصصی و عملیات",
@@ -52,7 +54,8 @@
         "templates/execution-plan.csv",
         "templates/legal-readiness.md",
         "templates/sop.md"
-      ]
+      ],
+      "emailLabel": "عملیات"
     },
     {
       "title": "مستندات اجرایی",
@@ -64,7 +67,8 @@
         "templates/sales-plan.md",
         "templates/role-scorecard.md",
         "templates/management-review.md"
-      ]
+      ],
+      "emailLabel": "مستندات"
     },
     {
       "title": "اتاق فکر و تصمیم‌سازی",
@@ -72,7 +76,8 @@
       "resources": [
         "references/advisory-board.md",
         "templates/decision-brief.md"
-      ]
+      ],
+      "emailLabel": "تصمیم‌سازی"
     },
     {
       "title": "پرونده‌ی قابل انتقال کسب‌وکار",
@@ -81,14 +86,16 @@
         "references/workspace-runbook.md",
         "templates/venture-state.json",
         "templates/session-handoff.md"
-      ]
+      ],
+      "emailLabel": "پرونده‌ی کسب‌وکار"
     },
     {
       "title": "نمونه‌ی عملی",
       "description": "یک نمونه‌ی یکپارچه با اعداد فرضی برای فهم روش استفاده از ابزارها.",
       "resources": [
         "references/worked-case.md"
-      ]
+      ],
+      "emailLabel": "نمونه‌ی عملی"
     }
   ]
 }
