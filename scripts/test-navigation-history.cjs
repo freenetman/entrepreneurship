@@ -48,15 +48,33 @@ async function testNavigationHistory(browser, base) {
       await start.waitFor();
       await page.locator('[data-pwa-ready="true"]').waitFor();
       await page.locator('[data-offline-state]:not([data-offline-state="checking"])').waitFor();
-      await page.waitForFunction(({ top, y }) => {
-        const link = document.querySelector('#offline a[href="/#learning-path"]');
-        if (!link) return false;
-        const rect = link.getBoundingClientRect();
-        // Keep the actual return target visible and in the same part of the
-        // viewport, even if the offline card above it has changed height.
-        return scrollY > 0 && rect.top >= 0 && rect.bottom <= innerHeight &&
-          Math.abs(rect.top - top) <= 100 && Math.abs(scrollY - y) <= 150;
-      }, { top: previousTop, y: previousY });
+      try {
+        await page.waitForFunction(({ top, y }) => {
+          const link = document.querySelector('#offline a[href="/#learning-path"]');
+          if (!link) return false;
+          const rect = link.getBoundingClientRect();
+          const maxY = Math.max(0, document.scrollingElement.scrollHeight - innerHeight);
+          // Restore the clicked link, not a stale absolute document coordinate.
+          // If the document shrank, the best possible position is clamped.
+          const expected = Math.max(0, Math.min(maxY, scrollY + rect.top - top));
+          const layoutShift = Math.abs((scrollY + rect.top) - (y + top));
+          return scrollY > 0 && rect.top >= 0 && rect.bottom <= innerHeight &&
+            Math.abs(scrollY - expected) <= 100 &&
+            (layoutShift > 50 || Math.abs(scrollY - Math.min(y, maxY)) <= 150);
+        }, { top: previousTop, y: previousY });
+      } catch (error) {
+        console.error('Hamrah return scroll diagnostic', viewport, { previousTop, previousY }, await page.evaluate(() => {
+          const link = document.querySelector('#offline a[href="/#learning-path"]');
+          const rect = link?.getBoundingClientRect();
+          return { url: location.pathname + location.hash, scrollY, innerHeight,
+            maxY: document.scrollingElement.scrollHeight - innerHeight,
+            linkTop: rect?.top, linkBottom: rect?.bottom,
+            historyKeys: Object.keys(history.state || {}),
+            savedPosition: history.state?.iranKarafarinReturnPosition,
+            offlineState: document.querySelector('[data-offline-state]')?.getAttribute('data-offline-state') };
+        }));
+        throw error;
+      }
       await page.goForward();
       await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
       await waitForAnchor(page, 'learning-path');
