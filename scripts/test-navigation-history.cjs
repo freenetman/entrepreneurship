@@ -30,11 +30,30 @@ async function testNavigationHistory(browser, base) {
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       assert.equal(await start.getAttribute('href'), '/#learning-path');
       await start.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      const previousTop = await start.evaluate(element => element.getBoundingClientRect().top);
-      const previousY = await page.evaluate(() => scrollY);
+      // Capture the actual departing viewport in the click event. The initial
+      // fragment scroll and Playwright's actionability scroll can move the page
+      // between scrollIntoView and the trusted click. Sampling earlier tests a
+      // position the user did not leave from, rather than history restoration.
+      // Keep this independent of the app's custom history state.
+      await start.evaluate(element => {
+        element.addEventListener('click', () => {
+          sessionStorage.setItem('test:hamrah-departure', JSON.stringify({
+            top: element.getBoundingClientRect().top,
+            y: scrollY,
+          }));
+        }, { capture: true, once: true });
+      });
       const previousLength = await page.evaluate(() => history.length);
       await start.click();
       await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
+      const departure = await page.evaluate(() => {
+        const value = sessionStorage.getItem('test:hamrah-departure');
+        sessionStorage.removeItem('test:hamrah-departure');
+        return value ? JSON.parse(value) : null;
+      });
+      assert.ok(departure && Number.isFinite(departure.top) && Number.isFinite(departure.y),
+        'The trusted click must capture the departing link position');
+      const { top: previousTop, y: previousY } = departure;
       await waitForAnchor(page, 'learning-path');
       // The narrow layout puts the curriculum below the hero.
       if (viewport.width < 600) {
