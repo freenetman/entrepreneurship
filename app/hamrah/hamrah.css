@@ -9,8 +9,8 @@
 .hamrah-section { padding-block: 1.65rem; scroll-margin-top: 6rem; }
 .hamrah-section + .hamrah-section { border-block-start: 1px solid var(--border); }
 .hamrah-section-heading { margin-bottom: 1rem; }
-.hamrah-section-heading h2, .hamrah-online-card h2 { font-size: 1.3rem; font-weight: 780; line-height: 1.8; }
-.hamrah-section-heading p, .hamrah-online-card p { margin-top: .3rem; color: var(--muted-foreground); line-height: 1.9; }
+.hamrah-section-heading h2 { font-size: 1.3rem; font-weight: 780; line-height: 1.8; }
+.hamrah-section-heading p { margin-top: .3rem; color: var(--muted-foreground); line-height: 1.9; }
 .hamrah-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .85rem; }
 .hamrah-choice { min-width: 0; display: flex; flex-direction: column; gap: .55rem; padding: clamp(1rem, 2.3vw, 1.4rem); background: var(--card); border: 1px solid var(--border); border-radius: .9rem; }
 .hamrah-choice-personal { border-block-start: 3px solid var(--primary); }
@@ -54,17 +54,19 @@
 .hamrah-data #data-management > details { margin-top: .35rem; }
 .hamrah-data #data-management > div { margin-top: .6rem; }
 @media (max-width: 959px) { .hamrah-utility-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
-.hamrah-online-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border: 1px dashed var(--border); border-radius: .9rem; background: var(--secondary); padding: clamp(1rem, 3vw, 1.5rem); }
-.hamrah-soon { flex-shrink: 0; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: .4rem .8rem; font-size: .8rem; font-weight: 700; }
 @media (max-width: 849px) { .hamrah-choice-grid { grid-template-columns: 1fr; } .hamrah-choice > p { min-height: 0; } }
 @media (max-width: 679px) {
   .hamrah-page { width: calc(100% - 2rem); }
   .hamrah-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .65rem; }
   .hamrah-index a { font-size: .81rem; }
+  .hamrah-index a:last-child { grid-column: 1 / -1; }
+  @media (min-width: 480px) {
+    .hamrah-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hamrah-index a:last-child { grid-column: auto; }
+  }
   .hamrah-section { padding-block: 1rem; }
   .hamrah-utility-grid { padding-block: 1rem; }
   .hamrah-choice { gap: .45rem; padding: .9rem; }
-  .hamrah-online-card { align-items: flex-start; flex-wrap: wrap; gap: .5rem; padding: .9rem; }
 }
 @media print { .hamrah-index, .hamrah-download { display: none; } .hamrah-page { width: 100%; } }
 
