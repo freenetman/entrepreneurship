@@ -25,8 +25,12 @@ async function testNavigationHistory(browser, base) {
         'Next.js must suppress smooth scrolling during route/history transitions');
       const start = page.getByRole('link', { name: 'شروع یادگیری (با یا بدون نصب)', exact: true });
       await start.waitFor();
+      await page.locator('[data-pwa-ready="true"]').waitFor();
+      await page.locator('[data-offline-state]:not([data-offline-state="checking"])').waitFor();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       assert.equal(await start.getAttribute('href'), '/#learning-path');
       await start.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const previousTop = await start.evaluate(element => element.getBoundingClientRect().top);
       const previousY = await page.evaluate(() => scrollY);
       const previousLength = await page.evaluate(() => history.length);
       await start.click();
@@ -42,7 +46,17 @@ async function testNavigationHistory(browser, base) {
       await page.goBack();
       await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#offline');
       await start.waitFor();
-      await page.waitForFunction(y => Math.abs(scrollY - y) <= 150, previousY);
+      await page.locator('[data-pwa-ready="true"]').waitFor();
+      await page.locator('[data-offline-state]:not([data-offline-state="checking"])').waitFor();
+      await page.waitForFunction(({ top, y }) => {
+        const link = document.querySelector('#offline a[href="/#learning-path"]');
+        if (!link) return false;
+        const rect = link.getBoundingClientRect();
+        // Keep the actual return target visible and in the same part of the
+        // viewport, even if the offline card above it has changed height.
+        return scrollY > 0 && rect.top >= 0 && rect.bottom <= innerHeight &&
+          Math.abs(rect.top - top) <= 100 && Math.abs(scrollY - y) <= 150;
+      }, { top: previousTop, y: previousY });
       await page.goForward();
       await page.waitForURL(url => url.pathname === '/' && url.hash === '#learning-path');
       await waitForAnchor(page, 'learning-path');
@@ -90,6 +104,13 @@ async function testNavigationHistory(browser, base) {
       await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').waitFor();
       await page.goBack();
       await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#personal');
+      const returnLink = page.locator('.hamrah-choice').first().locator('a[href="/library#downloads"]');
+      await returnLink.waitFor({ state: 'visible' });
+      await page.waitForFunction(() => {
+        const link = document.querySelector('.hamrah-choice a[href="/library#downloads"]');
+        const rect = link?.getBoundingClientRect();
+        return rect && rect.top >= 0 && rect.bottom <= innerHeight;
+      });
       await page.goForward();
       await page.waitForURL(url => url.pathname === '/library' && url.hash === '#downloads');
       await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').waitFor();
