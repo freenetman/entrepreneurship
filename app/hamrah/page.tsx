@@ -26,7 +26,6 @@ export default function HamrahPage() {
         <Link href="#personal">انتخاب همراه</Link>
         <Link href="#offline">نصب و استفاده‌ی آفلاین</Link>
         <Link href="#data-management">مدیریت داده‌ها</Link>
-        <Link href="#online">همراه آنلاین</Link>
       </nav>
 
       <section id="personal" className="hamrah-section" aria-labelledby="hamrah-personal-title">
@@ -99,16 +98,6 @@ export default function HamrahPage() {
           <LearningDataCard />
         </div>
       </div>
-
-      <section id="online" className="hamrah-section" aria-labelledby="hamrah-online-title">
-        <div className="hamrah-online-card">
-          <div>
-            <h2 id="hamrah-online-title">همراه آنلاین</h2>
-            <p>مشاوره و ارزیابی در خود سایت، بدون نصب بسته؛ هنوز فعال نیست.</p>
-          </div>
-          <span className="hamrah-soon">به‌زودی</span>
-        </div>
-      </section>
     </div>
   );
 }
