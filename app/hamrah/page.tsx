@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { PwaInstallCard } from '@/components/pwa/install-card';
 import { LearningDataCard } from '@/components/about/learning-data-card';
-import { HamrahPrompts } from '@/components/hamrah-prompts';
+import { HamrahPrompts, HamrahPromptLink } from '@/components/hamrah-prompts';
 import { HamrahAdvancedRequest } from '@/components/hamrah-advanced-request';
 import { advancedOffer } from '@/lib/hamrah-advanced';
 import './hamrah.css';
@@ -26,7 +26,6 @@ export default function HamrahPage() {
         <Link href="#personal">انتخاب همراه</Link>
         <Link href="#offline">نصب و استفاده‌ی آفلاین</Link>
         <Link href="#data-management">مدیریت داده‌ها</Link>
-        <Link href="#online">همراه آنلاین</Link>
       </nav>
 
       <section id="personal" className="hamrah-section" aria-labelledby="hamrah-personal-title">
@@ -43,15 +42,15 @@ export default function HamrahPage() {
             <details className="hamrah-disclosure">
               <summary>چه امکاناتی دارم؟</summary>
               <p>۱۶ فصل، ۲۸۰ تمرین، کتاب و دفتر تمرین و امکان استفاده‌ی آفلاین.</p>
-              <Link href="/library#downloads" className="hamrah-secondary-link">کتابخانه</Link>
             </details>
           </article>
           <article className="hamrah-choice hamrah-choice-personal" aria-labelledby="hamrah-custom-title">
             <span className="hamrah-kicker">همراه شخصی</span>
-            <h3 id="hamrah-custom-title">اگه خفنید!</h3>
-            <p>همراه شخصی کارآفرینی را به ChatGPT، Claude یا دستیار دلخواهتان ببرید.</p>
+            <h3 id="hamrah-custom-title">اگر فکر می‌کنید خفنید!</h3>
+            <p>اگر از هوش مصنوعی استفاده می‌کنید، همراه شخصی کارآفرینی را به ChatGPT، Claude یا دستیار دلخواهتان ببرید.</p>
             <a className="hamrah-download" href="/downloads/hamrah-personal.zip" download="hamrah-personal.zip">دریافت همراه شخصی</a>
             <span className="hamrah-file-label">ZIP | مناسب شروع با حساب رایگان</span>
+            <HamrahPromptLink />
             <details className="hamrah-disclosure">
               <summary>داخل بسته چیست؟</summary>
               <p>دانش کامل ۱۶ فصل و ۲۸۰ تمرین، مشاوره، ایده‌پردازی، نقد تمرین و آزمون سناریومحور؛ بدون نیاز به ابزار اختصاصی.</p>
@@ -99,16 +98,6 @@ export default function HamrahPage() {
           <LearningDataCard />
         </div>
       </div>
-
-      <section id="online" className="hamrah-section" aria-labelledby="hamrah-online-title">
-        <div className="hamrah-online-card">
-          <div>
-            <h2 id="hamrah-online-title">همراه آنلاین</h2>
-            <p>مشاوره و ارزیابی در خود سایت، بدون نصب بسته؛ هنوز فعال نیست.</p>
-          </div>
-          <span className="hamrah-soon">به‌زودی</span>
-        </div>
-      </section>
     </div>
   );
 }

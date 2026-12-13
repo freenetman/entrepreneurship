@@ -163,8 +163,9 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(mail.pathname, 'salam@iran-karafarin.com');
     assert.equal(mail.searchParams.get('subject'), offer.subject);
     const emailBody = mail.searchParams.get('body');
-    assert.ok(offer.questions.every(question => emailBody.includes(question)));
-    assert.ok(offer.features.every(feature => emailBody.includes(feature.emailLabel)));
+    assert.ok(emailBody.includes(offer.title) && emailBody.includes(offer.introductionHint));
+    assert.match(emailBody, /آخرین نسخه را برایم بفرستید/);
+    assert.doesNotMatch(emailBody, /[۰-۹0-9]|امکانات:|\.zip|\.xlsx/);
     assert.ok((await request.getAttribute('href')).length < 2000, 'Keep the encoded email draft compact');
     assert.match(emailBody, /اختیاری/);
     const advancedCard = page.locator('#advanced-request');
@@ -179,30 +180,77 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     await advancedCard.getByRole('button',{name:'کپی موضوع و متن ایمیل',exact:true}).click();
     await advancedCard.getByText('نشانی، موضوع و متن ایمیل کپی شد.',{exact:true}).waitFor();
     const copiedEmail = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(copiedEmail.includes(offer.subject) && copiedEmail.includes(offer.questions[2]));
+    assert.ok(copiedEmail.includes(offer.subject) && copiedEmail.includes(offer.introductionHint));
+    assert.ok(copiedEmail.replace(/\r\n/g, '\n').includes(emailBody.replace(/\r\n/g, '\n')));
     await advancedCard.locator('details').last().locator('summary').click();
     assert.equal(await page.locator('.hamrah-choice').count(), 3);
     assert.deepEqual(await page.locator('.hamrah-choice .hamrah-kicker').allTextContents(), ['همراه خودآموز', 'همراه شخصی', 'همراه پیشرفته']);
     assert.equal(await page.locator('.hamrah-choice .hamrah-kicker[dir="ltr"]').count(), 0);
     assert.equal(await page.locator('#hamrah-advanced-title').innerText(), offer.headline);
     assert.doesNotMatch(await page.locator('#personal').innerText(), /واقعاً خیلی خفنید/);
+    assert.equal(await page.locator('.hamrah-choice').first().locator('a[href^="/library"]').count(), 0);
+    assert.equal(await page.locator('details.hamrah-help a[href="/library#downloads"]').count(), 1);
+    const personalCard = page.locator('.hamrah-choice-personal');
+    assert.equal(await personalCard.locator('h3').innerText(), 'اگر فکر می‌کنید خفنید!');
+    assert.match(await personalCard.locator('p').first().innerText(), /اگر از هوش مصنوعی استفاده می‌کنید/);
     const prompts = page.locator('#prompts');
     assert.equal(await prompts.evaluate(element => element.open), false);
-    await prompts.locator('summary').click();
+    assert.match(await prompts.locator(':scope > summary').innerText(), /همراه شخصی/);
+    const promptLink = personalCard.getByRole('link', { name: 'پرامپت شروع بدون نصب | ChatGPT و Claude', exact: true });
+    assert.equal(await promptLink.getAttribute('href'), '#prompts');
+    await promptLink.click();
+    await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#prompts');
+    await prompts.locator('.hamrah-prompt-toolbar').waitFor({ state: 'visible' });
     const promptText = prompts.locator('textarea');
+    const preview = prompts.locator('.hamrah-prompt-preview');
+    assert.equal(await preview.evaluate(el => el.open), false);
+    assert.equal(await promptText.isVisible(), false);
     assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
     assert.equal(await prompts.locator('a[href="/hamrah#advanced-request"]').count(), 1);
-    await prompts.getByLabel('دستیار').selectOption('claude');
+    assert.equal(await prompts.getByRole('link',{name:'دریافت دستورالعمل همراه',exact:true}).count(), 0);
+    assert.equal(await prompts.getByRole('link',{name:'فهرست فایل‌های عمومی (آنلاین)',exact:true}).count(), 0);
+    assert.equal(await prompts.locator('a[href$="/SKILL.md"], a[href$="/index.md"]').count(), 0);
+    const chatgpt = prompts.getByRole('button', {name:'ChatGPT',exact:true});
+    const claude = prompts.getByRole('button', {name:'Claude',exact:true});
+    assert.equal(await chatgpt.getAttribute('aria-pressed'), 'true');
+    await claude.click();
+    assert.equal(await claude.getAttribute('aria-pressed'), 'true');
+    assert.equal(await chatgpt.getAttribute('aria-pressed'), 'false');
     assert.match(await promptText.inputValue(), /hamrah-resources\/personal\/SKILL\.md/);
     assert.doesNotMatch(await promptText.inputValue(), /hamrah-resources\/advanced|github\.com/);
     assert.match(await promptText.inputValue(), /در Claude/);
-    assert.equal(await prompts.getByRole('link',{name:'باز کردن Claude (زبانه جدید)',exact:true}).getAttribute('href'), 'https://claude.ai/new');
+    const launch = prompts.getByRole('link',{name:'باز کردن Claude',exact:true});
+    assert.equal(await launch.getAttribute('href'), 'https://claude.ai/new');
+    assert.equal(await launch.locator('svg').count(), 1);
     await context.grantPermissions(['clipboard-read','clipboard-write'], { origin: new URL(base).origin });
-    await prompts.getByRole('button',{name:'کپی پرامپت',exact:true}).click();
-    await prompts.getByText('پرامپت کپی شد.',{exact:true}).waitFor();
+    const copy = prompts.getByRole('button',{name:'کپی',exact:true});
+    assert.equal(await copy.locator('svg').count(), 1);
+    await copy.click();
+    await prompts.getByText('متن کپی شد.',{exact:true}).waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await promptText.inputValue());
-    await prompts.getByLabel('دستیار').selectOption('chatgpt');
+    assert.equal(await preview.evaluate(el => el.open), false, 'Copy must not open the preview');
+    await preview.locator('summary').click();
+    await promptText.waitFor({state:'visible'});
+    await preview.locator('summary').click();
+    await page.evaluate(() => Object.defineProperty(navigator.clipboard, 'writeText', {
+      configurable: true, value: async () => { throw new Error('Simulated clipboard denial'); }
+    }));
+    try {
+      await copy.click();
+      await promptText.waitFor({state:'visible'});
+      assert.equal(await promptText.evaluate(el => el.selectionStart === 0 && el.selectionEnd === el.value.length), true);
+    } finally {
+      await page.evaluate(() => { delete navigator.clipboard.writeText; });
+    }
+    await preview.locator('summary').click();
+    await chatgpt.click();
     assert.match(await promptText.inputValue(), /در ChatGPT/);
+    assert.equal(await prompts.getByRole('link',{name:'باز کردن ChatGPT',exact:true}).getAttribute('href'), 'https://chatgpt.com/');
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({width,height:900});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Expanded prompt panel overflows at ' + width + 'px');
+      assert.equal(await preview.evaluate(el => el.open), false);
+    }
     for (const mode of ['personal','advanced']) {
       const root = base + '/downloads/hamrah-resources/' + mode + '/';
       const index = await page.request.get(root + 'index.md');
@@ -215,7 +263,7 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     const model = await page.request.get(base + '/downloads/hamrah-resources/advanced/templates/financial-model.xlsx');
     assert.equal(model.status(),200);
     assert.equal((await model.body()).subarray(0,2).toString(),'PK');
-    await prompts.locator('summary').click();
+    await prompts.locator(':scope > summary').click();
     const companionHelp = page.locator('details.hamrah-help');
     const subscriptionHelp = companionHelp.locator('#hamrah-subscription-help');
     assert.equal(await companionHelp.evaluate(el => el.open), false);
@@ -234,7 +282,10 @@ async function testMemorialAndDownloads(browser, base, screenshotDir) {
     assert.equal(await advancedDetails.evaluate(el=>el.open), true);
     await page.keyboard.press('Enter');
     assert.equal(await advancedDetails.evaluate(el=>el.open), false);
-    assert.match(await page.locator('#online').innerText(), /به‌زودی/);
+    assert.equal(await page.locator('#online, .hamrah-online-card, .hamrah-soon').count(), 0);
+    assert.equal(await page.locator('.hamrah-index a[href="#online"]').count(), 0);
+    assert.equal(await page.getByRole('heading', { name: 'همراه آنلاین', exact: true }).count(), 0);
+    assert.deepEqual(await page.locator('.hamrah-index a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['#personal', '#offline', '#data-management']);
     for (const { width, theme } of [{width:320,theme:'light'},{width:320,theme:'dark'},{width:390,theme:'dark'},{width:768,theme:'light'},{width:1440,theme:'light'},{width:1440,theme:'dark'}]) {
       await page.setViewportSize({width,height:900});
       await page.evaluate(async theme=>{document.documentElement.setAttribute('data-theme',theme);await document.fonts.ready;},theme);

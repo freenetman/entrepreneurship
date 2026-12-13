@@ -225,7 +225,8 @@ assert.equal(advanced.size, offer.fileCount, 'Update the public offer when the A
 const advancedOnly = [...advanced.keys()].filter(name => !files.has(name)).sort();
 const advertisedResources = offer.features.flatMap(feature => feature.resources).sort();
 assert.deepEqual(advertisedResources, advancedOnly, 'Review the offer feature list whenever Advanced tools are added or removed');
-assert.ok(offer.features.every(feature => feature.title.trim() && feature.description.trim() && feature.emailLabel.trim() && feature.resources.length));
+assert.ok(offer.features.every(feature => feature.title.trim() && feature.description.trim() && feature.resources.length));
+assert.ok(offer.introductionHint.trim(), 'Keep the invitation to introduce yourself in the email');
 writeArchive(advanced, 'hamrah-karafarini-advanced/', 'hamrah-advanced.zip');
 
 // Only publish the allowlisted archive entries, never the source directory.

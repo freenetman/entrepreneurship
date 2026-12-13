@@ -115,7 +115,7 @@ assert.equal(offer.exercises, manifest.worksheets.length);
 const advertisedResources = offer.features.flatMap(feature => feature.resources).sort();
 const advancedOnly = [...advanced.keys()].filter(key => !entries.has(key)).map(key => key.slice('hamrah-karafarini/'.length)).sort();
 assert.deepEqual(advertisedResources, advancedOnly);
-assert.equal(offer.questions.length, 3);
+assert.match(offer.introductionHint, /اختیاری/);
 assert.match(site, /<details className="hamrah-disclosure">/);
 assert.equal(advanced.size, 77);
 for (const [key, value] of entries) {
