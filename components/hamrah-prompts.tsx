@@ -1,21 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Link from 'next/link';
 import { buildHamrahPrompt, type HamrahProvider } from '@/lib/hamrah-prompts';
-import { advancedRequestPath } from '@/lib/hamrah-advanced';
-
-export function HamrahPromptLink() {
-  return (
-    <Link href="#prompts" className="hamrah-secondary-link" aria-controls="prompts" onClick={event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const panel = document.getElementById('prompts');
-      if (panel instanceof HTMLDetailsElement) panel.open = true;
-    }}>
-      پرامپت شروع بدون نصب | ChatGPT و Claude
-    </Link>
-  );
-}
 
 // Brand icon outlines from https://github.com/tabler/tabler-icons (MIT).
 /*
@@ -77,7 +63,7 @@ export function HamrahPrompts() {
   }
 
   return <details id="prompts" className="hamrah-disclosure hamrah-prompt-panel">
-    <summary>پرامپت شروع همراه شخصی | ChatGPT و Claude</summary>
+    <summary>شروع بدون نصب | ChatGPT و Claude</summary>
     <div className="hamrah-prompt-content">
       <p>دستیار را انتخاب کنید، متن را کپی کنید و در یک گفت‌وگوی تازه بفرستید.</p>
       <div className="hamrah-prompt-toolbar">
@@ -100,7 +86,6 @@ export function HamrahPrompts() {
         <textarea id="hamrah-prompt-text" ref={input} value={prompt} readOnly rows={3} dir="auto" spellCheck={false} />
         <small>اگر دستیار به منابع آنلاین دسترسی نداشت، فقط فایل موردنیاز را اضافه کنید. اتصال به حساب یا ارسال خودکار انجام نمی‌شود.</small>
       </details>
-      <Link className="hamrah-secondary-link hamrah-prompt-advanced-link" href={advancedRequestPath}>درخواست همراه پیشرفته</Link>
     </div>
   </details>;
 }

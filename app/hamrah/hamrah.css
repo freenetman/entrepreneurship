@@ -13,9 +13,14 @@
 .hamrah-section-heading p { margin-top: .3rem; color: var(--muted-foreground); line-height: 1.9; }
 .hamrah-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .85rem; }
 .hamrah-choice { min-width: 0; display: flex; flex-direction: column; gap: .55rem; padding: clamp(1rem, 2.3vw, 1.4rem); background: var(--card); border: 1px solid var(--border); border-radius: .9rem; }
-.hamrah-choice-personal { border-block-start: 3px solid var(--primary); }
-.hamrah-choice-advanced { border-block-start: 3px solid var(--primary); background: color-mix(in srgb, var(--card) 95%, var(--primary)); }
-.hamrah-choice .hamrah-kicker { align-self: flex-start; font-size: .9rem; }
+.hamrah-choice { --hamrah-path-accent: var(--primary); }
+.hamrah-choice-self { --hamrah-path-accent: var(--muted-foreground); }
+.hamrah-choice-advanced { --hamrah-path-accent: #0f766e; }
+[data-theme="dark"] .hamrah-choice-advanced { --hamrah-path-accent: #5eead4; }
+.hamrah-path-heading { display: flex; gap: .5rem; align-items: center; }
+.hamrah-path-icon { display: grid; place-items: center; flex: 0 0 2rem; width: 2rem; height: 2rem; border-radius: .6rem; color: var(--hamrah-path-accent); background: color-mix(in srgb, var(--hamrah-path-accent) 10%, var(--card)); }
+.hamrah-path-icon svg { width: 1.25rem; height: 1.25rem; }
+.hamrah-choice .hamrah-kicker { color: var(--hamrah-path-accent); font-size: .9rem; }
 .hamrah-choice h3 { font-size: 1.1rem; font-weight: 800; line-height: 1.8; }
 .hamrah-choice > p { color: var(--muted-foreground); line-height: 1.85; }
 .hamrah-download { min-height: 46px; display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--primary); border-radius: .6rem; background: var(--primary); color: var(--primary-foreground); padding: .65rem .8rem; font-weight: 700; text-align: center; }
@@ -30,13 +35,15 @@
 .hamrah-disclosure > summary:focus-visible, .hamrah-download:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: .3rem; }
 .hamrah-disclosure > p, .hamrah-disclosure > ol { color: var(--muted-foreground); font-size: .85rem; line-height: 1.9; padding-block: .2rem .65rem; overflow-wrap: anywhere; }
 .hamrah-disclosure > ol { list-style: decimal; padding-inline-start: 1.3rem; }
-.hamrah-help { margin-top: .8rem; }
-.hamrah-help-content { display: grid; gap: .9rem; padding-block: .25rem .6rem; font-size: .875rem; line-height: 1.9; color: var(--muted-foreground); overflow-wrap: anywhere; }
-.hamrah-help-content h3 { margin-bottom: .25rem; color: var(--foreground); font-weight: 700; }
-.hamrah-help-content ol { list-style: decimal; padding-inline-start: 1.3rem; }
-.hamrah-help-content > .hamrah-secondary-link { justify-self: start; }
+.hamrah-help { margin-top: 1.4rem; }
+.hamrah-help > h3, .hamrah-utilities > h2 { font-size: 1.05rem; line-height: 1.8; font-weight: 750; }
+.hamrah-faq-list { margin-top: .4rem; border: 1px solid var(--border); border-radius: .75rem; padding-inline: .85rem; }
+.hamrah-faq-item:first-child { border-block-start: 0; }
+.hamrah-faq-item { scroll-margin-top: 6rem; }
+.hamrah-faq-answer { padding-block: .1rem .55rem; font-size: .85rem; line-height: 1.85; color: var(--muted-foreground); overflow-wrap: anywhere; }
 .hamrah-secondary-link { min-height: 44px; display: inline-flex; align-items: center; color: var(--primary); text-decoration: underline; text-underline-offset: .25em; font-weight: 650; font-size: .85rem; }
-.hamrah-utility-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; padding-block: 1.25rem; border-block: 1px solid var(--border); }
+.hamrah-utilities { border-block-start: 1px solid var(--border); padding-block: 1rem .25rem; }
+.hamrah-utility-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; padding-block: .6rem; }
 .hamrah-offline, .hamrah-data { min-width: 0; }
 .hamrah-offline { scroll-margin-top: 6rem; }
 .hamrah-page .pwa-install-card, .hamrah-data > section { padding: clamp(.85rem, 2vw, 1.15rem); border-radius: .9rem; }
@@ -70,10 +77,11 @@
 }
 @media print { .hamrah-index, .hamrah-download { display: none; } .hamrah-page { width: 100%; } }
 
-.hamrah-prompt-panel { margin-top: .8rem; scroll-margin-top: 6rem; padding-inline: .85rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); }
+.hamrah-prompt-panel { scroll-margin-top: 6rem; }
+.hamrah-prompt-panel > summary { color: var(--primary); }
 .hamrah-prompt-content { display: grid; gap: .35rem; padding-block: .1rem .65rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.7; min-width: 0; overflow-wrap: anywhere; }
 .hamrah-prompt-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; min-width: 0; }
-.hamrah-provider-choice { display: inline-flex; flex-shrink: 0; align-items: center; gap: .15rem; padding: .15rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--secondary); }
+.hamrah-provider-choice { display: inline-flex; max-width: 100%; flex-shrink: 0; align-items: center; gap: .15rem; padding: .15rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--secondary); }
 .hamrah-provider-choice button { min-height: 44px; cursor: pointer; padding: .25rem .65rem; border-radius: .45rem; font-weight: 650; color: var(--muted-foreground); white-space: nowrap; }
 .hamrah-provider-choice button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 0 0 1px var(--border); }
 .hamrah-provider-choice button:focus-visible, .hamrah-prompt-preview > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -85,13 +93,16 @@
 .hamrah-prompt-preview textarea { display: block; width: 100%; min-width: 0; max-height: 12rem; resize: vertical; font: inherit; border: 1px solid var(--border); border-radius: .5rem; background: var(--background); color: var(--foreground); padding: .5rem .65rem; }
 .hamrah-prompt-preview small { display: block; padding-block: .25rem; }
 .hamrah-prompt-status:empty { display: none; }
-.hamrah-prompt-advanced-link { justify-self: start; }
 @media (max-width: 480px) { .hamrah-prompt-toolbar { gap: .35rem; } }
 @media print { .hamrah-prompt-panel { display: none; } }
 
 /* A short invitation first; detailed contents and the email fallback are opt-in. */
 #advanced-request { scroll-margin-top: 6rem; }
 .hamrah-choice > .hamrah-request-note { font-size: .82rem; line-height: 1.8; }
+.hamrah-feature-preview { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0; padding: .15rem 0; }
+.hamrah-feature-preview li { padding: .15rem .45rem; border: 1px solid var(--border); border-radius: .4rem; font-size: .76rem; line-height: 1.7; color: var(--foreground); }
+.hamrah-choice-advanced .hamrah-download { gap: .4rem; }
+.hamrah-choice-advanced .hamrah-download svg { width: 1.1rem; height: 1.1rem; flex: 0 0 1.1rem; }
 .hamrah-advanced-content { display: grid; gap: .6rem; padding-block: .2rem .7rem; font-size: .83rem; line-height: 1.9; color: var(--muted-foreground); overflow-wrap: anywhere; }
 .hamrah-feature-list { display: grid; gap: .5rem; list-style: none; margin: 0; padding: 0; }
 .hamrah-feature-list li { display: grid; gap: .1rem; border-inline-start: 2px solid var(--border); padding-inline-start: .6rem; }
