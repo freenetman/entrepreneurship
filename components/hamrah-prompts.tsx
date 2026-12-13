@@ -54,7 +54,6 @@ export function HamrahPrompts() {
       <p aria-live="polite" className="hamrah-prompt-status">{message}</p>
       <div className="hamrah-prompt-resources">
         <a href={resource + '/index.md'} target="_blank" rel="noopener noreferrer">فهرست فایل‌های عمومی (آنلاین)</a>
-        <a href={resource + '/SKILL.md'} download>دریافت دستورالعمل همراه</a>
         <Link href={advancedRequestPath}>درخواست همراه پیشرفته و راهنمای شروع آن</Link>
       </div>
       <small>اگر ابزار دستیار محدود است، کپی متن یا بارگذاری فایل مرتبط کافی است. فایل‌های مستقیم برای دریافت به اینترنت نیاز دارند؛ متن پرامپت در صفحه‌ی آماده‌شده‌ی آفلاین نیز دیده می‌شود.</small>
