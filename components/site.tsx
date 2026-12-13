@@ -58,7 +58,7 @@ export function SiteFooter() {
           <Link href="/contact">تماس با ما</Link>
           <Link href="/terms">شرایط استفاده</Link>
           <a href={'mailto:' + CONTACT_EMAIL} dir="ltr">{CONTACT_EMAIL}</a>
-          <Link href="/memorial/">یادبود</Link>
+          <Link href="/memorial">یادبود</Link>
         </nav>
       </div>
     </footer>
@@ -76,7 +76,7 @@ export function MemorialBanner() {
         <h2 id="memorial-banner-title">به یاد جانفدایان راه آزادی</h2>
         <p>این مجموعه‌ی آموزشی بهانه‌ایست برای یادآوری ارزش‌هایی که تکه‌پاره‌های وجودمان در دی‌ماه خونین 1404 با جان‌فشانی خود انشا کردند. کارآفرینان حقیقی که ارزشهای بنیادین را بازآفرینی کردند و دوباره در سرزمینمان بذر امید کاشتند.</p>
       </div>
-      <Link href="/memorial/" className="memorial-banner-link">یادداشت یادبود</Link>
+      <Link href="/memorial" className="memorial-banner-link">یادداشت یادبود</Link>
     </section>
   );
 }

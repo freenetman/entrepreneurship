@@ -13,6 +13,7 @@ const { testMemorialAndDownloads } = require('./test-memorial-downloads.cjs');
 const { testMyLearningExperience } = require('./test-my-learning-experience.cjs');
 const { testWorkbookOverview } = require('./test-workbook-overview.cjs');
 const { testLibraryNavigation } = require('./test-library-navigation.cjs');
+const { testNavigationHistory } = require('./test-navigation-history.cjs');
 const { prepareOfflinePackageContext, testOfflinePackage } = require('./test-offline-package.cjs');
 async function stopTestOrigin(base, serverPid) {
   assert.ok(Number.isInteger(serverPid) && serverPid > 1, 'Invalid test server PID');
@@ -186,6 +187,7 @@ async function stopTestOrigin(base, serverPid) {
  await page.goto(base+'/hamrah#data-management');
  await page.getByRole('button',{name:'بازیابی از فایل پشتیبان',exact:true}).waitFor();
  console.log('PASS progress links to Hamrah with install and data controls; About retains contact email');
+ await testNavigationHistory(browser, base);
  await page.goto(base+'/workbook/W-03-10');
  await page.locator('table :is(input, textarea)').first().waitFor();
  const tables=page.locator('table');
