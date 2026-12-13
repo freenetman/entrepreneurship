@@ -18,7 +18,7 @@ export function HamrahAdvancedRequest() {
   return <>
     <p>{advancedOffer.intro}</p>
     <a className="hamrah-download" href={advancedRequestHref} data-hamrah-request="advanced">{advancedRequestLabel}</a>
-    <p className="hamrah-request-note">با یک ایمیل کوتاه از خودتان و کاری که دنبال می‌کنید بگویید؛ بسته و راهنمای شروع را در پاسخ دریافت می‌کنید.</p>
+    <p className="hamrah-request-note">با یک سلام آشنا شویم! اگر دوست دارید، کمی از خودتان و کاری که دنبال می‌کنید بگویید. بسته و راهنمای شروع را در پاسخ دریافت می‌کنید.</p>
     <span className="hamrah-file-label">رایگان | بدون ثبت‌نام یا نیاز قطعی به اشتراک پولی</span>
     <details className="hamrah-disclosure">
       <summary>داخل بسته چیست؟</summary>
