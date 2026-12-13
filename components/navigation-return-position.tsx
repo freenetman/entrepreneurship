@@ -86,8 +86,19 @@ export function NavigationReturnPosition() {
       }
       const root = document.scrollingElement ?? document.documentElement;
       const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
-      const rawTarget = anchor && link && anchor.getClientRects().length
-        ? window.scrollY + anchor.getBoundingClientRect().top - link.top : position.y;
+      let rawTarget = position.y;
+      if (anchor && link && anchor.getClientRects().length) {
+        const rect = anchor.getBoundingClientRect();
+        // A clicked link can be fractionally clipped at a viewport edge,
+        // especially after scrollIntoView and pixel rounding. Preserve its
+        // saved position where possible, but keep the whole link in view.
+        const header = document.querySelector('.site-header')?.getBoundingClientRect();
+        const inset = 4;
+        const minimumTop = Math.max(inset, (header?.bottom ?? 0) + inset);
+        const maximumTop = Math.max(minimumTop, window.innerHeight - rect.height - inset);
+        const visibleTop = Math.max(minimumTop, Math.min(maximumTop, link.top));
+        rawTarget = window.scrollY + rect.top - visibleTop;
+      }
       const target = Math.max(0, Math.min(maxY, rawTarget));
       const needsScroll = Math.abs(window.scrollY - target) > 1;
       const changed = job.lastTarget === null || Math.abs(job.lastTarget - target) > 1;
