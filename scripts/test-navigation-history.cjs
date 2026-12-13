@@ -106,7 +106,7 @@ async function testNavigationHistory(browser, base) {
       assert.equal(await page.evaluate(() => window.__hamrahNavigationToken), 'disclosure-history',
         'The in-page section link must preserve the current document');
       // The library remains in the shared guide, not the self-study card.
-      const companionHelp = page.locator('details.hamrah-help');
+      const companionHelp = page.locator('#hamrah-setup-help');
       await companionHelp.locator('summary').click();
       await companionHelp.locator('a[href="/library#downloads"]').click();
       await page.waitForURL(url => url.pathname === '/library' && url.hash === '#downloads');
@@ -122,7 +122,7 @@ async function testNavigationHistory(browser, base) {
           documentToken: window.__hamrahNavigationToken,
           historyKeys: Object.keys(history.state || {}),
           savedPosition: history.state?.iranKarafarinReturnPosition,
-          detailsOpen: document.querySelector('details.hamrah-help')?.open,
+          detailsOpen: document.querySelector('#hamrah-setup-help')?.open,
           scrollY,
         })));
         throw error;
@@ -130,7 +130,7 @@ async function testNavigationHistory(browser, base) {
       assert.equal(await page.evaluate(() => window.__hamrahNavigationToken), 'disclosure-history',
         'Returning to Hamrah must not force a new document');
       await page.waitForFunction(() => {
-        const link = document.querySelector('details.hamrah-help a[href="/library#downloads"]');
+        const link = document.querySelector('#hamrah-setup-help a[href="/library#downloads"]');
         const rect = link?.getBoundingClientRect();
         return rect && rect.top >= 0 && rect.bottom <= innerHeight;
       });
