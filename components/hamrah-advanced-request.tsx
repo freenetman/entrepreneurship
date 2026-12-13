@@ -17,9 +17,14 @@ export function HamrahAdvancedRequest() {
 
   return <>
     <p>{advancedOffer.intro}</p>
-    <a className="hamrah-download" href={advancedRequestHref} data-hamrah-request="advanced">{advancedRequestLabel}</a>
-    <p className="hamrah-request-note">با یک سلام آشنا شویم! اگر دوست دارید، کمی از خودتان و کاری که دنبال می‌کنید بگویید. بسته و راهنمای شروع را در پاسخ دریافت می‌کنید.</p>
-    <span className="hamrah-file-label">رایگان | بدون ثبت‌نام یا نیاز قطعی به اشتراک پولی</span>
+    <ul className="hamrah-feature-preview" aria-label="قابلیت‌های شاخص همراه پیشرفته">
+      {advancedOffer.features.slice(0, 3).map(feature => <li key={feature.title}>{feature.title}</li>)}
+    </ul>
+    <a className="hamrah-download" href={advancedRequestHref} data-hamrah-request="advanced">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+      {advancedRequestLabel}
+    </a>
+    <p className="hamrah-request-note">با یک سلام آشنا شویم! بسته و راهنمای شروع را در پاسخ ایمیل دریافت می‌کنید.</p>
     <details className="hamrah-disclosure">
       <summary>داخل بسته چیست؟</summary>
       <div className="hamrah-advanced-content">
