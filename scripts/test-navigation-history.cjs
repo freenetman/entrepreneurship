@@ -96,8 +96,15 @@ async function testNavigationHistory(browser, base) {
 
       // Library tabs and Hamrah's own fragment links have separate state.
       await page.goto(base + '/hamrah');
-      await page.locator('.hamrah-index a[href="#personal"]').click();
+      await page.locator('[data-pwa-ready="true"]').waitFor();
+      await page.locator('[data-offline-state]:not([data-offline-state="checking"])').waitFor();
+      await page.evaluate(() => { window.__hamrahNavigationToken = 'disclosure-history'; });
+      const personalIndex = page.locator('.hamrah-index').getByRole('link', { name: 'انتخاب همراه', exact: true });
+      await personalIndex.click();
       await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#personal');
+      await waitForAnchor(page, 'personal');
+      assert.equal(await page.evaluate(() => window.__hamrahNavigationToken), 'disclosure-history',
+        'The in-page section link must preserve the current document');
       await page.locator('.hamrah-choice').first().locator('summary').click();
       await page.locator('.hamrah-choice').first().locator('a[href="/library#downloads"]').click();
       await page.waitForURL(url => url.pathname === '/library' && url.hash === '#downloads');
@@ -105,7 +112,21 @@ async function testNavigationHistory(browser, base) {
       await page.goBack();
       await page.waitForURL(url => url.pathname === '/hamrah' && url.hash === '#personal');
       const returnLink = page.locator('.hamrah-choice').first().locator('a[href="/library#downloads"]');
-      await returnLink.waitFor({ state: 'visible' });
+      try {
+        await returnLink.waitFor({ state: 'visible' });
+      } catch (error) {
+        console.error('Hamrah disclosure return diagnostic', viewport, await page.evaluate(() => ({
+          path: location.pathname + location.hash,
+          documentToken: window.__hamrahNavigationToken,
+          historyKeys: Object.keys(history.state || {}),
+          savedPosition: history.state?.iranKarafarinReturnPosition,
+          detailsOpen: document.querySelector('.hamrah-choice details')?.open,
+          scrollY,
+        })));
+        throw error;
+      }
+      assert.equal(await page.evaluate(() => window.__hamrahNavigationToken), 'disclosure-history',
+        'Returning to Hamrah must not force a new document');
       await page.waitForFunction(() => {
         const link = document.querySelector('.hamrah-choice a[href="/library#downloads"]');
         const rect = link?.getBoundingClientRect();
@@ -114,6 +135,7 @@ async function testNavigationHistory(browser, base) {
       await page.goForward();
       await page.waitForURL(url => url.pathname === '/library' && url.hash === '#downloads');
       await page.locator('#downloads a[href="/downloads/hamrah-personal.zip"]').waitFor();
+      console.log('PASS navigation history at ' + viewport.width + 'px');
     } finally {
       await context.close();
     }

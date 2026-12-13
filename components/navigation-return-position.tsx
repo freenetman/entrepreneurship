@@ -52,9 +52,12 @@ export function NavigationReturnPosition() {
       // A popstate event can precede the React commit of the restored route.
       if (committedPath.current !== location.pathname) return;
       const waitingForHamrah = location.pathname === '/hamrah' &&
-        (document.querySelector('[data-pwa-ready="false"]') !== null ||
+        (!document.querySelector('.hamrah-page') ||
+          document.querySelector('[data-pwa-ready="false"]') !== null ||
           document.querySelector('[data-offline-state="checking"]') !== null);
-      if ((waitingForHamrah || document.fonts?.status === 'loading') && performance.now() < job.deadline) {
+      const waitingForLink = job.position.link &&
+        !matchingLinks(job.position.link.href, job.position.link.label)[job.position.link.index];
+      if ((waitingForHamrah || waitingForLink || document.fonts?.status === 'loading') && performance.now() < job.deadline) {
         schedule();
         return;
       }
@@ -108,17 +111,31 @@ export function NavigationReturnPosition() {
       catch { /* Native history traversal remains available. */ }
     }
 
-    function onPop(event: PopStateEvent) {
+    function restore(state: unknown) {
       cancel();
-      if (!staticPages.has(location.pathname) || committedPath.current === location.pathname) return;
-      const position = savedPosition(event.state);
+      if (!staticPages.has(location.pathname)) return;
+      const position = savedPosition(state);
       if (!position) return;
       pending.current = { position, deadline: performance.now() + 3000 };
       schedule();
     }
 
+    function onPop(event: PopStateEvent) {
+      if (committedPath.current === location.pathname) { cancel(); return; }
+      restore(event.state);
+    }
+
+    // Also cover a native cross-document history traversal when the browser
+    // did not retain the old React tree. Never restore on an ordinary visit.
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type === 'back_forward') restore(history.state);
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) restore(history.state);
+    }
+
     document.addEventListener('click', remember, true);
     window.addEventListener('popstate', onPop, true);
+    window.addEventListener('pageshow', onPageShow);
     window.addEventListener('wheel', cancel, { passive: true });
     window.addEventListener('touchstart', cancel, { passive: true });
     window.addEventListener('pointerdown', cancel, { passive: true });
@@ -127,6 +144,7 @@ export function NavigationReturnPosition() {
       cancel();
       document.removeEventListener('click', remember, true);
       window.removeEventListener('popstate', onPop, true);
+      window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('wheel', cancel);
       window.removeEventListener('touchstart', cancel);
       window.removeEventListener('pointerdown', cancel);

@@ -20,10 +20,10 @@ export default function HamrahPage() {
         <p>یاد بگیرید، تمرین کنید و ایده‌تان را به عمل تبدیل کنید؛ به روشی که برای شما مناسب است.</p>
       </header>
       <nav className="hamrah-index" aria-label="بخش‌های همراه">
-        <a href="#personal">انتخاب همراه</a>
-        <a href="#offline">نصب و استفاده‌ی آفلاین</a>
-        <a href="#data-management">مدیریت داده‌ها</a>
-        <a href="#online">همراه آنلاین</a>
+        <Link href="#personal">انتخاب همراه</Link>
+        <Link href="#offline">نصب و استفاده‌ی آفلاین</Link>
+        <Link href="#data-management">مدیریت داده‌ها</Link>
+        <Link href="#online">همراه آنلاین</Link>
       </nav>
 
       <section id="personal" className="hamrah-section" aria-labelledby="hamrah-personal-title">
@@ -36,7 +36,7 @@ export default function HamrahPage() {
             <span className="hamrah-kicker">همراه خودآموز</span>
             <h3 id="hamrah-general-title">به سبک خودتان</h3>
             <p>درس‌ها، تمرین‌ها و مسیر یادگیری در همین سایت، آنلاین یا آفلاین؛ بدون نیاز به دستیار هوش مصنوعی.</p>
-            <a href="#offline" className="hamrah-download hamrah-download-outline">نصب و استفاده‌ی آفلاین</a>
+            <Link href="#offline" className="hamrah-download hamrah-download-outline">نصب و استفاده‌ی آفلاین</Link>
             <details className="hamrah-disclosure">
               <summary>چه امکاناتی دارم؟</summary>
               <p>۱۶ فصل، ۲۸۰ تمرین، کتاب و دفتر تمرین و امکان استفاده‌ی آفلاین.</p>

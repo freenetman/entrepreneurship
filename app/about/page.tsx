@@ -69,10 +69,10 @@ export default function AboutPage() {
       </header>
 
       <nav className="about-index" aria-label="در این صفحه">
-        <a href="#about-audience">برای چه کسانی؟</a>
-        <a href="#about-steps">روش استفاده</a>
-        <a href="#about-editorial">تدوین و منابع</a>
-        <a href="#about-usage">استفاده و بازنشر</a>
+        <Link href="#about-audience">برای چه کسانی؟</Link>
+        <Link href="#about-steps">روش استفاده</Link>
+        <Link href="#about-editorial">تدوین و منابع</Link>
+        <Link href="#about-usage">استفاده و بازنشر</Link>
         <Link href="/hamrah" className="about-guide-link">ابزارهای همراه</Link>
       </nav>
 
